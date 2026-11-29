@@ -21,7 +21,8 @@ const b=await chromium.launch();
 const c=await b.newContext({viewport:{width:1280,height:800}});await mocks(c);
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(U);await p.waitForTimeout(1500);
-await p.waitForFunction(()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.active&&r.active.state==='activated'),null,{timeout:15000}).catch(()=>{});
+/* v4.8.1 b11: แอปลงทะเบียน SW หลังหน้าโหลด (ไม่ใช่ทันที) — รอจริงจน activated (waitForFunction ที่คืน Promise ไม่รอ) */
+for(let i=0;i<40;i++){if(await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return !!(r&&r.active&&r.active.state==='activated')}))break;await p.waitForTimeout(500)}
 const st=await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();const ks=await caches.keys();const c=ks.length?await caches.open(ks[0]):null;const ents=c?(await c.keys()).map(x=>new URL(x.url).pathname):[];return{act:!!(r&&r.active),state:r&&r.active&&r.active.state,ks,ents,man:document.querySelector('link[rel=manifest]').href}});
 t('P1 SW active',st.act&&st.state==='activated',st.state);
 t('P1 cache ชื่อ tpad-'+ver+'-<build>',st.ks.length===1&&st.ks[0].startsWith('tpad-'+ver+'-b'),st.ks);

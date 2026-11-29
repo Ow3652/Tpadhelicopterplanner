@@ -4402,7 +4402,8 @@ for(let d=0;d<=6&&ez-d>=0;d++){const z=ez-d,n=2**z,f=2**d,ax=Math.floor(tx/f),ay
 if(req&&(d===0||pb))trReq(z,wx,ay);if(a)return{a,f,bx:ax*256,by:ay*256};pb=TR.bad.has(k)}return null}
 function trVal(r,px,py){let X=Math.floor(px/r.f)-r.bx,Y=Math.floor(py/r.f)-r.by;X=X<0?0:X>255?255:X;Y=Y<0?0:Y>255?255:Y;return r.a[Y*256+X]}
 function trElev(la,lo,ez,req){const p=wp(la,lo,ez),r=trRes(ez,Math.floor(p[0]/256),Math.floor(p[1]/256),req);return r?trVal(r,p[0],p[1]):null}
-function trChanged(){TR.ver++;clearTimeout(TR.tm);TR.tm=setTimeout(()=>{try{drawMap(false)}catch(e){}prfUpd();curRefresh()},150)}
+/* v4.8.1 b11: ข้อมูลความสูงมาถึง = วาดเฉพาะชั้น TAWS (twsDraw ด้วยมุมมองล่าสุด TWS.full) — เดิม drawMap ทั้งชั้นทุกแผ่นที่โหลดเสร็จ/ล้มเหลว (ตอนเปิดหน้า ~10 ครั้ง และตลอดการบิน) */
+function trChanged(){TR.ver++;clearTimeout(TR.tm);TR.tm=setTimeout(()=>{try{if(TWS.full&&!(typeof PANB!=="undefined"&&PANB))twsDraw(...TWS.full);else drawMap(false)}catch(e){}prfUpd();curRefresh()},150)}
 /* v4.6.0: ความสูงภูมิประเทศ (ft) ต่อท้ายพิกัดในกล่องด้านบน — PC: จุดที่เมาส์ชี้ · จอสัมผัส: กากบาทกลางจอ · ใช้ข้อมูลละเอียดสุด (ซูม 12) */
 function curElevTxt(la,lo){try{const e=trElev(la,lo,TEZ,true);if(e==null)return(TR.pend.size||TR.qs.size||TOWN.st==="loading")?"  · … ft":"";return"  · "+fnum(Math.max(0,e*FT))+" ft"}catch(x){return""}}
 function curRefresh(){try{const c=$("cur"),ll=window.CURLL;if(!c||c.hidden||!ll||(typeof crossMode==="function"&&crossMode()))return;const fm=$("fmt").value;c.textContent=fc(ll[0],true,fm)+"  "+fc(ll[1],false,fm)+curElevTxt(ll[0],ll[1])}catch(x){}}
@@ -4422,7 +4423,7 @@ const TWS={sig:"",lg:""};
 function twsDraw(W,H,ox,oy,z,L,T){const cv=$("tws"),lg=$("twl");if(!cv)return;
 {const m=$("twm"),h=PRF.hl;if(m){if(h){const p=wp(h.la,h.lo,z);m.style.left=(p[0]-(ox-L))+"px";m.style.top=(p[1]-(oy-T))+"px";m.hidden=false}else m.hidden=true}}
 prfUpd();
-TWS.a=[ox,oy,z,L,T];
+TWS.a=[ox,oy,z,L,T];TWS.full=[W,H,ox,oy,z,L,T];
 if(typeof flDraw==="function")try{flDraw(ox,oy,z,L,T)}catch(e){}
 if(typeof trkDraw==="function")try{trkDraw(ox,oy,z,L,T)}catch(e){}
 if(!TW.on){cv.style.display="none";if(lg)lg.hidden=true;return}
@@ -4635,7 +4636,8 @@ function promptUpdate(w){if(updEl)return;updEl=document.createElement("div");upd
  no.onclick=function(){updEl.remove();updEl=null};
  updEl.append(t,ok,no);getBar().appendChild(updEl)}
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(accepted){accepted=false;location.reload()}});
-navigator.serviceWorker.register("sw.js").then(function(reg){
+/* v4.8.1 b11: ลงทะเบียนหลังหน้าโหลดเสร็จ + ว่าง (เดิมลงทะเบียนทันที การติดตั้งครั้งแรกดาวน์โหลดไฟล์แอปซ้ำระหว่างหน้ากำลังโหลด แย่งเน็ต) */
+function swReg(){navigator.serviceWorker.register("sw.js").then(function(reg){
  if(reg.waiting&&navigator.serviceWorker.controller)promptUpdate(reg.waiting);
  reg.addEventListener("updatefound",function(){var nw=reg.installing;if(!nw)return;
   nw.addEventListener("statechange",function(){if(nw.state==="installed"){
@@ -4643,7 +4645,10 @@ navigator.serviceWorker.register("sw.js").then(function(reg){
    else{try{toast("เก็บแอปไว้ใช้ออฟไลน์แล้ว")}catch(e){}}}})});
  function chk(){if(navigator.onLine!==false)reg.update().catch(function(){})}
  setTimeout(chk,3000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,30*60*1000);
-}).catch(function(){});
+}).catch(function(){})}
+/* ถ้ามี service worker คุมหน้าอยู่แล้ว (เปิดครั้งถัดไป) ลงทะเบียนทันทีได้ เพราะหน้าโหลดจากแคช ไม่แย่งเน็ต */
+if(navigator.serviceWorker.controller)swReg();
+else{/* หลัง load (+ว่าง +2 วินาที) หรือ 8 วินาทีหลังเริ่ม อย่างใดก่อน — load อาจไม่เกิดถ้าภาพแผนที่ค้าง (เน็ตแย่) */var swDone=false,swGo=function(){if(swDone)return;swDone=true;swReg()};setTimeout(swGo,8000);var swL=function(){var f=function(){setTimeout(swGo,2000)};if(window.requestIdleCallback)requestIdleCallback(f,{timeout:3000});else f()};if(document.readyState==="complete")swL();else window.addEventListener("load",swL,{once:true})}
 })();
 </script>
 <script id="manv">

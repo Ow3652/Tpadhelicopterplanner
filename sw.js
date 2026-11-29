@@ -8,16 +8,17 @@
  */
 const VERSION = '4.8.1';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b10';
+const BUILD = 'b11';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) =>
+  // v4.8.1 b11: './' กับ 'index.html' เป็นไฟล์เดียวกัน — ดาวน์โหลดครั้งเดียวแล้วเก็บทั้งสองชื่อ (เดิมโหลด 1.2 MB ซ้ำสองครั้ง)
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.filter((u) => u !== './').map((u) =>
     fetch(new Request(u, { cache: 'reload' })).then((r) => {
       if (!r.ok) throw new Error('precache ' + u + ' ' + r.status);
-      return c.put(u, r);
+      return u === 'index.html' ? Promise.all([c.put('./', r.clone()), c.put(u, r)]) : c.put(u, r);
     })
   ))));
   // ไม่เรียก skipWaiting เอง: รอให้ผู้ใช้เลือกอัปเดต
