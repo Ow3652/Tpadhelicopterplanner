@@ -1546,6 +1546,7 @@ function rebuildCU(){const m=new Map();SHP.forEach(p=>m.set(p.id,p));UEMB.forEac
 DB.CU.length=0;m.forEach(p=>DB.CU.push({id:p.id,n:String(p.n||p.c||"Point"),c:String(p.c||""),la:+p.la,lo:+p.lo,note:String(p.note||"")}));
 DB.CU.sort((a,b)=>(a.c||a.n).localeCompare(b.c||b.n,"th"))}
 rebuildCU();
+/* b10: ล้างจุดเพิ่มจากชีตที่รหัสผิดรูปแบบซึ่งเคยบันทึกไว้ในเครื่อง (เช่น สนามบิน VT** ในหมวด VOR) */try{const st=shStore();if(st.add&&st.add.some(a=>!shOk(a.k,a.c))){st.add=st.add.filter(a=>shOk(a.k,a.c));localStorage.setItem("heliSheet",JSON.stringify(st))}}catch(e){}
 shApplyTo(shStore());
 let prevFmt="ddmm";
 function fc(v,lat,f){const h=lat?(v<0?"S":"N"):(v<0?"W":"E"),a=Math.abs(v),w=lat?2:3,pd=(n,l)=>String(n).padStart(l,"0");
@@ -2327,7 +2328,7 @@ wxInit();
 function shKey(p){return String(p.c||p.n).trim().toUpperCase()}
 function shStore(){try{return JSON.parse(localStorage.getItem("heliSheet")||"{}")||{}}catch(e){return{}}}
 function shApplyTo(d){let ch=0;const K=["AP","TP","BP","VOR","RP","PT","PL","MY","IFR"];
-(d.add||[]).forEach(a=>{if(!DB[a.k]||!isFinite(a.la)||!isFinite(a.lo))return;if(DB[a.k].some(p=>shKey(p)===shKey(a)))return;DB[a.k].push({n:a.n,c:a.c,la:a.la,lo:a.lo});ch++});
+(d.add||[]).forEach(a=>{if(!DB[a.k]||!isFinite(a.la)||!isFinite(a.lo)||!shOk(a.k,a.c))return;if(DB[a.k].some(p=>shKey(p)===shKey(a)))return;DB[a.k].push({n:a.n,c:a.c,la:a.la,lo:a.lo});ch++});
 (d.upd||[]).forEach(u=>{const p=DB[u.k]&&DB[u.k].find(p=>shKey(p)===u.key);if(p&&isFinite(u.la)&&isFinite(u.lo)&&(p.la!==u.la||p.lo!==u.lo)){p.la=u.la;p.lo=u.lo;ch++}});
 if(ch)K.forEach(k=>DB[k].sort((a,b)=>(a.c||a.n).localeCompare(b.c||b.n,"th")));return ch}
 
@@ -2340,12 +2341,15 @@ if(m){const v=+m[1]+parseFloat(m[2])/60;return/[SW]/i.test(m[3]||"")?-v:v}
 m=s.match(/^([\d.]+)\s*([NSEW])$/i);if(m){const a=m[1].split("."),ip=a[0],w=lat?2:3,fr=a[1]?parseFloat("0."+a[1]):0;let v;
 if(ip.length===w+4)v=+ip.slice(0,w)+ +ip.slice(w,w+2)/60+(+ip.slice(w+2)+fr)/3600;else if(ip.length===w+2)v=+ip.slice(0,w)+(+ip.slice(w)+fr)/60;else return null;return/[SW]/i.test(m[2])?-v:v}
 return null}
+/* v4.8.1 b10: ตรวจรูปแบบรหัสจากชีต — VOR = ตัวอักษร 2–3 ตัว, Airport = ICAO 4 ตัว · เคยมีแถวสนามบิน (ชื่อเป็น VT**) เข้าไปอยู่ในหมวด VOR ของเครื่องผู้ใช้ */
+function shFmt(k){return k==="VOR"?/^[A-Z]{2,3}$/:k==="AP"?/^[A-Z]{4}$/:null}
+function shOk(k,c){const re=shFmt(k);return !re||re.test(String(c||"").trim().toUpperCase())}
 function shRow(k,x){let n,c,la,lo;if(k==="VOR"||k==="RP"){c=x[0];n=x[1];la=x[2];lo=x[3]}else if(k==="AP"){n=x[0];c=x[1];la=x[2];lo=x[3]}else{n=x[0];c="";la=x[1];lo=x[2]}
-n=(n||"").trim();c=(c||"").trim();if(!n&&!c)return null;const a=shCo(la,true),o=shCo(lo,false);return{n,c,la:a,lo:o,bad:a===null||o===null}}
+n=(n||"").trim();c=(c||"").trim();if(!n&&!c)return null;if(!shOk(k,c))return{n,c,la:null,lo:null,bad:true,fmt:true};const a=shCo(la,true),o=shCo(lo,false);return{n,c,la:a,lo:o,bad:a===null||o===null}}
 async function shLoad(k){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch("https://docs.google.com/spreadsheets/d/"+SHID+"/gviz/tq?tqx=out:csv&gid="+SHG[k],{signal:c.signal,cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const tx=await r.text();if(/^\s*</.test(tx))throw new Error("login");return shCsv(tx).slice(1).map(x=>shRow(k,x)).filter(Boolean)}finally{clearTimeout(t)}}
 async function shDiff(){const out={add:[],upd:[],miss:[],bad:[],n:0};
 const rs=await Promise.all(Object.keys(SHG).map(async k=>[k,await shLoad(k)]));
-rs.forEach(([k,rows])=>{const dm=new Map();DB[k].forEach(p=>{if(!dm.has(shKey(p)))dm.set(shKey(p),p)});const seen=new Set();
+rs.forEach(([k,rows])=>{/* b10: ถ้าแถวส่วนใหญ่รหัสผิดรูปแบบ = ได้ข้อมูลผิดแท็บ → ข้ามทั้งแท็บ */if(shFmt(k)&&rows.length&&rows.filter(r=>r.fmt).length>rows.length/2){out.bad.push({k,n:"ข้อมูลแท็บนี้ไม่ใช่ "+k+" (รหัสผิดรูปแบบ) — ข้าม"});return}const dm=new Map();DB[k].forEach(p=>{if(!dm.has(shKey(p)))dm.set(shKey(p),p)});const seen=new Set();
 rows.forEach(r=>{out.n++;const key=shKey(r);if(r.bad){out.bad.push({k,n:r.c||r.n});return}seen.add(key);const p=dm.get(key);
 if(!p){if(!out.add.some(a=>a.k===k&&shKey(a)===key))out.add.push({k,n:r.n,c:r.c,la:r.la,lo:r.lo})}
 else if(Math.abs(p.la-r.la)>.0003||Math.abs(p.lo-r.lo)>.0003){if(!out.upd.some(u=>u.k===k&&u.key===key))out.upd.push({k,key,n:p.c||p.n,la:r.la,lo:r.lo,ola:p.la,olo:p.lo})}});

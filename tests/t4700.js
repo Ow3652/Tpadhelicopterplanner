@@ -506,6 +506,12 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
     for(let i=0;i<100&&TOWN.st==='loading';i++)await w(100);o.st=TOWN.st;TR.bad.delete('12/3191/1889');trReq(12,3191,1889);await w(400);o.pend0=TR.pend.size;await w(15600);o.pend1=TR.pend.has('12/3191/1889');o.bad=TR.bad.has('12/3191/1889');return o})}
   await c4.close();
   t('T57 v4.8.1 b8 เน็ตสัญญาณแย่ (คำขอค้าง): หน้าเปิดได้ < 8 วินาที (ฟอนต์ไม่บล็อก) · แผ่นแผนที่ที่ออกนอกจอถูกยกเลิกการโหลด · ข้อมูลความสูงเลิกรอใน 15 วินาที แล้วรอลองใหม่',ok&&dcl<8000&&r.font==='print'&&r.n>4&&r.dropped===r.n&&r.blanked===r.n&&r.pend0>=1&&!r.pend1&&r.bad,{dcl,...r})}
+// v4.8.1 b10: ข้อมูลจากชีตที่รหัสผิดรูปแบบ (แถวสนามบิน VT** ถูกอ่านเป็น VOR) — ไม่รับ และล้างที่เคยบันทึกไว้ในเครื่อง
+ {const c5=await b.newContext();await c5.addInitScript(()=>{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('heliSheet',JSON.stringify({add:[{k:'VOR',n:'VTBS',c:'Suvarnabhumi',la:13.6925,lo:100.75},{k:'VOR',n:'Test',c:'TST',la:14,lo:100},{k:'TP',n:'ทดสอบ',c:'',la:14.1,lo:100.1}],upd:[]}))}});
+  const q=await c5.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/');await q.waitForTimeout(1500);
+  const r=await q.evaluate(()=>({vt:DB.VOR.filter(x=>/^VT/.test(x.n)||/^VT/.test(x.c)).length,tst:DB.VOR.some(x=>x.c==='TST'),tp:DB.TP.some(x=>x.n==='ทดสอบ'),store:JSON.parse(localStorage.getItem('heliSheet')).add.map(a=>a.k+':'+a.c).join(),
+   swap:shRow('VOR',['Suvarnabhumi','VTBS','1341.15N','10044.93E']).bad,okv:shRow('VOR',['CMP','Chum Phae','1638.12N','10159.33E']).bad,oka:shRow('AP',['Suvarnabhumi','VTBS','1341.55N','10045.00E']).bad,bada:shRow('AP',['Bangkok','BKK','1353.62N','10035.77E']).bad}));await c5.close();
+  t('T58 v4.8.1 b10 ข้อมูลชีตรหัสผิดรูปแบบ: สนามบิน VT** ที่ค้างในหมวด VOR ถูกล้างตอนเปิดแอป (จุดถูกต้องยังอยู่) · VOR ต้อง 2–3 ตัว Airport ต้อง 4 ตัว',r.vt===0&&r.tst&&r.tp&&r.store==='VOR:TST,TP:'&&r.swap&&!r.okv&&!r.oka&&r.bada&&!er.length,{...r,er})}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
  await p.evaluate(()=>{if(!M.mac)$('mb').click();if(!M.sum)$('sb').click()});await W(400);
