@@ -8,7 +8,7 @@
  */
 const VERSION = '4.8.1';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b14';
+const BUILD = 'b15';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
 const MYB = VERSION + '-' + BUILD;   // ต้องตรงกับ <meta name="tpad-build"> ในไฟล์แอป (t4300 P0)
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';
@@ -112,10 +112,25 @@ async function trim(capMB) {
 async function tileFetch(e, url) {
   const key = tkey(url.href), fresh = url.searchParams.has('_r');
   // caches.match ด้วย cacheName ไม่สร้างแคชเปล่าขึ้นมาเอง
-  if (!fresh) {
-    const h = (await caches.match(key, { cacheName: TC_AREA })) || (await caches.match(key, { cacheName: TC_AUTO }));
-    if (h) return h;
-  }
+  if (fresh) return tileNet(e, url, key);
+  // v4.8.1 b15: Safari อ่านแคชภาพแผนที่ครั้งแรกหลังเปิดแอปช้ามาก (วัดบน iPad: ภาพแผนที่ครบ 8.8 วินาที)
+  // ถ้าแคชไม่ตอบใน TILEWAIT ให้โหลดจากเน็ตไปพร้อมกัน ใช้อันแรกที่ได้ภาพ · ออฟไลน์/เน็ตล้มเหลว รอแคชตามเดิม
+  const look = (async () => (await caches.match(key, { cacheName: TC_AREA })) || (await caches.match(key, { cacheName: TC_AUTO })) || null)().catch(() => null);
+  const quick = await Promise.race([look, new Promise((ok) => setTimeout(() => ok(undefined), TILEWAIT))]);
+  if (quick) return quick;
+  if (quick === null) return tileNet(e, url, key);   // แคชตอบเร็วว่าไม่มี
+  return firstGood(look, tileNet(e, url, key));
+}
+const TILEWAIT = 400;
+function firstGood(look, net) {
+  return new Promise((res) => {
+    let n = 0, last = null;
+    const miss = () => { if (++n === 2) res(last || Response.error()); };
+    look.then((h) => { if (h) res(h); else miss(); });
+    net.then((r) => { last = r; if (r && r.type !== 'error' && (r.ok || r.type === 'opaque')) res(r); else miss(); }, miss);
+  });
+}
+async function tileNet(e, url, key) {
   let r;
   // v4.8.1 b12: จำกัดเวลา 15 วินาที — สัญญาณแย่ คำขอที่ค้างใน service worker ไม่สะสม (หน้าแอปจะใช้แผ่นแม่แทนเมื่อแผ่นนี้ไม่มา)
   const to = (ms) => { const a = new AbortController(); const t = setTimeout(() => a.abort(), ms); return { signal: a.signal, done: () => clearTimeout(t) }; };

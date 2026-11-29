@@ -84,4 +84,17 @@ t('P4 file:// ไม่มี pageerror',e2.length===0,e2.slice(0,2));
  t('P5 SW ตัดแคชอัตโนมัติเมื่อเกินเพดาน (ประมาณขนาดจากตัวอย่าง) ขนาดรวมหลังตัด ≤ เพดาน',tr.n0===60&&tr.n1<60&&tr.tot<=1024*1024,tr);
  await c3.close()}
 await b.close();srv.close();
+// P6 v4.8.1 b15: ภาพแผนที่ — แคชตอบช้า (Safari) ให้แข่งกับเน็ต · ทดสอบตรรกะ tileFetch ใน vm (จำลอง caches/fetch ไม่ใช่ Safari จริง)
+await (async()=>{const vm=require('vm');const W=ms=>new Promise(r=>setTimeout(r,ms));let cd=0,ch=null,nd=0,nok=true,nc=0;
+ class R{constructor(t,o={}){this.t=t;this.ok=o.ok!==false;this.type=o.type||'basic';this.headers=new Map()}clone(){return this}}R.error=()=>new R('err',{ok:false,type:'error'});
+ const cx={self:{navigator:{onLine:true},addEventListener(){}},navigator:{onLine:true},URL,AbortController,setTimeout,clearTimeout,Headers:Map,Response:R,console,
+  caches:{match:async(k,o)=>{await W(cd);return /area/.test(o.cacheName)?null:ch},open:async()=>({match:async()=>null,put:async()=>{},keys:async()=>[]})},
+  fetch:async()=>{nc++;await W(nd);if(!nok)throw new TypeError('x');return new R('net')}};cx.self.caches=cx.caches;vm.createContext(cx);vm.runInContext(fs.readFileSync(path.join(ROOT,'pwa','sw.js'),'utf8'),cx);
+ const ev={request:{},waitUntil(){}},u=new URL('https://a.tile.opentopomap.org/7/1/2.png');
+ const T=async(l,a,b,c,d,x,n)=>{cd=a;ch=b;nd=c;nok=d;nc=0;const r=await cx.tileFetch(ev,u);t('P6 '+l,r.t===x&&(n===undefined||nc===n),r.t+' net='+nc)};
+ await T('แคชเร็ว มีภาพ → ใช้แคช ไม่โหลดเน็ต',10,new R('cache'),50,true,'cache',0);
+ await T('แคชเร็ว ไม่มีภาพ → เน็ต',10,null,50,true,'net');
+ await T('แคชช้า 3 วิ เน็ต 0.2 วิ → ใช้เน็ต',3000,new R('cache'),200,true,'net');
+ await T('แคชช้า ออฟไลน์ → รอแคช',1500,new R('cache'),10,false,'cache');
+ await T('แคชช้า เน็ตช้ากว่า → แคช',1000,new R('cache'),5000,true,'cache');})();
 console.log('\nสรุป',pass,'ผ่าน',fail,'ไม่ผ่าน');process.exit(fail?1:0)})();
