@@ -17,6 +17,7 @@ await new Promise(r=>srv.listen(8767,r));const U='http://localhost:8767/';
 const ver=(APP.match(/v(\d+\.\d+\.\d+)/)||[])[1];
 const swv=(fs.readFileSync(path.join(SITE,'sw.js'),'utf8').match(/VERSION = '([^']+)'/)||[])[1];
 t('P0 sw.js VERSION == เลขเวอร์ชันของไฟล์แอป ('+ver+')',swv===ver,swv);
+{const swb=(fs.readFileSync(path.join(SITE,'sw.js'),'utf8').match(/BUILD = '([^']+)'/)||[])[1],mb=(fs.readFileSync(path.join(SITE,"index.html"),"utf8").match(/<meta name="tpad-build" content="([^"]+)"/)||[])[1];t('P0 v4.8.1 b14 <meta tpad-build> == VERSION-BUILD ของ sw.js ('+swv+'-'+swb+')',mb===swv+'-'+swb,mb)}
 const b=await chromium.launch();
 const c=await b.newContext({viewport:{width:1280,height:800}});await mocks(c);
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));

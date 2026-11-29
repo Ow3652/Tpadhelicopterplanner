@@ -8,8 +8,9 @@
  */
 const VERSION = '4.8.1';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b13';
+const BUILD = 'b14';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
+const MYB = VERSION + '-' + BUILD;   // ต้องตรงกับ <meta name="tpad-build"> ในไฟล์แอป (t4300 P0)
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
@@ -54,6 +55,7 @@ self.addEventListener('fetch', (e) => {
   const isCore = rel === '' || CORE.includes(rel);
   // การนำทางไปไฟล์อื่น (เช่น docs/manual.pdf) ต้องไม่ถูกแทนด้วย index.html
   if (isNav ? !(rel === '' || rel === 'index.html') : !isCore) return;
+  if (isNav) { e.respondWith(navFetch(req, rel)); return; }
   e.respondWith(
     caches.open(CACHE).then(async (c) => {
       const hit = (await c.match(rel === '' ? './' : rel, { ignoreSearch: true })) || (isNav ? await c.match('index.html') : null);
@@ -148,4 +150,28 @@ async function docFetch(e) {
   const r = await Promise.race([net, slow]);
   if (r && r.ok) return r;
   e.waitUntil(net); return hit;
+}
+
+/* v4.8.1 b14: เปิดหน้าแอป — อ่านจากแคชและโหลดจากเน็ตพร้อมกัน ใช้อันที่มาก่อน
+ * เหตุ: Safari อ่าน Cache Storage ครั้งแรกหลังเปิดแอปช้ามาก (วัดบน iPad: ~9 วินาที) เมื่อมีภาพแผนที่ออฟไลน์จำนวนมาก (Chrome บน iPad ไม่ใช้ SW: 0.2 วินาที)
+ * จากเน็ตใช้ได้เฉพาะเมื่อเป็นบิลด์เดียวกับ SW นี้ (meta tpad-build) — ถ้าเป็นเวอร์ชันใหม่กว่า รอแคช แล้วให้ผู้ใช้กดอัปเดตเองตามเดิม · ออฟไลน์ใช้แคช */
+async function navFetch(req, rel) {
+  const fromCache = caches.open(CACHE).then(async (c) => (await c.match(rel === '' ? './' : rel, { ignoreSearch: true })) || (await c.match('index.html')))
+    .then((h) => { if (!h) throw new Error('nocache'); return h; });
+  const fromNet = (async () => {
+    if (self.navigator && navigator.onLine === false) throw new Error('offline');
+    const a = new AbortController(), t = setTimeout(() => a.abort(), 8000);
+    try {
+      const r = await fetch(req.url, { credentials: 'same-origin', cache: 'no-cache', signal: a.signal });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const txt = await r.text();
+      if (txt.indexOf('name="tpad-build" content="' + MYB + '"') < 0) throw new Error('other build');
+      return new Response(txt, { status: 200, headers: { 'content-type': r.headers.get('content-type') || 'text/html; charset=utf-8' } });
+    } finally { clearTimeout(t); }
+  })();
+  try { return await Promise.any([fromCache, fromNet]); }
+  catch (err) {
+    try { return await fromCache; } catch (e2) {}
+    try { return await fetch(req); } catch (e3) { return Response.error(); }
+  }
 }
