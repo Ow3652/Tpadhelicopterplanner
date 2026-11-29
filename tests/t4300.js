@@ -67,5 +67,20 @@ const c2=await b.newContext();await mocks(c2);const p2=await c2.newPage();const 
 await p2.goto('file://'+path.join(ROOT,APP));await p2.waitForTimeout(2000);
 t('P4 file:// ไม่ลงทะเบียน SW และไม่มีแถบ',await p2.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistrations().catch(()=>[]);return r.length===0&&!document.querySelector('#pwaupd')}));
 t('P4 file:// ไม่มี pageerror',e2.length===0,e2.slice(0,2));
+// v4.8.1 b12: service worker — ภาพแผนที่ค้าง (สัญญาณแย่) เลิกรอใน 15 วินาที · ตัดแคชอัตโนมัติด้วยการประมาณขนาด
+{const c3=await b.newContext();await c3.route(/rainviewer|aviationweather|fonts\.g|script\.google\.com|arcgis|opentopomap|cyclosm|openstreetmap\.fr/,r=>r.abort());
+ let hang=true;const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64');
+ await c3.route(/tile\.openstreetmap\.org/,r=>{if(hang)return;r.fulfill({contentType:'image/png',body:png,headers:{'Access-Control-Allow-Origin':'*'}})});
+ const q=await c3.newPage();await q.goto(U);for(let i=0;i<40;i++){if(await q.evaluate(()=>!!navigator.serviceWorker.controller))break;if(i===20)await q.reload();await q.waitForTimeout(500)}
+ const ctl=await q.evaluate(()=>!!navigator.serviceWorker.controller);
+ const t0=Date.now();const r1=await q.evaluate(()=>fetch('https://tile.openstreetmap.org/12/3191/1889.png',{mode:'cors'}).then(r=>'ok '+r.status,e=>'err')).catch(()=>'x');const el=Date.now()-t0;
+ t('P5 SW ภาพแผนที่ค้าง → เลิกรอใน 15 วินาที (ไม่ค้างไม่สิ้นสุด)',ctl&&r1==='err'&&el>=13000&&el<22000,{ctl,r1,el});
+ hang=false;
+ const tr=await q.evaluate(async()=>{const sw=navigator.serviceWorker.controller;sw.postMessage({t:'tilecfg',auto:true,capMB:1});await new Promise(r=>setTimeout(r,300));
+  const c=await caches.open('tiles-auto');for(let i=0;i<60;i++)await c.put('https://tile.openstreetmap.org/fake/'+i+'.png',new Response('x',{headers:{'x-sz':'50000'}}));
+  const n0=(await c.keys()).length;for(let i=0;i<45;i++)await fetch('https://tile.openstreetmap.org/12/'+(3000+i)+'/1889.png',{mode:'cors'}).catch(()=>{});
+  for(let k=0;k<30;k++){await new Promise(r=>setTimeout(r,200));if((await c.keys()).length<60)break}const ks=await c.keys();let tot=0;for(const k of ks){const r=await c.match(k);tot+=r?+r.headers.get('x-sz')||0:0}return{n0,n1:ks.length,tot}});
+ t('P5 SW ตัดแคชอัตโนมัติเมื่อเกินเพดาน (ประมาณขนาดจากตัวอย่าง) ขนาดรวมหลังตัด ≤ เพดาน',tr.n0===60&&tr.n1<60&&tr.tot<=1024*1024,tr);
+ await c3.close()}
 await b.close();srv.close();
 console.log('\nสรุป',pass,'ผ่าน',fail,'ไม่ผ่าน');process.exit(fail?1:0)})();

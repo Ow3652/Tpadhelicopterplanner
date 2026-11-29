@@ -8,7 +8,7 @@
  */
 const VERSION = '4.8.1';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b11';
+const BUILD = 'b12';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
@@ -100,11 +100,12 @@ let putN = 0;
 async function trim(capMB) {
   const c = await caches.open(TC_AUTO), ks = await c.keys();
   if (ks.length * 30 * 1024 < capMB * 1024 * 1024 * 0.6) return;   // ยังห่างเพดานมาก ไม่ต้องนับ
-  let tot = 0; const sz = [];
-  for (const k of ks) { const r = await c.match(k); const n = r ? +r.headers.get('x-sz') || 25000 : 0; sz.push(n); tot += n; }
-  const cap = capMB * 1024 * 1024;
+  // v4.8.1 b12: ประมาณขนาดรวมจากตัวอย่าง ≤ 60 แผ่น (เดิมอ่านทุกรายการทีละรายการ หลายพันครั้งเมื่อแคชใกล้เต็ม)
+  const step = Math.max(1, Math.floor(ks.length / 60)); let sm = 0, sn = 0;
+  for (let i = 0; i < ks.length; i += step) { const r = await c.match(ks[i]); sm += r ? +r.headers.get('x-sz') || 25000 : 0; sn++; }
+  const avg = sn ? sm / sn : 25000, cap = capMB * 1024 * 1024; let tot = avg * ks.length;
   if (tot <= cap) return;
-  for (let i = 0; i < ks.length && tot > cap * 0.9; i++) { await c.delete(ks[i]); tot -= sz[i]; }   // ลบแผ่นที่เก่าสุดก่อน
+  for (let i = 0; i < ks.length && tot > cap * 0.9; i++) { await c.delete(ks[i]); tot -= avg; }   // ลบแผ่นที่เก่าสุดก่อน
 }
 async function tileFetch(e, url) {
   const key = tkey(url.href), fresh = url.searchParams.has('_r');
@@ -114,10 +115,15 @@ async function tileFetch(e, url) {
     if (h) return h;
   }
   let r;
-  try { r = await fetch(url.href, { mode: 'cors', credentials: 'omit' }); }
+  // v4.8.1 b12: จำกัดเวลา 15 วินาที — สัญญาณแย่ คำขอที่ค้างใน service worker ไม่สะสม (หน้าแอปจะใช้แผ่นแม่แทนเมื่อแผ่นนี้ไม่มา)
+  const to = (ms) => { const a = new AbortController(); const t = setTimeout(() => a.abort(), ms); return { signal: a.signal, done: () => clearTimeout(t) }; };
+  const t1 = to(15000);
+  try { r = await fetch(url.href, { mode: 'cors', credentials: 'omit', signal: t1.signal }); t1.done(); }
   catch (err) {
-    if (self.navigator && navigator.onLine === false) return Response.error();
-    try { return await fetch(e.request); } catch (e2) { return Response.error(); }   // เซิร์ฟเวอร์ไม่ส่ง CORS: ใช้ได้แต่ไม่เก็บ
+    t1.done();
+    if ((self.navigator && navigator.onLine === false) || (err && err.name === 'AbortError')) return Response.error();
+    const t2 = to(15000);
+    try { const r2 = await fetch(e.request, { signal: t2.signal }); t2.done(); return r2; } catch (e2) { t2.done(); return Response.error(); }   // เซิร์ฟเวอร์ไม่ส่ง CORS: ใช้ได้แต่ไม่เก็บ
   }
   if (r.ok) {
     const cp = r.clone();
