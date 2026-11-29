@@ -2,8 +2,36 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.1-b16"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.1-b17"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
+<script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
+(function(){var L;try{L=window.localStorage}catch(e){}
+function J(k,d){try{var v=JSON.parse(L.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{L.setItem(k,JSON.stringify(v))}catch(e){}}
+function cut(s,n){s=String(s==null?"":s);return s.length>n?s.slice(0,n)+"…":s}
+var C=window.CRASH={err:J("heliErr",[]),crash:J("heliCrash",[]),act:[],prev:null,start:Date.now()};
+if(!Array.isArray(C.err))C.err=[];if(!Array.isArray(C.crash))C.crash=[];
+var NET=/Load failed|Failed to fetch|NetworkError|network connection|The operation was aborted|AbortError/i;
+C.add=function(m,s,st){m=cut(m,200);if(NET.test(m))return;/* เน็ตหลุด/หมดเวลา เป็นเรื่องปกติ ไม่นับ */
+ var l=C.err,t=Date.now(),z=l[l.length-1];if(z&&z.m===m&&t-z.t<600000){z.n=(z.n||1)+1;z.t=t}else{l.push({t:t,m:m,s:cut(s,120),st:cut(st,400)});while(l.length>20)l.shift()}S("heliErr",l)};
+addEventListener("error",function(ev){if(ev.target&&ev.target!==window)return;/* ภาพ/ไฟล์โหลดไม่ได้ ไม่นับ */
+ C.add(ev.message||"error",String(ev.filename||"").split("/").pop()+":"+(ev.lineno||0)+":"+(ev.colno||0),ev.error&&ev.error.stack)},true);
+addEventListener("unhandledrejection",function(ev){var r=ev.reason;if(r&&r.name==="AbortError")return;C.add("Promise: "+((r&&r.message)||r),"",r&&r.stack)});
+var p=J("heliSess",null);
+if(p&&p.start&&!p.clean&&!p.hid){/* ครั้งก่อนจบขณะหน้าจอเปิดอยู่ โดยไม่ได้ปิด/โหลดหน้าใหม่ตามปกติ = แอปค้าง/ถูกระบบปิด */
+ var c={start:p.start,last:p.last||p.start,st:p.st||{},act:p.act||[],ne:C.err.filter(function(e){return e.t>=p.start}).length};
+ C.crash.push(c);while(C.crash.length>10)C.crash.shift();S("heliCrash",C.crash);C.prev=c}
+var ss={start:C.start,last:C.start,clean:0,hid:document.hidden?1:0};C.sess=ss;
+function beat(){ss.last=Date.now();ss.hid=document.hidden?1:0;try{if(window.CRASHST)ss.st=window.CRASHST()}catch(e){}ss.act=C.act.slice(-8);S("heliSess",ss)}
+C.beat=beat;beat();setInterval(function(){if(!document.hidden)beat()},5000);
+document.addEventListener("visibilitychange",beat);
+addEventListener("pagehide",function(){ss.clean=1;beat()});
+addEventListener("pageshow",function(e){if(e.persisted){ss.clean=0;beat()}});
+document.addEventListener("pointerup",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[data-fk],[data-fm],a,label,summary");if(!b)return;
+ var k=(b.dataset&&(b.dataset.fk||b.dataset.fm))||b.id||"",tx=cut(String(b.getAttribute("aria-label")||b.textContent||"").replace(/\s+/g," ").trim(),24);
+ C.act.push([Date.now(),cut(k,16),tx]);if(C.act.length>12)C.act.shift()},true);
+C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash",[])};
+})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.1</title>
@@ -4988,6 +5016,10 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyM.flyw .fog{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
 #flyM.flyw .fog button{min-height:80px;font-size:17px;padding:6px}
 #flyM.flyw .fom{padding:8px 14px 12px;font-size:14px}
+#flyM .fer{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #333;color:#9e9e9e;font:14px system-ui,sans-serif;cursor:pointer}#flyM .fer.bad{color:#ffb74d;font-weight:700}
+#flyEr .erl{padding:4px 14px 8px;max-height:58vh;overflow:auto;color:#ddd;font:15px system-ui,sans-serif}#flyEr h4{margin:12px 0 6px;color:#ffd54f;font-size:16px}#flyEr p{margin:6px 0;color:#bbb}#flyEr .ern{font-size:13px;color:#9e9e9e}
+#flyEr .erc{border:1px solid #444;border-radius:10px;padding:8px 10px;margin:6px 0;background:#1d1d1d;word-break:break-word}#flyEr .erc small{display:block;color:#aaa;font-size:13px;margin-top:3px}
+#flyEr .erb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 14px 14px}#flyEr .erb button{min-height:48px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:600 16px system-ui,sans-serif}#flyEr .erb button.d{color:#ff8a80}
 @media (max-width:600px){#flyM.flyw .fog{gap:6px;padding:8px}#flyM.flyw .fog button{min-height:64px;font-size:14px;padding:4px}}
 #map.fly #mpt,#map.fly #lbr{width:min(600px,calc(100% - var(--flyzw,80px) - 30px))!important;max-width:none;padding:8px 12px;border-radius:12px;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 #map.fly #lbr{left:8px!important;right:auto!important}
@@ -5192,11 +5224,12 @@ const SW=document.createElement("div");SW.id="flySar";SW.className="fly-ui flyo 
 const MKW=document.createElement("div");MKW.id="flyMk";MKW.className="fly-ui flyo flyw";MKW.hidden=true;
 const LG=document.createElement("div");LG.id="flyLg";LG.className="fly-ui flyo flyw";LG.hidden=true;
 const WP=document.createElement("div");WP.id="flyWp";WP.className="fly-ui flyo flyw";WP.hidden=true;WP.k="";
+const ER=document.createElement("div");ER.id="flyEr";ER.className="fly-ui flyo flyw";ER.hidden=true;/* v4.8.1 b17 บันทึกปัญหา */
 const RB=document.createElement("button");RB.id="flyRec";RB.type="button";RB.className="fly-ui";RB.hidden=true;RB.setAttribute("aria-label","Track recording — open Tracks");RB.textContent="● REC";
-[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP].forEach(e=>host.appendChild(e));
-["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
+[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,ER].forEach(e=>host.appendChild(e));
+["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
 function setVars(){const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
-function closeO(except){[MN,DL,KL,GP,MKW,SW,PK].forEach(o=>{if(o!==except)o.hidden=true})}
+function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER].forEach(o=>{if(o!==except)o.hidden=true})}
 function flyOn(){if(!mp.classList.contains("full"))fsToggle();if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}
  mp.classList.add("fly");document.body.classList.add("flying");mp.classList.remove("flyh");T.hidden=B.hidden=Z.hidden=false;R.hidden=true;lsSet("heliFly",1);setVars();flyUi();
  setTimeout(()=>{if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}setVars();try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
@@ -5238,8 +5271,27 @@ function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 
  ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
  ["ref","🔄 Refresh map",""],["fit","📐 Screen fit: "+FIT.k+"%",FIT.k<100?"on":""],["dl","📥 Download map/TAWS",""],
  ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["exit","✕ Exit flight mode","x"]];
- const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div>`;
+ const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div><button type="button" class="fom fer${erSum().bad?" bad":""}" data-fe="1">${esc(erSum().t)}</button>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
+/* v4.8.1 b17: บันทึกปัญหา (ข้อผิดพลาด + การปิดผิดปกติ) จาก window.CRASH (สคริปต์ crashlog ต้นไฟล์) */
+function erSum(){const C=window.CRASH;if(!C)return{t:"🩺 บันทึกปัญหา: —",bad:0};const nc=C.crash.length,ne=C.err.reduce((s,e)=>s+(e.n||1),0);
+ return{t:"🩺 บันทึกปัญหา: ปิดผิดปกติ "+nc+" ครั้ง · ข้อผิดพลาด "+ne+(nc||ne?" — แตะเพื่อดู":""),bad:nc?2:ne?1:0}}
+function erTime(t){const d=new Date(t);return d.toLocaleDateString("th-TH",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function erSt(o){o=o||{};const a=[];if(o.fly)a.push("โหมดบิน");if(o.gps)a.push("GPS"+(o.kt!=null?" "+o.kt+" kt":""));if(o.nav)a.push("NAV");if(o.sim)a.push("SIM");if(o.taws)a.push("TAWS");
+ if(o.z!=null)a.push("ซูม "+o.z);if(o.lay)a.push("แผนที่ "+o.lay);if(o.tiles!=null)a.push("แผ่นภาพ "+o.tiles);if(o.ov!=null)a.push("SVG "+o.ov);if(o.dom!=null)a.push("DOM "+o.dom);if(o.mb!=null)a.push(o.mb+" MB");a.push(o.on===0?"ออฟไลน์":"ออนไลน์");return a.join(" · ")}
+function erText(){const C=window.CRASH;if(!C)return"";const L=["TPAD "+(document.querySelector('meta[name="tpad-build"]')||{}).content+" · "+navigator.userAgent,""];
+ C.crash.slice().reverse().forEach((c,i)=>{L.push("ปิดผิดปกติ #"+(i+1)+": เปิด "+erTime(c.start)+" · สัญญาณล่าสุด "+erTime(c.last)+" (เปิดอยู่ "+Math.max(1,Math.round((c.last-c.start)/60000))+" นาที) · ข้อผิดพลาดระหว่างนั้น "+c.ne);
+  L.push("  สถานะ: "+erSt(c.st));(c.act||[]).forEach(a=>L.push("  แตะ "+new Date(a[0]).toLocaleTimeString("th-TH")+" "+a[1]+" "+a[2]))});
+ C.err.slice().reverse().forEach(e=>{L.push("ข้อผิดพลาด "+erTime(e.t)+(e.n>1?" ×"+e.n:"")+": "+e.m+(e.s?" @ "+e.s:""));if(e.st)L.push("  "+e.st.split("\n").slice(0,3).join(" | "))});
+ return L.join("\n")}
+window.erText=erText;
+function erRender(){const C=window.CRASH;let h=`<div class="foh"><b>🩺 บันทึกปัญหา</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="erl">`;
+ if(!C){h+=`<p>ไม่มีข้อมูล</p>`}else{
+  h+=`<p class="ern">บันทึกเฉพาะในเครื่องนี้ ไม่ส่งไปที่ไหน · ถ้าแอปค้างหรือปิดเอง ให้แตะ “คัดลอก” แล้วส่งให้ผู้ดูแล</p>`;
+  h+=`<h4>แอปปิดผิดปกติ (${C.crash.length})</h4>`+(C.crash.length?C.crash.slice().reverse().map(c=>`<div class="erc"><b>${esc(erTime(c.start))} → ${esc(erTime(c.last))}</b> <small>เปิดอยู่ ${Math.max(1,Math.round((c.last-c.start)/60000))} นาที · ข้อผิดพลาด ${c.ne}</small><div>${esc(erSt(c.st))}</div>${(c.act||[]).length?`<small>แตะล่าสุด: ${esc(c.act.slice(-5).map(a=>a[2]||a[1]).join(" › "))}</small>`:""}</div>`).join(""):`<p>ไม่พบ</p>`);
+  h+=`<h4>ข้อผิดพลาด (${C.err.length})</h4>`+(C.err.length?C.err.slice().reverse().map(e=>`<div class="erc"><b>${esc(erTime(e.t))}${e.n>1?" ×"+e.n:""}</b><div>${esc(e.m)}</div>${e.s?`<small>${esc(e.s)}</small>`:""}</div>`).join(""):`<p>ไม่พบ</p>`)}
+ h+=`</div><div class="erb"><button type="button" data-ec="cp">📋 คัดลอก</button><button type="button" data-ec="cl" class="d">${ER.dataset.sure==="1"?"แตะอีกครั้งเพื่อล้าง":"🗑 ล้างบันทึก"}</button><button type="button" data-fx="1">ปิด</button></div>`;
+ ER.innerHTML=h}
 function bootTxt(){/* v4.8.1 b13 */let r=window.BOOTR;try{r=r||JSON.parse(localStorage.getItem("heliBoot")||"null")}catch(e){}if(!r)return "⏱ เวลาเปิดแอป: กำลังวัด…";const s=v=>v==null?"—":(v/1000).toFixed(1)+" วิ";return "⏱ เปิดแอปครั้งล่าสุด: ไฟล์ "+s(r.html)+(r.src==="cache"?" (จากเครื่อง)":" (จากเน็ต)")+" · หน้าพร้อม "+s(r.dcl)+" · วาดแผนที่ "+s(r.map)+" · ภาพแผนที่ครบ "+(r.tiles==null?"เกิน 45 วิ":s(r.tiles))}
 /* v4.7.3: หน้าต่างตำแหน่งฉัน (GPS) — ใช้ตำแหน่ง · ตามตำแหน่ง · เข็มทิศเครื่อง · กลางแผนที่ (ตัวเดียวกับเมนู 📍 ตำแหน่งฉัน ของหน้าจอปกติ) */
 function gpsRender(){let cp=false;try{cp=!!CPON}catch(e){}const fo=!!($f("mlf")&&$f("mlf").checked),fx=MLP.on&&MLP.la!=null;
@@ -5282,7 +5334,11 @@ KL.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){KL.hidden=true
  if((b=e.target.closest("[data-kg]")))tkExport(+b.dataset.kg);
  else if((b=e.target.closest("[data-kv]"))){const id=+b.dataset.kv;if(!(TK.on&&TK.cur&&TK.cur.id===id)){TK.vis[id]=!TK.vis[id];if(TK.vis[id]&&!TK.cfg.show){TK.cfg.show=true;tkSaveCfg()}drawMap(false)}tkRender()}
  else if((b=e.target.closest("[data-kd]"))){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirm?";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="Delete"}},3000);return}tkDel(+b.dataset.kd);tkRender()}});
-MN.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){MN.hidden=true;return}const b=e.target.closest("[data-fm]");if(!b)return;const k=b.dataset.fm;
+ER.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){ER.hidden=true;ER.dataset.sure="";return}const b=e.target.closest("[data-ec]");if(!b)return;
+ if(b.dataset.ec==="cp"){const t=erText();const ok=()=>toast("คัดลอกบันทึกแล้ว");const fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){toast("คัดลอกไม่ได้")}a.remove()};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}return}
+ if(b.dataset.ec==="cl"){if(ER.dataset.sure!=="1"){ER.dataset.sure="1";erRender();return}ER.dataset.sure="";try{CRASH.clear()}catch(x){}erRender();toast("ล้างบันทึกปัญหาแล้ว")}});
+MN.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){MN.hidden=true;return}if(e.target.closest("[data-fe]")){MN.hidden=true;erRender();ER.hidden=false;return}const b=e.target.closest("[data-fm]");if(!b)return;const k=b.dataset.fm;
  if(k==="rec")TK.on?tkStop():tkStart(false);
  else if(k==="trk"){MN.hidden=true;tkRender();KL.hidden=false;return}
  else if(k==="ac"){try{macShow(!M.mac);optSave()}catch(e){}}
@@ -5548,6 +5604,13 @@ if(wkFly)wkGet();
 })();
 </script>
 <script id="bootclock">
+/* v4.8.1 b17: สถานะสำหรับบันทึกการปิดผิดปกติ (ทุก 5 วินาที) */
+window.CRASHST=function(){var o={};try{o.fly=document.getElementById("map").classList.contains("fly")?1:0}catch(e){}
+ try{o.gps=MLP.on?1:0;if(MLP.on&&MLP.sp!=null)o.kt=Math.round(MLP.sp*1.94384)}catch(e){}try{o.nav=NAVON?1:0;o.sim=(SIM&&SIM.on)?1:0}catch(e){}
+ try{o.z=M.z;o.tiles=M.cache.size}catch(e){}try{o.ov=document.getElementById("ov").getElementsByTagName("*").length;o.dom=document.getElementsByTagName("*").length}catch(e){}
+ try{o.lay=LAY.k}catch(e){}try{o.taws=TW.on?1:0}catch(e){}o.on=navigator.onLine?1:0;
+ try{if(performance.memory)o.mb=Math.round(performance.memory.usedJSHeapSize/1048576)}catch(e){}return o};
+setTimeout(function(){try{var c=window.CRASH&&CRASH.prev;if(c)toast("⚠ แอปปิดผิดปกติครั้งก่อน (เปิดอยู่ "+Math.max(1,Math.round((c.last-c.start)/60000))+" นาที) — ดูรายละเอียดใน Menu › 🩺")}catch(e){}},3000);
 /* v4.8.1 b13: จับเวลาการเปิดแอปบนเครื่องจริง — ไฟล์มาถึง (จากเครื่อง/เน็ต) · หน้าพร้อม · วาดแผนที่ครั้งแรก · ภาพแผนที่ในจอครบ → localStorage heliBoot แสดงท้าย Menu */
 (function(){var B=window.BOOT||(window.BOOT={});
 document.addEventListener("DOMContentLoaded",function(){B.dcl=performance.now()},{once:true});

@@ -522,6 +522,25 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  {const r=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<40&&!window.BOOTR;i++)await w(250);const b=window.BOOTR||{};let st=null;try{st=JSON.parse(localStorage.getItem('heliBoot'))}catch(e){}
    if(!mp.classList.contains('fly'))flyOn();document.querySelector('#flyT [data-fk="menu"]').click();await w(200);const tx=(document.querySelector('#flyM .fbt')||{}).textContent||'';document.querySelector('#flyM [data-fx]').click();return{b,st:!!st&&st.at===b.at,tx}});
   t('T60 v4.8.1 b13 จับเวลาการเปิดแอป: บันทึก heliBoot (ไฟล์/หน้าพร้อม/วาดแผนที่/ภาพแผนที่ครบ) และแสดงท้ายหน้าต่าง Menu',r.b.dcl>0&&r.b.map>0&&r.b.map<=r.b.dcl+5000&&r.st&&/⏱ เปิดแอปครั้งล่าสุด: ไฟล์ [\d.]+ วิ \((จากเครื่อง|จากเน็ต)\) · หน้าพร้อม [\d.]+ วิ · วาดแผนที่ [\d.]+ วิ · ภาพแผนที่ครบ /.test(r.tx),r)}
+// v4.8.1 b17: บันทึกปัญหา — ตรวจการปิดผิดปกติ (heliSess ไม่ clean ขณะหน้าจอเปิด) · ข้อผิดพลาด JS · Menu › 🩺 · คัดลอก/ล้าง (ล้างต้องแตะ 2 ครั้ง)
+ {const c=await b.newContext({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+  await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  await c.addInitScript(()=>{if(!sessionStorage.getItem('t61')){sessionStorage.setItem('t61','1');const n=Date.now();localStorage.setItem('heliSess',JSON.stringify({start:n-600000,last:n-5000,clean:0,hid:0,st:{fly:1,gps:1,kt:110,nav:1,z:11,tiles:40,on:1},act:[[n-6000,'dto','-D→']]}));
+   localStorage.setItem('heliHid',JSON.stringify(1))}});
+  const q=await c.newPage();const qe=[];q.on('pageerror',e=>qe.push(e.message));
+  await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+  const r1=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const o={prev:!!CRASH.prev,mins:CRASH.prev&&Math.round((CRASH.prev.last-CRASH.prev.start)/60000),st:JSON.parse(localStorage.getItem('heliCrash')||'[]').length};
+   setTimeout(()=>{throw new Error('t61 boom')},0);setTimeout(()=>{throw new Error('t61 boom')},10);Promise.reject(new TypeError('Load failed'));await w(300);
+   o.err=CRASH.err.length;o.n=(CRASH.err[0]||{}).n;o.msg=(CRASH.err[0]||{}).m;
+   CRASH.beat();const ss=JSON.parse(localStorage.getItem('heliSess'));o.ss=!!ss&&ss.clean===0&&!!ss.st&&typeof ss.st.z==='number';
+   if(!mp.classList.contains('fly'))flyOn();await w(300);document.querySelector('#flyT [data-fk="menu"]').click();await w(200);const fe=document.querySelector('#flyM .fer');o.line=fe?fe.textContent:'';o.bad=fe&&fe.classList.contains('bad');
+   fe.click();await w(200);const er=document.querySelector('#flyEr');o.win=!er.hidden&&er.textContent.includes('แอปปิดผิดปกติ (1)')&&er.textContent.includes('โหมดบิน · GPS 110 kt · NAV')&&er.textContent.includes('t61 boom');o.menuHid=document.querySelector('#flyM').hidden;
+   o.txt=erText();er.querySelector('[data-ec="cl"]').click();await w(50);o.sure=er.querySelector('[data-ec="cl"]').textContent;o.still=CRASH.crash.length;er.querySelector('[data-ec="cl"]').click();await w(50);
+   o.clr=CRASH.crash.length===0&&CRASH.err.length===0&&JSON.parse(localStorage.getItem('heliErr')).length===0;er.querySelector('[data-fx]').click();return o});
+  await q.reload();await q.waitForTimeout(1200);const r2=await q.evaluate(()=>({prev:!!CRASH.prev,n:CRASH.crash.length}));
+  t('T61 v4.8.1 b17 บันทึกปัญหา: ครั้งก่อนปิดผิดปกติ → บันทึก + แจ้ง · ข้อผิดพลาดซ้ำรวมเป็น ×2 (เน็ตหลุดไม่นับ) · Menu › 🩺 แสดงสถานะ/การแตะล่าสุด · คัดลอกได้ · ล้างต้องแตะ 2 ครั้ง · โหลดหน้าใหม่ตามปกติไม่นับเป็นปิดผิดปกติ',
+   r1.prev&&r1.mins===10&&r1.st===1&&r1.err===1&&r1.n===2&&/t61 boom/.test(r1.msg)&&r1.ss&&/ปิดผิดปกติ 1 ครั้ง · ข้อผิดพลาด 2/.test(r1.line)&&r1.bad&&r1.win&&r1.menuHid&&/GPS 110 kt/.test(r1.txt)&&/-D→/.test(r1.txt)&&/แตะอีกครั้ง/.test(r1.sure)&&r1.still===1&&r1.clr&&!r2.prev&&r2.n===0,{r1:Object.assign({},r1,{txt:r1.txt.slice(0,160)}),r2,qe:qe.filter(m=>!/t61 boom/.test(m))});
+  await c.close()}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
  await p.evaluate(()=>{if(!M.mac)$('mb').click();if(!M.sum)$('sb').click()});await W(400);
