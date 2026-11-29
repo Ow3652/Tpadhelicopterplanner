@@ -518,6 +518,10 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    const src=[...document.scripts].map(s=>s.textContent).join('\n');return{ov:n,tw,full:!!(TWS.full&&TWS.full.length===7),deferred:/if\(navigator\.serviceWorker\.controller\)swReg\(\);/.test(src)&&/addEventListener\("load",swL/.test(src)&&/setTimeout\(swGo,8000\)/.test(src)}});
   const sw=require('fs').readFileSync(require('path').join(__dirname,'..','pwa','sw.js'),'utf8');
   t('T59 v4.8.1 b11 เปิดหน้าเร็วขึ้น: ข้อมูลความสูงมาถึง → วาดเฉพาะชั้น TAWS ไม่วาดแผนที่ทั้งชั้น · ลงทะเบียน service worker หลังหน้าโหลด · sw ดาวน์โหลดไฟล์แอปครั้งเดียว',r.ov===0&&r.tw>=3&&r.full&&r.deferred&&/CORE\.filter\(\(u\) => u !== '\.\/'\)/.test(sw)&&/c\.put\('\.\/', r\.clone\(\)\)/.test(sw),r)}
+// v4.8.1 b13: จับเวลาการเปิดแอป → localStorage heliBoot + บรรทัด ⏱ ท้ายหน้าต่าง Menu
+ {const r=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<40&&!window.BOOTR;i++)await w(250);const b=window.BOOTR||{};let st=null;try{st=JSON.parse(localStorage.getItem('heliBoot'))}catch(e){}
+   if(!mp.classList.contains('fly'))flyOn();document.querySelector('#flyT [data-fk="menu"]').click();await w(200);const tx=(document.querySelector('#flyM .fbt')||{}).textContent||'';document.querySelector('#flyM [data-fx]').click();return{b,st:!!st&&st.at===b.at,tx}});
+  t('T60 v4.8.1 b13 จับเวลาการเปิดแอป: บันทึก heliBoot (ไฟล์/หน้าพร้อม/วาดแผนที่/ภาพแผนที่ครบ) และแสดงท้ายหน้าต่าง Menu',r.b.dcl>0&&r.b.map>0&&r.b.map<=r.b.dcl+5000&&r.st&&/⏱ เปิดแอปครั้งล่าสุด: ไฟล์ [\d.]+ วิ \((จากเครื่อง|จากเน็ต)\) · หน้าพร้อม [\d.]+ วิ · วาดแผนที่ [\d.]+ วิ · ภาพแผนที่ครบ /.test(r.tx),r)}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
  await p.evaluate(()=>{if(!M.mac)$('mb').click();if(!M.sum)$('sb').click()});await W(400);

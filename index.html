@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.1</title>
@@ -5235,8 +5236,9 @@ function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 
  ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
  ["ref","🔄 Refresh map",""],["fit","📐 Screen fit: "+FIT.k+"%",FIT.k<100?"on":""],["dl","📥 Download map/TAWS",""],
  ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["exit","✕ Exit flight mode","x"]];
- const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div>`;
+ const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
+function bootTxt(){/* v4.8.1 b13 */let r=window.BOOTR;try{r=r||JSON.parse(localStorage.getItem("heliBoot")||"null")}catch(e){}if(!r)return "⏱ เวลาเปิดแอป: กำลังวัด…";const s=v=>v==null?"—":(v/1000).toFixed(1)+" วิ";return "⏱ เปิดแอปครั้งล่าสุด: ไฟล์ "+s(r.html)+(r.src==="cache"?" (จากเครื่อง)":" (จากเน็ต)")+" · หน้าพร้อม "+s(r.dcl)+" · วาดแผนที่ "+s(r.map)+" · ภาพแผนที่ครบ "+(r.tiles==null?"เกิน 45 วิ":s(r.tiles))}
 /* v4.7.3: หน้าต่างตำแหน่งฉัน (GPS) — ใช้ตำแหน่ง · ตามตำแหน่ง · เข็มทิศเครื่อง · กลางแผนที่ (ตัวเดียวกับเมนู 📍 ตำแหน่งฉัน ของหน้าจอปกติ) */
 function gpsRender(){let cp=false;try{cp=!!CPON}catch(e){}const fo=!!($f("mlf")&&$f("mlf").checked),fx=MLP.on&&MLP.la!=null;
  const h=`<div class="foh"><b>GPS / My position</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+
@@ -5542,6 +5544,17 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 document.addEventListener("pointerdown",()=>{if(WK.on&&isFly()&&WK.st!=="on"&&WK.st!=="na")wkGet()},true);
 if(wkFly)wkGet();
 })();
+</script>
+<script id="bootclock">
+/* v4.8.1 b13: จับเวลาการเปิดแอปบนเครื่องจริง — ไฟล์มาถึง (จากเครื่อง/เน็ต) · หน้าพร้อม · วาดแผนที่ครั้งแรก · ภาพแผนที่ในจอครบ → localStorage heliBoot แสดงท้าย Menu */
+(function(){var B=window.BOOT||(window.BOOT={});
+document.addEventListener("DOMContentLoaded",function(){B.dcl=performance.now()},{once:true});
+try{var ov=document.getElementById("ov");if(ov&&ov.childNodes.length&&!B.map)B.map=performance.now();if(ov&&!B.map){var mo=new MutationObserver(function(){if(!B.map){B.map=performance.now();mo.disconnect()}});mo.observe(ov,{childList:true})}}catch(e){}
+var iv=setInterval(function(){var n=performance.now(),ims=[];try{M.cache.forEach(function(im){if(!im.classList.contains("enr"))ims.push(im)})}catch(e){}
+ if(!B.tiles&&B.map&&ims.length&&ims.every(function(im){return im.complete}))B.tiles=n;
+ if(B.tiles||n>45000){clearInterval(iv);var nv=null;try{nv=performance.getEntriesByType("navigation")[0]}catch(e){}
+  var r={html:nv?Math.round(nv.responseEnd):null,src:(navigator.serviceWorker&&navigator.serviceWorker.controller)?"cache":"net",dcl:Math.round(B.dcl||0),map:Math.round(B.map||0),tiles:B.tiles?Math.round(B.tiles):null,at:Date.now()};
+  window.BOOTR=r;try{localStorage.setItem("heliBoot",JSON.stringify(r))}catch(e){}}},250)})();
 </script>
 </body>
 </html>
