@@ -565,6 +565,16 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T63 '+MODE+' v4.8.1 b20 ค้นหาออนไลน์ในช่องชื่อจุด (โหมดบิน iPad): หน้าเลื่อนระหว่างค้นหาไม่ทำให้ผลหาย · '+(MODE==='ok'?'แสดงผลและเลือกใช้ได้':'ไม่พบ → ข้อความ “ไม่พบ” ในรายการ + toast'),
    MODE==='ok'?(!r.h&&/Central World/.test(r.t)&&r.vis&&r.pt==='Central World'):(!r.h&&/ไม่พบ “Central”/.test(r.t)&&/ไม่พบ “Central”/.test(r.toast)&&r.vis),r);
   await c.close()}
+// v4.8.3 b7: หน้าต่าง Search — 🗺 ค้นใน Google Maps (เปิด google.com/maps/search/คำ/@กลางแผนที่) · 📋 วาง (คลิปบอร์ด) ลิงก์ Google Maps แบบเต็ม → พิกัด · ลิงก์ย่อ maps.app.goo.gl → ข้อความแนะนำ ไม่ค้นออนไลน์
+ {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,permissions:['clipboard-read','clipboard-write']});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
+  const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(400);let opened=null;window.open=(u)=>{opened=u;return null};
+   document.querySelector('#flyT [data-fk="srch"]').click();await w(200);const W=document.getElementById('flyWp'),i=W.querySelector('[data-wq]');i.value='โรงพยาบาลศิริราช';i.dispatchEvent(new Event('input',{bubbles:true}));await w(150);
+   W.querySelector('[data-wp="gmap"]').click();await w(100);const C=ctrLL();const o={gm:!!opened&&opened.startsWith('https://www.google.com/maps/search/'+encodeURIComponent('โรงพยาบาลศิริราช')+'/@'+C[0].toFixed(5)+','+C[1].toFixed(5))};
+   await navigator.clipboard.writeText('https://www.google.com/maps/place/Siriraj/@13.7593,100.4851,17z/data=!3d13.75882!4d100.48541');W.querySelector('[data-wp="paste"]').click();await w(400);
+   const sr=srState().sr;o.paste=i.value.includes('maps/place')&&sr.length>0&&Math.abs(sr[0].la-13.75882)<1e-5&&Math.abs(sr[0].lo-100.48541)<1e-5;
+   let geo0=srState().geo;i.value='https://maps.app.goo.gl/AbCdEf123';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await w(300);
+   o.short=/ลิงก์ย่อของ Google Maps/.test(W.querySelector('.wsr').textContent)&&srState().geo===geo0;W.hidden=true;return o});await c.close();
+  t('T70 v4.8.3 b7 Search: 🗺 ค้นใน Google Maps เปิด google.com/maps/search/คำ/@กลางแผนที่ · 📋 วางลิงก์เต็ม → พิกัดหมุด (!3d!4d) · ลิงก์ย่อ → ข้อความแนะนำ ไม่ค้นออนไลน์',r.gm&&r.paste&&r.short,r)}
 // v4.8.3 b6: โหมดบิน — ป้าย Z อยู่เหนือแถบ FLT ALT (TAWS) · iPad: แถบ FLT ALT ลงแถวเดียวกับแถบ © · มือถือ (ทับแถบ ©): แถบ FLT ALT คงที่เดิม · ปิด TAWS = ป้าย Z กลับตำแหน่งเดิม
  {const out={};for(const [W,H,n] of [[820,1180,'ipad'],[412,820,'phone']]){const c=await b.newContext({viewport:{width:W,height:H},isMobile:true,hasTouch:true});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
   out[n]=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(400);const z0=document.getElementById('flyZl').getBoundingClientRect().bottom;

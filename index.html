@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.3-b6"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.3-b7"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5162,7 +5162,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyWp .wpc{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:4px 14px 8px}
 #flyWp .wpc button{min-height:54px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 16px system-ui,sans-serif}#flyWp .wpc button.p{background:#1565c0;border-color:#64b5f6}#flyWp .wpc button:disabled{opacity:.4}
 #flyWp .wpe{margin:0 14px 6px;padding:8px 10px;border-radius:8px;background:#4a1c1c;color:#ffcdd2;font:600 14px system-ui,sans-serif}
-#flyWp .wps{display:flex;gap:8px;padding:8px 12px 4px}#flyWp .wps button{flex:0 0 56px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 18px system-ui,sans-serif}
+#flyWp .wps{display:flex;gap:8px;padding:8px 12px 4px}#flyWp .wpg{display:flex;gap:8px;padding:4px 12px 4px}#flyWp .wpg button{flex:1 1 0;min-width:0;height:46px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 15px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#flyWp .wpg button:active{background:#3a3a3a}#flyWp .wps button{flex:0 0 56px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 18px system-ui,sans-serif}
 #flyWp .mkl{display:flex;flex-direction:column;gap:8px;padding:4px 12px 12px;max-height:calc(100vh - var(--flyt,66px) - var(--flyb,72px) - 250px);overflow:auto}
 #flyWp .mkr{border:1px solid #444;border-radius:10px;padding:8px;background:#1d1d1d}
 #flyWp .wpn{font:700 18px system-ui,sans-serif;color:#ffd54f}#flyWp .wpn span{font-weight:600;font-size:14px;color:#9e9e9e}
@@ -5675,8 +5675,9 @@ function srRows(){const fm=$f("fmt").value,q=String(WP.sq||"").trim(),C=ctrLL();
  const L=srLocal(q,C),lim=60;
  if(L.length){h+=`<div class="wph" style="border-left-color:#1e88e5">ในแอป <span>${L.length}</span> <em>ใกล้กลางแผนที่ก่อน</em></div>`+L.slice(0,lim).map(o=>{const a=WP.sr.length;WP.sr.push({n:o.p.n,c:o.p.c,la:o.p.la,lo:o.p.lo,k:o.k,i:o.i,src:"db"});
    return `<div class="mkr"><div class="wpn">${o.k==="MY"?"⭐ ":o.k==="CU"?"📌 ":""}<b>${esc(o.p.n)}</b>${o.p.c&&o.p.c!==o.p.n?` <span>${esc(o.p.c)}</span>`:""} <i class="srk" style="--cc:${o.cc}">${esc(o.kn)}</i></div><small>${fc(o.p.la,true,fm)} ${fc(o.p.lo,false,fm)}${srDT(C,o.p.la,o.p.lo)}</small>${srBtns(a)}</div>`}).join("")+(L.length>lim?`<div class="fom">แสดง ${lim} จาก ${L.length} รายการ — พิมพ์ให้ละเอียดขึ้น</div>`:"")}
+ else if(!gp&&!sc&&/(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)/i.test(q))h+=`<div class="fom srno">ลิงก์ย่อของ Google Maps ไม่มีพิกัดในตัว อ่านไม่ได้ — ใน Google Maps ให้กดค้างบนจุดเพื่อปักหมุด แล้วแตะคัดลอกพิกัด (เช่น 13.75, 100.50) หรือเปิดลิงก์ในเบราว์เซอร์แล้วคัดลอกที่อยู่เว็บเต็ม (มี @ละติจูด,ลองจิจูด) มาวาง</div>`;
  else if(!gp&&!sc)h+=`<div class="fom">ไม่พบ “${esc(q)}” ในแอป</div>`;
- if(sc&&sc.o.length)return h;
+ if((sc&&sc.o.length)||gp||/^https?:/i.test(q))return h;/* v4.8.3 b7: พิกัด/ลิงก์ ไม่เสนอค้นออนไลน์ */
  const g=WP.geo&&WP.geo.q===q?WP.geo:null;
  if(g&&g.busy&&!g.a.length)h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์</div><div class="fom">กำลังค้นหา “${esc(q)}” รอบกลางแผนที่…</div>`;
  else if(g){const gc=g.c||C;h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์ <span>${g.a.length}</span> <em>${g.busy?"กำลังค้นหาเพิ่ม…":"ใกล้กลางแผนที่ก่อน"}</em></div>`;
@@ -5712,17 +5713,23 @@ function wpRender(k){WP.k=k;const X=`<button type="button" data-fx="1" aria-labe
   `<label class="w"><span>Save to</span><select data-wf="ud"><option value="my"${d==="my"?" selected":""}>⭐ จุดของฉัน (ส่วนตัว)</option><option value="pub"${d!=="my"?" selected":""}>📌 จุดร่วม (Pub_point · ทุกคนเห็น)</option></select></label></div>`+
   `<div class="wpe" hidden></div><div class="lgb wpc"><button type="button" data-wp="pick">📍 From map</button><button type="button" data-wp="me"${MLP.on&&MLP.la!=null?"":" disabled"}>✈ My position</button><button type="button" data-wp="save" class="p">💾 Save</button></div><div class="fom">พิกัดเริ่มต้น = ${MLP.on&&MLP.la!=null?"ตำแหน่งเครื่อง (GPS)":"กลางจอ (กากบาท)"} · รูปแบบพิกัดตามช่อง “รูปแบบพิกัด” ของจุดร่วมหน้าแรก</div>`}
  else if(k==="l"){h=`<div class="foh"><b>Waypoints — จุดทั้งหมด</b>${X}</div><div class="wps"><input data-ws="1" placeholder="🔎 ค้นหาชื่อ / รหัส (ทุกประเภท)" autocomplete="off" value="${esc(WP.q||"")}"><button type="button" data-wp="back">◀</button></div>${wpChips()}<div class="mkl wpl">${wpRows(WP.q)}</div>`}
- else if(k==="s"){h=`<div class="foh"><b>🔎 Search</b>${X}</div><div class="wps"><input data-wq="1" type="search" enterkeyhint="search" placeholder="ชื่อ / รหัส / ลิงก์ Google Maps / พิกัด" autocomplete="off" spellcheck="false" value="${esc(WP.sq||"")}"><button type="button" data-wp="sgo" aria-label="ค้นหาออนไลน์" title="ค้นหาจากแผนที่ออนไลน์">🌐</button></div><div class="mkl wpl wsr">${srRows()}</div>`}
+ else if(k==="s"){h=`<div class="foh"><b>🔎 Search</b>${X}</div><div class="wps"><input data-wq="1" type="search" enterkeyhint="search" placeholder="ชื่อ / รหัส / ลิงก์ Google Maps / พิกัด" autocomplete="off" spellcheck="false" value="${esc(WP.sq||"")}"><button type="button" data-wp="sgo" aria-label="ค้นหาออนไลน์" title="ค้นหาจากแผนที่ออนไลน์">🌐</button></div><div class="wpg"><button type="button" data-wp="gmap" title="เปิด Google Maps ค้นคำนี้ รอบกลางแผนที่">🗺 ค้นใน Google Maps</button><button type="button" data-wp="paste" title="วางลิงก์หรือพิกัดที่คัดลอกมา">📋 วางลิงก์ / พิกัด</button></div><div class="mkl wpl wsr">${srRows()}</div>`}
  else h=`<div class="foh"><b>Waypoint</b>${X}</div><div class="fog">`+`<button type="button" data-wp="c">➕ Create</button><button type="button" data-wp="l">📋 List (all points)</button>`+`</div><div class="fom pkn">Create = สร้างจุดใหม่ (จุดของฉัน หรือจุดร่วม) · List = ดูพิกัดจุดทั้งหมดแยกตามประเภท แตะ Show เพื่อไปที่จุดบนแผนที่</div>`;
  WP.innerHTML=h}
 function wpKey(s){const a=String(s).split(":");return[a[0],+a[1]]}
 WP.addEventListener("input",e=>{const s=e.target.closest("[data-wq]");if(s){WP.sq=s.value;clearTimeout(WP.st);WP.st=setTimeout(srUpd,120);return}const t=e.target.closest("[data-ws]");if(!t)return;WP.q=t.value;const l=WP.querySelector(".wpl");if(l)l.innerHTML=wpRows(WP.q)});
-WP.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest("[data-wq]")){e.preventDefault();WP.sq=e.target.value;if(!srLocal(WP.sq).length&&!gmParse(WP.sq)&&!srCoord(WP.sq))srOnline();else{srUpd();e.target.blur()}return}if(e.key==="Enter"&&e.target.closest("[data-wf],[data-ws]"))e.target.blur()});
+WP.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest("[data-wq]")){e.preventDefault();WP.sq=e.target.value;if(!srLocal(WP.sq).length&&!gmParse(WP.sq)&&!srCoord(WP.sq)&&!/^https?:/i.test(WP.sq.trim()))srOnline();else{srUpd();e.target.blur()}return}if(e.key==="Enter"&&e.target.closest("[data-wf],[data-ws]"))e.target.blur()});
 WP.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){WP.hidden=true;return}let b;
  if((b=e.target.closest("[data-sa]"))){const [op,a]=b.dataset.sa.split(":"),x=(WP.sr||[])[+a];if(x)srAct(op,x);if(op==="v")setTimeout(flyUi,0);return}
  if((b=e.target.closest("[data-wc]"))){WP.cat=b.dataset.wc;const t=WP.querySelector(".wpt"),l=WP.querySelector(".wpl");if(t)t.outerHTML=wpChips();if(l){l.innerHTML=wpRows(WP.q);l.scrollTop=0}const on=WP.querySelector(".wpt .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});return}
  if((b=e.target.closest("[data-wp]"))){const g=b.dataset.wp;
   if(g==="sgo"){const i=WP.querySelector("[data-wq]");if(i)WP.sq=i.value;srOnline();return}
+  /* v4.8.3 b7: ค้นใน Google Maps แบบสลับแอป (ไม่ใช้ API) แล้วคัดลอกลิงก์/พิกัดกลับมาวาง → gmParse */
+  if(g==="gmap"){const i=WP.querySelector("[data-wq]"),q=String(i?i.value:WP.sq||"").trim(),C=ctrLL(),at="@"+C[0].toFixed(5)+","+C[1].toFixed(5)+","+Math.max(8,Math.min(16,M.z))+"z";
+   const u=q&&!/^https?:/i.test(q)?"https://www.google.com/maps/search/"+encodeURIComponent(q)+"/"+at:"https://www.google.com/maps/"+at;
+   try{window.open(u,"_blank","noopener")}catch(x){location.href=u}toast("เลือกจุดใน Google Maps แล้วคัดลอกลิงก์ หรือกดค้างปักหมุดแล้วคัดลอกพิกัด กลับมากด 📋 วาง");return}
+  if(g==="paste"){const i=WP.querySelector("[data-wq]");const put=t=>{t=String(t||"").trim();if(!t){toast("คลิปบอร์ดว่าง");return}if(i)i.value=t;WP.sq=t;srUpd()};
+   if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(put,()=>{toast("วางอัตโนมัติไม่ได้ — แตะช่องค้นหาแล้วเลือก วาง");if(i)try{i.focus()}catch(x){}});else{toast("แตะช่องค้นหาแล้วเลือก วาง");if(i)try{i.focus()}catch(x){}}return}
   if(g==="c"||g==="l"){wpRender(g);return}if(g==="back"){wpRender("m");return}
   if(g==="pick"){const v=k=>{const o=WP.querySelector('[data-wf="'+k+'"]');return o?o.value:""},cf={};["un","uc","ut","ula","ulo","ud"].forEach(k=>cf[k]=v(k));WP.hidden=true;
    pickStart({title:"📍 ตำแหน่งจุดใหม่"+(cf.un?" “"+cf.un+"”":""),ok:(la,lo)=>{const f=$f("ufmt").value;cf.ula=fc(la,true,f);cf.ulo=fc(lo,false,f);WP.cf=cf;wpRender("c");WP.hidden=false;toast("ได้พิกัดจากแผนที่แล้ว — กด 💾 Save เพื่อบันทึก")},cancel:()=>{WP.cf=cf;wpRender("c");WP.hidden=false}});return}
