@@ -565,6 +565,29 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T63 '+MODE+' v4.8.1 b20 ค้นหาออนไลน์ในช่องชื่อจุด (โหมดบิน iPad): หน้าเลื่อนระหว่างค้นหาไม่ทำให้ผลหาย · '+(MODE==='ok'?'แสดงผลและเลือกใช้ได้':'ไม่พบ → ข้อความ “ไม่พบ” ในรายการ + toast'),
    MODE==='ok'?(!r.h&&/Central World/.test(r.t)&&r.vis&&r.pt==='Central World'):(!r.h&&/ไม่พบ “Central”/.test(r.t)&&/ไม่พบ “Central”/.test(r.toast)&&r.vis),r);
   await c.close()}
+// v4.8.4: AW189 TAKE OFF WEIGHT ท้ายกล่อง Aircraft — EEW / Pax Crew / ZFW / TOW (+Take off fuel) · WAT CHECK เลือก Hp/OAT ตามค่าในตาราง (ไม่เฉลี่ย) · เกิน = กี่ กก. / Margin เหลือ · เตือน TOW > 8,600 · แสดงเฉพาะ AW189 · จำค่า
+ {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
+  const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}localStorage.removeItem('heliTow');if(!mp.classList.contains('fly'))flyOn();await w(400);macShow(true);
+   const g=id=>document.getElementById(id),H=g('heli'),setH=n=>{H.value=String(HELIS.findIndex(h=>h.n===n));H.dispatchEvent(new Event('change',{bubbles:true}))};
+   const sel=(id,v)=>{const e=g(id);e.value=String(v);e.dispatchEvent(new Event('change',{bubbles:true}))},inp=(id,v)=>{const e=g(id);e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+   const o={};setH('Bell 429');await w(100);o.hidBell=g('mtow').hidden;setH('AW189');await w(200);o.showAW=!g('mtow').hidden&&g('mtow').getClientRects().length>0;
+   inp('twBew',5500);sel('twPi',2);sel('twMe',2);sel('twPx',8);inp('twCg',100);inp('mtof',1500);sel('twHp',0);sel('twOat',30);await w(100);
+   const T=id=>g(id).textContent;o.v={eew:T('twEew'),pc:T('twPc'),zfw:T('twZfw'),tow:T('twTow'),wat:T('twWat'),res:T('twRes'),fuel:T('twFuel')};
+   o.calc=o.v.eew==='5,660'&&o.v.pc==='900'&&o.v.zfw==='6,560 kg'&&o.v.fuel==='1,500 kg'&&o.v.tow==='8,060 kg'&&o.v.wat==='8,041 kg'&&/น้ำหนักเกิน 19 กก/.test(o.v.res)&&g('twRes').classList.contains('bad');
+   o.tofSync=g('tof').value==='1500';sel('twOat',20);await w(50);o.margin=/Margin เหลือ 100 กก/.test(T('twRes'))&&!g('twRes').classList.contains('bad');
+   o.opts=[...g('twHp').options].map(x=>+x.value).join()==='-1000,-500,0,500,1000,1500,2000,2500,3000,3500,4000'&&[...g('twOat').options].map(x=>+x.value).join()==='-40,-30,-20,-10,0,10,20,30,40';
+   const C=TOWCALC;o.tab=C.watAt(-1000,-40)===8552&&C.watAt(4000,40)===6811&&C.watAt(1500,10)===7931&&isNaN(C.watAt(1200,10));
+   g('mtow').querySelector('[data-tw="bew"][data-d="10"]').click();await w(50);o.step=T('twEew')==='5,670'&&g('twBew').value==='5510';g('mtow').querySelector('[data-tw="bew"][data-d="-10"]').click();
+   inp('mtof',2600);await w(50);o.mtow=!g('twMx').hidden&&/เกิน 8,600/.test(T('twMx'));inp('mtof',1500);await w(50);o.mtowOff=g('twMx').hidden;
+   inp('twKg',90);await w(50);o.kg=T('twEew')==='5,680'&&T('twPc')==='1,000';inp('twKg',80);
+   const mr=mp.getBoundingClientRect(),ac=g('mac').getBoundingClientRect();o.fit=ac.bottom<=mr.bottom+1;
+   g('mtow').querySelector('.twh').click();await w(50);o.min=g('mtow').classList.contains('min');g('mtow').querySelector('.twh').click();
+   inp('tof','');await w(50);o.noFuel=T('twTow')==='-'&&/ใส่ Take off fuel/.test(T('twRes'));inp('mtof',1500);
+   return o});
+  await q.reload();await q.waitForTimeout(1300);const r2=await q.evaluate(()=>{const s=TOWCALC.state();return s.bew===5500&&s.pi===2&&s.me===2&&s.px===8&&s.cg===100&&s.hp===0&&s.oat===20});await c.close();
+  t('T71 v4.8.4 AW189 TAKE OFF WEIGHT: แสดงเฉพาะ AW189 · EEW 5,660 / Pax Crew 900 / ZFW 6,560 / TOW 8,060 · WAT (Hp 0, 30 °C) 8,041 → เกิน 19 กก. · 20 °C → Margin 100 กก. · dropdown ตามตาราง · ปุ่ม ± · เตือน > 8,600 · kg/คน · กล่องไม่ล้นแผนที่ · จำค่าหลังโหลดใหม่',
+   r.hidBell&&r.showAW&&r.calc&&r.tofSync&&r.margin&&r.opts&&r.tab&&r.step&&r.mtow&&r.mtowOff&&r.kg&&r.fit&&r.min&&r.noFuel&&r2&&er.length===0,{r,r2,er})}
 // v4.8.3 b7: หน้าต่าง Search — 🗺 ค้นใน Google Maps (เปิด google.com/maps/search/คำ/@กลางแผนที่) · 📋 วาง (คลิปบอร์ด) ลิงก์ Google Maps แบบเต็ม → พิกัด · ลิงก์ย่อ maps.app.goo.gl → ข้อความแนะนำ ไม่ค้นออนไลน์
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,permissions:['clipboard-read','clipboard-write']});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
   const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(400);let opened=null;window.open=(u)=>{opened=u;return null};
