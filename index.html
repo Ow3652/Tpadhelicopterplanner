@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.3-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.3-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5613,14 +5613,47 @@ function srLocal(q){const U=s=>String(s||"").toUpperCase(),Q=U(q).trim(),o=[];if
   if(sc>=0)o.push({sc,k:c.k,kn:c.n,cc:c.c,i:DB[c.k].indexOf(p),p})}
  o.sort((a,b)=>a.sc-b.sc||String(a.p.n).localeCompare(String(b.p.n),"th"));return o}
 function srBtns(a){return `<div class="mkb wpb4"><button type="button" data-sa="v:${a}">👁 Show</button><button type="button" data-sa="r:${a}">+ Route</button><button type="button" data-sa="m:${a}">⭐ My</button><button type="button" data-sa="u:${a}">📌 Shared</button></div>`}
+/* v4.8.3 b2: ค้นหาจากพิกัด (DDMM.MM / DDMMSS / ทศนิยม มีหรือไม่มี N/E) และจุดอ้างอิง ABC/350/10 (Radial/ระยะ NM) หรือ ABC/360/BCD/090 (จุดตัด Radial) — Radial เป็นทิศแม่เหล็ก แปลงด้วยค่าแปรผัน (#mv) · ต่อท้าย T = ทิศจริง */
+function srLL(q){const t=String(q||"").trim().toUpperCase().replace(/[°'"′″]/g," ");let m=t.match(/^([NS]?\s*-?[\d.]+\s*[NS]?)[\s,;/]+([EW]?\s*-?[\d.]+\s*[EW]?)$/)||t.match(/^([NS]?-?[\d.]+[NS])([EW]?-?[\d.]+[EW]?)$/)||t.match(/^([NS]-?[\d.]+)([EW]-?[\d.]+)$/);if(!m)return null;
+ const f=(x,lat)=>{const ip=x.replace(/[^\d.]/g,"").split(".")[0].length;return lat?(ip<=2?"dd":ip<=4?"ddmm":ip<=6?"ddmmss":""):(ip<=3?"dd":ip<=5?"ddmm":ip<=7?"ddmmss":"")};
+ const fa=f(m[1],1),fo=f(m[2],0);if(!fa||!fo)return null;const a=parse(m[1],true,fa),o=parse(m[2],false,fo);if(!a||!o||a.err||o.err)return null;
+ if(Math.abs(a.v)<1&&Math.abs(o.v)<1)return null;return{la:a.v,lo:o.v,fmt:fa===fo?fa:fa+"/"+fo}}
+function srRef(id){const U=s=>String(s||"").toUpperCase().trim(),Q=U(id),pr=["VOR","AP","RP","IFR","TP","PT"],o=[];if(!Q)return o;
+ for(const c of wpCats())for(const p of c.L)if(U(p.c)===Q||U(p.n)===Q)o.push({k:c.k,kn:c.n,p});
+ o.sort((a,b)=>{const x=pr.indexOf(a.k),y=pr.indexOf(b.k);return(x<0?99:x)-(y<0?99:y)});const seen=new Set();return o.filter(r=>{const key=r.p.la.toFixed(4)+","+r.p.lo.toFixed(4);if(seen.has(key))return false;seen.add(key);return true}).slice(0,4)}
+function srBrg(b){const m=String(b).toUpperCase().match(/^(\d{1,3}(?:\.\d+)?)([MT]?)$/);if(!m||+m[1]>360)return null;const v=+m[1]%360;return m[2]==="T"?{t:v,tr:1}:{t:(v+mvar()+360)%360,tr:0}}
+function srX(a,b13,b,b23){const r=Math.PI/180,f1=a.la*r,l1=a.lo*r,f2=b.la*r,l2=b.lo*r,t13=b13*r,t23=b23*r,df=f2-f1,dl=l2-l1;
+ const d12=2*Math.asin(Math.sqrt(Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2));if(d12<1e-9)return null;
+ const cl=v=>Math.min(1,Math.max(-1,v)),ta=Math.acos(cl((Math.sin(f2)-Math.sin(f1)*Math.cos(d12))/(Math.sin(d12)*Math.cos(f1)))),tb=Math.acos(cl((Math.sin(f1)-Math.sin(f2)*Math.cos(d12))/(Math.sin(d12)*Math.cos(f2))));
+ const t12=Math.sin(dl)>0?ta:2*Math.PI-ta,t21=Math.sin(dl)>0?2*Math.PI-tb:tb,a1=t13-t12,a2=t21-t23;
+ if(Math.abs(Math.sin(a1))<1e-12&&Math.abs(Math.sin(a2))<1e-12)return null;if(Math.sin(a1)*Math.sin(a2)<0)return null;
+ const a3=Math.acos(cl(-Math.cos(a1)*Math.cos(a2)+Math.sin(a1)*Math.sin(a2)*Math.cos(d12))),d13=Math.atan2(Math.sin(d12)*Math.sin(a1)*Math.sin(a2),Math.cos(a2)+Math.cos(a1)*Math.cos(a3));
+ if(!(d13>0))return null;const f3=Math.asin(Math.sin(f1)*Math.cos(d13)+Math.cos(f1)*Math.sin(d13)*Math.cos(t13)),l3=l1+Math.atan2(Math.sin(t13)*Math.sin(d13)*Math.cos(f1),Math.cos(d13)-Math.sin(f1)*Math.sin(f3));
+ return{la:f3/r,lo:((l3/r+540)%360)-180,d1:d13*3440.065}}
+function srCoord(q){const t=String(q||"").trim().toUpperCase(),o=[],mv=mvar(),mvt=mv?`MV ${Math.abs(mv)}°${mv>0?"E":"W"}`:"MV 0°";
+ const ll=srLL(t);if(ll){o.push({n:"WPT",la:ll.la,lo:ll.lo,tag:"พิกัด "+({dd:"ทศนิยม",ddmm:"DDMM.MM",ddmmss:"DDMMSS"}[ll.fmt]||ll.fmt)});return{o}}
+ const P=t.replace(/\s+/g,"").split("/");if(P.length!==3&&P.length!==4)return null;
+ if(P.length===3){const b=srBrg(P[1]),d=parseFloat(P[2]);if(!b||!/^\d+(\.\d+)?$/.test(P[2])||!(d>=0)||d>999)return null;const A=srRef(P[0]);
+  if(!A.length)return{o,er:`ไม่พบจุดอ้างอิง “${P[0]}” ในแอป`};
+  for(const r of A){const x=dest(r.p,b.t,d);o.push({n:(P[0]+"/"+P[1]+"/"+P[2]).slice(0,24),la:x.la,lo:x.lo,tag:`${r.kn} ${r.p.c||r.p.n} · Radial ${P[1].replace(/[MT]$/,"")}°${b.tr?"T":"M"} ${d} NM${b.tr?"":" · "+mvt}`})}return{o}}
+ const b1=srBrg(P[1]),b2=srBrg(P[3]);if(!b1||!b2)return null;const A=srRef(P[0]),B=srRef(P[2]);
+ if(!A.length||!B.length)return{o,er:`ไม่พบจุดอ้างอิง “${!A.length?P[0]:P[2]}” ในแอป`};let no=0;
+ for(const a of A.slice(0,2))for(const b of B.slice(0,2)){const x=srX(a.p,b1.t,b.p,b2.t);if(!x||x.d1>600){no++;continue}const d2=leg(b.p,x).d;
+  o.push({n:t.replace(/\s+/g,"").slice(0,24),la:x.la,lo:x.lo,tag:`${a.p.c||a.p.n} R${P[1]} ${x.d1.toFixed(1)} NM × ${b.p.c||b.p.n} R${P[3]} ${d2.toFixed(1)} NM${b1.tr&&b2.tr?"":" · "+mvt}`})}
+ return{o,er:o.length?"":"Radial ทั้งสองไม่ตัดกัน (ตรวจทิศ Radial)"}}
+window.srCoord=srCoord;window.srState=()=>({sr:WP.sr||[],geo:WP.geo&&WP.geo.q});
 function srRows(){const fm=$f("fmt").value,q=String(WP.sq||"").trim();
- if(!q)return `<div class="fom">พิมพ์ชื่อ รหัส (เช่น VTBD, BKK) ลิงก์ Google Maps หรือพิกัด แล้วเลือกผลค้นหา · ปุ่ม 🌐 = ค้นหาจากแผนที่ออนไลน์</div>`;
- let h="";const gp=gmParse(q);WP.sr=[];
+ if(!q)return `<div class="fom">พิมพ์ชื่อ รหัส (เช่น VTBD, BKK) ลิงก์ Google Maps หรือพิกัด (1330.55 10030.22 · 133033N 1003013E · 13.5 100.5) หรือจุดอ้างอิง BKK/350/10 · BKK/360/HUA/090 (Radial แม่เหล็ก, ต่อท้าย T = ทิศจริง) แล้วเลือกผลค้นหา · ปุ่ม 🌐 = ค้นหาจากแผนที่ออนไลน์</div>`;
+ let h="";const sc=srCoord(q),gp=sc?null:gmParse(q);WP.sr=[];
+ if(sc){h+=`<div class="wph" style="border-left-color:#43a047">พิกัด / จุดอ้างอิง <span>${sc.o.length}</span></div>`;
+  if(!sc.o.length)h+=`<div class="fom srno">${esc(sc.er||"คำนวณจุดไม่ได้")}</div>`;
+  h+=sc.o.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n,la:x.la,lo:x.lo,src:"pos"});return `<div class="mkr"><div class="wpn"><b>${esc(x.n)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)} · ${esc(x.tag)}</small>${srBtns(a)}</div>`}).join("")+(sc.o.length&&sc.er?`<div class="fom">${esc(sc.er)}</div>`:"")}
  if(gp){WP.sr.push({n:gp.n||"จุดจากพิกัด",la:gp.la,lo:gp.lo,src:"pos"});h+=`<div class="wph" style="border-left-color:#43a047">พิกัด / ลิงก์</div><div class="mkr"><div class="wpn"><b>${esc(gp.n||"จุดจากพิกัด")}</b></div><small>${fc(gp.la,true,fm)} ${fc(gp.lo,false,fm)}</small>${srBtns(0)}</div>`}
  const L=srLocal(q),lim=40;
  if(L.length){h+=`<div class="wph" style="border-left-color:#1e88e5">ในแอป <span>${L.length}</span></div>`+L.slice(0,lim).map(o=>{const a=WP.sr.length;WP.sr.push({n:o.p.n,c:o.p.c,la:o.p.la,lo:o.p.lo,k:o.k,i:o.i,src:"db"});
    return `<div class="mkr"><div class="wpn">${o.k==="MY"?"⭐ ":o.k==="CU"?"📌 ":""}<b>${esc(o.p.n)}</b>${o.p.c&&o.p.c!==o.p.n?` <span>${esc(o.p.c)}</span>`:""} <i class="srk" style="--cc:${o.cc}">${esc(o.kn)}</i></div><small>${fc(o.p.la,true,fm)} ${fc(o.p.lo,false,fm)}</small>${srBtns(a)}</div>`}).join("")+(L.length>lim?`<div class="fom">แสดง ${lim} จาก ${L.length} รายการ — พิมพ์ให้ละเอียดขึ้น</div>`:"")}
- else if(!gp)h+=`<div class="fom">ไม่พบ “${esc(q)}” ในแอป</div>`;
+ else if(!gp&&!sc)h+=`<div class="fom">ไม่พบ “${esc(q)}” ในแอป</div>`;
+ if(sc&&sc.o.length)return h;
  const g=WP.geo&&WP.geo.q===q?WP.geo:null;
  if(g&&g.busy)h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์</div><div class="fom">กำลังค้นหา “${esc(q)}”…</div>`;
  else if(g){h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์ <span>${g.a.length}</span></div>`;
@@ -5649,7 +5682,7 @@ function wpRender(k){WP.k=k;const X=`<button type="button" data-fx="1" aria-labe
  WP.innerHTML=h}
 function wpKey(s){const a=String(s).split(":");return[a[0],+a[1]]}
 WP.addEventListener("input",e=>{const s=e.target.closest("[data-wq]");if(s){WP.sq=s.value;clearTimeout(WP.st);WP.st=setTimeout(srUpd,120);return}const t=e.target.closest("[data-ws]");if(!t)return;WP.q=t.value;const l=WP.querySelector(".wpl");if(l)l.innerHTML=wpRows(WP.q)});
-WP.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest("[data-wq]")){e.preventDefault();WP.sq=e.target.value;if(!srLocal(WP.sq).length&&!gmParse(WP.sq))srOnline();else{srUpd();e.target.blur()}return}if(e.key==="Enter"&&e.target.closest("[data-wf],[data-ws]"))e.target.blur()});
+WP.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest("[data-wq]")){e.preventDefault();WP.sq=e.target.value;if(!srLocal(WP.sq).length&&!gmParse(WP.sq)&&!srCoord(WP.sq))srOnline();else{srUpd();e.target.blur()}return}if(e.key==="Enter"&&e.target.closest("[data-wf],[data-ws]"))e.target.blur()});
 WP.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){WP.hidden=true;return}let b;
  if((b=e.target.closest("[data-sa]"))){const [op,a]=b.dataset.sa.split(":"),x=(WP.sr||[])[+a];if(x)srAct(op,x);if(op==="v")setTimeout(flyUi,0);return}
  if((b=e.target.closest("[data-wc]"))){WP.cat=b.dataset.wc;const t=WP.querySelector(".wpt"),l=WP.querySelector(".wpl");if(t)t.outerHTML=wpChips();if(l){l.innerHTML=wpRows(WP.q);l.scrollTop=0}const on=WP.querySelector(".wpt .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});return}

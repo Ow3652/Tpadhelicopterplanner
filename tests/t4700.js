@@ -608,9 +608,18 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
      o.back=!W.hidden&&W.querySelector('[data-wf="un"]').value==='T65FM'&&W.querySelector('[data-wf="ula"]').value===fc(ll[0],true,f)&&W.querySelector('[data-wf="ulo"]').value===fc(ll[1],false,f);
      W.querySelector('[data-wp="save"]').click();await w(250);const p=DB.MY.find(x=>x.n==='T65FM');o.saved=!!p&&Math.abs(p.la-ll[0])<0.01&&Math.abs(p.lo-ll[1])<0.01;
      W.querySelector&&(document.getElementById('flyWp').hidden=true);wpOpen('c');await w(100);const pb2=W.querySelector('[data-wp="pick"]');pb2.click();await w(100);document.querySelector('#pkbar [data-pk="no"]').click();await w(150);o.cancel=!W.hidden&&!document.getElementById('pkbar');W.hidden=true;return o})}
+    out.sc=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.getElementById('flyWp').hidden=true;document.querySelector('#flyT [data-fk="srch"]').click();await w(200);const W=document.getElementById('flyWp'),o={};
+     const go=async v=>{const i=W.querySelector('[data-wq]');i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await w(200);return W.querySelector('.wsr').textContent};
+     let t=await go('1330.55 10030.22');o.ll=t.includes('พิกัด DDMM.MM')&&!t.includes('ไม่พบ')&&srState().geo!=='1330.55 10030.22';
+     const a=DB.VOR.find(x=>x.c==='BKK'),b=DB.VOR.find(x=>x.c==='BUT');t=await go('BKK/090T/60');const x=leg(a,{la:srState().sr[0].la,lo:srState().sr[0].lo});o.rd=Math.abs(x.d-60)<0.01&&Math.abs(x.brg-90)<0.1;
+     const P=dest(a,150,40),r1=leg(a,P).brg.toFixed(5),r2=leg(b,P).brg.toFixed(5);t=await go('BKK/'+r1+'T/BUT/'+r2+'T');o.x=srState().sr.length>0&&!t.includes('NaN')&&Math.abs(srState().sr[0].la-P.la)<1e-4&&Math.abs(srState().sr[0].lo-P.lo)<1e-4;
+     t=await go('ZZQ/090/10');o.nf=t.includes('ไม่พบจุดอ้างอิง');
+     t=await go('BKK/045/20');const n0=pts.filter(p=>p.lat).length;W.querySelector('[data-sa="r:0"]').click();await w(200);o.route=pts.filter(p=>p.lat).length===n0+1&&pts.some(p=>p.name==='BKK/045/20');
+     W.hidden=true;return o});
    await c.close()}
   t('T65 v4.8.3 คอลัมน์ขวาปรับขนาดตามจอ: มือถือ 412×820 และ 375×600 ทุกปุ่ม (NAV บนสุด) อยู่ระหว่างแถวบนกับแถบล่าง',out.a.ok&&out.se.ok&&out.a.first==='nav'&&out.se.first==='nav',{a:out.a,se:out.se});
   t('T65 b ✥ ย้ายจุดของฉัน: เป้ากลางจอ + แถบยืนยัน → เลื่อนแผนที่ → ✔ ใช้จุดนี้ = พิกัดใหม่ตรงกลางจอ',out.mv.btn&&out.mv.bar&&out.mv.pin&&out.mv.moved&&out.mv.gone,out.mv);
+  t('T66 v4.8.3 b2 Search พิกัด/จุดอ้างอิง: 1330.55 10030.22 (ไม่ค้นออนไลน์) · BKK/090T/60 = 60 NM ทิศ 090 · BKK/xxxT/BUT/yyyT = จุดตัดตรง · ไม่พบจุดอ้างอิง · + Route ใส่ชื่อ BKK/045/20',out.sc.ll&&out.sc.rd&&out.sc.x&&out.sc.nf&&out.sc.route,out.sc);
   t('T65 c Waypoint › Create › 📍 From map: หน้าต่างหลบ → เลื่อนแผนที่ → ✔ = กรอก Lat/Lon (ชื่อเดิมยังอยู่) → 💾 Save บันทึกได้ · ✕ ยกเลิก = กลับหน้าต่างเดิม',out.wp.pick&&out.wp.hid&&out.wp.bar&&out.wp.back&&out.wp.saved&&out.wp.cancel,out.wp)}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
