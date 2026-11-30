@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.4-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.4-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5269,7 +5269,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 })();
 </script>
 <script id="aw189tow">
-/* v4.8.4: AW189 TAKE OFF WEIGHT + WAT (ส่วนท้ายกล่อง Aircraft แสดงเฉพาะเมื่อเลือก AW189)
+/* v4.8.4 (b2: ปุ่มเปิดต่อจาก Take off time, ไม่มี EEW, จำนวนคนใช้ ± Pax ≤ 14, kg/คน ก่อน Pilot): AW189 TAKE OFF WEIGHT + WAT (ส่วนท้ายกล่อง Aircraft แสดงเฉพาะเมื่อเลือก AW189)
    ZFW = Basic Empty WG + Pilot + Mec + Pax + Cargo · TOW = ZFW + Take off fuel (#tof)
    WAT for Vertical T.O. & Landing, Heater OFF, Engine A.I. OFF — ใช้ค่าตรงช่อง (ไม่เฉลี่ย) ตามที่ผู้ใช้เลือก */
 (function(){
@@ -5287,30 +5287,29 @@ const WAT=[
 [7568,7658,7676,7657,7613,7562,7493,7334,7076],
 [7433,7523,7540,7521,7479,7428,7361,7197,6942],
 [7301,7390,7406,7388,7347,7297,7233,7061,6811]];
-const KEY="heliTow",D={bew:5500,kg:80,pi:2,me:0,px:0,cg:0,hp:0,oat:30,min:0};
-let S=Object.assign({},D);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const KEY="heliTow",D={bew:5500,kg:80,pi:2,me:0,px:0,cg:0,hp:0,oat:30},LIM={pi:[0,2],me:[0,2],px:[0,14]};let OPEN=false;
+let S=Object.assign({},D);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}delete S.min;for(const k in LIM)S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(+S[k]||0)));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const n0=v=>Math.round(v).toLocaleString("en-US");
 const opt=(a,v,f)=>a.map(x=>`<option value="${x}"${+x===+v?" selected":""}>${f?f(x):x}</option>`).join("");
 const rng=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
-const st=(k,d,id)=>`<span class="st"><button type="button" data-tw="${k}" data-d="${-d}" aria-label="ลด">−</button><input id="${id}" type="number" min="0" step="any" data-tk="${k}"><button type="button" data-tw="${k}" data-d="${d}" aria-label="เพิ่ม">+</button></span>`;
+const st=(k,d,id,c)=>`<span class="st${c?" "+c:""}"><button type="button" data-tw="${k}" data-d="${-d}" aria-label="ลด">−</button><input id="${id}" type="number" min="0" step="any" data-tk="${k}"><button type="button" data-tw="${k}" data-d="${d}" aria-label="เพิ่ม">+</button></span>`;
 function watAt(hp,oat){const i=WHP.indexOf(+hp),j=WOAT.indexOf(+oat);return i<0||j<0?NaN:WAT[i][j]}
 function calc(s,fuel){const p=s.kg*s.pi,m=s.kg*s.me,x=s.kg*s.px,eew=s.bew+p,pc=m+x+s.cg,zfw=eew+pc,tow=isFinite(fuel)?zfw+fuel:NaN,w=watAt(s.hp,s.oat),lim=Math.min(w,MTOW);return{p,m,x,eew,pc,zfw,tow,w,lim,d:tow-lim}}
-window.TOWCALC={WAT,WHP,WOAT,watAt,calc,state:()=>S};
+window.TOWCALC={WAT,WHP,WOAT,watAt,calc,state:()=>S,LIM,open:v=>{if(v!=null){OPEN=!!v;render()}return OPEN}};
 const box=document.createElement("div");box.id="mtow";box.hidden=true;
-box.innerHTML=`<div class="twh" role="button" tabindex="0" aria-label="ย่อ/ขยาย TAKE OFF WEIGHT"><b>TAKE OFF WEIGHT</b><span class="twm">AW189</span><i>▾</i></div><div class="twb">
+box.innerHTML=`<button type="button" class="twh" aria-expanded="false" aria-label="TAKE OFF WEIGHT เปิด/ปิดการคำนวณ"><b>⚖ TAKE OFF WEIGHT</b><span class="twm">AW189</span><i>▸</i></button><div class="twb">
 <div class="mr"><span>Basic Empty WG (kg)</span>${st("bew",10,"twBew")}</div>
-<div class="mr"><span>Pilot</span><span class="twr"><select id="twPi" data-tk="pi" aria-label="จำนวน Pilot">${opt(rng(0,2),S.pi)}</select><em id="twPiW"></em></span></div>
-<div class="mr twe"><span>EEW</span><b id="twEew"></b></div>
-<div class="mr"><span>Mec</span><span class="twr"><select id="twMe" data-tk="me" aria-label="จำนวน Mec">${opt(rng(0,2),S.me)}</select><em id="twMeW"></em></span></div>
-<div class="mr"><span>Pax</span><span class="twr"><select id="twPx" data-tk="px" aria-label="จำนวน Pax">${opt(rng(0,16),S.px)}</select><em id="twPxW"></em></span></div>
 <div class="mr twk"><span>kg/คน</span>${st("kg",1,"twKg")}</div>
+<div class="mr"><span>Pilot</span><span class="twr">${st("pi",1,"twPi","stn")}<em id="twPiW"></em></span></div>
+<div class="mr"><span>Mec</span><span class="twr">${st("me",1,"twMe","stn")}<em id="twMeW"></em></span></div>
+<div class="mr"><span>Pax <small>(≤14)</small></span><span class="twr">${st("px",1,"twPx","stn")}<em id="twPxW"></em></span></div>
 <div class="mr"><span>Cargo (kg)</span>${st("cg",10,"twCg")}</div>
 <div class="mr twe"><span>Pax Crew</span><b id="twPc"></b></div>
 <div class="mr twz"><span>ZFW</span><b id="twZfw"></b></div>
 <div class="mr"><span>+ Take off fuel</span><b id="twFuel"></b></div>
 <div class="mr twt"><span>TOW</span><b id="twTow"></b></div>
-<div class="twc">WAT CHECK <small>Heater OFF · A.I. OFF</small></div>
+<div class="twc">WAT for Vertical T/O , L/D <small>Heater OFF · A.I. OFF</small></div>
 <div class="mr"><span>Hp (ft)</span><select id="twHp" data-tk="hp" aria-label="Hp ฟุต">${opt(WHP,S.hp,v=>(+v).toLocaleString("en-US"))}</select></div>
 <div class="mr"><span>OAT (°C)</span><select id="twOat" data-tk="oat" aria-label="OAT องศาเซลเซียส">${opt(WOAT,S.oat)}</select></div>
 <div class="mr"><span>WAT limit</span><b id="twWat"></b></div>
@@ -5319,12 +5318,12 @@ box.innerHTML=`<div class="twh" role="button" tabindex="0" aria-label="ย่อ
 pb.appendChild(box);
 const css=document.createElement("style");css.id="towcss";css.textContent=`
 #mtow{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
-#mtow .twh{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;min-height:26px}
-#mtow .twh b{flex:1}#mtow .twm{font-size:11px;color:var(--mute);white-space:nowrap}#mtow .twm.ok,#mtow .twm.bad{font-weight:700;padding:1px 6px;border-radius:10px;background:#e8f5e9;color:#1b5e20}#mtow .twm.bad{background:#ffebee;color:#b71c1c}#map.fly #mtow .twm{font-size:14px}#mtow .twh i{font-style:normal;color:var(--mute)}
-#mtow.min .twb{display:none}#mtow.min .twh i{transform:rotate(-90deg)}
+#mtow .twh{display:flex;width:100%;align-items:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;min-height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:3px 8px;font:inherit;text-align:left}
+#mtow .twh b{flex:1;white-space:nowrap}#mtow .twm{font-size:11px;color:var(--mute);white-space:nowrap}#mtow .twm.ok,#mtow .twm.bad{font-weight:700;padding:1px 6px;border-radius:10px;background:#e8f5e9;color:#1b5e20}#mtow .twm.bad{background:#ffebee;color:#b71c1c}#map.fly #mtow .twm{font-size:14px}#mtow .twh i{font-style:normal;color:var(--mute)}
+#mtow:not(.open) .twb{display:none}#mtow.open .twh i{transform:rotate(90deg)}#mtow .twb{margin-top:4px}
 #mtow .twr{display:flex;align-items:center;gap:6px}#mtow .twr em{font-style:normal;min-width:42px;text-align:right;color:var(--mute)}
 #mtow select{padding:3px;font-size:13px}
-#mtow .twe{color:var(--mute);margin-top:-2px}#mtow .twe b{font-weight:600}
+#mtow .twe{color:var(--mute)}#mtow .twe b{font-weight:600}#mtow .st.stn input{width:44px}#map.fly #mtow .st.stn input{width:56px}#mtow .mr small{color:var(--mute);font-size:10px}
 #mtow .twk{font-size:11px;color:var(--mute)}
 #mtow .twz,#mtow .twt{border-top:1px dashed var(--line);padding-top:4px}
 #mtow .twt b{font-size:15px}
@@ -5334,7 +5333,7 @@ const css=document.createElement("style");css.id="towcss";css.textContent=`
 #mtow .twn{font-size:10px;color:var(--mute);text-align:center}
 #map.fly #mtow .twh{min-height:44px;font-size:16px}#map.fly #mtow select{font-size:16px;height:44px}
 #map.fly #mtow .twres{font-size:16px}#map.fly #mtow .twt b{font-size:18px}
-@media (pointer:coarse){#mtow .twh{min-height:44px}#mtow select{font-size:16px;height:40px}}
+@media (pointer:coarse){#mtow .twh{min-height:44px}#mtow .st.stn input{width:52px}#mtow select{font-size:16px;height:40px}}
 `;document.head.appendChild(css);
 const g=id=>document.getElementById(id);
 function isAW(){try{const h=HELIS[+g("heli").value];return!!h&&h.n==="AW189"}catch(e){return false}}
@@ -5342,12 +5341,12 @@ function fit(){/* กล่อง Aircraft สูงขึ้นมาก: จ�
 const mr=mp.getBoundingClientRect(),r=pb.getBoundingClientRect(),av=Math.floor(mr.bottom-r.top-(mp.classList.contains("fly")?parseFloat(getComputedStyle(mp).getPropertyValue("--flyb"))||72:0)-34);
 if(av>150){pb.style.maxHeight=av+"px";pb.style.overflowY="auto"}else{pb.style.maxHeight="";pb.style.overflowY=""}}
 function render(){const on=isAW();if(box.hidden===on){box.hidden=!on;setTimeout(()=>{fit();try{dock()}catch(e){}},0)}if(!on)return;
-box.classList.toggle("min",!!S.min);
+box.classList.toggle("open",OPEN);box.querySelector(".twh").setAttribute("aria-expanded",String(OPEN));
 const tv=g("tof").value,fuel=tv===""?NaN:parseFloat(tv),c=calc(S,fuel),ae=document.activeElement;
-[["twBew","bew"],["twKg","kg"],["twCg","cg"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
-[["twPi","pi"],["twMe","me"],["twPx","px"],["twHp","hp"],["twOat","oat"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
+[["twBew","bew"],["twKg","kg"],["twCg","cg"],["twPi","pi"],["twMe","me"],["twPx","px"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
+[["twHp","hp"],["twOat","oat"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
 g("twPiW").textContent=n0(c.p);g("twMeW").textContent=n0(c.m);g("twPxW").textContent=n0(c.x);
-g("twEew").textContent=n0(c.eew);g("twPc").textContent=n0(c.pc);g("twZfw").textContent=n0(c.zfw)+" kg";
+g("twPc").textContent=n0(c.pc);g("twZfw").textContent=n0(c.zfw)+" kg";
 g("twFuel").textContent=isFinite(fuel)?n0(fuel)+" kg":"ใส่ Take off fuel";
 g("twTow").textContent=isFinite(c.tow)?n0(c.tow)+" kg":"-";
 g("twWat").textContent=isFinite(c.w)?n0(c.w)+" kg":"-";
@@ -5356,14 +5355,13 @@ if(!isFinite(c.tow)){R.className="twres na";R.textContent="ใส่ Take off fu
 else if(!isFinite(c.w)){R.className="twres na";R.textContent="นอกตาราง — ตรวจ RFM"}
 else if(c.d>0){R.className="twres bad";R.textContent="🔴 น้ำหนักเกิน "+n0(c.d)+" กก."}
 else{R.className="twres";R.textContent="🟢 Margin เหลือ "+n0(-c.d)+" กก."}
-{const m=box.querySelector(".twm");m.className="twm"+(isFinite(c.tow)&&isFinite(c.w)?(c.d>0?" bad":" ok"):"");m.textContent=!isFinite(c.tow)?"AW189":!isFinite(c.w)?"TOW "+n0(c.tow):"TOW "+n0(c.tow)+(c.d>0?" · เกิน "+n0(c.d):" · M "+n0(-c.d))}const ov=isFinite(c.tow)&&c.tow>MTOW;X.hidden=!ov;if(ov)X.textContent="⚠ TOW เกิน "+n0(MTOW)+" kg ("+n0(c.tow-MTOW)+" กก.)";}
+{const m=box.querySelector(".twm");m.className="twm"+(OPEN&&isFinite(c.tow)&&isFinite(c.w)?(c.d>0?" bad":" ok"):"");m.textContent=!OPEN||!isFinite(c.tow)||!isFinite(c.w)?"AW189":c.d>0?"เกิน "+n0(c.d):"Margin "+n0(-c.d)}const ov=isFinite(c.tow)&&c.tow>MTOW;X.hidden=!ov;if(ov)X.textContent="⚠ TOW เกิน "+n0(MTOW)+" kg ("+n0(c.tow-MTOW)+" กก.)";}
 window.towRender=render;window.towFit=fit;
-function setK(k,v){v=+v;if(!isFinite(v))return;if(k==="bew"||k==="kg"||k==="cg")v=Math.max(0,v);S[k]=v;save();render()}
+function setK(k,v){v=+v;if(!isFinite(v))return;if(k==="bew"||k==="kg"||k==="cg")v=Math.max(0,v);if(LIM[k])v=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(v)));S[k]=v;save();render()}
 box.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.tk;if(k&&e.target.tagName==="INPUT"&&e.target.value!=="")setK(k,e.target.value)});
 box.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.tk;if(!k)return;if(e.target.tagName==="INPUT"&&e.target.value==="")e.target.value=S[k];else setK(k,e.target.value)});
 box.addEventListener("click",e=>{const b=e.target.closest("[data-tw]");if(b){e.stopPropagation();setK(b.dataset.tw,(+S[b.dataset.tw]||0)+ +b.dataset.d);return}
-if(e.target.closest(".twh")){S.min=S.min?0:1;save();render();setTimeout(()=>{fit();try{dock()}catch(e){}},0)}});
-box.addEventListener("keydown",e=>{if(e.target.closest(".twh")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.closest(".twh").click()}});
+if(e.target.closest(".twh")){OPEN=!OPEN;render();setTimeout(()=>{fit();try{dock()}catch(e){}},0)}});
 /* ค่า Take off fuel / แบบ ฮ. เปลี่ยนจากที่ใดก็ตาม */
 ["input","change"].forEach(n=>document.addEventListener(n,e=>{const t=e.target;if(t&&(t.id==="tof"||t.id==="mtof"||t.id==="heli"||t.id==="mheli"))setTimeout(render,0)},true));
 const _ms=window.macSync;if(typeof _ms==="function")window.macSync=function(){const r=_ms.apply(this,arguments);try{render()}catch(e){}return r};
