@@ -565,6 +565,15 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T63 '+MODE+' v4.8.1 b20 ค้นหาออนไลน์ในช่องชื่อจุด (โหมดบิน iPad): หน้าเลื่อนระหว่างค้นหาไม่ทำให้ผลหาย · '+(MODE==='ok'?'แสดงผลและเลือกใช้ได้':'ไม่พบ → ข้อความ “ไม่พบ” ในรายการ + toast'),
    MODE==='ok'?(!r.h&&/Central World/.test(r.t)&&r.vis&&r.pt==='Central World'):(!r.h&&/ไม่พบ “Central”/.test(r.t)&&/ไม่พบ “Central”/.test(r.toast)&&r.vis),r);
   await c.close()}
+// v4.8.3 b5: เต็มจอ PC — ปุ่ม SAR (เดิม ค้นหา (SAR)) · ปุ่ม 🔎 ค้นหา แถวเดียวกับ จุดในเส้นทาง ▾ เปิดหน้าต่าง Search · ป้ายซูมมุมขวาล่างเหนือแถบ © · แถวปุ่มไม่ทับกัน (tbFit) 4 ความกว้าง
+ {const out={};for(const W of [1920,1366,1280,1024]){const c=await b.newContext({viewport:{width:W,height:800}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
+  out[W]=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('full'))fsToggle();await w(300);const u=document.getElementById('uis');if(u&&u.offsetParent)u.click();await w(500);
+   const g=e=>e.getBoundingClientRect(),m1=document.querySelector('#map .mc .mr'),m2=document.querySelector('#map .mc2'),r1=Math.max(...[...m1.children].filter(x=>x.offsetParent).map(x=>g(x).right)),b2=g(m2),sb=document.getElementById('srb'),dd=m2.querySelector('.dd');
+   const o={sar:document.getElementById('sfb').textContent.trim()==='SAR',row:!!sb&&sb.offsetParent&&sb.parentElement===m2&&Math.abs(g(sb).top-g(dd).top)<4,nolap:(r1+6<=b2.left)||(b2.top>=g(m1).bottom+40)};
+   const z=document.getElementById('flyZl'),zb=g(z),at=g(document.getElementById('at'));await w(500);o.zoom=z.textContent==='Z '+M.z&&zb.width>0&&innerWidth-zb.right<12&&zb.bottom<=at.top+1&&at.top-zb.bottom<12;
+   sb.click();await w(200);const W2=document.getElementById('flyWp'),i=W2.querySelector('[data-wq]');o.win=!W2.hidden&&g(W2).width>0&&document.activeElement===i;i.value='VTBD';i.dispatchEvent(new Event('input',{bubbles:true}));await w(200);
+   const n0=pts.filter(p=>p.lat).length;W2.querySelector('[data-sa^="r:"]').click();await w(200);o.route=pts.filter(p=>p.lat).length===n0+1;W2.hidden=true;return o});await c.close()}
+  t('T68 v4.8.3 b5 เต็มจอ PC: ปุ่ม SAR · 🔎 ค้นหา แถวเดียวกับ จุดในเส้นทาง ▾ → หน้าต่าง Search (โฟกัสช่อง, + Route ได้) · ป้าย Z มุมขวาล่างเหนือแถบ © · แถวปุ่มไม่ทับกันที่ 1920/1366/1280/1024 px',Object.values(out).every(o=>o.sar&&o.row&&o.nolap&&o.zoom&&o.win&&o.route),out)}
 // v4.8.2: ปุ่ม 🔎 Search แทน STBY/NAV ในแถวบน · NAV/STBY อยู่บนสุดของคอลัมน์ขวา (เหนือ MY POS) · คอลัมน์ขวาชิดล่าง ไม่ทับแถวบน/แถบล่าง (3 ขนาดจอ) · ป้ายซูมมุมล่างซ้าย
  {const out={};for(const [W,H,n] of [[820,1180,'p'],[1180,820,'l'],[430,932,'m']]){const c=await b.newContext({viewport:{width:W,height:H},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
   await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
