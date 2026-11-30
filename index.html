@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.3-b7"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.3-b8"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -2692,7 +2692,7 @@ if(n.mine)addMy({n:nm||cd||"Point "+(DB.MY.length+1),la:n.la,lo:n.lo,note:nt});e
 $("pop").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&["nn","nc","nt"].includes(e.target.id)){e.preventDefault();saveNew()}});
 
 /* ค้นหาสถานที่ / อ่านพิกัดจากลิงก์ Google Maps */
-function gmParse(t){t=(t||"").trim();let m,name="";
+function gmParse(t){t=(t||"").trim();/* v4.8.3 b8: พิกัดที่คัดลอกจาก Google Maps มีวงเล็บ (18.0462987, 103.9687021) / [..] → ตัดวงเล็บครอบออก */{const k=t.match(/^[(\[{（]\s*([^()\[\]{}]*?)\s*[)\]}）]$/);if(k)t=k[1]}let m,name="";
 const ok=(la,lo,tag)=>{la=+la;lo=+lo;return Math.abs(la)<=90&&Math.abs(lo)<=180?{la,lo,n:name,tag}:null};
 const pm=t.match(/\/maps\/place\/([^/@?]+)/);if(pm){try{name=decodeURIComponent(pm[1].replace(/\+/g," "))}catch(e){}}
 if(m=t.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/))return ok(m[1],m[2],"ตำแหน่งหมุดใน Google Maps");
@@ -5637,7 +5637,7 @@ function srD(C,la,lo){const r=Math.PI/180,x=(lo-C[1])*r*Math.cos((la+C[0])/2*r),
 function srDT(C,la,lo){if(!C)return"";const l=leg({la:C[0],lo:C[1]},{la,lo});return ` · <b class="srd">${l.d<10?l.d.toFixed(1):Math.round(l.d)} NM ${String(Math.round(l.brg)%360).padStart(3,"0")}°T</b>`}
 function srBtns(a){return `<div class="mkb wpb4"><button type="button" data-sa="v:${a}">👁 Show</button><button type="button" data-sa="r:${a}">+ Route</button><button type="button" data-sa="m:${a}">⭐ My</button><button type="button" data-sa="u:${a}">📌 Shared</button></div>`}
 /* v4.8.3 b2: ค้นหาจากพิกัด (DDMM.MM / DDMMSS / ทศนิยม มีหรือไม่มี N/E) และจุดอ้างอิง ABC/350/10 (Radial/ระยะ NM) หรือ ABC/360/BCD/090 (จุดตัด Radial) — Radial เป็นทิศแม่เหล็ก แปลงด้วยค่าแปรผัน (#mv) · ต่อท้าย T = ทิศจริง */
-function srLL(q){const t=String(q||"").trim().toUpperCase().replace(/[°'"′″]/g," ");let m=t.match(/^([NS]?\s*-?[\d.]+\s*[NS]?)[\s,;/]+([EW]?\s*-?[\d.]+\s*[EW]?)$/)||t.match(/^([NS]?-?[\d.]+[NS])([EW]?-?[\d.]+[EW]?)$/)||t.match(/^([NS]-?[\d.]+)([EW]-?[\d.]+)$/);if(!m)return null;
+function srLL(q){const t=String(q||"").trim().toUpperCase().replace(/^[(\[{（]\s*|\s*[)\]}）]$/g,"").replace(/[°'"′″]/g," ");let m=t.match(/^([NS]?\s*-?[\d.]+\s*[NS]?)[\s,;/]+([EW]?\s*-?[\d.]+\s*[EW]?)$/)||t.match(/^([NS]?-?[\d.]+[NS])([EW]?-?[\d.]+[EW]?)$/)||t.match(/^([NS]-?[\d.]+)([EW]-?[\d.]+)$/);if(!m)return null;
  const f=(x,lat)=>{const ip=x.replace(/[^\d.]/g,"").split(".")[0].length;return lat?(ip<=2?"dd":ip<=4?"ddmm":ip<=6?"ddmmss":""):(ip<=3?"dd":ip<=5?"ddmm":ip<=7?"ddmmss":"")};
  const fa=f(m[1],1),fo=f(m[2],0);if(!fa||!fo)return null;const a=parse(m[1],true,fa),o=parse(m[2],false,fo);if(!a||!o||a.err||o.err)return null;
  if(Math.abs(a.v)<1&&Math.abs(o.v)<1)return null;return{la:a.v,lo:o.v,fmt:fa===fo?fa:fa+"/"+fo}}
