@@ -549,6 +549,22 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    ENR.on=false;enrAt();o.off=!at.querySelector('.enrat');ENR.m=m0;ENR.on=on0;enrAt();return o});
   t('T62 v4.8.1 b19 ชาร์ต ENR: นับรอบ AIRAC 28 วันจากวันมีผล (29 OCT 26 → ถัดไป 26 NOV 26) · เลยรอบแล้วขึ้นป้าย ⚠ บนแถบที่มา + แจ้งวันละครั้ง · ฉบับใหม่ไม่เตือน · ปิด ENR ไม่แสดง',
    !r.a.stale&&r.a.next==='26 NOV 26'&&r.b.stale&&r.c.stale&&r.c.behind===2&&r.old&&/รอบ AIRAC ใหม่เริ่ม 26 NOV 26/.test(r.tx)&&r.warned&&r.fresh&&r.off,r)}
+// v4.8.1 b20: ค้นหาออนไลน์ในช่องชื่อจุด — หน้าเลื่อน (คีย์บอร์ด iPad ปิด) ระหว่างค้นหาต้องไม่ทำให้ผลหาย · ไม่พบ = ข้อความ "ไม่พบ" + toast
+ for(const MODE of ['ok','none']){const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+  await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  await c.route(/photon\.komoot|nominatim/,async r=>{await new Promise(x=>setTimeout(x,700));const ph=r.request().url().includes('photon');
+   r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:MODE==='none'?(ph?'{"features":[]}':'[]'):(ph?JSON.stringify({features:[{properties:{name:'Central World',city:'Bangkok',country:'Thailand'},geometry:{coordinates:[100.5395,13.7466]}}]}):'[]')})});
+  const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+  await q.evaluate(()=>{try{document.getElementById('kyno').click()}catch(e){}if(!document.getElementById('map').classList.contains('fly'))flyOn();mptShow(true)});await q.waitForTimeout(500);
+  await (await q.$('#pts .pt .nm')).tap();await q.keyboard.type('Central');await q.waitForTimeout(300);
+  await (await q.$('#sg div[data-i]:last-child')).tap();await q.waitForTimeout(150);
+  await q.evaluate(()=>{window.dispatchEvent(new Event('scroll'));document.dispatchEvent(new Event('scroll'))});
+  const r=await q.evaluate(async()=>{for(let i=0;i<40&&/กำลังค้นหา/.test(document.getElementById('sg').textContent);i++)await new Promise(r=>setTimeout(r,100));const e=document.getElementById('sg'),b=e.getBoundingClientRect();
+   return{h:e.hidden,t:e.textContent,vis:b.width>0&&b.top>=0&&b.bottom<=innerHeight,toast:document.getElementById('toast').textContent}});
+  if(MODE==='ok'){await (await q.$('#sg div[data-i]')).tap();await q.waitForTimeout(300);r.pt=await q.evaluate(()=>pts[0].name)}
+  t('T63 '+MODE+' v4.8.1 b20 ค้นหาออนไลน์ในช่องชื่อจุด (โหมดบิน iPad): หน้าเลื่อนระหว่างค้นหาไม่ทำให้ผลหาย · '+(MODE==='ok'?'แสดงผลและเลือกใช้ได้':'ไม่พบ → ข้อความ “ไม่พบ” ในรายการ + toast'),
+   MODE==='ok'?(!r.h&&/Central World/.test(r.t)&&r.vis&&r.pt==='Central World'):(!r.h&&/ไม่พบ “Central”/.test(r.t)&&/ไม่พบ “Central”/.test(r.toast)&&r.vis),r);
+  await c.close()}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
  await p.evaluate(()=>{if(!M.mac)$('mb').click();if(!M.sum)$('sb').click()});await W(400);

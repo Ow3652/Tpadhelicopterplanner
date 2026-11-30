@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.1-b19"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.1-b20"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -2197,10 +2197,12 @@ if(c.startsWith(q))sc=0;else if(n.startsWith(q))sc=1;else if(c.includes(q)||n.in
 const seen=new Set();calcData.valid.forEach(v=>{if(v.idx===ex)return;const nm=String(pts[v.idx].name||"").trim(),u=nm.toUpperCase();if(!nm||seen.has(u))return;seen.add(u);
 if(u.startsWith(q))add(0,nm,"","ในเส้นทาง");else if(u.includes(q))add(2,nm,"","ในเส้นทาง")});
 r.sort((a,b)=>a.sc-b.sc||a.val.localeCompare(b.val,"th"));const o=[],k=new Set();for(const x of r){const key=x.val.toUpperCase()+"|"+x.tag;if(k.has(key))continue;k.add(key);o.push(x);if(o.length>=60)break}return o}
-var SGTOK=0,SGBUSY=false,SGP=null;
-function sgHide(){$("sg").hidden=true;SGL=[];SGX=-1;SGTOK++}
+var SGTOK=0,SGBUSY=false,SGP=null,SGQ=0;/* v4.8.1 b20: SGQ = กำลังค้นหาออนไลน์ (ห้าม scroll/change ซ่อนรายการ) */
+function sgHide(){$("sg").hidden=true;SGL=[];SGX=-1;SGTOK++;SGQ=0}
 function sgRender(inp){const e=$("sg");e.innerHTML=SGL.map((x,i)=>`<div data-i="${i}"${x.kind==="info"?' style="cursor:default;opacity:.85"':""}><span><b>${esc(x.val)}</b>${x.sec?" "+esc(x.sec):""}</span><small>${esc(x.tag||"")}</small></div>`).join("");
-const r=inp.getBoundingClientRect();e.classList.toggle("nlsg",inp.id==="nlin");e.hidden=false;e.style.left=Math.max(4,Math.min(r.left,innerWidth-Math.max(r.width,240)-4))+"px";e.style.width=Math.max(r.width,240)+"px";
+let r=inp.getBoundingClientRect();e.classList.toggle("nlsg",inp.id==="nlin");e.hidden=false;
+if(!inp.isConnected||(!r.width&&!r.height)){/* v4.8.1 b20: ช่องถูกวาดใหม่/ซ่อน → วางรายการกลางจอด้านบน */const w=Math.min(420,innerWidth-16);r={left:(innerWidth-w)/2,width:w,top:90,bottom:90}}
+e.style.left=Math.max(4,Math.min(r.left,innerWidth-Math.max(r.width,240)-4))+"px";e.style.width=Math.max(r.width,240)+"px";
 const h=e.offsetHeight;e.style.top=(r.bottom+h+6>innerHeight&&r.top>h+6?r.top-h-2:r.bottom+2)+"px";
 if(inp.id==="nlin"){const nb=$("navlog");if(nb&&!nb.hidden){const nr=nb.getBoundingClientRect(),w=Math.min(260,Math.max(220,innerWidth-16));e.style.width=w+"px";let x=nr.left-w-6;if(x<4)x=nr.right+6;x=Math.max(4,Math.min(x,innerWidth-w-4));e.style.left=x+"px";e.style.top=Math.max(4,Math.min(r.bottom-e.offsetHeight,innerHeight-e.offsetHeight-4))+"px"}}}
 function sgShow(inp,ex){const v=inp.value.trim();SGI=inp;SGX=-1;SGTOK++;if(!v){sgHide();return}const f=$("fmt").value;
@@ -2217,9 +2219,13 @@ const row=inp.closest&&inp.closest(".pt");
 if(row){const i=+row.dataset.i;pts[i]={name:nm,lat:la,lon:lo};M.touched=false;drawPts();toast("ใช้ “"+(nm||"จุดที่เลือก")+"” "+la+" "+lo)}
 else if(inp.id==="nlin"){NLAUTO=false;if(NLSEL!=null){NLPEND={nm:nm||"WP",la:x.la,lo:x.lo};inp.value=nm||"WP";nlOkUpd()}else{nlPush(nm||"WP",x.la,x.lo);inp.value=""}}else{$("pdn").value=nm;$("pdla").value=la;$("pdlo").value=lo;ptPrev();$("pdn").focus()}}
 async function sgPick(i){const x=SGL[i],inp=SGI;if(!x||!inp||x.kind==="info")return;
-if(x.kind==="find"){/* v4.8.1 b6: ปิดคีย์บอร์ดก่อนค้นหาออนไลน์ */if(matchMedia("(pointer:coarse)").matches)try{inp.blur()}catch(e){}SGL=[{kind:"info",val:"กำลังค้นหา…",sec:"",tag:""}];sgRender(inp);const tk=SGTOK;SGBUSY=true;let a=[],er=false;try{a=await geocode(x.q)}catch(e){er=true}
-SGBUSY=false;if(tk!==SGTOK)return;
-SGL=a.length?a.map(g=>({kind:"geo",val:g.n||x.q,sec:String(g.tag||"").slice(0,70),tag:"ออนไลน์",la:g.la,lo:g.lo})):[{kind:"info",val:er?"ค้นหาไม่ได้ (ต้องออนไลน์)":"ไม่พบสถานที่นี้",sec:"",tag:""}];sgRender(inp);return}
+if(x.kind==="find"){/* v4.8.1 b6: ปิดคีย์บอร์ดก่อนค้นหาออนไลน์ */if(matchMedia("(pointer:coarse)").matches)try{inp.blur()}catch(e){}SGL=[{kind:"info",val:"กำลังค้นหา “"+x.q+"”…",sec:"",tag:"ออนไลน์"}];sgRender(inp);const tk=SGTOK,row=inp.closest&&inp.closest(".pt"),ri=row?row.dataset.i:null;SGBUSY=true;SGQ=1;let a=[],er=false;
+ if(navigator.onLine===false)er=true;else try{a=await geocode(x.q)}catch(e){er=true}
+SGBUSY=false;const was=SGQ;SGQ=0;if(tk!==SGTOK||!was)return;/* ผู้ใช้พิมพ์ใหม่ / แตะที่อื่นเพื่อปิด */
+/* v4.8.1 b20: คีย์บอร์ด iPad ปิด → หน้าเลื่อน (scroll) เคยทำให้รายการถูกซ่อนและผลค้นหาหาย · แถวจุดถูกวาดใหม่ → ใช้ช่องในแถวเดิม */
+if(!inp.isConnected&&ri!=null){const n=document.querySelector('#pts .pt[data-i="'+ri+'"] .nm');if(n){SGI=n}}
+SGL=a.length?a.map(g=>({kind:"geo",val:g.n||x.q,sec:String(g.tag||"").slice(0,70),tag:"ออนไลน์",la:g.la,lo:g.lo})):[{kind:"info",val:er?"ค้นหาออนไลน์ไม่ได้":"ไม่พบ “"+x.q+"”",sec:er?"ตรวจอินเทอร์เน็ตแล้วลองใหม่":"ลองพิมพ์ชื่ออื่น หรือวางลิงก์ Google Maps / พิกัด",tag:""}];sgRender(SGI||inp);
+if(!a.length)toast(er?"ค้นหาออนไลน์ไม่ได้ — ตรวจอินเทอร์เน็ต":"ไม่พบ “"+x.q+"” จากแผนที่ออนไลน์");return}
 if(x.kind==="pos"||x.kind==="geo"){sgFill(inp,x);return}
 const t=inp.value.split("/");t[t.length-1]=x.val;const single=t.length===1;inp.value=t.join("/");sgHide();if(inp.id==="nlin"&&single){NLAUTO=false;if(NLSEL!=null){nlOkUpd();return}nlAdd();return}
 inp.dispatchEvent(new Event("input",{bubbles:true}));if(single&&inp.closest(".pt"))inp.dispatchEvent(new Event("change",{bubbles:true}));else inp.focus()}
@@ -2239,9 +2245,9 @@ else if(e.key==="Enter"&&SGX>=0){e.preventDefault();e.stopPropagation();sgPick(S
 else if(e.key==="Escape"){e.stopPropagation();sgHide()}},true);
 /* v4.7.5 b3: กด Enter ในช่องชื่อจุด (ไม่ได้เลือกจากรายการ) → ปิดรายชื่อแนะนำเอง · จอสัมผัสเก็บแป้นพิมพ์ด้วย */
 document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.keyCode===13)&&t&&t===SGI&&!$("sg").hidden&&SGX<0){sgHide();if(t.closest&&t.closest(".pt")&&matchMedia("(pointer:coarse)").matches)setTimeout(()=>{try{t.blur()}catch(x){}},0)}},true);
-document.addEventListener("change",e=>{if(e.target&&e.target===SGI&&!$("sg").hidden&&!SGBUSY)sgHide()},true);
+document.addEventListener("change",e=>{if(e.target&&e.target===SGI&&!$("sg").hidden&&!SGBUSY&&!SGQ)sgHide()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Tab"&&!$("sg").hidden)sgHide()},true);
-addEventListener("scroll",e=>{const t=e.target;if(t===SGI||(t&&t.nodeType===1&&$("sg").contains(t)))return;sgHide()},true);
+addEventListener("scroll",e=>{const t=e.target;if(SGQ||t===SGI||(t&&t.nodeType===1&&$("sg").contains(t)))return;sgHide()},true);
 /* ย้อนกลับ / ทำซ้ำ */
 var H={u:[],r:[],cur:null,t:0};
 function hSnap(){return JSON.stringify([$("fmt").value,pts.map(p=>[p.name,p.lat,p.lon])])}
