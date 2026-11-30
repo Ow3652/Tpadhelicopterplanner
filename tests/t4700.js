@@ -64,7 +64,7 @@ await p.tap('#flyD .for:nth-of-type(2)');await W(300);
 const d2=await p.evaluate(()=>({n:DT&&DT.t&&DT.t.n,closed:$('flyD').hidden,strip:$('fbN').textContent,dis:$('fbD').textContent,brg:$('fbB').textContent}));
 t('T6 แตะจุด BBB: Direct to BBB และแถบตัวเลขแสดงจุด/ระยะ/ทิศ',d2.n==='BBB'&&d2.closed&&d2.strip==='BBB'&&/^\d/.test(d2.dis)&&/°$/.test(d2.brg),d2);
 t('T6 b v4.7.2 ปุ่ม Direct to ไม่ค้างไฟติดระหว่าง NAV',await p.evaluate(()=>!document.querySelector('#flyT [data-fk="dto"]').classList.contains('on')));
-const nv=await p.evaluate(()=>{const b=document.querySelector('#flyT [data-fk="nav"]');return{t:b.querySelector('.i').textContent,go:b.classList.contains('go')}});
+const nv=await p.evaluate(()=>{const b=document.querySelector('#flyZ [data-fk="nav"]');return{t:b.querySelector('.i').textContent,go:b.classList.contains('go')}});
 t('T6 c v4.7.2 ปุ่ม NAV แสดง NAV ไฟเขียวเมื่อกำลัง NAV',nv.t==='NAV'&&nv.go,nv);
 await p.tap('#flyT [data-fk="dto"]');await W(200);const d3=await p.evaluate(()=>[...document.querySelectorAll('#flyD .for')].map(e=>e.querySelector('.fn').textContent));await p.tap('#flyD [data-fx]');
 t('T6 ระหว่าง NAV รายการ D→ ยังมีจุดเดิมครบ (AAA BBB CCC)',d3.length===3&&/AAA/.test(d3[0])&&/CCC/.test(d3[2]),d3);
@@ -72,8 +72,8 @@ t('T6 ระหว่าง NAV รายการ D→ ยังมีจุด
 await p.tap('#flyT [data-fk="next"]');await W(200);const n1=await p.evaluate(()=>DT&&DT.t.n);
 await p.tap('#flyT [data-fk="prev"]');await W(200);const n2=await p.evaluate(()=>DT&&DT.t.n);
 t('T7 Next WP → CCC · Prev WP → BBB',n1==='CCC'&&n2==='BBB',{n1,n2});
-await p.tap('#flyT [data-fk="nav"]');await W(300);const s1=await p.evaluate(()=>({dt:!!DT,t:document.querySelector('#flyT [data-fk="nav"] .i').textContent}));
-await p.tap('#flyT [data-fk="nav"]');await W(300);const s2=await p.evaluate(()=>({dt:!!DT,n:DT&&DT.t.n,t:document.querySelector('#flyT [data-fk="nav"] .i').textContent}));
+await p.tap('#flyZ [data-fk="nav"]');await W(300);const s1=await p.evaluate(()=>({dt:!!DT,t:document.querySelector('#flyZ [data-fk="nav"] .i').textContent}));
+await p.tap('#flyZ [data-fk="nav"]');await W(300);const s2=await p.evaluate(()=>({dt:!!DT,n:DT&&DT.t.n,t:document.querySelector('#flyZ [data-fk="nav"] .i').textContent}));
 t('T7 b v4.7.2 ปุ่ม NAV: แตะ = Standby (STBY) แตะอีก = กลับ NAV',!s1.dt&&s1.t==='STBY'&&s2.dt&&s2.t==='NAV',{s1,s2});
 if(!s2.dt||s2.n!=='BBB')await p.evaluate(()=>{const o=(DT&&DT.orig||[]).find(q=>q.name==='BBB');if(o)directTo("",o)});
 // Track up / North up
@@ -565,6 +565,34 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T63 '+MODE+' v4.8.1 b20 ค้นหาออนไลน์ในช่องชื่อจุด (โหมดบิน iPad): หน้าเลื่อนระหว่างค้นหาไม่ทำให้ผลหาย · '+(MODE==='ok'?'แสดงผลและเลือกใช้ได้':'ไม่พบ → ข้อความ “ไม่พบ” ในรายการ + toast'),
    MODE==='ok'?(!r.h&&/Central World/.test(r.t)&&r.vis&&r.pt==='Central World'):(!r.h&&/ไม่พบ “Central”/.test(r.t)&&/ไม่พบ “Central”/.test(r.toast)&&r.vis),r);
   await c.close()}
+// v4.8.2: ปุ่ม 🔎 Search แทน STBY/NAV ในแถวบน · NAV/STBY อยู่บนสุดของคอลัมน์ขวา (เหนือ MY POS) · คอลัมน์ขวาชิดล่าง ไม่ทับแถวบน/แถบล่าง (3 ขนาดจอ) · ป้ายซูมมุมล่างซ้าย
+ {const out={};for(const [W,H,n] of [[820,1180,'p'],[1180,820,'l'],[430,932,'m']]){const c=await b.newContext({viewport:{width:W,height:H},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+  await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  await c.route(/photon\.komoot|nominatim/,r=>{const u=r.request().url(),none=/zzqx/.test(u),ph=u.includes('photon');r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:none?(ph?'{"features":[]}':'[]'):(ph?JSON.stringify({features:[{properties:{name:'Central World',city:'Bangkok',country:'Thailand'},geometry:{coordinates:[100.5395,13.7466]}}]}):'[]')})});
+  const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
+  await q.evaluate(()=>{try{document.getElementById('kyno').click()}catch(e){}if(!document.getElementById('map').classList.contains('fly'))flyOn()});await q.waitForTimeout(600);
+  out[n]=await q.evaluate(()=>{const g=e=>e.getBoundingClientRect(),Z=document.getElementById('flyZ'),T=document.getElementById('flyT'),B=document.getElementById('flyB'),zb=[...Z.querySelectorAll('button')].filter(x=>x.offsetParent);
+   const nav=Z.querySelector('[data-fk="nav"]'),me=Z.querySelector('[data-fk="me"]'),zl=document.getElementById('flyZl'),tw=g(T),bb=g(B),zr=g(Z);
+   return{srch:!!T.querySelector('[data-fk="srch"]')&&!T.querySelector('[data-fk="nav"]'),navTop:zb[0]===nav&&g(nav).bottom<=g(me).top,navT:nav.querySelector('.i').textContent,fit:zr.top>=tw.bottom&&zr.bottom<=bb.top,gap:Math.round(g(me).top-g(nav).bottom),low:Math.round(bb.top-zr.bottom),zl:zl.textContent,zlok:getComputedStyle(zl).display!=='none'&&g(zl).left<20&&g(zl).bottom<=bb.top+1}});
+  if(n==='p'){
+   await q.tap('#flyT [data-fk="srch"]');await q.waitForTimeout(300);await q.keyboard.type('VTBD');await q.waitForTimeout(400);
+   out.s1=await q.evaluate(()=>{const w=document.getElementById('flyWp');return{open:!w.hidden,hit:/Don Mueang|VTBD/.test(w.querySelector('.wsr').textContent),btn:w.querySelectorAll('.wsr [data-sa]').length>=4}});
+   const n0=await q.evaluate(()=>calcData.valid.length+'|'+pts.filter(x=>x.name).length);
+   await q.tap('#flyWp .wsr [data-sa^="r:"]');await q.waitForTimeout(300);out.s1.route=await q.evaluate(()=>pts.some(x=>/VTBD/i.test(x.name)));
+   await q.evaluate(()=>{const i=document.querySelector('#flyWp [data-wq]');i.value='central';i.dispatchEvent(new Event('input',{bubbles:true}))});await q.waitForTimeout(300);
+   await q.tap('#flyWp [data-wp="sgo"]');await q.waitForTimeout(600);
+   out.s2=await q.evaluate(()=>{const w=document.querySelector('#flyWp .wsr');return{geo:/Central World/.test(w.textContent)&&/ออนไลน์/.test(w.textContent)}});
+   const nm0=await q.evaluate(()=>DB.MY.length);const bm=await q.$$('#flyWp .wsr [data-sa^="m:"]');await bm[bm.length-1].tap();await q.waitForTimeout(300);
+   out.s2.my=await q.evaluate(n=>DB.MY.length===n+1&&DB.MY.some(x=>x.n==='Central World'),nm0);
+   await q.evaluate(()=>{const i=document.querySelector('#flyWp [data-wq]');i.value='zzqx';i.dispatchEvent(new Event('input',{bubbles:true}))});await q.waitForTimeout(300);
+   await q.tap('#flyWp [data-wp="sgo"]');await q.waitForTimeout(700);
+   out.s3=await q.evaluate(()=>{const w=document.querySelector('#flyWp .wsr').textContent;return{local:/ไม่พบ “zzqx” ในแอป/.test(w),online:/ไม่พบ “zzqx” จากแผนที่ออนไลน์/.test(w),toast:/ไม่พบ/.test(document.getElementById('toast').textContent)}});
+   await q.tap('#flyT [data-fk="srch"]');await q.waitForTimeout(200);out.s3.closed=await q.evaluate(()=>document.getElementById('flyWp').hidden)}
+  await c.close()}
+  const L=['p','l','m'].every(k=>out[k].srch&&out[k].navTop&&out[k].navT==='STBY'&&out[k].fit&&out[k].gap<=10&&out[k].low<=40&&/^Z \d+$/.test(out[k].zl)&&out[k].zlok);
+  t('T64 v4.8.2 แถวบน: 🔎 Search แทน STBY/NAV · NAV/STBY บนสุดของคอลัมน์ขวา เหนือ MY POS · คอลัมน์ขวาชิดกัน (ห่าง ≤ 10 px) ชิดล่าง ไม่ทับแถวบน/แถบล่าง (iPad แนวตั้ง/แนวนอน, มือถือ) · ป้าย Z มุมล่างซ้าย',L,{p:out.p,l:out.l,m:out.m});
+  t('T64 b Search: ค้นหาในแอป (VTBD) → + Route เพิ่มเข้าเส้นทาง · 🌐 ออนไลน์ → ⭐ My บันทึกเป็นจุดของฉัน · ไม่พบ → ข้อความ “ไม่พบ” ทั้งในแอปและออนไลน์ + toast · แตะ Search ซ้ำ = ปิด',
+   out.s1.open&&out.s1.hit&&out.s1.btn&&out.s1.route&&out.s2.geo&&out.s2.my&&out.s3.local&&out.s3.online&&out.s3.toast&&out.s3.closed,{s1:out.s1,s2:out.s2,s3:out.s3})}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
  await p.evaluate(()=>{if(!M.mac)$('mb').click();if(!M.sum)$('sb').click()});await W(400);
