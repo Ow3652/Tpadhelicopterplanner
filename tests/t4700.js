@@ -565,6 +565,13 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T63 '+MODE+' v4.8.1 b20 ค้นหาออนไลน์ในช่องชื่อจุด (โหมดบิน iPad): หน้าเลื่อนระหว่างค้นหาไม่ทำให้ผลหาย · '+(MODE==='ok'?'แสดงผลและเลือกใช้ได้':'ไม่พบ → ข้อความ “ไม่พบ” ในรายการ + toast'),
    MODE==='ok'?(!r.h&&/Central World/.test(r.t)&&r.vis&&r.pt==='Central World'):(!r.h&&/ไม่พบ “Central”/.test(r.t)&&/ไม่พบ “Central”/.test(r.toast)&&r.vis),r);
   await c.close()}
+// v4.8.3 b6: โหมดบิน — ป้าย Z อยู่เหนือแถบ FLT ALT (TAWS) · iPad: แถบ FLT ALT ลงแถวเดียวกับแถบ © · มือถือ (ทับแถบ ©): แถบ FLT ALT คงที่เดิม · ปิด TAWS = ป้าย Z กลับตำแหน่งเดิม
+ {const out={};for(const [W,H,n] of [[820,1180,'ipad'],[412,820,'phone']]){const c=await b.newContext({viewport:{width:W,height:H},isMobile:true,hasTouch:true});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
+  out[n]=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(400);const z0=document.getElementById('flyZl').getBoundingClientRect().bottom;
+   if(!TW.on)$('twb').click();await w(900);const g=id=>document.getElementById(id).getBoundingClientRect(),tw=g('twl'),zl=g('flyZl'),at=g('at');
+   const o={above:zl.bottom<=tw.top+1&&tw.top-zl.bottom<10,left:Math.abs(zl.left-tw.left)<2,noat:!(tw.right>at.left&&tw.bottom>at.top&&tw.top<at.bottom),lo:document.getElementById('twl').classList.contains('twlo')};
+   $('twb').click();await w(700);o.back=Math.abs(document.getElementById('flyZl').getBoundingClientRect().bottom-z0)<2;return o});await c.close()}
+  t('T69 v4.8.3 b6 โหมดบิน: ป้าย Z อยู่เหนือแถบ FLT ALT · iPad แถบ FLT ALT ลงแถวแถบ © (ไม่ทับ) · มือถือแถบ FLT ALT อยู่แถวเดิม · ปิด TAWS ป้าย Z กลับที่เดิม',out.ipad.above&&out.ipad.left&&out.ipad.noat&&out.ipad.lo&&out.ipad.back&&out.phone.above&&out.phone.noat&&!out.phone.lo&&out.phone.back,out)}
 // v4.8.3 b5: เต็มจอ PC — ปุ่ม SAR (เดิม ค้นหา (SAR)) · ปุ่ม 🔎 ค้นหา แถวเดียวกับ จุดในเส้นทาง ▾ เปิดหน้าต่าง Search · ป้ายซูมมุมขวาล่างเหนือแถบ © · แถวปุ่มไม่ทับกัน (tbFit) 4 ความกว้าง
  {const out={};for(const W of [1920,1366,1280,1024]){const c=await b.newContext({viewport:{width:W,height:800}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
   out[W]=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('full'))fsToggle();await w(300);const u=document.getElementById('uis');if(u&&u.offsetParent)u.click();await w(500);

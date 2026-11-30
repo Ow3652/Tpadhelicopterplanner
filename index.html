@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.3-b5"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.3-b6"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5225,6 +5225,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 @media (max-width:600px){#map.fly #flyZ{gap:5px;bottom:calc(var(--flyb,100px) + var(--ath,18px) + 4px)}#map.fly #flyZ [data-fk="nav"] .i{font-size:15px}}
 #flyZl{display:none;position:absolute;left:8px;bottom:calc(var(--flyb,72px) + 1px);z-index:28;box-sizing:border-box;height:calc(var(--ath,18px) - 1px);min-height:16px;padding:0 8px;border-radius:9px;border:1px solid #777;background:rgba(20,20,20,.85);color:#fff;font:700 13px/1 ui-monospace,Menlo,monospace;display:none;align-items:center;pointer-events:none}/* อยู่แถวเดียวกับแถบ © (สูงเท่ากัน) ไม่ทับคำอธิบาย TAWS */
 #map.fly #flyZl{display:flex}#map.fly.flyh #flyZl{bottom:8px}
+#map.fly #twl.twlo{bottom:calc(var(--flyb,72px) + 1px)!important}#map.fly.flyh #twl.twlo{bottom:8px!important}/* v4.8.3 b6: แถบ FLT ALT แถวล่าง (zlPos) */
 #map.full:not(.fly) #flyZl{display:flex;left:auto;right:6px;bottom:calc(var(--ath,18px) + 4px);height:22px;font-size:14px}/* v4.8.3 b5: เต็มจอ PC มุมขวาล่าง เหนือแถบ © */
 #map.full:not(.fly) #flyWp{z-index:60}
 #map.full .mc2.tbc{gap:3px}#map.full .mc2.tbc>.b,#map.full .mc2.tbc>.dd>.b{padding-left:7px;padding-right:7px;font-size:13.5px}#map.full .mc2.tbw{top:calc(96px + env(safe-area-inset-top,0px));left:8px;right:auto;flex-wrap:wrap}/* v4.8.3 b5 tbFit */
@@ -5375,7 +5376,13 @@ const RD=document.createElement("div");RD.id="flyRd";RD.className="fly-ui flyo f
 const ER=document.createElement("div");ER.id="flyEr";ER.className="fly-ui flyo flyw";ER.hidden=true;/* v4.8.1 b17 บันทึกปัญหา */
 const RB=document.createElement("button");RB.id="flyRec";RB.type="button";RB.className="fly-ui";RB.hidden=true;RB.setAttribute("aria-label","Track recording — open Tracks");RB.textContent="● REC";
 [T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,ER,RD,ZL].forEach(e=>host.appendChild(e));ZL.hidden=false;
-setInterval(()=>{if(document.hidden||!(isFly()||mp.classList.contains("full")))return;const t="Z "+M.z;if(ZL.textContent!==t)ZL.textContent=t},400);
+/* v4.8.3 b6 (ผู้ใช้สั่ง): โหมดบิน — สลับแถว: แถบ FLT ALT (#twl) ลงไปแถวของแถบ © (ถ้าไม่ทับแถบ ©) และป้าย Z อยู่เหนือแถบ FLT ALT · ไม่มีแถบ TAWS = ตำแหน่งเดิม */
+function zlPos(){const tw=document.getElementById("twl"),at=document.getElementById("at");const on=isFly()&&tw&&!tw.hidden&&tw.offsetParent;
+ if(!on){if(tw&&tw.classList.contains("twlo"))tw.classList.remove("twlo");if(ZL.style.bottom)ZL.style.bottom="";return}
+ const mr=mp.getBoundingClientRect();if(!tw.classList.contains("twlo"))tw.classList.add("twlo");let r=tw.getBoundingClientRect();
+ if(at&&at.offsetParent){const a=at.getBoundingClientRect();if(r.right+6>a.left&&r.bottom>a.top){tw.classList.remove("twlo");r=tw.getBoundingClientRect()}}
+ const b=Math.round(mr.bottom-r.top+4)+"px";if(ZL.style.bottom!==b)ZL.style.bottom=b}
+setInterval(()=>{if(document.hidden||!(isFly()||mp.classList.contains("full")))return;const t="Z "+M.z;if(ZL.textContent!==t)ZL.textContent=t;try{zlPos()}catch(e){}},400);window.zlPos=()=>{try{zlPos()}catch(e){}};
 ["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER,RD].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
 /* v4.8.3: ขนาดปุ่มคอลัมน์ขวาตามความสูงจอจริง — ทุกปุ่ม (รวม NAV/STBY) อยู่ระหว่างแถวบนกับแถบล่างเสมอ */
 function zFit(){if(!isFly()||Z.hidden)return;const bs=[...Z.querySelectorAll("button")].filter(b=>getComputedStyle(b).display!=="none"),n=bs.length;if(!n)return;
