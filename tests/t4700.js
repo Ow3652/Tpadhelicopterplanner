@@ -585,7 +585,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    const nm0=await q.evaluate(()=>DB.MY.length);const bm=await q.$$('#flyWp .wsr [data-sa^="m:"]');await bm[bm.length-1].tap();await q.waitForTimeout(300);
    out.s2.my=await q.evaluate(n=>DB.MY.length===n+1&&DB.MY.some(x=>x.n==='Central World'),nm0);
    await q.evaluate(()=>{const i=document.querySelector('#flyWp [data-wq]');i.value='zzqx';i.dispatchEvent(new Event('input',{bubbles:true}))});await q.waitForTimeout(300);
-   await q.tap('#flyWp [data-wp="sgo"]');await q.waitForTimeout(700);
+   await q.tap('#flyWp [data-wp="sgo"]');await q.waitForTimeout(2200);
    out.s3=await q.evaluate(()=>{const w=document.querySelector('#flyWp .wsr').textContent;return{local:/ไม่พบ “zzqx” ในแอป/.test(w),online:/ไม่พบ “zzqx” จากแผนที่ออนไลน์/.test(w),toast:/ไม่พบ/.test(document.getElementById('toast').textContent)}});
    await q.tap('#flyT [data-fk="srch"]');await q.waitForTimeout(200);out.s3.closed=await q.evaluate(()=>document.getElementById('flyWp').hidden)}
   await c.close()}
@@ -616,10 +616,21 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
      t=await go('ZZQ/090/10');o.nf=t.includes('ไม่พบจุดอ้างอิง');
      t=await go('BKK/045/20');const n0=pts.filter(p=>p.lat).length;W.querySelector('[data-sa="r:0"]').click();await w(200);o.route=pts.filter(p=>p.lat).length===n0+1&&pts.some(p=>p.name==='BKK/045/20');
      W.hidden=true;return o});
+    await q.route(/photon|nominatim/,r=>{const u=r.request().url(),ph=u.includes('photon'),mk=(n,la,lo)=>Array.from({length:n},(_,i)=>({la:la+i*0.01,lo:lo+i*0.01})),h={'access-control-allow-origin':'*'};
+     if(ph)return r.fulfill({status:200,contentType:'application/json',headers:h,body:JSON.stringify({features:mk(50,18.7,98.9).map((p,i)=>({properties:{name:'T67PH'+i},geometry:{coordinates:[p.lo,p.la]}}))})});
+     const wide=u.includes('viewbox=92');return r.fulfill({status:200,contentType:'application/json',headers:h,body:JSON.stringify(mk(40,wide?15:18.2,wide?100:98.6).map((p,i)=>({name:(wide?'T67W':'T67N')+i,lat:String(p.la),lon:String(p.lo),display_name:'x'})).concat([{name:'T67PH0',lat:'18.7001',lon:'98.9001',display_name:'dup'}]))})});
+    out.on=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const c=wp(18.79,98.98,10);M.z=10;M.cx=c[0];M.cy=c[1];M.touched=true;M.fitPts=null;drawMap(false);await w(150);
+     addMy({n:'T67FAR',la:13.0,lo:100.9,note:''});addMy({n:'T67NEAR',la:18.8,lo:98.99,note:''});
+     document.querySelector('#flyT [data-fk="srch"]').click();await w(200);const W=document.getElementById('flyWp'),i=W.querySelector('[data-wq]');i.value='T67';i.dispatchEvent(new Event('input',{bubbles:true}));await w(200);
+     const loc=srState().sr.filter(x=>x.src==='db').map(x=>x.n),o={c:ctrLL().map(v=>+v.toFixed(2)),near:loc.indexOf('T67NEAR')>=0&&loc.indexOf('T67NEAR')<loc.indexOf('T67FAR'),dist:/NM \d{3}°T/.test(W.querySelector('.wsr').textContent)};
+     W.querySelector('[data-wp="sgo"]').click();await w(400);o.prog=srState().sr.filter(x=>x.src==='geo').length>=50;await w(2200);
+     const g=srState().sr.filter(x=>x.src==='geo');const C=ctrLL(),d=g.map(x=>Math.hypot(x.la-C[0],(x.lo-C[1])*Math.cos((x.la+C[0])/2*Math.PI/180)));
+     o.n=g.length;o.many=g.length===130;o.dup=g.filter(x=>x.n==='T67PH0').length===1;o.sorted=d.every((v,k)=>!k||v>=d[k-1]-1e-6);W.hidden=true;return o});
    await c.close()}
   t('T65 v4.8.3 คอลัมน์ขวาปรับขนาดตามจอ: มือถือ 412×820 และ 375×600 ทุกปุ่ม (NAV บนสุด) อยู่ระหว่างแถวบนกับแถบล่าง',out.a.ok&&out.se.ok&&out.a.first==='nav'&&out.se.first==='nav',{a:out.a,se:out.se});
   t('T65 b ✥ ย้ายจุดของฉัน: เป้ากลางจอ + แถบยืนยัน → เลื่อนแผนที่ → ✔ ใช้จุดนี้ = พิกัดใหม่ตรงกลางจอ',out.mv.btn&&out.mv.bar&&out.mv.pin&&out.mv.moved&&out.mv.gone,out.mv);
   t('T66 v4.8.3 b2 Search พิกัด/จุดอ้างอิง: 1330.55 10030.22 (ไม่ค้นออนไลน์) · BKK/090T/60 = 60 NM ทิศ 090 · BKK/xxxT/BUT/yyyT = จุดตัดตรง · ไม่พบจุดอ้างอิง · + Route ใส่ชื่อ BKK/045/20',out.sc.ll&&out.sc.rd&&out.sc.x&&out.sc.nf&&out.sc.route,out.sc);
+  t('T67 v4.8.3 b3 Search ใกล้กลางแผนที่: ในแอปเรียงใกล้→ไกล + ระยะ/ทิศ · ออนไลน์ Photon 50 + Nominatim รอบแผนที่ 40 + ทั้งภูมิภาค 40 = 130 (ตัดซ้ำ) แสดงทันทีที่แหล่งแรกตอบ เรียงใกล้→ไกล',out.on.near&&out.on.dist&&out.on.prog&&out.on.many&&out.on.dup&&out.on.sorted,out.on);
   t('T65 c Waypoint › Create › 📍 From map: หน้าต่างหลบ → เลื่อนแผนที่ → ✔ = กรอก Lat/Lon (ชื่อเดิมยังอยู่) → 💾 Save บันทึกได้ · ✕ ยกเลิก = กลับหน้าต่างเดิม',out.wp.pick&&out.wp.hid&&out.wp.bar&&out.wp.back&&out.wp.saved&&out.wp.cancel,out.wp)}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);

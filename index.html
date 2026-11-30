@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.3-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.3-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5160,6 +5160,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyWp .mkr small{display:block;margin:4px 0 6px;color:#bbb;font:500 14px ui-monospace,Menlo,monospace}
 #flyWp .wpt{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 6px;scrollbar-width:thin}#flyWp .wpt button{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid #555;border-left:5px solid var(--cc,#888);background:#2a2a2a;color:#fff;font:600 15px system-ui,sans-serif;white-space:nowrap}#flyWp .wpt button.on{background:#1565c0;border-color:#64b5f6}#flyWp .wpt span,#flyWp .wph span{opacity:.7;font-weight:500}
 #flyWp .wph{position:sticky;top:-4px;z-index:1;margin-top:4px;padding:6px 10px;background:#111;border-left:6px solid #888;border-radius:6px;font:700 16px system-ui,sans-serif;color:#fff}
+#flyWp .wph em{font:400 13px system-ui,sans-serif;color:#aaa;margin-left:6px}#flyWp .srd{color:#ffd54f;font-weight:700}
 #flyWp .wpm{min-height:44px;border-radius:8px;border:1px dashed #666;background:transparent;color:#90caf9;font:600 15px system-ui,sans-serif}
 #flyWp .mkb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #flyWp .mkb button{min-height:44px;border-radius:8px;border:1px solid #555;background:#2a2a2a;color:#fff;font:600 15px system-ui,sans-serif}
@@ -5608,10 +5609,13 @@ function wpRows(q){const fm=$f("fmt").value,U=s=>String(s||"").toUpperCase(),Q=U
 function wpChips(){const cs=wpCats(),sel=WP.cat||"all",n=cs.reduce((s,c)=>s+c.L.length,0);
  return `<div class="wpt">`+[`<button type="button" data-wc="all" class="${sel==="all"?"on":""}">ทั้งหมด <span>${n}</span></button>`].concat(cs.map(c=>`<button type="button" data-wc="${c.k}" class="${sel===c.k?"on":""}" style="--cc:${c.c}">${esc(c.n)} <span>${c.L.length}</span></button>`)).join("")+`</div>`}
 /* v4.8.2: ปุ่ม 🔎 Search (แถวบน แทน STBY/NAV) — ค้นหาจุดในแอป (ทุกหมวดใน CATS + จุดในเส้นทาง) และออนไลน์ (geocode) · ผลแต่ละรายการ: Show / + Route / ⭐ จุดของฉัน / 📌 จุดร่วม */
-function srLocal(q){const U=s=>String(s||"").toUpperCase(),Q=U(q).trim(),o=[];if(!Q)return o;
+function srLocal(q,C){const U=s=>String(s||"").toUpperCase(),Q=U(q).trim(),o=[];if(!Q)return o;
  for(const c of wpCats())for(const p of c.L){const n=U(p.n),cd=U(p.c);let sc=-1;if(cd===Q||n===Q)sc=0;else if(cd.startsWith(Q))sc=1;else if(n.startsWith(Q))sc=2;else if(cd.includes(Q)||n.includes(Q))sc=3;
-  if(sc>=0)o.push({sc,k:c.k,kn:c.n,cc:c.c,i:DB[c.k].indexOf(p),p})}
- o.sort((a,b)=>a.sc-b.sc||String(a.p.n).localeCompare(String(b.p.n),"th"));return o}
+  if(sc>=0)o.push({sc,k:c.k,kn:c.n,cc:c.c,i:DB[c.k].indexOf(p),p,d:C?srD(C,p.la,p.lo):0})}
+ /* v4.8.3 b3: ชื่อ/รหัสตรงทุกตัวอยู่บนสุด ที่เหลือเรียงจากใกล้กลางแผนที่ไปไกล */
+ o.sort((a,b)=>(a.sc>0)-(b.sc>0)||(C?a.d-b.d:0)||a.sc-b.sc||String(a.p.n).localeCompare(String(b.p.n),"th"));return o}
+function srD(C,la,lo){const r=Math.PI/180,x=(lo-C[1])*r*Math.cos((la+C[0])/2*r),y=(la-C[0])*r;return Math.sqrt(x*x+y*y)*3440.065}
+function srDT(C,la,lo){if(!C)return"";const l=leg({la:C[0],lo:C[1]},{la,lo});return ` · <b class="srd">${l.d<10?l.d.toFixed(1):Math.round(l.d)} NM ${String(Math.round(l.brg)%360).padStart(3,"0")}°T</b>`}
 function srBtns(a){return `<div class="mkb wpb4"><button type="button" data-sa="v:${a}">👁 Show</button><button type="button" data-sa="r:${a}">+ Route</button><button type="button" data-sa="m:${a}">⭐ My</button><button type="button" data-sa="u:${a}">📌 Shared</button></div>`}
 /* v4.8.3 b2: ค้นหาจากพิกัด (DDMM.MM / DDMMSS / ทศนิยม มีหรือไม่มี N/E) และจุดอ้างอิง ABC/350/10 (Radial/ระยะ NM) หรือ ABC/360/BCD/090 (จุดตัด Radial) — Radial เป็นทิศแม่เหล็ก แปลงด้วยค่าแปรผัน (#mv) · ต่อท้าย T = ทิศจริง */
 function srLL(q){const t=String(q||"").trim().toUpperCase().replace(/[°'"′″]/g," ");let m=t.match(/^([NS]?\s*-?[\d.]+\s*[NS]?)[\s,;/]+([EW]?\s*-?[\d.]+\s*[EW]?)$/)||t.match(/^([NS]?-?[\d.]+[NS])([EW]?-?[\d.]+[EW]?)$/)||t.match(/^([NS]-?[\d.]+)([EW]-?[\d.]+)$/);if(!m)return null;
@@ -5641,29 +5645,41 @@ function srCoord(q){const t=String(q||"").trim().toUpperCase(),o=[],mv=mvar(),mv
  for(const a of A.slice(0,2))for(const b of B.slice(0,2)){const x=srX(a.p,b1.t,b.p,b2.t);if(!x||x.d1>600){no++;continue}const d2=leg(b.p,x).d;
   o.push({n:t.replace(/\s+/g,"").slice(0,24),la:x.la,lo:x.lo,tag:`${a.p.c||a.p.n} R${P[1]} ${x.d1.toFixed(1)} NM × ${b.p.c||b.p.n} R${P[3]} ${d2.toFixed(1)} NM${b1.tr&&b2.tr?"":" · "+mvt}`})}
  return{o,er:o.length?"":"Radial ทั้งสองไม่ตัดกัน (ตรวจทิศ Radial)"}}
-window.srCoord=srCoord;window.srState=()=>({sr:WP.sr||[],geo:WP.geo&&WP.geo.q});
-function srRows(){const fm=$f("fmt").value,q=String(WP.sq||"").trim();
+window.srCoord=srCoord;window.srOnline=srOnline;window.srState=()=>({sr:WP.sr||[],geo:WP.geo&&WP.geo.q});
+function srRows(){const fm=$f("fmt").value,q=String(WP.sq||"").trim(),C=ctrLL();
  if(!q)return `<div class="fom">พิมพ์ชื่อ รหัส (เช่น VTBD, BKK) ลิงก์ Google Maps หรือพิกัด (1330.55 10030.22 · 133033N 1003013E · 13.5 100.5) หรือจุดอ้างอิง BKK/350/10 · BKK/360/HUA/090 (Radial แม่เหล็ก, ต่อท้าย T = ทิศจริง) แล้วเลือกผลค้นหา · ปุ่ม 🌐 = ค้นหาจากแผนที่ออนไลน์</div>`;
  let h="";const sc=srCoord(q),gp=sc?null:gmParse(q);WP.sr=[];
  if(sc){h+=`<div class="wph" style="border-left-color:#43a047">พิกัด / จุดอ้างอิง <span>${sc.o.length}</span></div>`;
   if(!sc.o.length)h+=`<div class="fom srno">${esc(sc.er||"คำนวณจุดไม่ได้")}</div>`;
   h+=sc.o.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n,la:x.la,lo:x.lo,src:"pos"});return `<div class="mkr"><div class="wpn"><b>${esc(x.n)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)} · ${esc(x.tag)}</small>${srBtns(a)}</div>`}).join("")+(sc.o.length&&sc.er?`<div class="fom">${esc(sc.er)}</div>`:"")}
  if(gp){WP.sr.push({n:gp.n||"จุดจากพิกัด",la:gp.la,lo:gp.lo,src:"pos"});h+=`<div class="wph" style="border-left-color:#43a047">พิกัด / ลิงก์</div><div class="mkr"><div class="wpn"><b>${esc(gp.n||"จุดจากพิกัด")}</b></div><small>${fc(gp.la,true,fm)} ${fc(gp.lo,false,fm)}</small>${srBtns(0)}</div>`}
- const L=srLocal(q),lim=40;
- if(L.length){h+=`<div class="wph" style="border-left-color:#1e88e5">ในแอป <span>${L.length}</span></div>`+L.slice(0,lim).map(o=>{const a=WP.sr.length;WP.sr.push({n:o.p.n,c:o.p.c,la:o.p.la,lo:o.p.lo,k:o.k,i:o.i,src:"db"});
-   return `<div class="mkr"><div class="wpn">${o.k==="MY"?"⭐ ":o.k==="CU"?"📌 ":""}<b>${esc(o.p.n)}</b>${o.p.c&&o.p.c!==o.p.n?` <span>${esc(o.p.c)}</span>`:""} <i class="srk" style="--cc:${o.cc}">${esc(o.kn)}</i></div><small>${fc(o.p.la,true,fm)} ${fc(o.p.lo,false,fm)}</small>${srBtns(a)}</div>`}).join("")+(L.length>lim?`<div class="fom">แสดง ${lim} จาก ${L.length} รายการ — พิมพ์ให้ละเอียดขึ้น</div>`:"")}
+ const L=srLocal(q,C),lim=60;
+ if(L.length){h+=`<div class="wph" style="border-left-color:#1e88e5">ในแอป <span>${L.length}</span> <em>ใกล้กลางแผนที่ก่อน</em></div>`+L.slice(0,lim).map(o=>{const a=WP.sr.length;WP.sr.push({n:o.p.n,c:o.p.c,la:o.p.la,lo:o.p.lo,k:o.k,i:o.i,src:"db"});
+   return `<div class="mkr"><div class="wpn">${o.k==="MY"?"⭐ ":o.k==="CU"?"📌 ":""}<b>${esc(o.p.n)}</b>${o.p.c&&o.p.c!==o.p.n?` <span>${esc(o.p.c)}</span>`:""} <i class="srk" style="--cc:${o.cc}">${esc(o.kn)}</i></div><small>${fc(o.p.la,true,fm)} ${fc(o.p.lo,false,fm)}${srDT(C,o.p.la,o.p.lo)}</small>${srBtns(a)}</div>`}).join("")+(L.length>lim?`<div class="fom">แสดง ${lim} จาก ${L.length} รายการ — พิมพ์ให้ละเอียดขึ้น</div>`:"")}
  else if(!gp&&!sc)h+=`<div class="fom">ไม่พบ “${esc(q)}” ในแอป</div>`;
  if(sc&&sc.o.length)return h;
  const g=WP.geo&&WP.geo.q===q?WP.geo:null;
- if(g&&g.busy)h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์</div><div class="fom">กำลังค้นหา “${esc(q)}”…</div>`;
- else if(g){h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์ <span>${g.a.length}</span></div>`;
+ if(g&&g.busy&&!g.a.length)h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์</div><div class="fom">กำลังค้นหา “${esc(q)}” รอบกลางแผนที่…</div>`;
+ else if(g){const gc=g.c||C;h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์ <span>${g.a.length}</span> <em>${g.busy?"กำลังค้นหาเพิ่ม…":"ใกล้กลางแผนที่ก่อน"}</em></div>`;
   if(!g.a.length)h+=`<div class="fom srno">${g.er?"ค้นหาออนไลน์ไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่":"ไม่พบ “"+esc(q)+"” จากแผนที่ออนไลน์ — ลองชื่ออื่น หรือวางลิงก์ Google Maps / พิกัด"}</div>`;
-  else h+=g.a.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n||q,la:x.la,lo:x.lo,src:"geo",tag:x.tag});return `<div class="mkr"><div class="wpn"><b>${esc(x.n||q)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)}${x.tag?" · "+esc(String(x.tag).slice(0,70)):""}</small>${srBtns(a)}</div>`}).join("")+`<div class="fom">ข้อมูล © OpenStreetMap contributors · ตรวจตำแหน่งก่อนใช้งานจริง</div>`}
+  else h+=g.a.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n||q,la:x.la,lo:x.lo,src:"geo",tag:x.tag});return `<div class="mkr"><div class="wpn"><b>${esc(x.n||q)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)}${srDT(gc,x.la,x.lo)}${x.tag?" · "+esc(String(x.tag).slice(0,90)):""}</small>${srBtns(a)}</div>`}).join("")+`<div class="fom">ข้อมูล © OpenStreetMap contributors · ตรวจตำแหน่งก่อนใช้งานจริง</div>`}
  else h+=`<button type="button" class="wpm" data-wp="sgo">🌐 ค้นหา “${esc(q)}” จากแผนที่ออนไลน์</button>`;
  return h}
+/* v4.8.3 b3: ค้นหาออนไลน์รอบกลางแผนที่ ได้ผลมากที่สุดเท่าที่บริการให้ — Photon (เน้นใกล้กลางแผนที่, 50) + Nominatim กรอบ ±1.5° รอบกลางแผนที่ (40) + Nominatim ทั้งกรอบภูมิภาค (40, เว้น 1.1 วินาทีตามนโยบาย 1 ครั้ง/วินาที) · รวม ตัดซ้ำ (ชื่อเดียวกัน ≤ 300 ม. หรือ ≤ 30 ม.) เรียงใกล้→ไกล แสดงทันทีที่แต่ละแหล่งตอบ · ทุกคำขอมีเวลาจำกัด 8 วินาที (geoFetch) */
+const GEOMAX=150;
+function geoIn(x){return x.lo>=GEOBOX[0]&&x.lo<=GEOBOX[2]&&x.la>=GEOBOX[1]&&x.la<=GEOBOX[3]&&isFinite(x.la)&&isFinite(x.lo)}
+async function geoPh(q,C){const u=n=>"https://photon.komoot.io/api/?limit="+n+"&q="+encodeURIComponent(q)+"&lat="+C[0].toFixed(4)+"&lon="+C[1].toFixed(4)+"&zoom=10&location_bias_scale=0.2&bbox="+GEOBOX.join(",");let r=await geoFetch(u(50));if(r.status===400)r=await geoFetch(u(15));if(!r.ok)throw 0;const j=await r.json();
+ return(j.features||[]).map(f=>{const p=f.properties||{},c=(f.geometry||{}).coordinates||[];return{n:p.name||p.street||q,la:+c[1],lo:+c[0],tag:[p.street,p.district,p.city||p.county,p.state,p.country].filter(Boolean).join(", ")}}).filter(geoIn)}
+async function geoNm(q,vb){const r=await geoFetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&accept-language=th&viewbox="+vb.join(",")+"&bounded=1&q="+encodeURIComponent(q));if(!r.ok)throw 0;
+ return(await r.json()).map(x=>({n:(x.name||String(x.display_name||"").split(",")[0]),la:+x.lat,lo:+x.lon,tag:x.display_name})).filter(geoIn)}
+function geoMerge(a,b,C){const o=a.slice();for(const x of b){if(o.some(y=>{const d=srD([y.la,y.lo],x.la,x.lo)*1852;return d<30||(d<300&&String(y.n).trim().toLowerCase()===String(x.n).trim().toLowerCase())}))continue;o.push(x)}
+ o.sort((x,y)=>srD(C,x.la,x.lo)-srD(C,y.la,y.lo));return o.slice(0,GEOMAX)}
 async function srOnline(){const q=String(WP.sq||"").trim();if(!q)return;if(matchMedia("(pointer:coarse)").matches){const i=WP.querySelector("[data-wq]");if(i)try{i.blur()}catch(x){}}
- const g=WP.geo={q,busy:1,a:[]};srUpd();let a=[],er=false;if(navigator.onLine===false)er=true;else try{a=await geocode(q)}catch(x){er=true}
- if(WP.geo!==g)return;g.busy=0;g.a=a;g.er=er;srUpd();if(!a.length)toast(er?"ค้นหาออนไลน์ไม่ได้ — ตรวจอินเทอร์เน็ต":"ไม่พบ “"+q+"” จากแผนที่ออนไลน์")}
+ const C=ctrLL(),g=WP.geo={q,busy:1,a:[],c:C};srUpd();if(navigator.onLine===false){g.busy=0;g.er=true;srUpd();toast("ค้นหาออนไลน์ไม่ได้ — ตรวจอินเทอร์เน็ต");return}
+ let ok=0,bad=0;const add=a=>{ok++;if(WP.geo!==g)return;g.a=geoMerge(g.a,a,C);srUpd()},fail=()=>{bad++};
+ const B=1.5,vb=[Math.max(GEOBOX[0],C[1]-B),Math.min(GEOBOX[3],C[0]+B),Math.min(GEOBOX[2],C[1]+B),Math.max(GEOBOX[1],C[0]-B)];
+ const p1=geoPh(q,C).then(add,fail),p2=geoNm(q,vb).then(add,fail).then(()=>new Promise(r=>setTimeout(r,1100))).then(()=>WP.geo===g?geoNm(q,[GEOBOX[0],GEOBOX[3],GEOBOX[2],GEOBOX[1]]).then(add,fail):0);
+ await Promise.all([p1,p2]);if(WP.geo!==g)return;g.busy=0;g.er=!ok;srUpd();if(!g.a.length)toast(!ok?"ค้นหาออนไลน์ไม่ได้ — ตรวจอินเทอร์เน็ต":"ไม่พบ “"+q+"” จากแผนที่ออนไลน์")}
 function srUpd(){const l=WP.querySelector(".wsr");if(l&&WP.k==="s")l.innerHTML=srRows()}
 function srAct(op,x){const nm=String(x.n||"").trim()||"Point",note=x.src==="db"?(x.c&&x.c!==x.n?x.c+" · ":"")+"จากการค้นหา":"จากการค้นหา";
  if(op==="v"){if(x.src==="db"){const c=$f("c_"+x.k);if(c)c.checked=true;M.pop={c:x.k,i:x.i};M.fitPts=[{la:x.la,lo:x.lo}];WP.hidden=true;drawMap(true);return}
