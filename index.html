@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.4-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.4-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5269,7 +5269,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 })();
 </script>
 <script id="aw189tow">
-/* v4.8.4 (b2: ปุ่มเปิดต่อจาก Take off time, ไม่มี EEW, จำนวนคนใช้ ± Pax ≤ 14, kg/คน ก่อน Pilot): AW189 TAKE OFF WEIGHT + WAT (ส่วนท้ายกล่อง Aircraft แสดงเฉพาะเมื่อเลือก AW189)
+/* v4.8.4 (b3: เลือกตาราง WAT 4 แบบ — Vertical T/O L/D, HOGE 5/30 min AEO, CAT A Vertical Heliport + Unfactored wind dGW · Margin/Exceed kg · b2: ปุ่มเปิดต่อจาก Take off time, ไม่มี EEW, จำนวนคนใช้ ± Pax ≤ 14, kg/คน ก่อน Pilot): AW189 TAKE OFF WEIGHT + WAT (ส่วนท้ายกล่อง Aircraft แสดงเฉพาะเมื่อเลือก AW189)
    ZFW = Basic Empty WG + Pilot + Mec + Pax + Cargo · TOW = ZFW + Take off fuel (#tof)
    WAT for Vertical T.O. & Landing, Heater OFF, Engine A.I. OFF — ใช้ค่าตรงช่อง (ไม่เฉลี่ย) ตามที่ผู้ใช้เลือก */
 (function(){
@@ -5287,16 +5287,62 @@ const WAT=[
 [7568,7658,7676,7657,7613,7562,7493,7334,7076],
 [7433,7523,7540,7521,7479,7428,7361,7197,6942],
 [7301,7390,7406,7388,7347,7297,7233,7061,6811]];
-const KEY="heliTow",D={bew:5500,kg:80,pi:2,me:0,px:0,cg:0,hp:0,oat:30},LIM={pi:[0,2],me:[0,2],px:[0,14]};let OPEN=false;
-let S=Object.assign({},D);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}delete S.min;for(const k in LIM)S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(+S[k]||0)));
+const HP19=[-1000,-500,0,500,1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000,6500,7000,7500,8000],OA11=[-40,-30,-20,-10,0,10,20,30,40,50,55];
+/* ค่าว่างในตาราง = ไม่มีค่าท้ายแถว (นอกตาราง) */
+const H5=[
+[8600,8600,8600,8600,8600,8600,8582,8519,8456,8367,8240],
+[8600,8600,8600,8600,8600,8600,8548,8484,8422,8218,8093],
+[8600,8600,8600,8600,8600,8579,8514,8449,8329,8071,7948],
+[8600,8600,8600,8600,8600,8546,8479,8415,8179,7926],
+[8600,8600,8600,8600,8579,8511,8444,8297,8032,7784],
+[8600,8600,8600,8600,8545,8476,8409,8147,7887,7643],
+[8600,8600,8600,8580,8510,8441,8273,8000,7744,7505],
+[8600,8600,8600,8546,8475,8406,8122,7854,7603,7368],
+[8600,8600,8584,8511,8439,8256,7974,7711,7465],
+[8600,8600,8550,8475,8401,8104,7828,7570,7328],
+[8600,8590,8514,8440,8247,7955,7684,7431,7193],
+[8600,8555,8478,8402,8095,7809,7542,7294],
+[8599,8520,8443,8247,7945,7664,7403,7159],
+[8564,8484,8407,8094,7797,7522,7265],
+[8529,8448,8257,7943,7652,7382,7130],
+[8300,8300,8102,7794,7509,7244],
+[8300,8277,7950,7648,7368],
+[8300,8121,7800,7504,7229],
+[8300,7968,7653,7362]];
+const H30=H5.map(r=>r.slice());[[0,9,8214],[0,10,7835],[1,9,8041],[1,10,7666],[2,9,7867],[2,10,7494],[3,9,7689],[4,9,7510],[5,9,7334],[6,9,7160],[7,9,6990],[10,8,7177]].forEach(([i,j,v])=>H30[i][j]=v);
+const CA=[
+[8552,8600,8600,8588,8511,8421,8308,8188,8056,7863,7731],
+[8448,8548,8565,8518,8437,8345,8237,8118,7972,7741,7611],
+[8343,8436,8447,8417,8359,8264,8160,8041,7855,7619,7488],
+[8239,8323,8329,8297,8240,8171,8078,7957,7732,7497],
+[8117,8210,8211,8178,8120,8051,7967,7837,7610,7357],
+[7976,8076,8094,8059,8001,7931,7848,7714,7488,7218],
+[7838,7934,7952,7934,7881,7811,7731,7593,7351,7082],
+[7702,7795,7813,7794,7750,7694,7614,7472,7212,6949],
+[7568,7658,7676,7657,7613,7562,7493,7334,7076],
+[7433,7523,7540,7521,7479,7428,7361,7197,6942],
+[7301,7390,7406,7388,7347,7297,7233,7061,6811],
+[7173,7259,7274,7256,7217,7169,7108,6928,6681],
+[7048,7130,7147,7128,7090,7044,6984,6796],
+[6926,7003,7022,7002,6965,6923,6858],
+[6804,6879,6899,6879,6843,6802,6733],
+[6685,6762,6777,6756,6723,6680],
+[6569,6648,6657,6635,6604],
+[6458,6534,6539,6518,6484],
+[6351,6421,6423,6402]];
+const WIND=[[0,0],[5,189],[10,362],[15,424],[20,474],[25,474],[30,474],[35,474],[40,474]];
+const TABS={vt:{n:"WAT for Vertical T/O , L/D",hp:WHP,oat:WOAT,v:WAT},h5:{n:"WAT for HOGE Controllability 5 min AEO",hp:HP19,oat:OA11,v:H5},h30:{n:"WAT for HOGE Controllability 30 min AEO",hp:HP19,oat:OA11,v:H30},ca:{n:"WAT for CAT A Vertical Heliport",hp:HP19,oat:OA11,v:CA,wind:true}},TK=["vt","h5","h30","ca"];
+const KEY="heliTow",D={bew:5500,kg:80,pi:2,me:0,px:0,cg:0,hp:0,oat:30,wt:"vt",wind:0},LIM={pi:[0,2],me:[0,2],px:[0,14]};let OPEN=false;
+let S=Object.assign({},D);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}delete S.min;if(!TABS[S.wt])S.wt="vt";if(!WIND.some(x=>x[0]===+S.wind))S.wind=0;for(const k in LIM)S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(+S[k]||0)));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const n0=v=>Math.round(v).toLocaleString("en-US");
 const opt=(a,v,f)=>a.map(x=>`<option value="${x}"${+x===+v?" selected":""}>${f?f(x):x}</option>`).join("");
 const rng=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const st=(k,d,id,c)=>`<span class="st${c?" "+c:""}"><button type="button" data-tw="${k}" data-d="${-d}" aria-label="ลด">−</button><input id="${id}" type="number" min="0" step="any" data-tk="${k}"><button type="button" data-tw="${k}" data-d="${d}" aria-label="เพิ่ม">+</button></span>`;
-function watAt(hp,oat){const i=WHP.indexOf(+hp),j=WOAT.indexOf(+oat);return i<0||j<0?NaN:WAT[i][j]}
-function calc(s,fuel){const p=s.kg*s.pi,m=s.kg*s.me,x=s.kg*s.px,eew=s.bew+p,pc=m+x+s.cg,zfw=eew+pc,tow=isFinite(fuel)?zfw+fuel:NaN,w=watAt(s.hp,s.oat),lim=Math.min(w,MTOW);return{p,m,x,eew,pc,zfw,tow,w,lim,d:tow-lim}}
-window.TOWCALC={WAT,WHP,WOAT,watAt,calc,state:()=>S,LIM,open:v=>{if(v!=null){OPEN=!!v;render()}return OPEN}};
+function watAt(hp,oat,t){const T=TABS[t||"vt"];if(!T)return NaN;const i=T.hp.indexOf(+hp),j=T.oat.indexOf(+oat);const v=i<0||j<0?undefined:T.v[i][j];return v==null?NaN:v}
+function dgw(k){const r=WIND.find(x=>x[0]===+k);return r?r[1]:0}
+function calc(s,fuel){const p=s.kg*s.pi,m=s.kg*s.me,x=s.kg*s.px,eew=s.bew+p,pc=m+x+s.cg,zfw=eew+pc,tow=isFinite(fuel)?zfw+fuel:NaN,T=TABS[s.wt]||TABS.vt,w=watAt(s.hp,s.oat,s.wt),dw=T.wind?dgw(s.wind):0,lim=Math.min(w+dw,MTOW);return{p,m,x,eew,pc,zfw,tow,w,dw,lim,d:tow-lim}}
+window.TOWCALC={WAT,WHP,WOAT,TABS,WIND,watAt,dgw,calc,state:()=>S,LIM,open:v=>{if(v!=null){OPEN=!!v;render()}return OPEN}};
 const box=document.createElement("div");box.id="mtow";box.hidden=true;
 box.innerHTML=`<button type="button" class="twh" aria-expanded="false" aria-label="TAKE OFF WEIGHT เปิด/ปิดการคำนวณ"><b>⚖ TAKE OFF WEIGHT</b><span class="twm">AW189</span><i>▸</i></button><div class="twb">
 <div class="mr"><span>Basic Empty WG (kg)</span>${st("bew",10,"twBew")}</div>
@@ -5309,10 +5355,14 @@ box.innerHTML=`<button type="button" class="twh" aria-expanded="false" aria-labe
 <div class="mr twz"><span>ZFW</span><b id="twZfw"></b></div>
 <div class="mr"><span>+ Take off fuel</span><b id="twFuel"></b></div>
 <div class="mr twt"><span>TOW</span><b id="twTow"></b></div>
-<div class="twc">WAT for Vertical T/O , L/D <small>Heater OFF · A.I. OFF</small></div>
-<div class="mr"><span>Hp (ft)</span><select id="twHp" data-tk="hp" aria-label="Hp ฟุต">${opt(WHP,S.hp,v=>(+v).toLocaleString("en-US"))}</select></div>
-<div class="mr"><span>OAT (°C)</span><select id="twOat" data-tk="oat" aria-label="OAT องศาเซลเซียส">${opt(WOAT,S.oat)}</select></div>
-<div class="mr"><span>WAT limit</span><b id="twWat"></b></div>
+<div class="twc">WAT <small>Heater OFF · A.I. OFF</small></div>
+<div class="mr twsel"><select id="twWt" data-tk="wt" aria-label="ประเภทตาราง WAT">${TK.map((k,i)=>`<option value="${k}"${k===S.wt?" selected":""}>${i+1}. ${TABS[k].n.replace(/^WAT for /,"")}</option>`).join("")}</select></div>
+<div class="mr"><span>Hp (ft)</span><select id="twHp" data-tk="hp" aria-label="Hp ฟุต"></select></div>
+<div class="mr"><span>OAT (°C)</span><select id="twOat" data-tk="oat" aria-label="OAT องศาเซลเซียส"></select></div>
+<div class="mr twwr" id="twWr"><span>Unfactored wind (kt)</span><select id="twWd" data-tk="wind" aria-label="ลม kt">${WIND.map(x=>`<option value="${x[0]}"${x[0]===+S.wind?" selected":""}>${x[0]}</option>`).join("")}</select></div>
+<div class="mr"><span>WAT (table)</span><b id="twWat"></b></div>
+<div class="mr twwr" id="twDw"><span>+ Wind dGW</span><b id="twDwv"></b></div>
+<div class="mr twz"><span>Limit</span><b id="twLim"></b></div>
 <div id="twRes" class="twres"></div><div id="twMx" class="twres bad" hidden></div>
 <div class="twn">ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</div></div>`;
 pb.appendChild(box);
@@ -5330,7 +5380,7 @@ const css=document.createElement("style");css.id="towcss";css.textContent=`
 #mtow .twc{margin-top:6px;font-weight:700;border-top:1px solid var(--line);padding-top:4px}#mtow .twc small{font-weight:400;color:var(--mute);font-size:10px}
 #mtow .twres{margin:4px 0;padding:6px 8px;border-radius:6px;font-weight:700;text-align:center;background:#e8f5e9;color:#1b5e20}
 #mtow .twres.bad{background:#ffebee;color:#b71c1c}#mtow .twres.na{background:none;color:var(--mute);font-weight:400}
-#mtow .twn{font-size:10px;color:var(--mute);text-align:center}
+#mtow .twsel select{width:100%}#mtow .mr:not(.twsel) select{width:auto!important;min-width:96px;flex:0 0 auto}#mtow .twwr[hidden]{display:none}#mtow .twn{font-size:10px;color:var(--mute);text-align:center}
 #map.fly #mtow .twh{min-height:44px;font-size:16px}#map.fly #mtow select{font-size:16px;height:44px}
 #map.fly #mtow .twres{font-size:16px}#map.fly #mtow .twt b{font-size:18px}
 @media (pointer:coarse){#mtow .twh{min-height:44px}#mtow .st.stn input{width:52px}#mtow select{font-size:16px;height:40px}}
@@ -5344,20 +5394,22 @@ function render(){const on=isAW();if(box.hidden===on){box.hidden=!on;setTimeout(
 box.classList.toggle("open",OPEN);box.querySelector(".twh").setAttribute("aria-expanded",String(OPEN));
 const tv=g("tof").value,fuel=tv===""?NaN:parseFloat(tv),c=calc(S,fuel),ae=document.activeElement;
 [["twBew","bew"],["twKg","kg"],["twCg","cg"],["twPi","pi"],["twMe","me"],["twPx","px"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
-[["twHp","hp"],["twOat","oat"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
+(axFix(),axUi(),[["twHp","hp"],["twOat","oat"],["twWt","wt"],["twWd","wind"]]).forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
 g("twPiW").textContent=n0(c.p);g("twMeW").textContent=n0(c.m);g("twPxW").textContent=n0(c.x);
 g("twPc").textContent=n0(c.pc);g("twZfw").textContent=n0(c.zfw)+" kg";
 g("twFuel").textContent=isFinite(fuel)?n0(fuel)+" kg":"ใส่ Take off fuel";
 g("twTow").textContent=isFinite(c.tow)?n0(c.tow)+" kg":"-";
-g("twWat").textContent=isFinite(c.w)?n0(c.w)+" kg":"-";
+{const T=TABS[S.wt];g("twWr").hidden=g("twDw").hidden=!T.wind;g("twDwv").textContent="+"+n0(c.dw)+" kg"}g("twWat").textContent=isFinite(c.w)?n0(c.w)+" kg":"-";g("twLim").textContent=isFinite(c.lim)?n0(c.lim)+" kg"+(isFinite(c.w)&&c.w+c.dw>MTOW?" (MTOW)":""):"-";
 const R=g("twRes"),X=g("twMx");
 if(!isFinite(c.tow)){R.className="twres na";R.textContent="ใส่ Take off fuel เพื่อตรวจกับตาราง"}
 else if(!isFinite(c.w)){R.className="twres na";R.textContent="นอกตาราง — ตรวจ RFM"}
-else if(c.d>0){R.className="twres bad";R.textContent="🔴 น้ำหนักเกิน "+n0(c.d)+" กก."}
-else{R.className="twres";R.textContent="🟢 Margin เหลือ "+n0(-c.d)+" กก."}
-{const m=box.querySelector(".twm");m.className="twm"+(OPEN&&isFinite(c.tow)&&isFinite(c.w)?(c.d>0?" bad":" ok"):"");m.textContent=!OPEN||!isFinite(c.tow)||!isFinite(c.w)?"AW189":c.d>0?"เกิน "+n0(c.d):"Margin "+n0(-c.d)}const ov=isFinite(c.tow)&&c.tow>MTOW;X.hidden=!ov;if(ov)X.textContent="⚠ TOW เกิน "+n0(MTOW)+" kg ("+n0(c.tow-MTOW)+" กก.)";}
+else if(c.d>0){R.className="twres bad";R.textContent="🔴 Exceed "+n0(c.d)+" kg"}
+else{R.className="twres";R.textContent="🟢 Margin "+n0(-c.d)+" kg"}
+{const m=box.querySelector(".twm");m.className="twm"+(OPEN&&isFinite(c.tow)&&isFinite(c.w)?(c.d>0?" bad":" ok"):"");m.textContent=!OPEN||!isFinite(c.tow)||!isFinite(c.w)?"AW189":c.d>0?"Exceed "+n0(c.d):"Margin "+n0(-c.d)}const ov=isFinite(c.tow)&&c.tow>MTOW;X.hidden=!ov;if(ov)X.textContent="⚠ TOW เกิน "+n0(MTOW)+" kg ("+n0(c.tow-MTOW)+" กก.)";}
 window.towRender=render;window.towFit=fit;
-function setK(k,v){v=+v;if(!isFinite(v))return;if(k==="bew"||k==="kg"||k==="cg")v=Math.max(0,v);if(LIM[k])v=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(v)));S[k]=v;save();render()}
+function axFix(){const T=TABS[S.wt];const near=(a,v)=>a.includes(+v)?+v:(a.find(x=>x>=+v)??a[a.length-1]);S.hp=near(T.hp,S.hp);S.oat=near(T.oat,S.oat)}
+function axUi(){const T=TABS[S.wt],h=g("twHp"),o=g("twOat");if(h.dataset.t!==S.wt){h.innerHTML=opt(T.hp,S.hp,v=>(+v).toLocaleString("en-US"));o.innerHTML=opt(T.oat,S.oat);h.dataset.t=S.wt}}
+function setK(k,v){if(k==="wt"){if(!TABS[v])return;S.wt=v;axFix();save();render();return}v=+v;if(!isFinite(v))return;if(k==="bew"||k==="kg"||k==="cg")v=Math.max(0,v);if(LIM[k])v=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(v)));S[k]=v;save();render()}
 box.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.tk;if(k&&e.target.tagName==="INPUT"&&e.target.value!=="")setK(k,e.target.value)});
 box.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.tk;if(!k)return;if(e.target.tagName==="INPUT"&&e.target.value==="")e.target.value=S[k];else setK(k,e.target.value)});
 box.addEventListener("click",e=>{const b=e.target.closest("[data-tw]");if(b){e.stopPropagation();setK(b.dataset.tw,(+S[b.dataset.tw]||0)+ +b.dataset.d);return}
