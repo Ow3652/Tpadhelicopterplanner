@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.1-b18"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.1-b19"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -1672,7 +1672,15 @@ function enrTile(im){im.classList.add("enr");im.onerror=()=>{im.style.visibility
  if(d){const f=2**d,S=TS*f,sx=(im._x%f)*TS,sy=(im._y%f)*TS;im._d=d;im._sx=sx;im._sy=sy;im.style.width=im.style.height=S+"px";im.style.clipPath="inset("+sy+"px "+(S-sx-TS)+"px "+(S-sy-TS)+"px "+sx+"px)"}
  im.src=tileSrc(im._u,im._z-d,Math.floor(im._x/2**d),Math.floor(im._y/2**d))}
 function layU(){return ENR.on&&LAY.k!=="enr"?LAY.u.concat([ENR.u]):LAY.u}
-function enrAt(){try{window.enrSync&&window.enrSync()}catch(e){}const a=$("at");if(!a)return;a.innerHTML=LAY.at+((LAY.k==="enr"||ENR.on)?' <span class="enrat">· ENR AIRAC '+esc(ENR.m.airac)+' มีผล '+esc(ENR.m.effective)+' · ใช้ประกอบการวางแผนเท่านั้น</span>':"")}
+/* v4.8.1 b18: อายุชาร์ต ENR — รอบ AIRAC ยาว 28 วัน ถ้าวันนี้เลยวันมีผล + 28 วัน = อาจมีฉบับใหม่ (เตือนบนแถบที่มา + แจ้งวันละครั้ง) */
+const MON3=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function enrEff(s){const m=/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{2}|\d{4})$/.exec(String(s==null?ENR.m.effective:s).trim());if(!m)return null;const mo=MON3.indexOf(m[2].toUpperCase());if(mo<0)return null;let y=+m[3];if(y<100)y+=2000;return Date.UTC(y,mo,+m[1])}
+function enrAge(now){const e=enrEff();if(e==null)return null;const t=now==null?Date.now():now,n=Math.max(1,Math.floor((t-e)/(28*864e5))+1),nx=new Date(e+(n-1)*28*864e5+28*864e5),cur=new Date(e+Math.max(0,n-1)*28*864e5);
+ const f=d=>d.getUTCDate()+" "+MON3[d.getUTCMonth()]+" "+String(d.getUTCFullYear()).slice(2);return{days:Math.floor((t-e)/864e5),stale:t>=e+28*864e5,next:f(new Date(e+28*864e5)),cur:f(cur),behind:Math.max(0,n-1)}}
+function enrAt(){try{window.enrSync&&window.enrSync()}catch(e){}const a=$("at");if(!a)return;const vis=LAY.k==="enr"||ENR.on,ag=vis?enrAge():null;
+ a.innerHTML=LAY.at+(vis?' <span class="enrat">· ENR AIRAC '+esc(ENR.m.airac)+' มีผล '+esc(ENR.m.effective)+' · ใช้ประกอบการวางแผนเท่านั้น</span>'+(ag&&ag.stale?' <b class="enrold">⚠ รอบ AIRAC ใหม่เริ่ม '+esc(ag.next)+' แล้ว</b>':""):"");
+ if(ag&&ag.stale){const k=new Date().toDateString();try{if(localStorage.getItem("heliEnrWarn")!==k){localStorage.setItem("heliEnrWarn",k);toast("⚠ ชาร์ต ENR ฉบับ AIRAC "+ENR.m.airac+" (มีผล "+ENR.m.effective+") เลยรอบถัดไปแล้ว — ตรวจ AIP ฉบับปัจจุบันก่อนใช้")}}catch(e){}}}
+window.enrAge=enrAge;
 const LAYERS=[
 {k:"topo",n:"OpenTopoMap (ภูมิประเทศ)",u:["https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"],at:'แผนที่ © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) ข้อมูล © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ผู้ร่วมจัดทำ OpenStreetMap</a>'},
 {k:"cyc",n:"CyclOSM (ถนน + เส้นชั้นความสูง)",u:["https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png"],at:'แผนที่ © <a href="https://www.cyclosm.org" target="_blank" rel="noopener">CyclOSM</a> ข้อมูล © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ผู้ร่วมจัดทำ OpenStreetMap</a>'},
@@ -5045,7 +5053,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #mlmenu .mlh{display:none}#map.fly #mlmenu .mlh{display:block;text-align:center;font:700 13px system-ui,sans-serif;color:var(--mute);padding:4px 0 6px;cursor:grab;touch-action:none;border-bottom:1px solid var(--line)}
 #map.fly #mlmenu{min-width:240px;font-size:16px;touch-action:none}#map.fly #mlmenu .chip,#map.fly #mlmenu .b{min-height:44px;font-size:16px}
 #rlplus{display:none}#rulb.rmin>#rlplus{display:inline-flex!important;font-size:22px;font-weight:800;min-width:44px;justify-content:center;align-items:center;margin-left:6px}#map.fly #rulb.rmin>#rlplus{min-height:44px;min-width:52px}
-#flyWk{position:absolute;left:var(--wkl,104px);top:max(var(--ubt,8px),calc(env(safe-area-inset-top,0px) + 8px));bottom:auto;z-index:29;width:30px;height:30px;border-radius:15px;border:2px solid #fff;font:700 16px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4);padding:0;display:flex;align-items:center;justify-content:center}#flyWk[hidden]{display:none}#flyWk.ok{background:#2e7d32;color:#fff}#flyWk.no{background:#757575;color:#fff}.enrc select{margin-left:4px;padding:1px 2px}.enrc input:disabled+*{opacity:.5}.enrc2{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin-top:2px;white-space:nowrap}.enrc2 input[type=checkbox]{width:22px;height:22px;margin:0}.enrc2 .enrop{flex:0 0 auto;width:auto!important;min-width:84px;min-height:34px;font-size:15px;margin-left:4px}#at .enrat{color:#b3261e;font-weight:600}
+#flyWk{position:absolute;left:var(--wkl,104px);top:max(var(--ubt,8px),calc(env(safe-area-inset-top,0px) + 8px));bottom:auto;z-index:29;width:30px;height:30px;border-radius:15px;border:2px solid #fff;font:700 16px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4);padding:0;display:flex;align-items:center;justify-content:center}#flyWk[hidden]{display:none}#flyWk.ok{background:#2e7d32;color:#fff}#flyWk.no{background:#757575;color:#fff}.enrc select{margin-left:4px;padding:1px 2px}.enrc input:disabled+*{opacity:.5}.enrc2{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin-top:2px;white-space:nowrap}.enrc2 input[type=checkbox]{width:22px;height:22px;margin:0}.enrc2 .enrop{flex:0 0 auto;width:auto!important;min-width:84px;min-height:34px;font-size:15px;margin-left:4px}#at .enrat{color:#b3261e;font-weight:600}#at .enrold{color:#fff;background:#b3261e;border-radius:4px;padding:0 4px;margin-left:2px}
 /* v4.7.9 b3: หน้าต่างชั้นข้อมูล (#fp) ในโหมดบิน — ปุ่มปิด/ย่อ 44 px และตัวเลือกใหญ่สำหรับ iPad/มือถือ (แนวเดียวกับกล่อง Aircraft) */
 #map.fly .fp{font-size:16px;padding:10px 12px;min-width:min(420px,calc(100% - 16px))}
 #map.fly .fp .ph{margin:-2px 0 10px}

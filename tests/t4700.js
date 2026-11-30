@@ -541,6 +541,14 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T61 v4.8.1 b17 บันทึกปัญหา: ครั้งก่อนปิดผิดปกติ → บันทึก + แจ้ง · ข้อผิดพลาดซ้ำรวมเป็น ×2 (เน็ตหลุดไม่นับ) · Menu › 🩺 แสดงสถานะ/การแตะล่าสุด · คัดลอกได้ · ล้างต้องแตะ 2 ครั้ง · โหลดหน้าใหม่ตามปกติไม่นับเป็นปิดผิดปกติ',
    r1.prev&&r1.mins===10&&r1.st===1&&r1.err===1&&r1.n===2&&/t61 boom/.test(r1.msg)&&r1.ss&&/ปิดผิดปกติ 1 ครั้ง · ข้อผิดพลาด 2/.test(r1.line)&&r1.bad&&r1.win&&r1.menuHid&&/GPS 110 kt/.test(r1.txt)&&/-D→/.test(r1.txt)&&/แตะอีกครั้ง/.test(r1.sure)&&r1.still===1&&r1.clr&&!r2.prev&&r2.n===0,{r1:Object.assign({},r1,{txt:r1.txt.slice(0,160)}),r2,qe:qe.filter(m=>!/t61 boom/.test(m))});
   await c.close()}
+// v4.8.1 b19: ชาร์ต ENR เลยรอบ AIRAC (วันมีผล + 28 วัน) → ป้ายเตือนบนแถบที่มา + แจ้งวันละครั้ง
+ {const r=await p.evaluate(()=>{const m0=ENR.m,on0=ENR.on;ENR.m={airac:"11/26",effective:"29 OCT 26",zmax:11,bounds:m0.bounds};
+   const a=enrAge(Date.UTC(2026,10,10)),b=enrAge(Date.UTC(2026,10,26)),c=enrAge(Date.UTC(2026,11,30));
+   localStorage.removeItem('heliEnrWarn');ENR.on=true;enrAt();const at=document.getElementById('at');const o={a,b,c,old:!!at.querySelector('.enrold'),tx:at.textContent,warned:!!localStorage.getItem('heliEnrWarn')};
+   ENR.m={airac:"12/26",effective:new Date().getUTCDate()+" "+["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][new Date().getUTCMonth()]+" "+String(new Date().getUTCFullYear()).slice(2),zmax:11,bounds:m0.bounds};enrAt();o.fresh=!at.querySelector('.enrold');
+   ENR.on=false;enrAt();o.off=!at.querySelector('.enrat');ENR.m=m0;ENR.on=on0;enrAt();return o});
+  t('T62 v4.8.1 b19 ชาร์ต ENR: นับรอบ AIRAC 28 วันจากวันมีผล (29 OCT 26 → ถัดไป 26 NOV 26) · เลยรอบแล้วขึ้นป้าย ⚠ บนแถบที่มา + แจ้งวันละครั้ง · ฉบับใหม่ไม่เตือน · ปิด ENR ไม่แสดง',
+   !r.a.stale&&r.a.next==='26 NOV 26'&&r.b.stale&&r.c.stale&&r.c.behind===2&&r.old&&/รอบ AIRAC ใหม่เริ่ม 26 NOV 26/.test(r.tx)&&r.warned&&r.fresh&&r.off,r)}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
  await p.evaluate(()=>{if(!M.mac)$('mb').click();if(!M.sum)$('sb').click()});await W(400);
