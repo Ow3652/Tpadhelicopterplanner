@@ -128,6 +128,30 @@ fs.writeFileSync(path.join(SITE,'docs','manual.html'),'<!doctype html><meta char
  t('T13 ออฟไลน์: เปิดคู่มือได้จากแคช (ข้อความและรูป)',/คู่มือจำลอง\|1/.test(tx2),tx2);
  await c.setOffline(false);await po.close()}
 // file:// ไม่ใช้
+// v4.8.1 b18: ตรวจความพร้อมก่อนบินออฟไลน์ตามแนวเส้นทาง (แผนที่ + ข้อมูลความสูง ซูม 8–12) → ดาวน์โหลดส่วนที่ขาด → ตรวจใหม่ครบ · ออฟไลน์ก็ตรวจได้ · หน้าต่าง Offline check ในโหมดบิน
+{const p=await c.newPage();await p.goto(U);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:15000}).catch(()=>{});await p.waitForTimeout(1500);
+mode='ok';await c.route(/elevation-tiles-prod/,r=>{if(mode==='fail')return r.abort();r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:PNG})});
+{const r=await p.evaluate(async()=>{pts.length=0;pts.push(...[["RDA",14.0,100.30],["RDB",14.05,100.45],["RDC",14.1,100.5]].map(a=>({name:a[0],lat:fc(a[1],true,$("fmt").value),lon:fc(a[2],false,$("fmt").value)})));drawPts();calc();
+  const o={};const a=await omReady({buf:2});o.rows=a.rows.length;o.lys=[...new Set(a.rows.map(x=>x.ly))].join();o.miss1=a.miss.length;o.legs=a.legs.length;
+  const f=await omFill(a);o.fill=f&&f.done===f.n&&f.fail===0;const a5=await omReady();await omFill(a5);/* ค่าเริ่มต้น ±5 NM สำหรับหน้าต่างใน T13 b */const b=await omReady({buf:2});o.miss2=b.miss.length;
+  const ar=JSON.parse(localStorage.getItem('heliOmAreas')||'[]');o.area=ar.some(x=>x.rt===1&&/RDA → RDC/.test(x.name));
+  const nr=await omReady({buf:2});pts.length=0;drawPts();calc();o.noroute=(await omReady()).err;pts.push(...[["RDA",14.0,100.30],["RDB",14.05,100.45],["RDC",14.1,100.5]].map(a=>({name:a[0],lat:fc(a[1],true,$("fmt").value),lon:fc(a[2],false,$("fmt").value)})));drawPts();calc();return o});
+ t('T13 v4.8.1 b18 ตรวจความพร้อม: ตรวจแผนที่+ข้อมูลความสูงตามแนวเส้นทาง พบแผ่นที่ขาด → ดาวน์โหลดส่วนที่ขาดครบ → ตรวจใหม่ไม่ขาด · บันทึกเป็นพื้นที่ในรายการ · ไม่มีเส้นทาง = noroute',r.lys==='map,ter'&&r.rows===10&&r.miss1>0&&r.legs===2&&r.fill&&r.miss2===0&&r.area&&r.noroute==='noroute',r);
+ await c.setOffline(true);
+ const r2=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const a=await omReady({buf:2});if(!document.getElementById('map').classList.contains('fly'))flyOn();await w(400);
+  pkRender('rt');const pk=document.getElementById('flyPk');pk.hidden=false;const btn=pk.querySelector('[data-pr="rd"]');const hasBtn=!!btn;btn.click();
+  for(let i=0;i<40&&!document.querySelector('#flyRd .rdv');i++)await w(100);const rd=document.getElementById('flyRd');
+  const o={miss:a.miss.length,hasBtn,open:!rd.hidden&&pk.hidden,ok:rd.querySelectorAll('.rdv.l3').length,off:/ออฟไลน์/.test(rd.textContent),dis:!rd.querySelector('[data-rd="go"]')};
+  rd.querySelector('[data-fx]').click();o.closed=rd.hidden;return o});
+ await c.setOffline(false);
+ t('T13 b ออฟไลน์ก็ตรวจได้ (ผลยังครบ) · Route › ✅ Offline check เปิดหน้าต่างผลในโหมดบิน (ครบ 2 รายการ ไม่มีปุ่มดาวน์โหลด) · ปิดได้',r2.miss===0&&r2.hasBtn&&r2.open&&r2.ok===2&&r2.off&&r2.dis&&r2.closed,r2);
+ // ลบแผ่นหนึ่งออก → ตรวจใหม่ต้องเห็นว่าขาด และบอกขาที่ขาด
+ const r3=await p.evaluate(async()=>{const c=await caches.open('tiles-area');const ks=await c.keys();const k=ks.find(x=>/\/12\//.test(x.url)&&/opentopomap/.test(x.url));await c.delete(k);await (await caches.open('tiles-auto')).delete(k);
+  const el=document.createElement('div');document.body.appendChild(el);omReadyUI(el,{buf:2});for(let i=0;i<40&&!el.querySelector('.rdv');i++)await new Promise(r=>setTimeout(r,100));
+  const o={tx:el.textContent.slice(0,300),warn:el.querySelectorAll('.rdv.l2').length,leg:/ขาที่ยังขาด/.test(el.textContent)&&/แผนที่ซูม 12/.test(el.textContent),go:!!el.querySelector('[data-rd="go"]')};el.remove();
+  const au=await caches.open('tiles-auto');const ak=(await au.keys())[0];const a=await omReady({buf:2});o.au=a.au.length;const f=await omFill(a);o.fillOk=!!f&&f.fail===0;const b=await omReady({buf:2});o.after=b.miss.length+b.au.length;return o});
+ t('T13 c ลบแผ่นซูม 12 ออก 1 แผ่น → แผนที่ ⚠ ครบถึงซูม 11 · บอกขาที่ขาด · มีปุ่มดาวน์โหลดส่วนที่ขาด · กดแล้ว (รวมเก็บถาวรแผ่นจากแคชอัตโนมัติ) ตรวจใหม่ไม่เหลือ',r3.warn===1&&r3.leg&&r3.go&&r3.fillOk&&r3.after===0,Object.assign({},r3,{tx:undefined}))}
+await p.close()}
 const f=await b.newContext({viewport:{width:1280,height:800}});await f.route(/^https?:/,r=>r.abort());
 const fp=await f.newPage();const fe=[];fp.on('pageerror',e=>fe.push(e.message));
 await fp.goto('file://'+path.join(ROOT,APP));await fp.waitForTimeout(1200);await fp.click('#offb');await fp.click('#omx');await fp.click('#mnl');const fm=await fp.isVisible('#mnx');await fp.click('#mnx');await fp.click('#offb');

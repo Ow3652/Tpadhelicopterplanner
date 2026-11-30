@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.1-b17"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.1-b18"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -4754,6 +4754,10 @@ function css(){if(document.getElementById("omcss"))return;var s=document.createE
  "#omd input,#omd select{width:auto;margin:0}#omd input[type=checkbox],#omd input[type=radio]{width:22px;height:22px;padding:0;flex:none}#omd label{font-size:.93rem;color:var(--ink);margin:4px 0}#omd .omr label{display:inline-flex}#omd section{border-top:1px solid var(--line);padding:8px 0}#omd h3{margin:0 0 6px;font-size:1rem}#omd select,#omd input[type=number]{font-size:16px;margin:0 4px;padding:6px}"+
  "#omd .omr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}#omd .omr label{display:inline-flex;align-items:center;gap:5px;margin:2px 0}#omd .b{min-height:40px}"+
  "#omd .omp{height:14px;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--field);margin:6px 0}#omd .omp i{display:block;height:100%;width:0;background:var(--accent)}"+
+ ".rdx .rdv{border:1px solid #8884;border-radius:10px;padding:8px 10px;margin:6px 0}.rdx .rdv.l3{border-color:#2e7d32}.rdx .rdv.l2{border-color:#f9a825}.rdx .rdv.l1,.rdx .rdv.l0{border-color:#c62828}"+
+ ".rdx .rdz{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0;font-size:.9em}.rdx .rdz .m{color:#e57373;font-weight:700}.rdx small{display:block;opacity:.8;font-size:.85em}.rdx .rdn{opacity:.75;font-size:.85em;margin:4px 0}.rdx .rdw{color:#e57373}"+
+ ".rdx .rdl{font-size:.9em;margin:6px 0}.rdx .rdl div{margin:2px 0}.rdx .rdb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.rdx .rdb button{min-height:44px;padding:4px 12px;border-radius:10px;font:600 15px system-ui,sans-serif}"+
+ ".rdx .rdp{height:12px;border:1px solid #8886;border-radius:6px;overflow:hidden;margin:6px 0}.rdx .rdp i{display:block;height:100%;width:0;background:#43a047}"+
  "#omd .omw{color:var(--err)}#omd small,#omd .omn{color:var(--mute);font-size:.85em}#omd .oma{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}#omd .oma .omr{margin-top:4px}"+
  "";
  document.head.appendChild(s)}
@@ -4762,6 +4766,7 @@ function build(){if(root)return;css();root=document.createElement("div");root.id
  var zo=function(a,b,d){var o="";for(var i=a;i<=b;i++)o+='<option value="'+i+'"'+(i===d?" selected":"")+'>'+i+'</option>';return o};
  root.innerHTML='<div class="omb" role="dialog" aria-label="แผนที่ออฟไลน์"><div class="omh"><b>📥 แผนที่ออฟไลน์</b><button type="button" class="b s" id="omx">✕ ปิด</button></div>'+
  '<div id="omun" class="omw" hidden></div><div id="omok">'+
+ '<section><h3>✅ ตรวจความพร้อมก่อนบิน (ตามเส้นทาง Active)</h3><div class="omr"><button type="button" class="b s" id="omrdb">ตรวจตอนนี้</button><span class="omn">ตรวจว่าแผนที่และข้อมูลความสูงตามแนวเส้นทางอยู่ในเครื่องครบหรือยัง</span></div><div id="omrd"></div></section>'+
  '<section><h3>1) เก็บอัตโนมัติ</h3><label><input type="checkbox" id="omauto"> เก็บภาพแผนที่ที่เปิดดูไว้ในเครื่องโดยอัตโนมัติ</label>'+
  '<label>เพดานขนาด <select id="omcap"><option value="100">100 MB</option><option value="200">200 MB</option><option value="500">500 MB</option><option value="1000">1,000 MB</option></select><span class="omn">เต็มแล้วจะลบแผ่นที่เก่าสุดก่อน</span></label>'+
  '<div class="omr"><span id="omast" class="omn"></span><button type="button" class="b s" id="omclra">ล้างแคชอัตโนมัติ</button></div></section>'+
@@ -4781,6 +4786,7 @@ function build(){if(root)return;css();root=document.createElement("div");root.id
  q("omcap").onchange=function(){cfg.cap=+q("omcap").value;saveCfg();stats()};
  q("omclra").onclick=async function(){if(!confirm("ล้างแคชแผนที่ที่เก็บอัตโนมัติทั้งหมด? (พื้นที่ที่ดาวน์โหลดไว้ไม่ถูกลบ)"))return;await caches.delete(CA);toast("ล้างแคชอัตโนมัติแล้ว");stats()};
  q("omclr").onclick=async function(){if(ST.busy){toast("กำลังดาวน์โหลดอยู่ กดหยุดก่อน");return}if(!areas.length&&!confirm("ไม่มีรายการ ล้างแคชพื้นที่ที่เหลืออยู่ทั้งหมด?"))return;if(areas.length&&!confirm("ลบพื้นที่ที่ดาวน์โหลดไว้ทั้งหมด?"))return;await caches.delete(CR);areas=[];saveAreas();render();stats();toast("ลบพื้นที่ที่ดาวน์โหลดไว้แล้ว")};
+ q("omrdb").onclick=function(){window.omReadyUI(q("omrd"))};
  q("omgo").onclick=start;q("omstop").onclick=function(){if(ST.abort)ST.abort.v=true};
  root.querySelectorAll('input[name="omsrc"],[data-ly],#omz0,#omz1,#omrad,#ombuf').forEach(function(el){el.addEventListener("change",upd);el.addEventListener("input",upd)})}
 function q(id){return document.getElementById(id)}
@@ -4833,7 +4839,7 @@ async function run(a){if(ST.busy)return;ST.busy=true;ST.abort={v:false};var ac=S
  async function worker(){while(i<ks.length&&!ac.v){var t=ks[i++];
   try{var h=await c.match(t.key);if(h){bytes+=+h.headers.get("x-sz")||0;done++;prog();continue}
    var r=null,st=0;for(var k=0;k<2&&!ac.v;k++){try{r=await fetch(t.url,{mode:"cors",credentials:"omit"});if(r.ok)break;st=r.status;r=null;if(st===404&&t.own)break}catch(e){r=null}}
-   if(!r&&st===404&&t.own){done++;prog();continue}/* ข้อมูลความสูงของเราไม่มีแผ่นนี้ = ทะเล ไม่ต้องเก็บ */
+   if(!r&&st===404&&t.own){seaAdd(t.key);done++;prog();continue}/* ข้อมูลความสูงของเราไม่มีแผ่นนี้ = ทะเล ไม่ต้องเก็บ (v4.8.1 b18: จำไว้ให้ตัวตรวจความพร้อม) */
    if(r){bytes+=await tput(CR,t.key,r);done++}else{fail++;if(fail>=20&&fail>done){msg="ผู้ให้บริการไม่ตอบ/ปฏิเสธ หรือไม่มีอินเทอร์เน็ต — หยุดดาวน์โหลด";ac.v=true}}
   }catch(e){fail++;if(e&&e.name==="QuotaExceededError"){msg="พื้นที่เก็บข้อมูลเต็ม — หยุดดาวน์โหลด (ลบแผนที่เก่าหรือลดขนาด)";ac.v=true}}
   prog()}}
@@ -4843,6 +4849,72 @@ async function run(a){if(ST.busy)return;ST.busy=true;ST.abort={v:false};var ac=S
  var okAll=done>=ks.length;q("omst").textContent=(okAll?"เสร็จแล้ว: ":ac.v?"หยุดแล้ว: ":"จบ: ")+"“"+a.name+"” "+done.toLocaleString("en-US")+" / "+ks.length.toLocaleString("en-US")+" แผ่น ("+mb(bytes)+")"+(fail?" · ล้มเหลว "+fail:"")+(msg?" · "+msg:"");
  ST.busy=false;ST.abort=null;q("omstop").hidden=true;q("omgo").disabled=false;render();stats();upd2();
  try{toast(okAll?"ดาวน์โหลดแผนที่ “"+a.name+"” เสร็จแล้ว":"ดาวน์โหลด “"+a.name+"” ยังไม่ครบ ("+done+"/"+ks.length+")")}catch(e){}}
+/* v4.8.1 b18: ตรวจความพร้อมก่อนบินออฟไลน์ — แผนที่ชนิดที่ใช้อยู่ + ข้อมูลความสูง (TAWS/FLTA) ตามแนวเส้นทาง Active ±buf NM ที่ซูม 8–12
+ * นับแผ่นที่อยู่ในเครื่อง: tiles-area (ดาวน์โหลดเก็บไว้) / tiles-auto (เก็บอัตโนมัติ อาจถูกลบเมื่อแคชเต็ม) · แผ่นความสูงของเราที่เป็นทะเล (404) จำไว้ใน heliOmSea
+ * ปุ่ม "ดาวน์โหลดส่วนที่ขาด" โหลดเฉพาะแผ่นที่ขาดลง tiles-area แล้วบันทึกเป็นพื้นที่ในรายการ */
+var SEAK="heliOmSea",SEA=null,RDZ=[8,9,10,11,12],RDBUF=5;
+function seaShort(k){return String(k).replace(TOWN.base,"")}
+function seaGet(){if(!SEA){try{SEA=new Set(JSON.parse(localStorage.getItem(SEAK)||"[]"))}catch(e){SEA=new Set()}}return SEA}
+function seaAdd(k){var s=seaGet(),x=seaShort(k);if(s.has(x))return;s.add(x);clearTimeout(seaAdd.t);seaAdd.t=setTimeout(function(){try{var a=Array.from(s);if(a.length>30000)a=a.slice(-30000);localStorage.setItem(SEAK,JSON.stringify(a))}catch(e){}},400)}
+function rdSamples(buf){var v=calcData.valid;if(!v||v.length<2)return null;var out=[];
+ for(var i=0;i<v.length-1;i++){var a=v[i],b=v[i+1],kx=Math.max(.2,Math.cos((a.la+b.la)/2*Math.PI/180)),dx=(b.lo-a.lo)*60*kx,dy=(b.la-a.la)*60,L=Math.hypot(dx,dy),n=Math.max(1,Math.ceil(L/0.5)),ux=L?dx/L:1,uy=L?dy/L:0,lat=[];
+  for(var o=-buf;o<=buf+1e-9;o+=Math.max(.5,buf/4))lat.push(o);if(!lat.length)lat=[0];
+  for(var k=0;k<=n;k++){var t=k/n,cy=a.la+(b.la-a.la)*t,cx=a.lo+(b.lo-a.lo)*t;for(var j=0;j<lat.length;j++)out.push({leg:i,la:cy+ux*lat[j]/60,lo:cx-uy*lat[j]/(60*kx)})}}
+ return out}
+function rdMapKey(){var k=(typeof LAY!=="undefined"&&LAY.k)||"topo";return k==="blank"?"topo":k}
+async function rdKeys(name){try{if(!(await caches.has(name)))return new Set();var ks=await(await caches.open(name)).keys();return new Set(ks.map(function(r){return r.url}))}catch(e){return new Set()}}
+window.omReady=async function(opt){opt=opt||{};var buf=opt.buf!=null?+opt.buf:RDBUF,Z=opt.z||RDZ,t0=Date.now();
+ if(!OK)return{err:"nocache"};var S=rdSamples(buf);if(!S)return{err:"noroute"};
+ var mk=rdMapKey(),L=lay(mk),v=calcData.valid,T=[],seen={};
+ function addT(ly,z,url,leg,own){var key=tkey(url),id=ly+"|"+key,o=seen[id];if(!o){o=seen[id]={ly:ly,z:z,url:url,key:key,own:!!own,legs:{}};T.push(o)}o.legs[leg]=1}
+ Z.forEach(function(z){var n=Math.pow(2,z);S.forEach(function(p){var w=wp(p.la,p.lo,z),x=Math.floor(w[0]/256),y=Math.floor(w[1]/256);if(x<0||y<0||x>=n||y>=n)return;
+  if(L&&z<=(L.zx||99))L.u.forEach(function(u){addT("map",z,u.replace("{s}","a").replace("{z}",z).replace("{x}",x).replace("{y}",y),p.leg)});
+  if(typeof trDlUrl==="function"&&z<=TEZ){var tu=trDlUrl(z,x,y);if(tu)addT("ter",z,tu,p.leg,trDlOwn(tu))}})});
+ var A=await rdKeys(CR),U=await rdKeys(CA),sea=seaGet(),rows={},miss=[],au=[],legs=v.slice(0,-1).map(function(p,i){return{i:i,a:p.name,b:v[i+1].name,map:{},ter:{}}});
+ T.forEach(function(t){var r=rows[t.ly+t.z]||(rows[t.ly+t.z]={ly:t.ly,z:t.z,tot:0,area:0,auto:0,miss:0});r.tot++;
+  if(A.has(t.key)||(t.own&&sea.has(seaShort(t.key))))r.area++;else if(U.has(t.key)){r.auto++;au.push(t)}else{r.miss++;miss.push(t);for(var g in t.legs)legs[g][t.ly][t.z]=1}});
+ return{buf:buf,z:Z,mk:mk,mn:L?L.n:mk,rows:Object.keys(rows).map(function(k){return rows[k]}),legs:legs,miss:miss,au:au,own:TOWN.st==="ok",ms:Date.now()-t0}};
+function rdVerdict(res,ly){var rs=res.rows.filter(function(r){return r.ly===ly}).sort(function(a,b){return a.z-b.z}),zok=null,auto=0,miss=0;
+ for(var i=0;i<rs.length;i++){auto+=rs[i].auto;miss+=rs[i].miss}for(i=0;i<rs.length&&rs[i].miss===0;i++)zok=rs[i].z;
+ var top=rs.length?rs[rs.length-1].z:null,lv=!rs.length?0:zok===top?3:zok!=null&&zok>=(ly==="map"?10:11)?2:1;return{rs:rs,zok:zok,top:top,auto:auto,miss:miss,lv:lv}}
+function rdHtml(res){if(res.err==="noroute")return'<p class="rdw">ยังไม่มีเส้นทาง Active (ต้องมีอย่างน้อย 2 จุด)</p>';
+ if(res.err==="nocache")return'<p class="rdw">ตรวจได้เฉพาะแอปที่เปิดจากเว็บ (https) หรือติดตั้งลงหน้าจอโฮม</p>';
+ var ic=["❌","❌","⚠️","✅"],mv=rdVerdict(res,"map"),tv=rdVerdict(res,"ter"),h="";
+ function line(nm,vd,ly){var s='<div class="rdv l'+vd.lv+'"><b>'+ic[vd.lv]+" "+esc2(nm)+"</b> ";
+  if(vd.lv===3)s+="ครบทุกซูม "+res.z[0]+"–"+vd.top;else if(vd.zok!=null)s+="ครบถึงซูม "+vd.zok+(ly==="map"?" (ซูมมากกว่านี้ภาพจะไม่คม)":" (FLTA/TAWS จะใช้ข้อมูลหยาบลง)");else s+="ไม่ครบตั้งแต่ซูม "+res.z[0]+(ly==="map"?" — บางช่วงแผนที่จะว่าง":" — TAWS/FLTA ใช้ไม่ได้บางช่วง");
+  s+='<div class="rdz">'+vd.rs.map(function(r){var p=r.tot?Math.floor((r.tot-r.miss)/r.tot*100):100;return'<span class="'+(r.miss?"m":"")+'">ซูม '+r.z+": "+p+"%</span>"}).join("")+"</div>";
+  if(vd.auto)s+='<small>มี '+vd.auto.toLocaleString("en-US")+' แผ่นอยู่ในแคชอัตโนมัติ (อาจถูกลบเมื่อแคชเต็ม) — แนะนำกด “ดาวน์โหลดส่วนที่ขาด” เพื่อเก็บถาวร</small>';
+  return s+"</div>"}
+ h+='<p class="rdn">แนวเส้นทาง ±'+res.buf+' NM · ซูม '+res.z[0]+'–'+res.z[res.z.length-1]+' · '+(navigator.onLine?"ออนไลน์":"ออฟไลน์")+'</p>';
+ h+=line("แผนที่: "+res.mn.replace(/\s*\(.*\)/,""),mv,"map")+line("ข้อมูลความสูง (TAWS/FLTA)",tv,"ter");
+ if(!res.own)h+='<p class="rdw">ยังโหลดขอบเขตข้อมูลความสูงของเราไม่ได้ (ต้องต่อเน็ตครั้งแรก) ผลข้อมูลความสูงอาจคลาดเคลื่อน</p>';
+ var bad=res.legs.filter(function(g){return Object.keys(g.map).length||Object.keys(g.ter).length});
+ if(bad.length){h+='<div class="rdl"><b>ขาที่ยังขาด</b>'+bad.slice(0,12).map(function(g){var a=[],m=Object.keys(g.map),t=Object.keys(g.ter);if(m.length)a.push("แผนที่ซูม "+m.join(","));if(t.length)a.push("ความสูงซูม "+t.join(","));
+  return'<div>ขา '+(g.i+1)+" "+esc2(g.a)+" → "+esc2(g.b)+": "+a.join(" · ")+"</div>"}).join("")+(bad.length>12?"<div>… อีก "+(bad.length-12)+" ขา</div>":"")+"</div>"}
+ var n=res.miss.length,na=(res.au||[]).length,by=res.miss.reduce(function(s,t){var kb=t.ly==="ter"?KB.terrain:(KB[res.mk]||[25]);return s+(kb[0]||25)*1024},0);
+ if(n)h+='<div class="rdb"><button type="button" data-rd="go"'+(navigator.onLine&&!ST.busy?"":" disabled")+'>📥 ดาวน์โหลดส่วนที่ขาด ('+n.toLocaleString("en-US")+' แผ่น ≈ '+mb(by)+')'+(na?' + เก็บถาวร '+na.toLocaleString("en-US"):"")+'</button><button type="button" data-rd="re">🔄 ตรวจใหม่</button></div>'+(navigator.onLine?"":'<p class="rdw">ต้องต่ออินเทอร์เน็ตก่อนจึงจะดาวน์โหลดได้</p>');
+ else if(na)h+='<div class="rdb"><button type="button" data-rd="go"'+(ST.busy?" disabled":"")+'>💾 เก็บถาวร ('+na.toLocaleString("en-US")+' แผ่นจากแคชอัตโนมัติ)</button><button type="button" data-rd="re">🔄 ตรวจใหม่</button></div>';
+ else h+='<div class="rdb"><button type="button" data-rd="re">🔄 ตรวจใหม่</button></div>';
+ return h+'<div class="rdp" hidden><i></i></div><p class="rds"></p><p class="rdn">เป็นเครื่องช่วยตรวจเท่านั้น ตรวจด้วยตาบนแผนที่อีกครั้งก่อนบิน</p>'}
+window.omFill=async function(res,cb){var ks=res?(res.miss||[]).concat(res.au||[]):[];if(ST.busy||!ks.length)return null;ST.busy=true;var ac=ST.abort={v:false},i=0,done=0,fail=0,sea=0,bytes=0,wl=null;
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}try{if(navigator.wakeLock)wl=await navigator.wakeLock.request("screen")}catch(e){}
+ async function worker(){while(i<ks.length&&!ac.v){var t=ks[i++],r=null,st=0;
+  try{var hc=await caches.match(t.key,{cacheName:CA});if(hc){bytes+=await tput(CR,t.key,hc);done++;if(cb)cb(done,fail,ks.length,bytes);continue}}catch(e){}/* มีในแคชอัตโนมัติ: คัดลอกมาเก็บถาวร (ไม่ต้องใช้เน็ต) */
+  for(var k=0;k<2&&!ac.v;k++){var c=new AbortController(),tm=setTimeout(function(){c.abort()},15000);try{r=await fetch(t.url,{mode:"cors",credentials:"omit",signal:c.signal});if(r.ok)break;st=r.status;r=null;if(st===404&&t.own)break}catch(e){r=null}finally{clearTimeout(tm)}}
+  try{if(r){bytes+=await tput(CR,t.key,r);done++}else if(st===404&&t.own){seaAdd(t.key);sea++;done++}else{fail++;if(fail>=20&&fail>done)ac.v=true}}catch(e){fail++;if(e&&e.name==="QuotaExceededError")ac.v=true}
+  if(cb)cb(done,fail,ks.length,bytes)}}
+ await Promise.all([1,2,3,4].map(worker));if(wl)try{wl.release()}catch(e){}
+ var v=calcData.valid,nm="แนวเส้นทาง "+(v.length?v[0].name+" → "+v[v.length-1].name:"")+" ±"+res.buf+" NM";
+ if(done){areas.push({id:Date.now(),name:nm,layers:[res.mk,"terrain"],zmin:res.z[0],zmax:res.z[res.z.length-1],bbox:(routeBox(res.buf)||[0,0,0,0]).map(function(x){return+x.toFixed(5)}),n:ks.length,done:done,bytes:bytes,at:new Date().toISOString(),rt:1});saveAreas();try{if(root&&!root.hidden){render();stats()}}catch(e){}}
+ ST.busy=false;ST.abort=null;return{done:done,fail:fail,sea:sea,n:ks.length,bytes:bytes,stop:ac.v}};
+window.omReadyUI=function(el,opt){if(!el)return;try{css()}catch(e){}el.classList.add("rdx");el.innerHTML='<p class="rdn">กำลังตรวจ…</p>';
+ if(!el.dataset.rdb){el.dataset.rdb="1";el.addEventListener("click",async function(e){var b=e.target.closest("[data-rd]");if(!b)return;
+  if(b.dataset.rd==="re"){window.omReadyUI(el,el._rdo);return}
+  if(b.dataset.rd==="go"&&el._rd){b.disabled=true;var pw=el.querySelector(".rdp"),pb=pw&&pw.querySelector("i"),st=el.querySelector(".rds");if(pw)pw.hidden=false;
+   var r=await window.omFill(el._rd,function(d,f,n,by){if(pb)pb.style.width=((d+f)/n*100).toFixed(1)+"%";if(st)st.textContent="ดาวน์โหลด "+d.toLocaleString("en-US")+" / "+n.toLocaleString("en-US")+" แผ่น · "+mb(by)+(f?" · ล้มเหลว "+f:"")});
+   if(!r){if(st)st.textContent="มีการดาวน์โหลดอื่นทำงานอยู่ ลองใหม่อีกครั้ง";b.disabled=false;return}
+   try{toast(r.fail?"ดาวน์โหลดส่วนที่ขาดไม่ครบ ("+r.done+"/"+r.n+")":"ดาวน์โหลดส่วนที่ขาดครบแล้ว")}catch(x){}window.omReadyUI(el,el._rdo)}})}
+ el._rdo=opt;window.omReady(opt).then(function(res){el._rd=res;el.innerHTML=rdHtml(res)}).catch(function(e){el.innerHTML='<p class="rdw">ตรวจไม่ได้: '+esc2(e&&e.message||e)+"</p>"})};
 function open(){build();var un=q("omun"),okd=q("omok");
  if(!OK){un.hidden=false;un.textContent="ฟังก์ชันนี้ใช้ได้เมื่อเปิดแอปผ่านเว็บ (https) หรือติดตั้งลงหน้าจอโฮมเท่านั้น ไฟล์ที่เปิดจากเครื่อง/Pagira ใช้ไม่ได้";okd.hidden=true}
  else{un.hidden=true;okd.hidden=false;q("omauto").checked=cfg.auto;q("omcap").value=String(cfg.cap);
@@ -5016,6 +5088,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyM.flyw .fog{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
 #flyM.flyw .fog button{min-height:80px;font-size:17px;padding:6px}
 #flyM.flyw .fom{padding:8px 14px 12px;font-size:14px}
+#flyRd .rdw2{padding:4px 14px 12px;max-height:62vh;overflow:auto;color:#ddd;font:15px system-ui,sans-serif}#flyRd .rdb button{background:#2a2a2a;color:#fff;border:1px solid #555}#flyRd .rdb button:disabled{opacity:.45}#flyRd .rdv b{font-size:16px}
 #flyM .fer{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #333;color:#9e9e9e;font:14px system-ui,sans-serif;cursor:pointer}#flyM .fer.bad{color:#ffb74d;font-weight:700}
 #flyEr .erl{padding:4px 14px 8px;max-height:58vh;overflow:auto;color:#ddd;font:15px system-ui,sans-serif}#flyEr h4{margin:12px 0 6px;color:#ffd54f;font-size:16px}#flyEr p{margin:6px 0;color:#bbb}#flyEr .ern{font-size:13px;color:#9e9e9e}
 #flyEr .erc{border:1px solid #444;border-radius:10px;padding:8px 10px;margin:6px 0;background:#1d1d1d;word-break:break-word}#flyEr .erc small{display:block;color:#aaa;font-size:13px;margin-top:3px}
@@ -5224,12 +5297,13 @@ const SW=document.createElement("div");SW.id="flySar";SW.className="fly-ui flyo 
 const MKW=document.createElement("div");MKW.id="flyMk";MKW.className="fly-ui flyo flyw";MKW.hidden=true;
 const LG=document.createElement("div");LG.id="flyLg";LG.className="fly-ui flyo flyw";LG.hidden=true;
 const WP=document.createElement("div");WP.id="flyWp";WP.className="fly-ui flyo flyw";WP.hidden=true;WP.k="";
+const RD=document.createElement("div");RD.id="flyRd";RD.className="fly-ui flyo flyw";RD.hidden=true;/* v4.8.1 b18 ตรวจความพร้อมออฟไลน์ */
 const ER=document.createElement("div");ER.id="flyEr";ER.className="fly-ui flyo flyw";ER.hidden=true;/* v4.8.1 b17 บันทึกปัญหา */
 const RB=document.createElement("button");RB.id="flyRec";RB.type="button";RB.className="fly-ui";RB.hidden=true;RB.setAttribute("aria-label","Track recording — open Tracks");RB.textContent="● REC";
-[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,ER].forEach(e=>host.appendChild(e));
-["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
+[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,ER,RD].forEach(e=>host.appendChild(e));
+["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER,RD].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
 function setVars(){const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
-function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER].forEach(o=>{if(o!==except)o.hidden=true})}
+function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER,RD].forEach(o=>{if(o!==except)o.hidden=true})}
 function flyOn(){if(!mp.classList.contains("full"))fsToggle();if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}
  mp.classList.add("fly");document.body.classList.add("flying");mp.classList.remove("flyh");T.hidden=B.hidden=Z.hidden=false;R.hidden=true;lsSet("heliFly",1);setVars();flyUi();
  setTimeout(()=>{if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}setVars();try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
@@ -5285,6 +5359,10 @@ function erText(){const C=window.CRASH;if(!C)return"";const L=["TPAD "+(document
  C.err.slice().reverse().forEach(e=>{L.push("ข้อผิดพลาด "+erTime(e.t)+(e.n>1?" ×"+e.n:"")+": "+e.m+(e.s?" @ "+e.s:""));if(e.st)L.push("  "+e.st.split("\n").slice(0,3).join(" | "))});
  return L.join("\n")}
 window.erText=erText;
+function rdOpen(){closeO(RD);RD.innerHTML=`<div class="foh"><b>✅ Offline check</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="rdw2"></div>`;RD.hidden=false;
+ const el=RD.querySelector(".rdw2");if(typeof window.omReadyUI==="function")window.omReadyUI(el);else el.textContent="ใช้ไม่ได้ในไฟล์นี้"}
+window.rdOpen=rdOpen;
+RD.addEventListener("click",e=>{if(e.target.closest("[data-fx]"))RD.hidden=true});
 function erRender(){const C=window.CRASH;let h=`<div class="foh"><b>🩺 บันทึกปัญหา</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="erl">`;
  if(!C){h+=`<p>ไม่มีข้อมูล</p>`}else{
   h+=`<p class="ern">บันทึกเฉพาะในเครื่องนี้ ไม่ส่งไปที่ไหน · ถ้าแอปค้างหรือปิดเอง ให้แตะ “คัดลอก” แล้วส่งให้ผู้ดูแล</p>`;
@@ -5524,7 +5602,7 @@ SW.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){SW.hidden=true
 /* v4.7.7 b4: ปุ่ม Route → New Route / Saved Route / Clear · ปุ่ม TAWS → TAWS / FLTA (หน้าต่าง #flyPk) · v4.7.9 b2: Route + GPX (Import/Export) · TAWS + Terrain profile (ย้ายจาก Menu) */
 function pkRender(k){PK.k=k;const bt=(a,t,cls)=>`<button type="button" ${a} class="${cls||""}">${t}</button>`;let h;
  if(k==="rt"){const lb=$f("lbr"),on=!!(lb&&lb.classList.contains("on"));
-  h=`<div class="foh"><b>Route</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pr="rt-new"',"➕ New Route")+bt('data-pr="rt-list"',"🗂 Saved Route"+(on?" (เปิดอยู่)":""),on?"on":"")+bt('data-pr="gpx"',"📄 GPX")+bt('data-pr="cl-rt"',"🧹 Clear","x")+`</div><div class="fom pkn">GPX = นำเข้า/ส่งออกไฟล์ .gpx · Clear = ล้างเส้นทาง Active ออกจากแผนที่ (เส้นทางที่บันทึกไว้ไม่ถูกลบ) ถ้ายังไม่ได้บันทึกต้องแตะยืนยันอีกครั้ง</div>`}
+  h=`<div class="foh"><b>Route</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pr="rt-new"',"➕ New Route")+bt('data-pr="rt-list"',"🗂 Saved Route"+(on?" (เปิดอยู่)":""),on?"on":"")+bt('data-pr="gpx"',"📄 GPX")+bt('data-pr="rd"',"✅ Offline check")+bt('data-pr="cl-rt"',"🧹 Clear","x")+`</div><div class="fom pkn">Offline check = ตรวจว่าแผนที่/ข้อมูลความสูงตามแนวเส้นทางอยู่ในเครื่องครบหรือยัง · GPX = นำเข้า/ส่งออกไฟล์ .gpx · Clear = ล้างเส้นทาง Active ออกจากแผนที่ (เส้นทางที่บันทึกไว้ไม่ถูกลบ) ถ้ายังไม่ได้บันทึกต้องแตะยืนยันอีกครั้ง</div>`}
  else if(k==="gpx"){h=`<div class="foh"><b>GPX</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pg="imp"',"📂 Import GPX")+bt('data-pg="exp"',"💾 Export GPX")+bt('data-pg="back"',"◀ Route")+`</div><div class="fom pkn">Import = เปิดไฟล์ .gpx แล้วเลือก “ใช้เป็นเส้นทาง Active” ในกล่องที่ขึ้นบนแผนที่ · Export = บันทึกเส้นทาง Active (และพื้นที่ SAR) เป็นไฟล์ .gpx</div>`}
  else{const tw=!!TW.on,fl=!!TW.fl;
   h=`<div class="foh"><b>TAWS</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pt="taws"',"⛰ TAWS: "+(tw?"On":"Off"),tw?"on":"")+bt('data-pt="fl"',"⚠ FLTA: "+(fl?"On":"Off"),fl?"on":"")+bt('data-pt="prf"',"📈 Terrain profile: "+(TW.pf?"On":"Off"),TW.pf?"on":"")+`</div><div class="pkalt"><span>FLT ALTITUDE</span><button type="button" data-pa="-100" aria-label="FLT ALTITUDE −100 ft">−</button><input id="pkAlt" inputmode="numeric" maxlength="5" value="${Math.round(+TW.alt||0)}" aria-label="FLT ALTITUDE (ft)"><button type="button" data-pa="100" aria-label="FLT ALTITUDE +100 ft">+</button><span>ft</span></div><div class="pkop"><span>TAWS intensity</span><input type="range" id="pkOp" min="5" max="90" step="5" value="${Math.round(+TW.op||55)}" aria-label="TAWS intensity"><b id="pkOpV">${Math.round(+TW.op||55)}%</b></div><div class="pkck"><label class="${TW.gps?"on":""}"><input type="checkbox" data-pc="gps"${TW.gps?" checked":""}>GPS ALT</label><label class="${TW.snd?"on":""}" title="FLTA audio"><input type="checkbox" data-pc="snd"${TW.snd?" checked":""} aria-label="FLTA audio">🔊</label></div><div class="fom pkn">TAWS = ระบายสีภูมิประเทศเทียบกับความสูงบิน · FLTA = เตือนภูมิประเทศข้างหน้า (เครื่องช่วยเตือนเท่านั้น ไม่รวมสิ่งกีดขวาง)</div>`}
@@ -5540,6 +5618,7 @@ PK.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){PK.hidden=true
  if((b=e.target.closest("[data-pr]"))){const g=b.dataset.pr,t0=b.textContent;
   if(g==="rt-list"){PK.hidden=true;act("rrtx");setTimeout(flyUi,0);return}
   if(g==="gpx"){pkRender("gpx");return}
+  if(g==="rd"){PK.hidden=true;rdOpen();return}
   try{menuAct(g,b)}catch(x){}if(b.dataset.sure!=="1"){PK.hidden=true;setTimeout(flyUi,0)}return}
  if((b=e.target.closest("[data-pa]"))){twSet({alt:Math.max(0,(Math.round((+TW.alt||0)/100)*100)+(+b.dataset.pa))});const i=$f("pkAlt");if(i)i.value=Math.round(TW.alt);return}
  if((b=e.target.closest("[data-pt]"))){if(b.dataset.pt==="taws")$f("twb").click();else if(b.dataset.pt==="prf")$f("pfb").click();else flSet({fl:!TW.fl});setTimeout(()=>{pkRender("tw");flyUi()},50)}});
