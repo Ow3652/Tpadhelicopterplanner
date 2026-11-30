@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.2-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.3-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -34,7 +34,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 })();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.2</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.3</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -530,7 +530,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.2</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.3</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -1595,7 +1595,7 @@ h+=fqHtml(c,p)+(c==="AP"?wxBox(p):"");
 if(c==="OH"||c==="OP")h+=osmPop(c,p);
 if(c==="RS"){h+=`<div class="pm">รัศมี ${p.r} NM${p.poly?" (ขอบเขตตามชีต VTR62 Boundary)":""}</div>`;if(p.desc)h+=`<div class="pm" style="white-space:pre-wrap;max-height:200px;overflow:auto;font-size:12px;line-height:1.35">${esc(p.desc)}</div>`}
 h+=cl(p);if(p.note)h+=`<div class="pm">หมายเหตุ: ${esc(p.note)}</div>`;
-return h+`<div class="bar"><button class="b s p" data-add="${c}:${i}">+ เพิ่มเข้าเส้นทาง</button><button class="b s" data-insb="${c}:${i}">แทรกจุดก่อนหน้า</button><button class="b s" data-rul="${c}:${i}">📏 วัดระยะจากจุดนี้</button>${dtAvail()?`<button class="b s p" data-dt="P:${c}:${i}">Direct to</button>`:""}${c==="MK"?`<button class="b s" data-mkmy="${i}">⭐ บันทึกเป็นจุดของฉัน</button><button class="b s d" data-mkdel="${i}">ลบ Mark</button>`:""}${c==="CU"||(c==="MY"&&myOn())?`<button class="b s" data-editu="${p.id}">แก้ไข</button><button class="b s d" data-delu="${p.id}">ลบจุดนี้</button>`:""}<button class="b s" data-x="1">ปิด</button></div>`}
+return h+`<div class="bar"><button class="b s p" data-add="${c}:${i}">+ เพิ่มเข้าเส้นทาง</button><button class="b s" data-insb="${c}:${i}">แทรกจุดก่อนหน้า</button><button class="b s" data-rul="${c}:${i}">📏 วัดระยะจากจุดนี้</button>${dtAvail()?`<button class="b s p" data-dt="P:${c}:${i}">Direct to</button>`:""}${c==="MK"?`<button class="b s" data-mkmy="${i}">⭐ บันทึกเป็นจุดของฉัน</button><button class="b s d" data-mkdel="${i}">ลบ Mark</button>`:""}${c==="CU"||c==="MY"?`<button class="b s" data-movu="${p.id}">✥ ย้าย</button>`:""}${c==="CU"||(c==="MY"&&myOn())?`<button class="b s" data-editu="${p.id}">แก้ไข</button><button class="b s d" data-delu="${p.id}">ลบจุดนี้</button>`:""}<button class="b s" data-x="1">ปิด</button></div>`}
 function addPoi(c,i){const p=DB[c][i],f=$("fmt").value,r={name:p.c||p.n,lat:fc(p.la,true,f),lon:fc(p.lo,false,f)};
 const e=pts.findIndex(q=>!q.name&&!q.lat&&!q.lon);if(e>=0)pts[e]=r;else pts.push(r);
 M.pop=null;M.touched=false;drawPts();toast("เพิ่ม “"+r.name+"” เข้าเส้นทางแล้ว")}
@@ -1635,6 +1635,7 @@ if(b.dataset.rul){const[c,i]=b.dataset.rul.split(":");let t;if(c==="R"){const q=
 M.pop=null;if(t){rulOn(true);M.rul.pts=[t];if(!mp.classList.contains("full"))toast("วัดระยะจาก “"+t.n+"” — คลิกซ้ายวางจุดถัดไป · คลิกขวายกเลิก")}else drawMap(false);return}
 if(b.dataset.insb){insOpen(b.dataset.insb);return}
 if(b.dataset.editu){ptOpen("edit",b.dataset.editu);return}
+if(b.dataset.movu){uMove(b.dataset.movu);return}
 if(b.dataset.mv!==undefined){mvStart(+b.dataset.mv);return}
 if(b.dataset.del!==undefined){delPt(+b.dataset.del);return}if(b.dataset.add){const[c,i]=b.dataset.add.split(":");addPoi(c,+i)}else{M.pop=null;drawMap(false)}});
 $("chips").innerHTML=CATS.map(t=>`<label class="chip" style="--c:${t.c}"><input type="checkbox" id="c_${t.k}"${["AP","TP","BP","RP","PT","MY","CU","MK"].includes(t.k)?" checked":""}>${ico(t.k,20)} ${t.n} <small id="cn_${t.k}">${DB[t.k].length}</small></label>`).join("");
@@ -2350,12 +2351,14 @@ if(r.nm!==undefined)nm=r.nm;const at=PD.at;if(PD.mode==="add"){nm=nm||r.expr;if(
 ptClose();if(at!=null){const f=$("fmt").value;pts.splice(at,0,{name:nm,lat:fc(r.la,true,f),lon:fc(r.lo,false,f)});M.pop=null;M.touched=true;drawPts();toast("แทรก “"+(nm||"จุด")+"” ก่อนจุดที่ "+(at+1)+" แล้ว")}
 else{addLL(r.la,r.lo,nm);M.touched=false;if(calcData.valid.length)M.pop={c:"R",i:calcData.valid.length-1};drawMap(true)}}
 else{const id=PD.id,old=uFind(id);ptClose();if(!old)return;
-const rec={id,n:nm||old.n,c:cd,la:+r.la.toFixed(6),lo:+r.lo.toFixed(6),note:nt};
+uSave(id,old,{id,n:nm||old.n,c:cd,la:+r.la.toFixed(6),lo:+r.lo.toFixed(6),note:nt})}}
+/* v4.8.3: บันทึกการแก้ไขจุดของฉัน/จุดร่วม (ใช้ทั้งหน้าต่างแก้ไขและปุ่ม ✥ ย้าย) */
+function uSave(id,old,rec){const nt=rec.note;
 if(String(id).startsWith("m:")){myEdit(id,old,rec);return}
 if(String(id).startsWith("s:")&&pubUrl()){const nid="s:"+String(rec.n).trim().toUpperCase(),oldp=SHP.find(x=>x.id===id);SHP=SHP.filter(x=>x.id!==id&&x.id!==nid);SHP.push({id:nid,n:rec.n,c:"",la:rec.la,lo:rec.lo,note:nt});rec.id=nid;pubCache();
 pubDo(nid!==id?{op:"rename",old:oldp?oldp.n:old.n,n:rec.n,la:rec.la,lo:rec.lo,note:nt}:{op:"upsert",n:rec.n,la:rec.la,lo:rec.lo,note:nt},()=>{pubLoad(true)});userAfterChange();const i2=DB.CU.findIndex(x=>x.id===nid);if(i2>=0){const q=wp(rec.la,rec.lo,M.z);M.cx=q[0];M.cy=q[1];M.touched=true;M.pop={c:"CU",i:i2};drawMap(false)}toast("แก้ไขจุด “"+rec.n+"” แล้ว");return}
 const e=ULOC.find(x=>x.id===id);if(e)Object.assign(e,rec);else ULOC.push(rec);
-userAfterChange();const i=DB.CU.findIndex(x=>x.id===id);if(i>=0){const q=wp(rec.la,rec.lo,M.z);M.cx=q[0];M.cy=q[1];M.touched=true;M.pop={c:"CU",i};drawMap(false)}toast("แก้ไขจุด “"+rec.n+"” แล้ว")}}
+userAfterChange();const i=DB.CU.findIndex(x=>x.id===id);if(i>=0){const q=wp(rec.la,rec.lo,M.z);M.cx=q[0];M.cy=q[1];M.touched=true;M.pop={c:"CU",i};drawMap(false)}toast("แก้ไขจุด “"+rec.n+"” แล้ว")}
 $("fad").onclick=()=>ptOpen("add");$("pdok").onclick=ptOk;$("pdno").onclick=ptClose;$("pdm").onchange=ptMode;
 $("pdu").onchange=()=>{$("pdx").hidden=!$("pdu").checked};
 $("ptd").addEventListener("input",ptPrev);
@@ -2741,7 +2744,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.2 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.3 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4656,7 +4659,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.8.2; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.8.3; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5216,6 +5219,19 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyWp .mkb.wpb4{grid-template-columns:repeat(4,minmax(0,1fr))}#flyWp .srk{font-style:normal;font-size:12px;font-weight:600;color:#ddd;border-left:4px solid var(--cc,#888);padding:1px 6px;border-radius:4px;background:#2a2a2a;margin-left:4px;white-space:nowrap}
 #flyWp .srno{color:#ffcc80}
 @media (max-width:600px){#flyWp .mkb.wpb4 button{font-size:13px;min-height:42px;padding:0 2px}}
+
+/* v4.8.3: คอลัมน์ขวาขนาดตามจอ (--zb จาก zFit) · เป้าเลือกตำแหน่ง (#pkpin/#pkbar) */
+#map.fly #flyZ,#map.fly #flyZ .zh{gap:var(--zg,8px)!important}
+#map.fly #flyZ button{width:var(--zb,70px)!important;height:var(--zb,70px)!important;font-size:calc(var(--zb,70px)*.52)!important}
+#map.fly #flyZ button svg{width:calc(var(--zb,70px)*.42)!important;height:calc(var(--zb,70px)*.42)!important}
+#map.fly #flyZ button small{font-size:max(8px,calc(var(--zb,70px)*.16))!important}#map.fly #flyZ button .i{font-size:calc(var(--zb,70px)*.4)!important}
+#map.fly #flyZ [data-fk="nav"] .i{font-size:calc(var(--zb,70px)*.27)!important}#map.fly #flyZ [data-fk="rot"] .i{font-size:calc(var(--zb,70px)*.36)!important}
+#pkpin{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:34;pointer-events:none;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+#pkbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--flyt,0px) + 10px);z-index:40;width:min(560px,94%);box-sizing:border-box;padding:10px 12px;border-radius:14px;border:1px solid #666;background:rgba(17,17,17,.94);color:#fff;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#map:not(.fly) #pkbar{top:64px}
+#pkbar .pkt{display:flex;flex-direction:column;gap:2px}#pkbar small{color:#bbb;font-size:13px}#pkbar .pkc{font:700 18px ui-monospace,Menlo,monospace;color:#ffd54f;margin-top:2px}
+#pkbar .pkbb{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:8px}#pkbar button{min-height:52px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 17px system-ui,sans-serif}#pkbar button.ok{background:#1b5e20;border-color:#66bb6a}
+#map.picking #pop{display:none!important}
 </style>
 <script id="enr">
 /* v4.7.7 b15: ตัวควบคุมชั้น ENR Chart — ช่อง "ซ้อน ENR" + ความทึบ (ในแถบชั้นข้อมูลหน้าหลัก และกล่องชั้นข้อมูลเต็มจอ/โหมดบิน) · โหลด meta.json ล่าสุดจาก Tpadenr เมื่อออนไลน์ */
@@ -5237,6 +5253,23 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   ENR.m={airac:m.airac,effective:m.effective||"",zmax:m.zmax,bounds:m.bounds};try{localStorage.setItem("heliEnrMeta",JSON.stringify(ENR.m))}catch(x){}
   enrAt();if(ch&&(LAY.k==="enr"||ENR.on)){for(const[k,im]of M.cache)if(im.classList.contains("enr")){im.remove();M.cache.delete(k)}drawMap(false)}}).catch(()=>{})},2500);
 })();
+</script>
+<script id="pickpt">
+/* v4.8.3: เลือกตำแหน่งจากแผนที่ — เป้ากลางจอ + แถบยืนยัน (ใช้กับ Waypoint › Create › From map และปุ่ม ✥ ย้าย ของจุดของฉัน/จุดร่วม) */
+var PICK=null;
+function pickStart(o){pickEnd(false);const mp0=document.getElementById("map");
+ if(o.la!=null&&o.lo!=null){const q=wp(o.la,o.lo,M.z);M.cx=q[0];M.cy=q[1];M.touched=true}M.pop=null;drawMap(false);
+ const pin=document.createElement("div");pin.id="pkpin";pin.className="fly-ui";pin.innerHTML='<svg width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="22" fill="none" stroke="#fff" stroke-width="5"/><circle r="22" fill="none" stroke="#e91e63" stroke-width="2.5"/><path d="M0-30V-8M0 8V30M-30 0H-8M8 0H30" stroke="#fff" stroke-width="5"/><path d="M0-30V-8M0 8V30M-30 0H-8M8 0H30" stroke="#e91e63" stroke-width="2.5"/><circle r="3" fill="#e91e63"/></svg>';
+ const bar=document.createElement("div");bar.id="pkbar";bar.className="fly-ui";bar.innerHTML=`<div class="pkt"><b>${esc(o.title||"เลือกตำแหน่ง")}</b><small>เลื่อนแผนที่ให้เป้ากลางจออยู่ที่ตำแหน่งที่ต้องการ</small><span class="pkc"></span></div><div class="pkbb"><button type="button" class="ok" data-pk="ok">✔ ใช้จุดนี้</button><button type="button" data-pk="no">✕ ยกเลิก</button></div>`;
+ mp0.appendChild(pin);mp0.appendChild(bar);["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>bar.addEventListener(ev,x=>{x.stopPropagation()},ev==="wheel"?{passive:true}:false));
+ const upd=()=>{const c=bar.querySelector(".pkc");if(!c)return;const ll=ctrLL(),f=$("fmt").value;c.textContent=fc(ll[0],true,f)+"  "+fc(ll[1],false,f)};upd();
+ PICK={o,pin,bar,iv:setInterval(upd,200)};mp0.classList.add("picking");
+ bar.addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;if(b.dataset.pk==="ok"){try{if(typeof panFlush==="function")panFlush()}catch(x){}const ll=ctrLL();pickEnd(true,ll)}else pickEnd(true,null)})}
+function pickEnd(fire,ll){const P=PICK;if(!P)return;PICK=null;clearInterval(P.iv);P.pin.remove();P.bar.remove();document.getElementById("map").classList.remove("picking");
+ if(!fire)return;try{if(ll)P.o.ok&&P.o.ok(ll[0],ll[1]);else P.o.cancel&&P.o.cancel()}catch(e){console.error(e)}}
+function uMove(id){const old=uFind(id);if(!old){toast("ไม่พบจุดนี้");return}
+ pickStart({title:"✥ ย้าย “"+old.n+"”",la:old.la,lo:old.lo,ok:(la,lo)=>{uSave(id,old,{id,n:old.n,c:old.c||"",la:+la.toFixed(6),lo:+lo.toFixed(6),note:old.note||""})},cancel:()=>{toast("ยกเลิกการย้าย")}})}
+document.addEventListener("keydown",e=>{if(PICK&&e.key==="Escape")pickEnd(true,null)});
 </script>
 <script id="flymode">
 /* ===== v4.7.0–4.7.7: โหมดบิน (ปุ่มใหญ่สำหรับ iPad ขณะบิน) + บันทึก Track ===== */
@@ -5284,7 +5317,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.2" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.3" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -5331,7 +5364,12 @@ const RB=document.createElement("button");RB.id="flyRec";RB.type="button";RB.cla
 [T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,ER,RD,ZL].forEach(e=>host.appendChild(e));ZL.hidden=false;
 setInterval(()=>{if(document.hidden||!isFly())return;const t="Z "+M.z;if(ZL.textContent!==t)ZL.textContent=t},400);
 ["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER,RD].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
-function setVars(){const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
+/* v4.8.3: ขนาดปุ่มคอลัมน์ขวาตามความสูงจอจริง — ทุกปุ่ม (รวม NAV/STBY) อยู่ระหว่างแถวบนกับแถบล่างเสมอ */
+function zFit(){if(!isFly()||Z.hidden)return;const bs=[...Z.querySelectorAll("button")].filter(b=>getComputedStyle(b).display!=="none"),n=bs.length;if(!n)return;
+ const cs=getComputedStyle(mp),ath=parseFloat(cs.getPropertyValue("--ath"))||18,fb=B.hidden?0:B.offsetHeight,top=(T.hidden?0:T.offsetHeight)+8,bot=fb+ath+6,avail=mp.clientHeight-top-bot;
+ const mx=matchMedia("(max-width:600px)").matches?60:70;let g=avail<n*58?4:avail<n*66?6:8,s=Math.floor((avail-(n-1)*g)/n);s=Math.max(34,Math.min(mx,s));
+ const v=s+"px",gv=g+"px";if(Z.style.getPropertyValue("--zb")!==v)Z.style.setProperty("--zb",v);if(Z.style.getPropertyValue("--zg")!==gv)Z.style.setProperty("--zg",gv)}
+function setVars(){try{zFit()}catch(e){}const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
 function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER,RD].forEach(o=>{if(o!==except)o.hidden=true})}
 function flyOn(){if(!mp.classList.contains("full"))fsToggle();if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}
  mp.classList.add("fly");document.body.classList.add("flying");mp.classList.remove("flyh");T.hidden=B.hidden=Z.hidden=false;R.hidden=true;lsSet("heliFly",1);setVars();flyUi();
@@ -5601,10 +5639,10 @@ function srAct(op,x){const nm=String(x.n||"").trim()||"Point",note=x.src==="db"?
  if(op==="m"){try{addMy({n:nm,la:x.la,lo:x.lo,note})}catch(e){toast("บันทึกจุดของฉันไม่ได้")}return}
  if(op==="u"){try{addUser({n:nm,c:"",la:x.la,lo:x.lo,note})}catch(e){toast("บันทึกจุดร่วมไม่ได้")}return}}
 function wpRender(k){WP.k=k;const X=`<button type="button" data-fx="1" aria-label="Close">✕</button>`,cnt=(DB.MY||[]).length+(DB.CU||[]).length;let h;
- if(k==="c"){const f=$f("ufmt").value,P=wpPos(),d=WP.ud||"my",fl=[["un","Name","",1],["uc","Code (optional)",""],["ut","Note (optional)",""],["ula","Latitude",fc(P[0],true,f)],["ulo","Longitude",fc(P[1],false,f)]];
+ if(k==="c"){const f=$f("ufmt").value,P=wpPos(),cf=WP.cf||{},d=cf.ud||WP.ud||"my",fl=[["un","Name",cf.un||"",1],["uc","Code (optional)",cf.uc||""],["ut","Note (optional)",cf.ut||""],["ula","Latitude",cf.ula||fc(P[0],true,f)],["ulo","Longitude",cf.ulo||fc(P[1],false,f)]];WP.cf=null;
   h=`<div class="foh"><b>Create waypoint</b>${X}</div><div class="lgf">`+fl.map(a=>`<label class="${a[3]?"w":""}"><span>${a[1]}</span><input data-wf="${a[0]}" value="${esc(a[2])}" autocomplete="off"${a[0]==="ula"||a[0]==="ulo"?' spellcheck="false"':""}></label>`).join("")+
   `<label class="w"><span>Save to</span><select data-wf="ud"><option value="my"${d==="my"?" selected":""}>⭐ จุดของฉัน (ส่วนตัว)</option><option value="pub"${d!=="my"?" selected":""}>📌 จุดร่วม (Pub_point · ทุกคนเห็น)</option></select></label></div>`+
-  `<div class="wpe" hidden></div><div class="lgb wpc"><button type="button" data-wp="ctr">⌖ Map center</button><button type="button" data-wp="me"${MLP.on&&MLP.la!=null?"":" disabled"}>✈ My position</button><button type="button" data-wp="save" class="p">💾 Save</button></div><div class="fom">พิกัดเริ่มต้น = ${MLP.on&&MLP.la!=null?"ตำแหน่งเครื่อง (GPS)":"กลางจอ (กากบาท)"} · รูปแบบพิกัดตามช่อง “รูปแบบพิกัด” ของจุดร่วมหน้าแรก</div>`}
+  `<div class="wpe" hidden></div><div class="lgb wpc"><button type="button" data-wp="pick">📍 From map</button><button type="button" data-wp="me"${MLP.on&&MLP.la!=null?"":" disabled"}>✈ My position</button><button type="button" data-wp="save" class="p">💾 Save</button></div><div class="fom">พิกัดเริ่มต้น = ${MLP.on&&MLP.la!=null?"ตำแหน่งเครื่อง (GPS)":"กลางจอ (กากบาท)"} · รูปแบบพิกัดตามช่อง “รูปแบบพิกัด” ของจุดร่วมหน้าแรก</div>`}
  else if(k==="l"){h=`<div class="foh"><b>Waypoints — จุดทั้งหมด</b>${X}</div><div class="wps"><input data-ws="1" placeholder="🔎 ค้นหาชื่อ / รหัส (ทุกประเภท)" autocomplete="off" value="${esc(WP.q||"")}"><button type="button" data-wp="back">◀</button></div>${wpChips()}<div class="mkl wpl">${wpRows(WP.q)}</div>`}
  else if(k==="s"){h=`<div class="foh"><b>🔎 Search</b>${X}</div><div class="wps"><input data-wq="1" type="search" enterkeyhint="search" placeholder="ชื่อ / รหัส / ลิงก์ Google Maps / พิกัด" autocomplete="off" spellcheck="false" value="${esc(WP.sq||"")}"><button type="button" data-wp="sgo" aria-label="ค้นหาออนไลน์" title="ค้นหาจากแผนที่ออนไลน์">🌐</button></div><div class="mkl wpl wsr">${srRows()}</div>`}
  else h=`<div class="foh"><b>Waypoint</b>${X}</div><div class="fog">`+`<button type="button" data-wp="c">➕ Create</button><button type="button" data-wp="l">📋 List (all points)</button>`+`</div><div class="fom pkn">Create = สร้างจุดใหม่ (จุดของฉัน หรือจุดร่วม) · List = ดูพิกัดจุดทั้งหมดแยกตามประเภท แตะ Show เพื่อไปที่จุดบนแผนที่</div>`;
@@ -5618,6 +5656,8 @@ WP.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){WP.hidden=true
  if((b=e.target.closest("[data-wp]"))){const g=b.dataset.wp;
   if(g==="sgo"){const i=WP.querySelector("[data-wq]");if(i)WP.sq=i.value;srOnline();return}
   if(g==="c"||g==="l"){wpRender(g);return}if(g==="back"){wpRender("m");return}
+  if(g==="pick"){const v=k=>{const o=WP.querySelector('[data-wf="'+k+'"]');return o?o.value:""},cf={};["un","uc","ut","ula","ulo","ud"].forEach(k=>cf[k]=v(k));WP.hidden=true;
+   pickStart({title:"📍 ตำแหน่งจุดใหม่"+(cf.un?" “"+cf.un+"”":""),ok:(la,lo)=>{const f=$f("ufmt").value;cf.ula=fc(la,true,f);cf.ulo=fc(lo,false,f);WP.cf=cf;wpRender("c");WP.hidden=false;toast("ได้พิกัดจากแผนที่แล้ว — กด 💾 Save เพื่อบันทึก")},cancel:()=>{WP.cf=cf;wpRender("c");WP.hidden=false}});return}
   if(g==="ctr"||g==="me"){const P=g==="me"?(MLP.on&&MLP.la!=null?[MLP.la,MLP.lo]:null):ctrLL();if(!P)return;const f=$f("ufmt").value;WP.querySelector('[data-wf="ula"]').value=fc(P[0],true,f);WP.querySelector('[data-wf="ulo"]').value=fc(P[1],false,f);return}
   if(g==="save"){const v=k=>{const o=WP.querySelector('[data-wf="'+k+'"]');return o?o.value:""},er=WP.querySelector(".wpe");
    ["un","uc","ut","ula","ulo"].forEach(k=>{$f(k).value=v(k)});$f("ud").value=v("ud");WP.ud=v("ud");const nm=v("un").trim()||v("uc").trim().toUpperCase();

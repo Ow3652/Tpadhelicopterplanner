@@ -593,6 +593,25 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T64 v4.8.2 แถวบน: 🔎 Search แทน STBY/NAV · NAV/STBY บนสุดของคอลัมน์ขวา เหนือ MY POS · คอลัมน์ขวาชิดกัน (ห่าง ≤ 10 px) ชิดล่าง ไม่ทับแถวบน/แถบล่าง (iPad แนวตั้ง/แนวนอน, มือถือ) · ป้าย Z มุมล่างซ้าย',L,{p:out.p,l:out.l,m:out.m});
   t('T64 b Search: ค้นหาในแอป (VTBD) → + Route เพิ่มเข้าเส้นทาง · 🌐 ออนไลน์ → ⭐ My บันทึกเป็นจุดของฉัน · ไม่พบ → ข้อความ “ไม่พบ” ทั้งในแอปและออนไลน์ + toast · แตะ Search ซ้ำ = ปิด',
    out.s1.open&&out.s1.hit&&out.s1.btn&&out.s1.route&&out.s2.geo&&out.s2.my&&out.s3.local&&out.s3.online&&out.s3.toast&&out.s3.closed,{s1:out.s1,s2:out.s2,s3:out.s3})}
+// v4.8.3: คอลัมน์ขวาปรับขนาดตามจอ (มือถือ Android / iPhone SE ทุกปุ่มไม่โดนบัง) · Waypoint › Create › 📍 From map · ✥ ย้ายจุดของฉัน
+ {const out={};for(const [W,H,n] of [[412,820,'a'],[375,600,'se']]){const c=await b.newContext({viewport:{width:W,height:H},isMobile:true,hasTouch:true});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+   const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1200);await q.evaluate(()=>{try{document.getElementById('kyno').click()}catch(e){}if(!document.getElementById('map').classList.contains('fly'))flyOn()});await q.waitForTimeout(600);
+   out[n]=await q.evaluate(()=>{const g=e=>e.getBoundingClientRect(),bs=[...document.querySelectorAll('#flyZ button')].filter(x=>x.offsetParent),t=g(document.getElementById('flyT')).bottom,bb=g(document.getElementById('flyB')).top;return{n:bs.length,first:bs[0].dataset.fk,ok:g(bs[0]).top>=t&&g(bs[bs.length-1]).bottom<=bb,sz:Math.round(g(bs[0]).width)}});
+   if(n==='a'){
+    out.mv=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));addMy({n:'T65PT',la:13.5,lo:100.5,note:''});const i=DB.MY.findIndex(x=>x.n==='T65PT');M.pop={c:'MY',i};drawMap(false);await w(200);
+     const btn=document.querySelector('#pop [data-movu]');if(!btn)return{btn:false};btn.click();await w(200);const o={btn:true,bar:!!document.getElementById('pkbar'),pin:!!document.getElementById('pkpin')};
+     M.cx+=120;M.cy+=80;drawMap(false);await w(150);const ll=ctrLL();document.querySelector('#pkbar [data-pk="ok"]').click();await w(200);const p=DB.MY.find(x=>x.n==='T65PT');
+     o.moved=!!p&&Math.abs(p.la-ll[0])<1e-4&&Math.abs(p.lo-ll[1])<1e-4&&Math.abs(p.la-13.5)>0.001;o.gone=!document.getElementById('pkbar');return o});
+    out.wp=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));wpOpen('c');await w(150);const W=document.getElementById('flyWp');W.querySelector('[data-wf="un"]').value='T65FM';
+     const pb=W.querySelector('[data-wp="pick"]');if(!pb)return{pick:false};pb.click();await w(150);const o={pick:true,hid:W.hidden,bar:!!document.getElementById('pkbar')};
+     M.cx-=200;drawMap(false);await w(150);const ll=ctrLL();document.querySelector('#pkbar [data-pk="ok"]').click();await w(200);const f=$('ufmt').value;
+     o.back=!W.hidden&&W.querySelector('[data-wf="un"]').value==='T65FM'&&W.querySelector('[data-wf="ula"]').value===fc(ll[0],true,f)&&W.querySelector('[data-wf="ulo"]').value===fc(ll[1],false,f);
+     W.querySelector('[data-wp="save"]').click();await w(250);const p=DB.MY.find(x=>x.n==='T65FM');o.saved=!!p&&Math.abs(p.la-ll[0])<0.01&&Math.abs(p.lo-ll[1])<0.01;
+     W.querySelector&&(document.getElementById('flyWp').hidden=true);wpOpen('c');await w(100);const pb2=W.querySelector('[data-wp="pick"]');pb2.click();await w(100);document.querySelector('#pkbar [data-pk="no"]').click();await w(150);o.cancel=!W.hidden&&!document.getElementById('pkbar');W.hidden=true;return o})}
+   await c.close()}
+  t('T65 v4.8.3 คอลัมน์ขวาปรับขนาดตามจอ: มือถือ 412×820 และ 375×600 ทุกปุ่ม (NAV บนสุด) อยู่ระหว่างแถวบนกับแถบล่าง',out.a.ok&&out.se.ok&&out.a.first==='nav'&&out.se.first==='nav',{a:out.a,se:out.se});
+  t('T65 b ✥ ย้ายจุดของฉัน: เป้ากลางจอ + แถบยืนยัน → เลื่อนแผนที่ → ✔ ใช้จุดนี้ = พิกัดใหม่ตรงกลางจอ',out.mv.btn&&out.mv.bar&&out.mv.pin&&out.mv.moved&&out.mv.gone,out.mv);
+  t('T65 c Waypoint › Create › 📍 From map: หน้าต่างหลบ → เลื่อนแผนที่ → ✔ = กรอก Lat/Lon (ชื่อเดิมยังอยู่) → 💾 Save บันทึกได้ · ✕ ยกเลิก = กลับหน้าต่างเดิม',out.wp.pick&&out.wp.hid&&out.wp.bar&&out.wp.back&&out.wp.saved&&out.wp.cancel,out.wp)}
  const sm=await p.evaluate(()=>({sb:$('sb').textContent.trim(),ph:document.querySelector('#msum .ph b').textContent,h2:document.querySelector('#cs h2').textContent,old:document.documentElement.innerHTML.includes('สรุปเส้นทาง Active')}));
  t('T27 d ชื่อกล่อง "สรุปเส้นทาง Active" เปลี่ยนเป็น Summary ทั้งแอป',sm.sb==='Summary'&&sm.ph==='Summary'&&sm.h2==='Summary'&&!sm.old,sm);
  await p.evaluate(()=>{if(!M.mac)$('mb').click();if(!M.sum)$('sb').click()});await W(400);
