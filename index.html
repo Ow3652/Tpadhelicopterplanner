@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.4-b7"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.4-b8"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5163,6 +5163,9 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyCv .lgb{padding:8px 14px 6px}
 #flyCv .lgb button{width:100%;min-height:56px;border-radius:10px;border:1px solid #2e7d32;background:#1b5e20;color:#fff;font:700 18px system-ui,sans-serif}
 #flyCv .fom{padding:6px 14px 12px;font-size:13px;line-height:1.45}
+#flyCv .cva{padding-bottom:4px}#flyCv .cvadd{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 12px;padding:10px 12px;border-radius:10px;background:#0d2a45;border:1px solid #1e88e5;color:#ccc;font:600 14px system-ui,sans-serif}
+#flyCv .cvadd b{color:#fff;font:800 28px system-ui,sans-serif;text-align:right}#flyCv .cvadd b.neg{color:#ffb74d}#flyCv .cvadd em{grid-column:1/-1;font-style:normal;color:#9ecbff;font-size:14px}
+#flyCv .cvh{margin:4px 14px 0;padding-top:8px;border-top:1px solid #333;color:#999;font:700 13px system-ui,sans-serif}
 #flyCv .cvt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 2px}
 #flyCv .cvt button{min-height:50px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 16px system-ui,sans-serif}
 #flyCv .cvt button.on{background:#1565c0;border-color:#64b5f6}
@@ -6036,8 +6039,8 @@ WP.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){WP.hidden=true
  if((b=e.target.closest("[data-wd]"))){const [k,i]=wpKey(b.dataset.wd);if(!needPos())return;try{directTo("P:"+k+":"+i)}catch(x){}WP.hidden=true;setTimeout(flyUi,0);return}
  if((b=e.target.closest("[data-wr]"))){const [k,i]=wpKey(b.dataset.wr);try{addPoi(k,i)}catch(x){}}});
 
-/* v4.8.4 b7 (ผู้ใช้สั่ง): Menu › ⇄ Converter — Fuel (Jet A-1: kg / lb / L / US gal, ความหนาแน่นแก้ได้ จำค่า heliCvRho) และ Lat/Lon (อ่านด้วย srLL → 4 รูปแบบ + คัดลอก + แสดงบนแผนที่) */
-const CVS={rho:0.80,src:"kg",v:"",q:""};try{const r=parseFloat(localStorage.getItem("heliCvRho"));if(r>0.6&&r<1)CVS.rho=r}catch(e){}
+/* v4.8.4 b8: แท็บ Fuel บนสุด = Fuel Desire − Fuel Remain = Fuel Add (ส่งค่าเข้าช่อง kg แปลงหน่วย) · v4.8.4 b7 (ผู้ใช้สั่ง): Menu › ⇄ Converter — Fuel (Jet A-1: kg / lb / L / US gal, ความหนาแน่นแก้ได้ จำค่า heliCvRho) และ Lat/Lon (อ่านด้วย srLL → 4 รูปแบบ + คัดลอก + แสดงบนแผนที่) */
+const CVS={rho:0.80,src:"kg",v:"",q:"",fd:"",fr:""};/* b8: Fuel Desire − Fuel Remain = Fuel Add (kg) */try{const r=parseFloat(localStorage.getItem("heliCvRho"));if(r>0.6&&r<1)CVS.rho=r}catch(e){}
 const CVU=[["kg","kg",1],["lb","lb",0.45359237],["l","ลิตร (L)",0],["g","US gal",0]];
 function cvKg(u,v){v=parseFloat(v);if(!isFinite(v))return NaN;return u==="kg"?v:u==="lb"?v*0.45359237:u==="l"?v*CVS.rho:v*3.785411784*CVS.rho}
 function cvFrom(u,kg){return u==="kg"?kg:u==="lb"?kg/0.45359237:u==="l"?kg/CVS.rho:kg/CVS.rho/3.785411784}
@@ -6045,10 +6048,13 @@ function cvNum(x){if(!isFinite(x))return"";const a=Math.abs(x);return(a>=100?Mat
 function cvDm(v,lat){const h=lat?(v<0?"S":"N"):(v<0?"W":"E"),a=Math.abs(v),w=lat?2:3,pd=(n,l)=>String(n).padStart(l,"0");
  const t1=Math.round(a*60000)/1000,d1=Math.floor(t1/60),m1=t1-d1*60,t2=Math.round(a*36000)/10,d2=Math.floor(t2/3600),r2=t2-d2*3600,m2=Math.floor(r2/60),s2=r2-m2*60;
  return{dd:h+" "+a.toFixed(6)+"°",dm:h+" "+pd(d1,w)+"°"+m1.toFixed(3).padStart(6,"0")+"'",dms:h+" "+pd(d2,w)+"°"+pd(m2,2)+"'"+s2.toFixed(1).padStart(4,"0")+'"',app:fc(v,lat,"ddmm")}}
+function cvAdd(){const d=parseFloat(CVS.fd),r=parseFloat(CVS.fr);return isFinite(d)&&isFinite(r)?d-r:NaN}
+function cvAddTxt(){const a=cvAdd();if(!isFinite(a))return`<span>Fuel Add (kg)</span><b>-</b>`;if(a<0)return`<span>Fuel Add (kg)</span><b class="neg">0</b><em>ไม่ต้องเติม — Remain เกิน Desire ${cvNum(-a)} kg</em>`;return`<span>Fuel Add (kg)</span><b>${cvNum(a)}</b><em>= ${cvNum(cvFrom("l",a))} L · ${cvNum(cvFrom("g",a))} US gal · ${cvNum(cvFrom("lb",a))} lb</em>`}
 function cvLL(q){if(!String(q||"").trim())return null;try{return srLL(q)}catch(e){return null}}
 function cvRender(){const k=CV.k,X=`<button type="button" data-fx="1" aria-label="Close">✕</button>`;
  let h=`<div class="foh"><b>⇄ Converter</b>${X}</div><div class="cvt"><button type="button" data-cv="f" class="${k==="f"?"on":""}">⛽ Fuel (Jet A-1)</button><button type="button" data-cv="p" class="${k==="p"?"on":""}">🌐 Lat / Lon</button></div>`;
  if(k==="f"){const kg=cvKg(CVS.src,CVS.v);
+  h+=`<div class="lgf cva"><label><span>Fuel Desire (kg)</span><input data-cfa="fd" type="number" inputmode="decimal" step="any" min="0" value="${esc(CVS.fd)}" autocomplete="off"></label><label><span>Fuel Remain (kg)</span><input data-cfa="fr" type="number" inputmode="decimal" step="any" min="0" value="${esc(CVS.fr)}" autocomplete="off"></label><div class="w cvadd" id="cvAdd">${cvAddTxt()}</div></div><div class="cvh">แปลงหน่วย</div>`;
   h+=`<div class="lgf">`+CVU.map(u=>`<label><span>${u[1]}</span><input data-cu="${u[0]}" type="number" inputmode="decimal" step="any" min="0" value="${u[0]===CVS.src?esc(CVS.v):cvNum(cvFrom(u[0],kg))}" autocomplete="off"></label>`).join("")+
   `<label class="w"><span>ความหนาแน่น Jet A-1 (kg/L)</span><input data-crho="1" type="number" inputmode="decimal" step="0.001" min="0.7" max="0.9" value="${CVS.rho}"></label></div>`+
   `<div class="fom">≈ ${(CVS.rho*3.785411784/0.45359237).toFixed(2)} lb/US gal · ${(CVS.rho/0.45359237).toFixed(3)} lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี</div>`}
@@ -6061,8 +6067,8 @@ function cvSync(){/* อัปเดตเฉพาะช่องอื่น (
  if(CV.k==="f"){const kg=cvKg(CVS.src,CVS.v);CV.querySelectorAll("[data-cu]").forEach(i=>{if(i.dataset.cu!==CVS.src)i.value=cvNum(cvFrom(i.dataset.cu,kg))});const m=CV.querySelector(".fom");if(m)m.firstChild&&(m.textContent="≈ "+(CVS.rho*3.785411784/0.45359237).toFixed(2)+" lb/US gal · "+(CVS.rho/0.45359237).toFixed(3)+" lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี")}
  else{const a=document.activeElement,foc=a&&a.dataset&&a.dataset.cq,pos=foc?a.selectionStart:0;cvRender();if(foc){const i=CV.querySelector("[data-cq]");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}}
 function cvOpen(k){if(k)CV.k=k;cvRender();CV.hidden=false}
-window.cvOpen=cvOpen;window.CVCALC={kg:cvKg,from:cvFrom,dm:cvDm,ll:cvLL,state:()=>CVS};
-CV.addEventListener("input",e=>{const t=e.target;if(t.dataset.cu){CVS.src=t.dataset.cu;CVS.v=t.value;cvSync()}else if(t.dataset.crho){const r=parseFloat(t.value);if(r>0.6&&r<1){CVS.rho=r;try{localStorage.setItem("heliCvRho",String(r))}catch(x){}const p=CVS.src;cvSync();CVS.src=p}}else if(t.dataset.cq){CVS.q=t.value;cvSync()}});
+window.cvOpen=cvOpen;window.CVCALC={kg:cvKg,from:cvFrom,dm:cvDm,ll:cvLL,add:cvAdd,state:()=>CVS};
+CV.addEventListener("input",e=>{const t=e.target;if(t.dataset.cfa){CVS[t.dataset.cfa]=t.value;const a=cvAdd();if(isFinite(a)&&a>=0){CVS.src="kg";CVS.v=cvNum(a);const k=CV.querySelector('[data-cu="kg"]');if(k)k.value=CVS.v}cvSync();const ad=CV.querySelector("#cvAdd");if(ad)ad.innerHTML=cvAddTxt();return}if(t.dataset.cu){CVS.src=t.dataset.cu;CVS.v=t.value;cvSync()}else if(t.dataset.crho){const r=parseFloat(t.value);if(r>0.6&&r<1){CVS.rho=r;try{localStorage.setItem("heliCvRho",String(r))}catch(x){}const p=CVS.src;cvSync();CVS.src=p;const ad=CV.querySelector("#cvAdd");if(ad)ad.innerHTML=cvAddTxt()}}else if(t.dataset.cq){CVS.q=t.value;cvSync()}});
 CV.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-fx]")){CV.hidden=true;return}const tb=t.closest("[data-cv]");if(tb){CV.k=tb.dataset.cv;cvRender();return}
  const cc=t.closest("[data-cc]");if(cc){const v=cc.dataset.cc;try{navigator.clipboard.writeText(v).then(()=>toast("คัดลอกแล้ว: "+v),()=>toast(v))}catch(x){toast(v)}return}
  if(t.closest("[data-cpaste]")){try{navigator.clipboard.readText().then(x=>{CVS.q=String(x||"").trim();cvRender()},()=>toast("อ่านคลิปบอร์ดไม่ได้ — กดค้างในช่องแล้วเลือกวาง"))}catch(x){toast("อ่านคลิปบอร์ดไม่ได้")}return}
