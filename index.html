@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.4-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.4-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5343,7 +5343,7 @@ function watAt(hp,oat,t){const T=TABS[t||"vt"];if(!T)return NaN;const i=T.hp.ind
 function dgw(k){const r=WIND.find(x=>x[0]===+k);return r?r[1]:0}
 function calc(s,fuel){const p=s.kg*s.pi,m=s.kg*s.me,x=s.kg*s.px,eew=s.bew+p,pc=m+x+s.cg,zfw=eew+pc,tow=isFinite(fuel)?zfw+fuel:NaN,T=TABS[s.wt]||TABS.vt,w=watAt(s.hp,s.oat,s.wt),dw=T.wind?dgw(s.wind):0,lim=Math.min(w+dw,MTOW);return{p,m,x,eew,pc,zfw,tow,w,dw,lim,d:tow-lim}}
 window.TOWCALC={WAT,WHP,WOAT,TABS,WIND,watAt,dgw,calc,state:()=>S,LIM,open:v=>{if(v!=null){OPEN=!!v;render()}return OPEN}};
-const box=document.createElement("div");box.id="mtow";box.hidden=true;
+const box=document.createElement("div");box.id="mtow";box.className="mtw";box.hidden=true;
 box.innerHTML=`<button type="button" class="twh" aria-expanded="false" aria-label="TAKE OFF WEIGHT เปิด/ปิดการคำนวณ"><b>⚖ TAKE OFF WEIGHT</b><span class="twm">AW189</span><i>▸</i></button><div class="twb">
 <div class="mr"><span>Basic Empty WG (kg)</span>${st("bew",10,"twBew")}</div>
 <div class="mr twk"><span>kg/คน</span>${st("kg",1,"twKg")}</div>
@@ -5367,27 +5367,27 @@ box.innerHTML=`<button type="button" class="twh" aria-expanded="false" aria-labe
 <div class="twn">ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</div></div>`;
 pb.appendChild(box);
 const css=document.createElement("style");css.id="towcss";css.textContent=`
-#mtow{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
-#mtow .twh{display:flex;width:100%;align-items:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;min-height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:3px 8px;font:inherit;text-align:left}
-#mtow .twh b{flex:1;white-space:nowrap}#mtow .twm{font-size:11px;color:var(--mute);white-space:nowrap}#mtow .twm.ok,#mtow .twm.bad{font-weight:700;padding:1px 6px;border-radius:10px;background:#e8f5e9;color:#1b5e20}#mtow .twm.bad{background:#ffebee;color:#b71c1c}#map.fly #mtow .twm{font-size:14px}#mtow .twh i{font-style:normal;color:var(--mute)}
-#mtow:not(.open) .twb{display:none}#mtow.open .twh i{transform:rotate(90deg)}#mtow .twb{margin-top:4px}
-#mtow .twr{display:flex;align-items:center;gap:6px}#mtow .twr em{font-style:normal;min-width:42px;text-align:right;color:var(--mute)}
-#mtow select{padding:3px;font-size:13px}
-#mtow .twe{color:var(--mute)}#mtow .twe b{font-weight:600}#mtow .st.stn input{width:44px}#map.fly #mtow .st.stn input{width:56px}#mtow .mr small{color:var(--mute);font-size:10px}
-#mtow .twk{font-size:11px;color:var(--mute)}
-#mtow .twz,#mtow .twt{border-top:1px dashed var(--line);padding-top:4px}
-#mtow .twt b{font-size:15px}
-#mtow .twc{margin-top:6px;font-weight:700;border-top:1px solid var(--line);padding-top:4px}#mtow .twc small{font-weight:400;color:var(--mute);font-size:10px}
-#mtow .twres{margin:4px 0;padding:6px 8px;border-radius:6px;font-weight:700;text-align:center;background:#e8f5e9;color:#1b5e20}
-#mtow .twres.bad{background:#ffebee;color:#b71c1c}#mtow .twres.na{background:none;color:var(--mute);font-weight:400}
-#mtow .twsel select{width:100%}#mtow .mr:not(.twsel) select{width:auto!important;min-width:96px;flex:0 0 auto}#mtow .twwr[hidden]{display:none}#mtow .twn{font-size:10px;color:var(--mute);text-align:center}
-#map.fly #mtow .twh{min-height:44px;font-size:16px}#map.fly #mtow select{font-size:16px;height:44px}
-#map.fly #mtow .twres{font-size:16px}#map.fly #mtow .twt b{font-size:18px}
-@media (pointer:coarse){#mtow .twh{min-height:44px}#mtow .st.stn input{width:52px}#mtow select{font-size:16px;height:40px}}
+#mac .mtw{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
+#mac .mtw .twh{display:flex;width:100%;align-items:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;min-height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:3px 8px;font:inherit;text-align:left}
+#mac .mtw .twh b{flex:1;white-space:nowrap}#mac .mtw .twm{font-size:11px;color:var(--mute);white-space:nowrap}#mac .mtw .twm.ok,#mac .mtw .twm.bad{font-weight:700;padding:1px 6px;border-radius:10px;background:#e8f5e9;color:#1b5e20}#mac .mtw .twm.bad{background:#ffebee;color:#b71c1c}#map.fly #mac .mtw .twm{font-size:14px}#mac .mtw .twh i{font-style:normal;color:var(--mute)}
+#mac .mtw:not(.open) .twb{display:none}#mac .mtw.open .twh i{transform:rotate(90deg)}#mac .mtw .twb{margin-top:4px}
+#mac .mtw .twr{display:flex;align-items:center;gap:6px}#mac .mtw .twr em{font-style:normal;min-width:42px;text-align:right;color:var(--mute)}
+#mac .mtw select{padding:3px;font-size:13px}
+#mac .mtw .twe{color:var(--mute)}#mac .mtw .twe b{font-weight:600}#mac .mtw .st.stn input{width:44px}#map.fly #mac .mtw .st.stn input{width:56px}#mac .mtw .mr small{color:var(--mute);font-size:10px}
+#mac .mtw .twk{font-size:11px;color:var(--mute)}
+#mac .mtw .twz,#mac .mtw .twt{border-top:1px dashed var(--line);padding-top:4px}
+#mac .mtw .twt b{font-size:15px}
+#mac .mtw .twc{margin-top:6px;font-weight:700;border-top:1px solid var(--line);padding-top:4px}#mac .mtw .twc small{font-weight:400;color:var(--mute);font-size:10px}
+#mac .mtw .twres{margin:4px 0;padding:6px 8px;border-radius:6px;font-weight:700;text-align:center;background:#e8f5e9;color:#1b5e20}
+#mac .mtw .twres.bad{background:#ffebee;color:#b71c1c}#mac .mtw .twres.na{background:none;color:var(--mute);font-weight:400}
+#mac .mtw .twsel select{width:100%}#mac .mtw .mr:not(.twsel) select{width:auto!important;min-width:96px;flex:0 0 auto}#mac .mtw .twwr[hidden]{display:none}#mac .mtw .twn{font-size:10px;color:var(--mute);text-align:center}
+#map.fly #mac .mtw .twh{min-height:44px;font-size:16px}#map.fly #mac .mtw select{font-size:16px;height:44px}
+#map.fly #mac .mtw .twres{font-size:16px}#map.fly #mac .mtw .twt b{font-size:18px}
+@media (pointer:coarse){#mac .mtw .twh{min-height:44px}#mac .mtw .st.stn input{width:52px}#mac .mtw select{font-size:16px;height:40px}}
 `;document.head.appendChild(css);
 const g=id=>document.getElementById(id);
 function isAW(){try{const h=HELIS[+g("heli").value];return!!h&&h.n==="AW189"}catch(e){return false}}
-function fit(){/* กล่อง Aircraft สูงขึ้นมาก: จำกัดความสูงให้อยู่ในแผนที่แล้วเลื่อนในกล่อง */const mp=g("map");if(box.hidden||MAC.offsetParent==null||!mp){pb.style.maxHeight="";pb.style.overflowY="";return}
+function fit(){/* กล่อง Aircraft สูงขึ้นมาก: จำกัดความสูงให้อยู่ในแผนที่แล้วเลื่อนในกล่อง */const mp=g("map"),vis=pb.querySelector(".mtw:not([hidden])");if(!vis||MAC.offsetParent==null||!mp){pb.style.maxHeight="";pb.style.overflowY="";return}
 const mr=mp.getBoundingClientRect(),r=pb.getBoundingClientRect(),av=Math.floor(mr.bottom-r.top-(mp.classList.contains("fly")?parseFloat(getComputedStyle(mp).getPropertyValue("--flyb"))||72:0)-34);
 if(av>150){pb.style.maxHeight=av+"px";pb.style.overflowY="auto"}else{pb.style.maxHeight="";pb.style.overflowY=""}}
 function render(){const on=isAW();if(box.hidden===on){box.hidden=!on;setTimeout(()=>{fit();try{dock()}catch(e){}},0)}if(!on)return;
@@ -5419,6 +5419,117 @@ if(e.target.closest(".twh")){OPEN=!OPEN;render();setTimeout(()=>{fit();try{dock(
 const _ms=window.macSync;if(typeof _ms==="function")window.macSync=function(){const r=_ms.apply(this,arguments);try{render()}catch(e){}return r};
 window.addEventListener("resize",()=>setTimeout(fit,50));
 try{new MutationObserver(()=>setTimeout(fit,0)).observe(g("map"),{attributes:true,attributeFilter:["class"]})}catch(e){}
+render();
+})();
+</script>
+<script id="h155tow">
+/* v4.8.4 b4: H155 (EC155 B1) TAKE OFF WEIGHT + C.G. + Performance (kg/m) — ส่วนท้ายกล่อง Aircraft แสดงเฉพาะเมื่อเลือก H155
+   moment = น้ำหนัก × arm (Crew 1.72 · D1 2.78 · D2 2.60 · D3 3.69 · D4 4.30 · Cargo B3 5.53) · น้ำมัน Group 1 (A ≤ 456) / Group 2 (B ≤ 556) จากตาราง CFM 6.2 (เฉลี่ยระหว่างแถว)
+   CG envelope (OAT ≥ −30 °C, ผู้ใช้ใช้น้ำหนักต่ำสุด 3,400 kg): หน้า 3.80 (3,400–3,800) → 3.878 @ 4,920 · หลัง 3.985 @ 4,920 → 4.05 @ 3,400 · MTOW 4,920
+   Performance: Hover OGE (AEO) / M1 (OEI 150 ft/min ถึง 1,000 ft AGL) อ่านจากชาร์ต RFM 5.1 — Hp 0–5,000 × OAT 10–50 ค่าตรงช่อง */
+(function(){
+const MAC=document.getElementById("mac");if(!MAC)return;const pb=MAC.querySelector(".pb");if(!pb)return;
+const MTOW=4920,WMIN=3400,ARM={pi:1.72,d1:2.78,d2:2.60,d3:3.69,d4:4.30,cg:5.53},LIM={pi:[0,2],d1:[0,1],d2:[0,1],d3:[0,4],d4:[0,4]};
+const FA=[[0,0],[50,193],[75,265],[100,322],[125,376],[150,439],[175,507],[200,578],[225,650],[250,722],[275,801],[300,879],[325,957],[350,1035],[375,1113],[400,1190],[425,1285],[450,1383],[456,1408]];
+const FB=[[0,0],[50,247],[75,386],[100,490],[125,590],[150,707],[175,821],[200,932],[225,1053],[250,1176],[275,1299],[300,1428],[325,1560],[350,1698],[375,1834],[400,1966],[425,2104],[450,2245],[456,2280],[475,2391],[500,2538],[525,2686],[550,2837],[556,2874]];
+const FAMAX=456,FBMAX=556;
+const HP=[0,1000,2000,3000,4000,5000],OA=[10,20,30,40,50];
+const TABS={oge:{n:"Hover OGE (AEO, Take-off power)",v:[[4920,4825,4785,4750,4485],[4820,4785,4745,4660,null],[4780,4745,4700,4480,null],[4760,4720,4600,4290,null],[4740,4685,4410,4110,null],[4705,4495,4225,3925,null]]},
+ m1:{n:"M1 (OEI climb 150 ft/min to 1,000 ft AGL)",v:[[4920,4920,4845,4520,4150],[4920,4920,4660,4340,null],[4920,4755,4475,4165,null],[4820,4565,4295,3995,null],[4630,4385,4125,3830,null],[4445,4205,3950,3660,null]]}},TK=["oge","m1"];
+function fmom(T,w){w=+w||0;if(w<=0)return 0;for(let i=1;i<T.length;i++){if(w<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0])}}return NaN}
+function fwdL(w){return w<=3800?3.80:3.80+(w-3800)/(MTOW-3800)*0.078}
+function aftL(w){return 3.985+(MTOW-w)/(MTOW-WMIN)*0.065}
+function watAt(hp,oat,t){const T=TABS[t||"oge"];if(!T)return NaN;const i=HP.indexOf(+hp),j=OA.indexOf(+oat);const v=i<0||j<0?null:T.v[i][j];return v==null?NaN:v}
+const KEY="heliTow155",D={bew:3077.4,bcg:4.09,kg:80,pi:2,d1:0,d2:0,d3:0,d4:0,cg:0,fa:0,fb:0,hp:0,oat:30,wt:"oge"};let OPEN=false;
+let S=Object.assign({},D);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+for(const k in LIM)S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(+S[k]||0)));if(!TABS[S.wt])S.wt="oge";if(!HP.includes(+S.hp))S.hp=0;if(!OA.includes(+S.oat))S.oat=30;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function calc(s){const it={bew:[s.bew,s.bew*s.bcg]};for(const k of ["pi","d1","d2","d3","d4"]){const w=s.kg*s[k];it[k]=[w,w*ARM[k]]}it.cg=[s.cg,s.cg*ARM.cg];
+ const ma=fmom(FA,s.fa),mb=fmom(FB,s.fb);it.fa=[s.fa,ma];it.fb=[s.fb,mb];
+ const pc=it.d1[0]+it.d2[0]+it.d3[0]+it.d4[0]+it.cg[0];let zw=0,zm=0;for(const k of ["bew","pi","d1","d2","d3","d4","cg"]){zw+=it[k][0];zm+=it[k][1]}
+ const fuel=s.fa+s.fb,tow=zw+fuel,mom=zm+ma+mb,cg=tow>0?mom/tow:NaN,w=watAt(s.hp,s.oat,s.wt),lim=Math.min(w,MTOW);
+ const fl=fwdL(tow),al=aftL(tow),inW=tow>=WMIN&&tow<=MTOW,cgOk=inW&&cg>=fl&&cg<=al;
+ return{it,pc,zfw:zw,zcg:zw>0?zm/zw:NaN,fuel,tow,mom,cg,w,lim,d:tow-lim,fl,al,inW,cgOk,fwdM:cg-fl,aftM:al-cg}}
+window.H155CALC={TABS,HP,OA,FA,FB,fmom,fwdL,aftL,watAt,calc,state:()=>S,open:v=>{if(v!=null){OPEN=!!v;render()}return OPEN}};
+const n0=v=>Math.round(v).toLocaleString("en-US"),n3=v=>(+v).toFixed(3);
+const opt=(a,v,f)=>a.map(x=>`<option value="${x}"${+x===+v?" selected":""}>${f?f(x):x}</option>`).join("");
+const st=(k,d,id,c,step)=>`<span class="st${c?" "+c:""}"><button type="button" data-hw="${k}" data-d="${-d}" aria-label="ลด">−</button><input id="${id}" type="number" min="0" step="${step||"any"}" data-hk="${k}"><button type="button" data-hw="${k}" data-d="${d}" aria-label="เพิ่ม">+</button></span>`;
+const row=(lab,k,arm)=>`<div class="mr"><span>${lab} <small>${arm.toFixed(2)} m</small></span><span class="twr">${st(k,1,"hw"+k,"stn")}<em id="hw${k}W"></em></span></div>`;
+const box=document.createElement("div");box.id="mtowh";box.className="mtw";box.hidden=true;
+box.innerHTML=`<button type="button" class="twh" aria-expanded="false" aria-label="TAKE OFF WEIGHT H155 เปิด/ปิดการคำนวณ"><b>⚖ TAKE OFF WEIGHT</b><span class="twm">H155</span><i>▸</i></button><div class="twb">
+<div class="mr"><span>Basic Empty WG (kg)</span>${st("bew",10,"hwBew")}</div>
+<div class="mr"><span>Empty CG (m)</span>${st("bcg",0.001,"hwBcg","","0.001")}</div>
+<div class="mr twk"><span>kg/คน</span>${st("kg",1,"hwKg")}</div>
+${row("Pilot","pi",ARM.pi)}${row("Pax D1","d1",ARM.d1)}${row("Pax D2","d2",ARM.d2)}${row("Pax D3","d3",ARM.d3)}${row("Pax D4","d4",ARM.d4)}
+<div class="mr"><span>Cargo B3 (kg) <small>5.53 m</small></span>${st("cg",10,"hwCg")}</div>
+<div class="mr twe"><span>Pax Crew</span><b id="hwPc"></b></div>
+<div class="mr twz"><span>ZFW</span><b id="hwZfw"></b></div>
+<div class="mr"><span>Fuel A <small>Group 1 ≤456</small></span>${st("fa",10,"hwFa")}</div>
+<div class="mr"><span>Fuel B <small>Group 2 ≤556</small></span>${st("fb",10,"hwFb")}</div>
+<div class="mr"><span>+ Take off fuel</span><b id="hwFuel"></b></div>
+<div class="mr twt"><span>TOW</span><b id="hwTow"></b></div>
+<div class="mr twt"><span>CG</span><b id="hwCgv"></b></div>
+<div id="hwCgr" class="twres"></div>
+<div class="hwch" id="hwCh" aria-label="กราฟ CG envelope"></div>
+<div class="twc">PERFORMANCE <small>MTOW ${n0(MTOW)} kg</small></div>
+<div class="mr twsel"><select id="hwWt" data-hk="wt" aria-label="ประเภทตาราง">${TK.map((k,i)=>`<option value="${k}"${k===S.wt?" selected":""}>${i+1}. ${TABS[k].n}</option>`).join("")}</select></div>
+<div class="mr"><span>Hp (ft)</span><select id="hwHp" data-hk="hp" aria-label="Hp ฟุต">${opt(HP,S.hp,v=>(+v).toLocaleString("en-US"))}</select></div>
+<div class="mr"><span>OAT (°C)</span><select id="hwOat" data-hk="oat" aria-label="OAT องศาเซลเซียส">${opt(OA,S.oat)}</select></div>
+<div class="mr"><span>Limit</span><b id="hwLim"></b></div>
+<div id="hwRes" class="twres"></div><div id="hwMx" class="twres bad" hidden></div>
+<div class="twn">ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</div></div>`;
+pb.appendChild(box);
+const css=document.createElement("style");css.id="towcss155";css.textContent=`
+#mac .mtw .hwch svg{display:block;width:100%;height:auto;margin:4px 0}
+#mac .mtw .hwch .env{fill:rgba(46,125,50,.14);stroke:#2e7d32;stroke-width:1.5}
+#mac .mtw .hwch .gl{stroke:var(--line);stroke-width:.6}#mac .mtw .hwch text{font-size:9px;fill:var(--mute)}
+#mac .mtw .hwch .pt{stroke:#fff;stroke-width:1.5}#mac .mtw .hwch .pl{font-size:10px;font-weight:700}`;document.head.appendChild(css);
+const g=id=>document.getElementById(id);
+function isOn(){try{const h=HELIS[+g("heli").value];return!!h&&h.n==="H155"}catch(e){return false}}
+function chart(c){const W=280,H=170,L=34,R=8,T=8,B=24,x0=3.78,x1=4.08,y0=3300,y1=5000,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="CG ${isFinite(c.cg)?n3(c.cg):"-"} m, ${n0(c.tow)} kg">`;
+ for(const v of [3400,3800,4200,4600,4920])s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-3}" y="${Y(v)+3}" text-anchor="end">${v}</text>`;
+ for(const v of [3.80,3.85,3.90,3.95,4.00,4.05])s+=`<line class="gl" y1="${T}" y2="${H-B}" x1="${X(v)}" x2="${X(v)}"/><text x="${X(v)}" y="${H-B+11}" text-anchor="middle">${v.toFixed(2)}</text>`;
+ const P=[[3.80,WMIN],[3.80,3800],[3.878,MTOW],[3.985,MTOW],[4.05,WMIN]].map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
+ s+=`<polygon class="env" points="${P}"/><text x="${W-R}" y="${H-3}" text-anchor="end">CG (m)</text>`;
+ if(isFinite(c.cg)&&c.tow>0){const px=Math.max(L,Math.min(W-R,X(c.cg))),py=Math.max(T,Math.min(H-B,Y(c.tow))),col=c.cgOk?"#2e7d32":"#c62828";
+  s+=`<circle class="pt" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${col}"/><text class="pl" x="${(px+(px>W-80?-8:8)).toFixed(1)}" y="${(py-7).toFixed(1)}" text-anchor="${px>W-80?"end":"start"}" fill="${col}">${n3(c.cg)}</text>`}
+ return s+"</svg>"}
+let lastTof=null;
+function tofSet(v){const t=g("tof");if(!t)return;const s=String(Math.round(v*10)/10);if(t.value===s)return;t.value=s;lastTof=s;t.dispatchEvent(new Event("input",{bubbles:true}));t.dispatchEvent(new Event("change",{bubbles:true}))}
+function tofPull(){/* Take off fuel ถูกแก้จากช่องอื่น: แบ่งเข้า A/B ตามสัดส่วนเดิม (เริ่มต้นครึ่งต่อครึ่ง) */const t=g("tof");if(!t||t.value===lastTof)return;lastTof=t.value;const v=parseFloat(t.value);if(!isFinite(v)||Math.abs(v-(S.fa+S.fb))<0.05)return;
+ const tot=Math.max(0,Math.min(FAMAX+FBMAX,v)),r=S.fa+S.fb>0?S.fa/(S.fa+S.fb):0.5;let a=Math.min(FAMAX,Math.round(tot*r)),b=tot-a;if(b>FBMAX){b=FBMAX;a=tot-b}S.fa=a;S.fb=b;save()}
+function render(){const on=isOn();if(box.hidden===on){box.hidden=!on;setTimeout(()=>{try{window.towFit&&towFit();dock()}catch(e){}},0)}if(!on)return;
+ tofPull();box.classList.toggle("open",OPEN);box.querySelector(".twh").setAttribute("aria-expanded",String(OPEN));
+ const c=calc(S),ae=document.activeElement;
+ [["hwBew","bew"],["hwBcg","bcg"],["hwKg","kg"],["hwpi","pi"],["hwd1","d1"],["hwd2","d2"],["hwd3","d3"],["hwd4","d4"],["hwCg","cg"],["hwFa","fa"],["hwFb","fb"],["hwHp","hp"],["hwOat","oat"],["hwWt","wt"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
+ for(const k of ["pi","d1","d2","d3","d4"])g("hw"+k+"W").textContent=n0(c.it[k][0]);
+ g("hwPc").textContent=n0(c.pc);g("hwZfw").textContent=n0(c.zfw)+" kg";g("hwFuel").textContent=n0(c.fuel)+" kg";g("hwTow").textContent=n0(c.tow)+" kg";g("hwCgv").textContent=isFinite(c.cg)?n3(c.cg)+" m":"-";
+ const G=g("hwCgr");if(!isFinite(c.cg)){G.className="twres na";G.textContent="-"}
+ else if(c.tow<WMIN){G.className="twres na";G.textContent="TOW ต่ำกว่า "+n0(WMIN)+" kg — นอกกราฟ ตรวจ RFM"}
+ else if(c.tow>MTOW){G.className="twres bad";G.textContent="🔴 TOW เกิน "+n0(MTOW)+" kg — CG นอกกราฟ"}
+ else if(c.fwdM<0){G.className="twres bad";G.textContent="🔴 CG FWD limit exceed "+n3(-c.fwdM)+" m (limit "+n3(c.fl)+")"}
+ else if(c.aftM<0){G.className="twres bad";G.textContent="🔴 CG AFT limit exceed "+n3(-c.aftM)+" m (limit "+n3(c.al)+")"}
+ else{G.className="twres";G.textContent="🟢 CG OK · FWD +"+n3(c.fwdM)+" · AFT +"+n3(c.aftM)+" m"}
+ g("hwCh").innerHTML=chart(c);
+ g("hwLim").textContent=isFinite(c.w)?n0(c.lim)+" kg":"-";
+ const R=g("hwRes"),X=g("hwMx");
+ if(!isFinite(c.w)){R.className="twres na";R.textContent="นอกตาราง — ตรวจ RFM"}
+ else if(c.d>0){R.className="twres bad";R.textContent="🔴 Exceed "+n0(c.d)+" kg"}
+ else{R.className="twres";R.textContent="🟢 Margin "+n0(-c.d)+" kg"}
+ {const m=box.querySelector(".twm"),bad=(isFinite(c.w)&&c.d>0)||(isFinite(c.cg)&&!c.cgOk&&c.tow>=WMIN);m.className="twm"+(OPEN&&isFinite(c.w)?(bad?" bad":" ok"):"");m.textContent=!OPEN||!isFinite(c.w)?"H155":(c.d>0?"Exceed "+n0(c.d):"Margin "+n0(-c.d))+(isFinite(c.cg)&&!c.cgOk&&c.tow>=WMIN?" · CG":"")}
+ const ov=c.tow>MTOW;X.hidden=!ov;if(ov)X.textContent="⚠ TOW เกิน "+n0(MTOW)+" kg ("+n0(c.tow-MTOW)+" กก.)"}
+window.h155Render=render;
+function setK(k,v){if(k==="wt"){if(!TABS[v])return;S.wt=v;save();render();return}v=+v;if(!isFinite(v))return;
+ if(["bew","kg","cg","bcg"].includes(k))v=Math.max(0,v);if(k==="bcg")v=Math.round(v*1000)/1000;if(LIM[k])v=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(v)));
+ if(k==="fa")v=Math.min(FAMAX,Math.max(0,v));if(k==="fb")v=Math.min(FBMAX,Math.max(0,v));
+ S[k]=v;save();if(k==="fa"||k==="fb")tofSet(S.fa+S.fb);render()}
+box.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.hk;if(k&&e.target.tagName==="INPUT"&&e.target.value!=="")setK(k,e.target.value)});
+box.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.hk;if(!k)return;if(e.target.tagName==="INPUT"&&e.target.value==="")e.target.value=S[k];else setK(k,e.target.value)});
+box.addEventListener("click",e=>{const b=e.target.closest("[data-hw]");if(b){e.stopPropagation();const k=b.dataset.hw;setK(k,Math.round(((+S[k]||0)+ +b.dataset.d)*1000)/1000);return}
+ if(e.target.closest(".twh")){OPEN=!OPEN;if(OPEN&&Math.abs((parseFloat(g("tof").value)||0)-(S.fa+S.fb))>=0.05&&g("tof").value!=="")lastTof=null;render();setTimeout(()=>{try{window.towFit&&towFit();dock()}catch(e){}},0)}});
+["input","change"].forEach(n=>document.addEventListener(n,e=>{const t=e.target;if(t&&(t.id==="tof"||t.id==="mtof"||t.id==="heli"||t.id==="mheli"))setTimeout(render,0)},true));
+const _ms=window.macSync;if(typeof _ms==="function")window.macSync=function(){const r=_ms.apply(this,arguments);try{render()}catch(e){}return r};
 render();
 })();
 </script>

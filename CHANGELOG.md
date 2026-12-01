@@ -6,6 +6,16 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.8.4 b4 (ชื่อเดิม)
+- sw.js `BUILD` b4 · meta `tpad-build` 4.8.4-b4
+- ผู้ใช้สั่ง: ส่วน **TAKE OFF WEIGHT ของ H155** (EC155 B1, kg/m) ท้ายกล่อง Aircraft เมื่อเลือก H155 (`<script id="h155tow">`, กล่อง `#mtowh`)
+  - Basic Empty WG + Empty CG (จำค่า) · kg/คน · Pilot 0–2 (1.72 m) · Pax D1 0–1 (2.78) · D2 0–1 (2.60) · D3 0–4 (3.69) · D4 0–4 (4.30) · Cargo B3 (5.53) · Pax Crew · ZFW
+  - Fuel A (Group 1 ≤ 456 kg) / Fuel B (Group 2 ≤ 556 kg) moment จากตาราง CFM 6.2 (เฉลี่ยระหว่างแถว) รวมเป็น Take off fuel · แก้ Take off fuel จากช่องอื่น → แบ่งเข้า A/B ตามสัดส่วนเดิม
+  - TOW · CG = moment รวม ÷ TOW · ตรวจ CG envelope (OAT ≥ −30 °C, MTOW 4,920, น้ำหนักต่ำสุด 3,400 ตามผู้ใช้): หน้า 3.80 → 3.878 @ 4,920 · หลัง 3.985 @ 4,920 → 4.05 @ 3,400 · บอกระยะถึงขอบหน้า/หลัง · กราฟ envelope พร้อมจุด TOW (เขียว/แดง)
+  - Performance: 1. Hover OGE (AEO) 2. M1 (OEI 150 ft/min ถึง 1,000 ft AGL) Hp 0–5,000 × OAT 10–50 (ค่าที่อ่านจากชาร์ต RFM 5.1, ผู้ใช้ยืนยัน · ช่องเกิน 4,920 ใช้ 4,920 · 50 °C ที่ 1,000–5,000 ft นอกตาราง) → Margin / Exceed kg
+- CSS ส่วน TOW เปลี่ยนจาก `#mtow` เป็น `#mac .mtw` (ใช้ร่วม AW189/H155) · `towFit` ใช้กล่อง `.mtw` ที่แสดงอยู่
+- ทดสอบ T72 (ตัวอย่างใบ W&B ของผู้ใช้: TOW 4,347 / CG 3.920)
+
 ## v4.8.4 b3 (ชื่อเดิม)
 - sw.js `BUILD` b3 · meta `tpad-build` 4.8.4-b3
 - ผู้ใช้สั่ง: เลือกตาราง WAT ต่อจาก TOW 4 แบบ (`TABS` vt/h5/h30/ca, `S.wt`) แล้วเลือก Hp / OAT ตามค่าที่ตารางนั้นมี → WAT (table) → Limit → "Margin xxx kg" / "Exceed xxx kg"
