@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.4-b6"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.4-b7"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5155,6 +5155,24 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
 /* v4.8.1 b5: หน้าต่าง Waypoint */
 #flyWp.flyw{width:min(600px,94%)}
+#flyCv .lgf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 14px}
+#flyCv .lgf label{display:flex;flex-direction:column;gap:4px;font:600 14px system-ui,sans-serif;color:#ccc;min-width:0}
+#flyCv .lgf label.w{grid-column:1/-1}
+#flyCv .lgf input{height:50px;box-sizing:border-box;width:100%;min-width:0;padding:4px 12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font:600 20px system-ui,sans-serif;color-scheme:dark}
+#flyCv .lgf input:focus,#flyCv .wps input:focus{outline:2px solid #64b5f6;border-color:#64b5f6}
+#flyCv .lgb{padding:8px 14px 6px}
+#flyCv .lgb button{width:100%;min-height:56px;border-radius:10px;border:1px solid #2e7d32;background:#1b5e20;color:#fff;font:700 18px system-ui,sans-serif}
+#flyCv .fom{padding:6px 14px 12px;font-size:13px;line-height:1.45}
+#flyCv .cvt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 2px}
+#flyCv .cvt button{min-height:50px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 16px system-ui,sans-serif}
+#flyCv .cvt button.on{background:#1565c0;border-color:#64b5f6}
+#flyCv .wps{display:flex;gap:8px;padding:10px 14px 4px}
+#flyCv .wps input{flex:1;height:50px;box-sizing:border-box;min-width:0;padding:4px 12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font:600 17px system-ui,sans-serif;color-scheme:dark}
+#flyCv .wps button,#flyCv .cvr button{min-width:50px;min-height:50px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font-size:20px}
+#flyCv .cvr{display:grid;grid-template-columns:118px 1fr auto;align-items:center;gap:8px;padding:6px 14px;border-top:1px solid #333;color:#ccc;font:600 13px system-ui,sans-serif}
+#flyCv .cvr b{color:#fff;font:700 18px ui-monospace,Menlo,Consolas,monospace;line-height:1.35}
+#flyCv .fom{color:#bbb}
+@media (max-width:600px){#flyCv .cvr{grid-template-columns:88px 1fr auto}#flyCv .cvr b{font-size:15px}}
 #flyWp .lgf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 14px;overflow:auto;max-height:calc(100vh - var(--flyt,66px) - var(--flyb,72px) - 230px)}
 #flyWp .lgf label{display:flex;flex-direction:column;gap:4px;font:600 14px system-ui,sans-serif;color:#ccc;min-width:0}#flyWp .lgf label.w{grid-column:1/-1}
 #flyWp .lgf input,#flyWp .lgf select,#flyWp .wps input{height:50px;box-sizing:border-box;width:100%;min-width:0;padding:4px 12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font:600 18px system-ui,sans-serif;color-scheme:dark}
@@ -5643,10 +5661,11 @@ const SW=document.createElement("div");SW.id="flySar";SW.className="fly-ui flyo 
 const MKW=document.createElement("div");MKW.id="flyMk";MKW.className="fly-ui flyo flyw";MKW.hidden=true;
 const LG=document.createElement("div");LG.id="flyLg";LG.className="fly-ui flyo flyw";LG.hidden=true;
 const WP=document.createElement("div");WP.id="flyWp";WP.className="fly-ui flyo flyw";WP.hidden=true;WP.k="";
+const CV=document.createElement("div");CV.id="flyCv";CV.className="fly-ui flyo flyw";CV.hidden=true;CV.k="f";/* v4.8.4 b7 Converter */
 const RD=document.createElement("div");RD.id="flyRd";RD.className="fly-ui flyo flyw";RD.hidden=true;/* v4.8.1 b18 ตรวจความพร้อมออฟไลน์ */
 const ER=document.createElement("div");ER.id="flyEr";ER.className="fly-ui flyo flyw";ER.hidden=true;/* v4.8.1 b17 บันทึกปัญหา */
 const RB=document.createElement("button");RB.id="flyRec";RB.type="button";RB.className="fly-ui";RB.hidden=true;RB.setAttribute("aria-label","Track recording — open Tracks");RB.textContent="● REC";
-[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,ER,RD,ZL].forEach(e=>host.appendChild(e));ZL.hidden=false;
+[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,CV,ER,RD,ZL].forEach(e=>host.appendChild(e));ZL.hidden=false;
 /* v4.8.3 b6 (ผู้ใช้สั่ง): โหมดบิน — สลับแถว: แถบ FLT ALT (#twl) ลงไปแถวของแถบ © (ถ้าไม่ทับแถบ ©) และป้าย Z อยู่เหนือแถบ FLT ALT · ไม่มีแถบ TAWS = ตำแหน่งเดิม */
 function zlPos(){const tw=document.getElementById("twl"),at=document.getElementById("at");const on=isFly()&&tw&&!tw.hidden&&tw.offsetParent;
  if(!on){if(tw&&tw.classList.contains("twlo"))tw.classList.remove("twlo");if(ZL.style.bottom)ZL.style.bottom="";return}
@@ -5702,7 +5721,7 @@ function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 
  ["hsi","HSI",HSIc()],["fms","FMS",$f("nlbtn").getAttribute("aria-pressed")==="true"?"on":""],["rmi","RMI",$f("navbtn").getAttribute("aria-pressed")==="true"?"on":""],
  ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
  ["ref","🔄 Refresh map",""],["fit","📐 Screen fit: "+FIT.k+"%",FIT.k<100?"on":""],["dl","📥 Download map/TAWS",""],
- ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["exit","✕ Exit flight mode","x"]];
+ ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["conv","⇄ Converter",""],["exit","✕ Exit flight mode","x"]];
  const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div><button type="button" class="fom fer${erSum().bad?" bad":""}" data-fe="1">${esc(erSum().t)}</button>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
 /* v4.8.1 b17: บันทึกปัญหา (ข้อผิดพลาด + การปิดผิดปกติ) จาก window.CRASH (สคริปต์ crashlog ต้นไฟล์) */
@@ -5788,6 +5807,7 @@ MN.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){MN.hidden=true
  else if(k==="mk"){MN.hidden=true;mkRender();MKW.hidden=false;return}
  else if(k==="log"){MN.hidden=true;lgRender();LG.hidden=false;return}
  else if(k==="wpt"){MN.hidden=true;wpRender("m");WP.hidden=false;return}
+ else if(k==="conv"){MN.hidden=true;cvOpen();return}
  else if(k==="ref"){MN.hidden=true;try{mapRefresh()}catch(x){}/* v4.7.9 b11: ข้อมูลความสูงที่เคยโหลดไม่สำเร็จ ให้ลองใหม่ด้วย */try{TR.bad.clear();trPump();trChanged()}catch(x){}return}
  else if(k==="dl"){MN.hidden=true;try{$f("twdl").click()}catch(x){}return}
  else if(k==="wk"){wkSet(!WK.on)}
@@ -6015,6 +6035,38 @@ WP.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){WP.hidden=true
  if((b=e.target.closest("[data-wv]"))){const [k,i]=wpKey(b.dataset.wv),p=DB[k]&&DB[k][i];if(!p)return;const c=$f("c_"+k);if(c)c.checked=true;M.pop={c:k,i};M.fitPts=[{la:p.la,lo:p.lo}];WP.hidden=true;drawMap(true);return}
  if((b=e.target.closest("[data-wd]"))){const [k,i]=wpKey(b.dataset.wd);if(!needPos())return;try{directTo("P:"+k+":"+i)}catch(x){}WP.hidden=true;setTimeout(flyUi,0);return}
  if((b=e.target.closest("[data-wr]"))){const [k,i]=wpKey(b.dataset.wr);try{addPoi(k,i)}catch(x){}}});
+
+/* v4.8.4 b7 (ผู้ใช้สั่ง): Menu › ⇄ Converter — Fuel (Jet A-1: kg / lb / L / US gal, ความหนาแน่นแก้ได้ จำค่า heliCvRho) และ Lat/Lon (อ่านด้วย srLL → 4 รูปแบบ + คัดลอก + แสดงบนแผนที่) */
+const CVS={rho:0.80,src:"kg",v:"",q:""};try{const r=parseFloat(localStorage.getItem("heliCvRho"));if(r>0.6&&r<1)CVS.rho=r}catch(e){}
+const CVU=[["kg","kg",1],["lb","lb",0.45359237],["l","ลิตร (L)",0],["g","US gal",0]];
+function cvKg(u,v){v=parseFloat(v);if(!isFinite(v))return NaN;return u==="kg"?v:u==="lb"?v*0.45359237:u==="l"?v*CVS.rho:v*3.785411784*CVS.rho}
+function cvFrom(u,kg){return u==="kg"?kg:u==="lb"?kg/0.45359237:u==="l"?kg/CVS.rho:kg/CVS.rho/3.785411784}
+function cvNum(x){if(!isFinite(x))return"";const a=Math.abs(x);return(a>=100?Math.round(x*10)/10:Math.round(x*100)/100).toString()}
+function cvDm(v,lat){const h=lat?(v<0?"S":"N"):(v<0?"W":"E"),a=Math.abs(v),w=lat?2:3,pd=(n,l)=>String(n).padStart(l,"0");
+ const t1=Math.round(a*60000)/1000,d1=Math.floor(t1/60),m1=t1-d1*60,t2=Math.round(a*36000)/10,d2=Math.floor(t2/3600),r2=t2-d2*3600,m2=Math.floor(r2/60),s2=r2-m2*60;
+ return{dd:h+" "+a.toFixed(6)+"°",dm:h+" "+pd(d1,w)+"°"+m1.toFixed(3).padStart(6,"0")+"'",dms:h+" "+pd(d2,w)+"°"+pd(m2,2)+"'"+s2.toFixed(1).padStart(4,"0")+'"',app:fc(v,lat,"ddmm")}}
+function cvLL(q){if(!String(q||"").trim())return null;try{return srLL(q)}catch(e){return null}}
+function cvRender(){const k=CV.k,X=`<button type="button" data-fx="1" aria-label="Close">✕</button>`;
+ let h=`<div class="foh"><b>⇄ Converter</b>${X}</div><div class="cvt"><button type="button" data-cv="f" class="${k==="f"?"on":""}">⛽ Fuel (Jet A-1)</button><button type="button" data-cv="p" class="${k==="p"?"on":""}">🌐 Lat / Lon</button></div>`;
+ if(k==="f"){const kg=cvKg(CVS.src,CVS.v);
+  h+=`<div class="lgf">`+CVU.map(u=>`<label><span>${u[1]}</span><input data-cu="${u[0]}" type="number" inputmode="decimal" step="any" min="0" value="${u[0]===CVS.src?esc(CVS.v):cvNum(cvFrom(u[0],kg))}" autocomplete="off"></label>`).join("")+
+  `<label class="w"><span>ความหนาแน่น Jet A-1 (kg/L)</span><input data-crho="1" type="number" inputmode="decimal" step="0.001" min="0.7" max="0.9" value="${CVS.rho}"></label></div>`+
+  `<div class="fom">≈ ${(CVS.rho*3.785411784/0.45359237).toFixed(2)} lb/US gal · ${(CVS.rho/0.45359237).toFixed(3)} lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี</div>`}
+ else{const P=cvLL(CVS.q),F=P?[cvDm(P.la,true),cvDm(P.lo,false)]:null,row=(lab,a,b)=>`<div class="cvr"><span>${lab}</span><b>${esc(a)}<br>${esc(b)}</b><button type="button" data-cc="${esc(a+" "+b)}" aria-label="คัดลอก ${lab}">📋</button></div>`;
+  h+=`<div class="wps"><input data-cq="1" value="${esc(CVS.q)}" placeholder="วางหรือพิมพ์พิกัด เช่น 1330.55N 10030.22E / 13.5092, 100.5037" autocomplete="off" spellcheck="false"><button type="button" data-cpaste="1" aria-label="วางพิกัด">📋</button></div>`+
+  (P?row("DD.dddddd",F[0].dd,F[1].dd)+row("DD MM.mmm",F[0].dm,F[1].dm)+row("DD MM SS.s",F[0].dms,F[1].dms)+row("DDMM.mm (แอป)",F[0].app,F[1].app)+`<div class="lgb"><button type="button" data-cshow="1">📍 แสดงบนแผนที่</button></div>`
+   :`<div class="fom">${CVS.q.trim()?"อ่านพิกัดไม่ได้ — ตัวอย่าง: 1330.55N 10030.22E · 13.5092, 100.5037 · 133033N1003013E · (18.04, 103.96)":"รองรับ DD.dddd · DDMM.mm · DDMMSS · N/S E/W · วงเล็บจาก Google Maps"}</div>`)}
+ CV.innerHTML=h}
+function cvSync(){/* อัปเดตเฉพาะช่องอื่น (ไม่วาดทั้งหน้าต่าง เพื่อไม่ให้คีย์บอร์ด iPad หลุด) */
+ if(CV.k==="f"){const kg=cvKg(CVS.src,CVS.v);CV.querySelectorAll("[data-cu]").forEach(i=>{if(i.dataset.cu!==CVS.src)i.value=cvNum(cvFrom(i.dataset.cu,kg))});const m=CV.querySelector(".fom");if(m)m.firstChild&&(m.textContent="≈ "+(CVS.rho*3.785411784/0.45359237).toFixed(2)+" lb/US gal · "+(CVS.rho/0.45359237).toFixed(3)+" lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี")}
+ else{const a=document.activeElement,foc=a&&a.dataset&&a.dataset.cq,pos=foc?a.selectionStart:0;cvRender();if(foc){const i=CV.querySelector("[data-cq]");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}}
+function cvOpen(k){if(k)CV.k=k;cvRender();CV.hidden=false}
+window.cvOpen=cvOpen;window.CVCALC={kg:cvKg,from:cvFrom,dm:cvDm,ll:cvLL,state:()=>CVS};
+CV.addEventListener("input",e=>{const t=e.target;if(t.dataset.cu){CVS.src=t.dataset.cu;CVS.v=t.value;cvSync()}else if(t.dataset.crho){const r=parseFloat(t.value);if(r>0.6&&r<1){CVS.rho=r;try{localStorage.setItem("heliCvRho",String(r))}catch(x){}const p=CVS.src;cvSync();CVS.src=p}}else if(t.dataset.cq){CVS.q=t.value;cvSync()}});
+CV.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-fx]")){CV.hidden=true;return}const tb=t.closest("[data-cv]");if(tb){CV.k=tb.dataset.cv;cvRender();return}
+ const cc=t.closest("[data-cc]");if(cc){const v=cc.dataset.cc;try{navigator.clipboard.writeText(v).then(()=>toast("คัดลอกแล้ว: "+v),()=>toast(v))}catch(x){toast(v)}return}
+ if(t.closest("[data-cpaste]")){try{navigator.clipboard.readText().then(x=>{CVS.q=String(x||"").trim();cvRender()},()=>toast("อ่านคลิปบอร์ดไม่ได้ — กดค้างในช่องแล้วเลือกวาง"))}catch(x){toast("อ่านคลิปบอร์ดไม่ได้")}return}
+ if(t.closest("[data-cshow]")){const P=cvLL(CVS.q);if(!P)return;M.z=Math.max(M.z,12);const c=wp(P.la,P.lo,M.z);M.cx=c[0];M.cy=c[1];M.touched=true;M.pop={c:"N",la:P.la,lo:P.lo};CV.hidden=true;drawMap(false)}});
 window.wpRender=wpRender;window.wpOpen=k=>{wpRender(k||"m");WP.hidden=false};
 /* v4.8.3 b5: ปุ่ม 🔎 ค้นหา (แถวเดียวกับ จุดในเส้นทาง ▾) ในหน้าแผนที่เต็มจอ PC = หน้าต่าง Search ตัวเดียวกับโหมดบิน */
 {const sb=document.getElementById("srb");if(sb)sb.addEventListener("click",e=>{e.stopPropagation();try{document.querySelectorAll("#map .ddm").forEach(m=>m.hidden=true)}catch(x){}window.wpOpen("s");setTimeout(()=>{const i=WP.querySelector("[data-wq]");if(i&&!matchMedia("(pointer:coarse)").matches)try{i.focus()}catch(x){}},50)})}
