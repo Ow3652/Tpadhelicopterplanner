@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.5-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.5-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5344,7 +5344,7 @@ body.flypc .flyo .foh button{min-width:40px;min-height:40px;width:40px;height:40
 #map.fly.flypc #flyZ [data-fk="nav"] .i{font-weight:800;letter-spacing:.5px}
 #map.fly.flypc #flyZ [data-fk="nav"].go{background:#1b5e20!important;border-color:#81c784!important}
 #map.fly.flypc #flyB small{color:#c3c9d0;font-weight:700}
-#map.fly.flypc :is(#mac,#msum,#msel,#msar){resize:both;overflow:auto;min-width:240px;min-height:60px;max-width:calc(100% - 96px)}
+/* b3: ปรับเฉพาะความกว้าง — ความสูงตามเนื้อหา (ไม่เกินจอ) แถบเลื่อนเดียวใน .pb */#map.fly.flypc :is(#mac,#msum,#msar){resize:horizontal;overflow:hidden;min-width:240px;max-width:calc(100% - 96px);height:auto!important}
 #map.fly.flypc #mac,#map.fly.flypc #msum{width:330px}
 </style>
 <script id="enr">
@@ -5794,9 +5794,9 @@ if(PCFLY){const sv=(d,f)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill=
   coord:sv('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'),rul:sv('<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3.5M10.5 8v2.5M14.5 8v3.5M18.5 8v2.5"/>'),sar:sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
   rrt:sv('<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-8 10-10"/>'),taws:sv('<path d="M2 20l6.5-11 4 6 3-4.5L22 20z"/>'),hide:sv('<path d="M6 15l6-6 6 6"/><path d="M5 5h14"/>')};
  T.querySelectorAll("[data-fk]").forEach(b=>{const k=b.dataset.fk,i=b.querySelector(".i");if(IC[k]&&i)i.innerHTML=IC[k]});
- const PS=["mac","msum","msel","msar"],K="heliPnlSz";let SZ={};try{SZ=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
- const put=()=>{if(!mp.classList.contains("flypc"))return;PS.forEach(id=>{const el=$f(id),v=SZ[id];if(el&&v&&!el.style.width){el.style.width=v[0]+"px";if(v[1])el.style.height=v[1]+"px"}})};
- let tm=0;const ro=new ResizeObserver(()=>{if(!mp.classList.contains("flypc"))return;clearTimeout(tm);tm=setTimeout(()=>{let ch=0;PS.forEach(id=>{const el=$f(id);if(el&&el.style.width&&el.offsetWidth){const w=Math.round(el.offsetWidth),h=el.style.height?Math.round(el.offsetHeight):0,o=SZ[id];if(!o||o[0]!==w||o[1]!==h){SZ[id]=[w,h];ch=1}}});if(ch){try{localStorage.setItem(K,JSON.stringify(SZ))}catch(e){}try{dock()}catch(e){}}},250)});
+ const PS=["mac","msum","msar"],K="heliPnlSz";let SZ={};try{SZ=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
+ const put=()=>{if(!mp.classList.contains("flypc"))return;PS.forEach(id=>{const el=$f(id),v=SZ[id];if(el&&v&&!el.style.width){el.style.width=v[0]+"px"}})};
+ let tm=0;const ro=new ResizeObserver(()=>{if(!mp.classList.contains("flypc"))return;clearTimeout(tm);tm=setTimeout(()=>{let ch=0;PS.forEach(id=>{const el=$f(id);if(el&&el.style.width&&el.offsetWidth){const w=Math.round(el.offsetWidth),h=0,o=SZ[id];if(!o||o[0]!==w||o[1]!==h){SZ[id]=[w,h];ch=1}}});if(ch){try{localStorage.setItem(K,JSON.stringify(SZ))}catch(e){}try{dock()}catch(e){}}},250)});
  PS.forEach(id=>{const el=$f(id);if(el)ro.observe(el)});
  new MutationObserver(()=>{const on=mp.classList.contains("flypc");if(on)put();else PS.forEach(id=>{const el=$f(id);if(el&&SZ[id]){el.style.width="";el.style.height=""}})}).observe(mp,{attributes:true,attributeFilter:["class"]});put();
  window.pnlSzReset=()=>{SZ={};try{localStorage.removeItem(K)}catch(e){}PS.forEach(id=>{const el=$f(id);if(el){el.style.width="";el.style.height=""}});try{dock()}catch(e){}}}

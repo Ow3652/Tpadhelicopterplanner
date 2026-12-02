@@ -663,7 +663,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    const T=g('flyT'),bs=[...T.querySelectorAll('button')].filter(x=>x.offsetParent);const tops=new Set(bs.map(x=>Math.round(x.getBoundingClientRect().top)));
    o.top=bs.length===12&&tops.size===1&&T.offsetHeight<=46&&bs.every(x=>x.title);
    o.strip=g('flyB').offsetHeight<=40;o.col=parseFloat(g('flyZ').style.getPropertyValue('--zb'))<=54;
-   o.panel=getComputedStyle(g('mac')).resize==='both'&&(g('mac').offsetWidth>=320||g('mac').hidden);
+   o.panel=getComputedStyle(g('mac')).resize==='horizontal'&&getComputedStyle(g('mac')).overflow==='hidden'&&(g('mac').offsetWidth>=320||g('mac').hidden);
    o.svg=['prev','next','srch','lay','menu','coord','rul','sar','rrt','taws','hide'].every(k=>T.querySelector(`[data-fk="${k}"] .i svg`));
    o.zbig=parseFloat(g('flyZ').style.getPropertyValue('--zb'))>=46&&parseFloat(getComputedStyle(g('flyZ').querySelector('small')).fontSize)>=10;
    if(!g('mac').hidden){g('mac').style.width='400px';await w(600);o.save=(JSON.parse(localStorage.getItem('heliPnlSz')||'{}').mac||[])[0]===400;window.pnlSzReset();await w(100);o.reset=!g('mac').style.width}else{o.save=o.reset=true}
@@ -678,7 +678,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   const c3=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c3.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q3=await c3.newPage();await q3.goto('http://localhost:8773/?pcfly=1&start=auto');await q3.waitForTimeout(1300);
   r.ipad=await q3.evaluate(()=>mp.classList.contains('fly')&&!mp.classList.contains('flypc')&&document.getElementById('flyT').offsetHeight>100);await c3.close();
   const od=r.od;delete r.od;
-  t('T76 v4.8.5 PC เต็มจอ = โหมดบินกะทัดรัด (b2: ไอคอน SVG คม · คอลัมน์ขวา 46–54 px ป้าย ≥ 10 px · กล่อง Aircraft กว้าง 330 ลากปรับขนาดได้ จำขนาด/รีเซ็ต): เปิดเอง · 12 ปุ่มแถวเดียว ≤ 46 px มี title · แถบ NAV ≤ 40 px ย่อ/กลับได้ · Menu 4 คอลัมน์ Fit route/Exit full screen · Exit = ออกเต็มจอ · ⛶ = กลับโหมดบิน · เครื่องทดสอบไม่มี ?pcfly = เต็มจอแบบเดิม · iPad ไม่กระทบ',Object.values(r).every(v=>v===true)&&er.length===0,{r,od,er})}
+  t('T76 v4.8.5 PC เต็มจอ = โหมดบินกะทัดรัด (b2: ไอคอน SVG คม · คอลัมน์ขวา 46–54 px ป้าย ≥ 10 px · กล่อง Aircraft กว้าง 330 ลากปรับขนาดได้ จำขนาด/รีเซ็ต · b3: ปรับเฉพาะความกว้าง แถบเลื่อนเดียว): เปิดเอง · 12 ปุ่มแถวเดียว ≤ 46 px มี title · แถบ NAV ≤ 40 px ย่อ/กลับได้ · Menu 4 คอลัมน์ Fit route/Exit full screen · Exit = ออกเต็มจอ · ⛶ = กลับโหมดบิน · เครื่องทดสอบไม่มี ?pcfly = เต็มจอแบบเดิม · iPad ไม่กระทบ',Object.values(r).every(v=>v===true)&&er.length===0,{r,od,er})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
