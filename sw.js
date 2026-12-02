@@ -8,7 +8,7 @@
  */
 const VERSION = '4.8.5';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b1';
+const BUILD = 'b2';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
 const MYB = VERSION + '-' + BUILD;   // ต้องตรงกับ <meta name="tpad-build"> ในไฟล์แอป (t4300 P0)
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';

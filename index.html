@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.5-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.5-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5327,7 +5327,25 @@ body.flypc .flyo .fog button{min-height:50px;font-size:15px}
 body.flypc .flyo .fog button:hover{border-color:#90caf9}
 body.flypc #flyPk .fog button,body.flypc #flySar .fog button,body.flypc #flyD .fog button,body.flypc #flyG .fog button{min-height:52px;font-size:15px}
 body.flypc .flyo .foh button{min-width:40px;min-height:40px;width:40px;height:40px;font-size:18px}
-#map.fly.flypc #mac,#map.fly.flypc #msum{width:min(260px,calc(100% - 92px));font-size:13px;padding:6px 10px}
+#map.fly.flypc #mac,#map.fly.flypc #msum{font-size:13px;padding:6px 10px}
+/* v4.8.5 b2: PC คมชัดขึ้น — แถวบนตัวหนา 14 px สีขาวเต็ม พื้นทึบ ไอคอน SVG · คอลัมน์ขวาพื้นทึบ ขอบสว่าง ป้ายตัวหนา ≥ 10 px · กล่อง Aircraft กว้าง 330 px ลากมุมขวาล่างปรับขนาดได้ */
+#map.fly.flypc #flyT{background:#0e1012;border-bottom:1px solid #4a5058}
+#map.fly.flypc #flyT button{background:#16191c;color:#fff;font:700 14px/1.1 "Segoe UI",system-ui,-apple-system,sans-serif;border-right:1px solid #353a41;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#map.fly.flypc #flyT button .i{display:flex;align-items:center;font-size:18px;font-weight:800}
+#map.fly.flypc #flyT button .i svg{width:20px;height:20px;display:block}
+#map.fly.flypc #flyT button:disabled{color:#8b929b}
+#map.fly.flypc #flyT button:hover{background:#262b31}
+#map.fly.flypc #flyT button.on{background:#1251b8}
+#map.fly.flypc #flyZ button{background:#16191c!important;border:1.5px solid #9aa3ad!important;box-shadow:0 1px 4px rgba(0,0,0,.45);font-family:"Segoe UI",system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+#map.fly.flypc #flyZ button:hover{background:#262b31!important;border-color:#fff!important}
+#map.fly.flypc #flyZ button small{font-size:10px!important;font-weight:800!important;color:#fff!important;letter-spacing:.3px}
+#map.fly.flypc #flyZ button svg{width:calc(var(--zb,52px)*.5)!important;height:calc(var(--zb,52px)*.5)!important;stroke-width:2.6}
+#map.fly.flypc #flyZ button.zu:disabled{background:#2a2e33!important;color:#7c838c!important;border-color:#5a6068!important}
+#map.fly.flypc #flyZ [data-fk="nav"] .i{font-weight:800;letter-spacing:.5px}
+#map.fly.flypc #flyZ [data-fk="nav"].go{background:#1b5e20!important;border-color:#81c784!important}
+#map.fly.flypc #flyB small{color:#c3c9d0;font-weight:700}
+#map.fly.flypc :is(#mac,#msum,#msel,#msar){resize:both;overflow:auto;min-width:240px;min-height:60px;max-width:calc(100% - 96px)}
+#map.fly.flypc #mac,#map.fly.flypc #msum{width:330px}
 </style>
 <script id="enr">
 /* v4.7.7 b15: ตัวควบคุมชั้น ENR Chart — ช่อง "ซ้อน ENR" + ความทึบ (ในแถบชั้นข้อมูลหน้าหลัก และกล่องชั้นข้อมูลเต็มจอ/โหมดบิน) · โหลด meta.json ล่าสุดจาก Tpadenr เมื่อออนไลน์ */
@@ -5755,7 +5773,7 @@ setInterval(()=>{if(document.hidden||!(isFly()||mp.classList.contains("full")))r
 /* v4.8.3: ขนาดปุ่มคอลัมน์ขวาตามความสูงจอจริง — ทุกปุ่ม (รวม NAV/STBY) อยู่ระหว่างแถวบนกับแถบล่างเสมอ */
 function zFit(){if(!isFly()||Z.hidden)return;const bs=[...Z.querySelectorAll("button")].filter(b=>getComputedStyle(b).display!=="none"),n=bs.length;if(!n)return;
  const cs=getComputedStyle(mp),ath=parseFloat(cs.getPropertyValue("--ath"))||18,fb=B.hidden?0:B.offsetHeight,top=(T.hidden?0:T.offsetHeight)+8,bot=fb+ath+6,avail=mp.clientHeight-top-bot;
- const mx=mp.classList.contains("flypc")?46:matchMedia("(max-width:600px)").matches?60:70;let g=avail<n*58?4:avail<n*66?6:8,s=Math.floor((avail-(n-1)*g)/n);s=Math.max(34,Math.min(mx,s));
+ const mx=mp.classList.contains("flypc")?54:matchMedia("(max-width:600px)").matches?60:70;let g=avail<n*58?4:avail<n*66?6:8,s=Math.floor((avail-(n-1)*g)/n);s=Math.max(34,Math.min(mx,s));
  const v=s+"px",gv=g+"px";if(Z.style.getPropertyValue("--zb")!==v)Z.style.setProperty("--zb",v);if(Z.style.getPropertyValue("--zg")!==gv)Z.style.setProperty("--zg",gv)}
 function setVars(){try{zFit()}catch(e){}const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
 function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER,RD].forEach(o=>{if(o!==except)o.hidden=true})}
@@ -5769,6 +5787,19 @@ window.flyOn=flyOn;window.flyOff=flyOff;
 function pcFly(){let mob=false;try{mob=!!MOBDEV}catch(e){}return !mob&&(!navigator.webdriver||/[?&]pcfly=1\b/.test(location.search))}
 var PCFLY=pcFly();window.PCFLY=PCFLY;
 {const o=fsToggle;window.fsToggle=fsToggle=function(){const r=o.apply(this,arguments);if(PCFLY){const f=mp.classList.contains("full");if(f&&!isFly())flyOn();else if(!f&&isFly())flyOff()}return r}}
+
+/* v4.8.5 b2 (ผู้ใช้สั่ง): PC — ไอคอนแถวบนเป็น SVG เส้นคม (แทนอีโมจิที่เบลอบน Windows) · กล่อง Aircraft/Summary/รายละเอียดเส้นทาง/SAR ลากขอบปรับขนาดได้ จำขนาดใน localStorage heliPnlSz */
+if(PCFLY){const sv=(d,f)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${f||"none"}" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+ const IC={prev:sv('<path d="M15 5l-7 7 7 7"/>'),next:sv('<path d="M9 5l7 7-7 7"/>'),srch:sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),lay:sv('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'),menu:sv('<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>'),
+  coord:sv('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'),rul:sv('<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3.5M10.5 8v2.5M14.5 8v3.5M18.5 8v2.5"/>'),sar:sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
+  rrt:sv('<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-8 10-10"/>'),taws:sv('<path d="M2 20l6.5-11 4 6 3-4.5L22 20z"/>'),hide:sv('<path d="M6 15l6-6 6 6"/><path d="M5 5h14"/>')};
+ T.querySelectorAll("[data-fk]").forEach(b=>{const k=b.dataset.fk,i=b.querySelector(".i");if(IC[k]&&i)i.innerHTML=IC[k]});
+ const PS=["mac","msum","msel","msar"],K="heliPnlSz";let SZ={};try{SZ=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
+ const put=()=>{if(!mp.classList.contains("flypc"))return;PS.forEach(id=>{const el=$f(id),v=SZ[id];if(el&&v&&!el.style.width){el.style.width=v[0]+"px";if(v[1])el.style.height=v[1]+"px"}})};
+ let tm=0;const ro=new ResizeObserver(()=>{if(!mp.classList.contains("flypc"))return;clearTimeout(tm);tm=setTimeout(()=>{let ch=0;PS.forEach(id=>{const el=$f(id);if(el&&el.style.width&&el.offsetWidth){const w=Math.round(el.offsetWidth),h=el.style.height?Math.round(el.offsetHeight):0,o=SZ[id];if(!o||o[0]!==w||o[1]!==h){SZ[id]=[w,h];ch=1}}});if(ch){try{localStorage.setItem(K,JSON.stringify(SZ))}catch(e){}try{dock()}catch(e){}}},250)});
+ PS.forEach(id=>{const el=$f(id);if(el)ro.observe(el)});
+ new MutationObserver(()=>{const on=mp.classList.contains("flypc");if(on)put();else PS.forEach(id=>{const el=$f(id);if(el&&SZ[id]){el.style.width="";el.style.height=""}})}).observe(mp,{attributes:true,attributeFilter:["class"]});put();
+ window.pnlSzReset=()=>{SZ={};try{localStorage.removeItem(K)}catch(e){}PS.forEach(id=>{const el=$f(id);if(el){el.style.width="";el.style.height=""}});try{dock()}catch(e){}}}
 new MutationObserver(()=>{if(isFly()&&!mp.classList.contains("full"))flyOff()}).observe(mp,{attributes:true,attributeFilter:["class"]});
 function rotUp(){try{return NAVON?NAVUP:TUP}catch(e){return false}}
 function flyUi(){if(!isFly())return;const q=k=>T.querySelector(`[data-fk="${k}"]`)||Z.querySelector(`[data-fk="${k}"]`);
