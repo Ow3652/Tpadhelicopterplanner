@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.4-b8"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.4-b9"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -297,7 +297,7 @@ tfoot td{font-weight:600;border-bottom:0}
 #plog .nv .to{font-weight:700}
 #plog table.it td,#plog table.it th{height:auto;text-align:left;font-size:11px;padding:3px 6px}
 #plog table.it th{background:#efefef;width:1%;white-space:nowrap;font-weight:600}
-#plog .two{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:10px;align-items:start}
+#plog .two{display:grid;grid-template-columns:2.1fr 1.2fr;gap:10px;align-items:start}#plog .tl2{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:start}#plog .wb{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:start;margin-top:8px}#plog .wb.wb3{grid-template-columns:1.5fr 1fr .95fr}#plog .wb table.it td,#plog .wb table.it th{font-size:10px;padding:1px 5px;line-height:1.3}#plog .wb .fine{font-size:9.5px!important;margin:0}#plog .wbch svg{display:block;width:100%;height:auto;border:1px solid #000}
 #plog .box td{height:9mm}
 #plog .fine{font-size:9.5px;color:#222;margin-top:4px}
 /* v4.7.9 b13: ลายเซ็นชิดล่างขวาของหน้ากระดาษ (กล่องสูงเท่าหน้า A4 แนวนอน 281×194 มม. หักขอบ) */#plog .pg{display:flex;flex-direction:column;aspect-ratio:281/192}#plog .lsig{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}#plog .lsig .sg{font-size:13px;font-weight:600;white-space:nowrap}
@@ -2818,12 +2818,13 @@ const body=`<div class="pg"><h1>FLIGHT LOG — ${esc($("rname").value.trim()||"U
 <tr>${info("ETD",esc(dep||""))}${info("GS",isFinite(gs)?gs+" kt":"-")}${info("FUEL FLOW",isFinite(ff)?ff+" "+u+"/hr":"-")}${info("COORD FMT",fm==="ddmmss"?"DDMMSS":fm==="ddmm"?"DDMM.MM":"DD.DDDD")}</tr>
 <tr><th>ROUTE</th><td colspan="3">${esc(valid.map(p=>p.name).join(" – "))}</td>${info("TOTAL",tot.toFixed(1)+" NM · "+hmm(hr)+" h")}${info("NOTE",esc($("lnote").value))}</tr></table>
 <table class="nv"><thead><tr>${th.map(h=>"<th>"+h+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>
-<div class="two">
+<div class="two"><div class="tl"><div class="tl2">
 <table class="it"><tr><th colspan="2">FUEL PLAN (${u})</th></tr><tr>${info("Taxi",fu(tx))}</tr><tr>${info("Trip",fu(trip))}</tr><tr>${info("Reserve "+res+" min",fu(rsv))}</tr><tr>${info("Required",fu(need))}</tr><tr>${info("On board",hasF?fu(fob):"")}</tr><tr>${info("Margin",hasF&&isFinite(need)?fu(fob-need):"")}</tr></table>
-<table class="it box"><tr><th colspan="2">ACTUAL</th></tr><tr>${info("Off-block","")}</tr><tr>${info("Takeoff","")}</tr><tr>${info("Landing","")}</tr><tr>${info("On-block","")}</tr><tr>${info("Flight time","")}</tr><tr>${info("Fuel used","")}</tr></table>
+<table class="it box"><tr><th colspan="2">ACTUAL</th></tr><tr>${info("Off-block","")}</tr><tr>${info("Takeoff","")}</tr><tr>${info("Landing","")}</tr><tr>${info("On-block","")}</tr><tr>${info("Flight time","")}</tr><tr>${info("Fuel used","")}</tr></table></div>${logWB(hn)}</div>
 <div>${logPlot(valid)}<p class="fine">ETA/ETE คิดจาก groundspeed ค่าเดียว ไม่ได้คิดลม</p></div></div>
 <div class="lsig"><span class="fine">Prepared: ${new Date().toLocaleString("en-GB")}</span><span class="sg">PIC signature: ______________________________</span></div></div>`;
 LOGBODY=body;LOGNAME=($("rname").value.trim()||"route").replace(/[\\\/:*?"<>|]+/g,"_");const L=$("plog");L.innerHTML=logToolbar()+body;L.classList.add("show");L.scrollTop=0;document.body.style.overflow="hidden"}
+function logWB(n){/* v4.8.4 b9: กล่อง W&B/Performance เฉพาะ ฮ. ที่มีส่วน TAKE OFF WEIGHT (AW189/H155) — แบบอื่นซ่อน */try{if(n==="AW189"&&window.TOWCALC&&TOWCALC.logHtml)return TOWCALC.logHtml();if(n==="H155"&&window.H155CALC&&H155CALC.logHtml)return H155CALC.logHtml()}catch(e){}return""}
 let LOGBODY="",LOGNAME="route";
 function logToolbar(){return`<div class="tb"><span>ตัวอย่าง Flight Log (A4 แนวนอน) · ถ้าสั่งพิมพ์ไม่ได้ ให้ใช้ “ดาวน์โหลด PDF” แล้วพิมพ์จากไฟล์ PDF</span><button class="pbtn p" id="pdfbtn" onclick="saveLogPdf()">ดาวน์โหลด PDF</button><button class="pbtn" onclick="saveLogFile()">ไฟล์ .html สำหรับพิมพ์</button><button class="pbtn" onclick="printLog()">พิมพ์</button><button class="pbtn" onclick="closeLog()">ปิด</button></div>`}
 function makePdf(pages,pw){const enc=new TextEncoder(),chunks=[],offs=[];let len=0;
@@ -5428,6 +5429,12 @@ else if(c.d>0){R.className="twres bad";R.textContent="🔴 Exceed "+n0(c.d)+" kg
 else{R.className="twres";R.textContent="🟢 Margin "+n0(-c.d)+" kg"}
 {const m=box.querySelector(".twm");m.className="twm"+(OPEN&&isFinite(c.tow)&&isFinite(c.w)?(c.d>0?" bad":" ok"):"");m.textContent=!OPEN||!isFinite(c.tow)||!isFinite(c.w)?"AW189":c.d>0?"Exceed "+n0(c.d):"Margin "+n0(-c.d)}const ov=isFinite(c.tow)&&c.tow>MTOW;X.hidden=!ov;if(ov)X.textContent="⚠ TOW เกิน "+n0(MTOW)+" kg ("+n0(c.tow-MTOW)+" กก.)";}
 window.towRender=render;window.towFit=fit;
+/* b9: กล่อง WEIGHT & BALANCE / PERFORMANCE ในใบ Flight Log */
+function logHtml(){const tv=g("tof").value,fuel=tv===""?NaN:parseFloat(tv),c=calc(S,fuel),T=TABS[S.wt]||TABS.vt,f=v=>isFinite(v)?n0(v):"-",ip=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+ const res=!isFinite(c.tow)?"-":!isFinite(c.w)?"นอกตาราง — ตรวจ RFM":c.d>0?`<b>✗ Exceed ${n0(c.d)} kg</b>`:`<b>✓ Margin ${n0(-c.d)} kg</b>`;
+ return`<div class="wb"><table class="it"><tr><th colspan="2">WEIGHT &amp; BALANCE (kg) — AW189</th></tr>${ip("Basic Empty WG",f(S.bew))}${ip("Pilot",S.pi+" × "+S.kg+" = "+f(c.p))}${ip("Mec",S.me+" × "+S.kg+" = "+f(c.m))}${ip("Pax",S.px+" × "+S.kg+" = "+f(c.x))}${ip("Cargo",f(S.cg))}${ip("ZFW",f(c.zfw))}${ip("Take off fuel",f(fuel))}${ip("<b>TOW</b>","<b>"+f(c.tow)+"</b> / MTOW "+n0(MTOW)+(c.tow>MTOW?" <b>✗</b>":""))}</table>
+<table class="it"><tr><th colspan="2">PERFORMANCE — ${esc(T.n)}</th></tr>${ip("Hp / OAT",(+S.hp).toLocaleString("en-US")+" ft · "+S.oat+" °C")}${T.wind?ip("Unfactored wind",S.wind+" kt (+"+n0(c.dw)+" kg)"):""}${ip("WAT (table)",f(c.w))}${ip("Limit",f(c.lim))}${ip("Result",res)}<tr><td colspan="2" class="fine">Heater OFF · Engine A.I. OFF · ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</td></tr></table></div>`}
+window.TOWCALC.logHtml=logHtml;
 function axFix(){const T=TABS[S.wt];const near=(a,v)=>a.includes(+v)?+v:(a.find(x=>x>=+v)??a[a.length-1]);S.hp=near(T.hp,S.hp);S.oat=near(T.oat,S.oat)}
 function axUi(){const T=TABS[S.wt],h=g("twHp"),o=g("twOat");if(h.dataset.t!==S.wt){h.innerHTML=opt(T.hp,S.hp,v=>(+v).toLocaleString("en-US"));o.innerHTML=opt(T.oat,S.oat);h.dataset.t=S.wt}}
 function setK(k,v){if(k==="wt"){if(!TABS[v])return;S.wt=v;axFix();save();render();return}v=+v;if(!isFinite(v))return;if(k==="bew"||k==="kg"||k==="cg")v=Math.max(0,v);if(LIM[k])v=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(v)));S[k]=v;save();render()}
@@ -5512,12 +5519,12 @@ const g=id=>document.getElementById(id);
 function isOn(){try{const h=HELIS[+g("heli").value];return!!h&&h.n==="H155"}catch(e){return false}}
 function chart(c){const W=280,H=170,L=34,R=8,T=8,B=24,x0=3.78,x1=4.08,y0=3300,y1=5000,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="CG ${isFinite(c.cg)?n3(c.cg):"-"} m, ${isFinite(c.tow)?n0(c.tow):"-"} kg">`;
- for(const v of [3400,3800,4200,4600,4920])s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-3}" y="${Y(v)+3}" text-anchor="end">${v}</text>`;
- for(const v of [3.80,3.85,3.90,3.95,4.00,4.05])s+=`<line class="gl" y1="${T}" y2="${H-B}" x1="${X(v)}" x2="${X(v)}"/><text x="${X(v)}" y="${H-B+11}" text-anchor="middle">${v.toFixed(2)}</text>`;
+ for(const v of [3400,3800,4200,4600,4920])s+=`<line class="gl" stroke="#bbb" stroke-width=".6" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text font-size="9" fill="#555" x="${L-3}" y="${Y(v)+3}" text-anchor="end">${v}</text>`;
+ for(const v of [3.80,3.85,3.90,3.95,4.00,4.05])s+=`<line class="gl" stroke="#bbb" stroke-width=".6" y1="${T}" y2="${H-B}" x1="${X(v)}" x2="${X(v)}"/><text font-size="9" fill="#555" x="${X(v)}" y="${H-B+11}" text-anchor="middle">${v.toFixed(2)}</text>`;
  const P=[[3.80,WMIN],[3.80,3800],[3.878,MTOW],[3.985,MTOW],[4.05,WMIN]].map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
- s+=`<polygon class="env" points="${P}"/><text x="${W-R}" y="${H-3}" text-anchor="end">CG (m)</text>`;
+ s+=`<polygon class="env" fill="rgba(46,125,50,.14)" stroke="#2e7d32" stroke-width="1.5" points="${P}"/><text font-size="9" fill="#555" x="${W-R}" y="${H-3}" text-anchor="end">CG (m)</text>`;
  if(isFinite(c.cg)&&c.tow>0){const px=Math.max(L,Math.min(W-R,X(c.cg))),py=Math.max(T,Math.min(H-B,Y(c.tow))),col=c.cgOk?"#2e7d32":"#c62828";
-  s+=`<circle class="pt" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${col}"/><text class="pl" x="${(px+(px>W-80?-8:8)).toFixed(1)}" y="${(py-7).toFixed(1)}" text-anchor="${px>W-80?"end":"start"}" fill="${col}">${n3(c.cg)}</text>`}
+  s+=`<circle class="pt" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${col}"/><text class="pl" font-size="10" font-weight="700" x="${(px+(px>W-80?-8:8)).toFixed(1)}" y="${(py-7).toFixed(1)}" text-anchor="${px>W-80?"end":"start"}" fill="${col}">${n3(c.cg)}</text>`}
  return s+"</svg>"}
 let lastTof=null;
 function tofSet(v){const t=g("tof");if(!t)return;const s=isFinite(v)?String(Math.round(v*10)/10):"";if(t.value===s)return;t.value=s;lastTof=s;t.dispatchEvent(new Event("input",{bubbles:true}));t.dispatchEvent(new Event("change",{bubbles:true}))}
@@ -5547,6 +5554,14 @@ function render(){const on=isOn();if(!on)lock(false);if(box.hidden===on){box.hid
  {const m=box.querySelector(".twm"),bad=(isFinite(c.w)&&c.d>0)||(isFinite(c.cg)&&!c.cgOk&&c.tow>=WMIN);m.className="twm"+(OPEN&&c.fok&&isFinite(c.w)?(bad?" bad":" ok"):"");m.textContent=!OPEN||!c.fok||!isFinite(c.w)?"H155":(c.d>0?"Exceed "+n0(c.d):"Margin "+n0(-c.d))+(isFinite(c.cg)&&!c.cgOk&&c.tow>=WMIN?" · CG":"")}
  const ov=c.tow>MTOW;X.hidden=!ov;if(ov)X.textContent="⚠ TOW เกิน "+n0(MTOW)+" kg ("+n0(c.tow-MTOW)+" กก.)"}
 window.h155Render=render;
+/* b9: กล่อง WEIGHT & BALANCE / PERFORMANCE + กราฟ CG ในใบ Flight Log */
+function logHtml(){const c=calc(S),T=TABS[S.wt],f=v=>isFinite(v)?n0(v):"-",ip=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+ const cgr=!c.fok?"เลือก Fuel A และ Fuel B":c.tow<WMIN?"TOW ต่ำกว่า "+n0(WMIN)+" kg — นอกกราฟ":c.tow>MTOW?"<b>✗ TOW เกิน "+n0(MTOW)+"</b>":c.fwdM<0?"<b>✗ FWD limit exceed "+n3(-c.fwdM)+" m</b>":c.aftM<0?"<b>✗ AFT limit exceed "+n3(-c.aftM)+" m</b>":"<b>✓ CG OK</b> · FWD +"+n3(c.fwdM)+" · AFT +"+n3(c.aftM)+" m";
+ const res=!c.fok?"-":!isFinite(c.w)?"นอกตาราง — ตรวจ RFM":c.d>0?`<b>✗ Exceed ${n0(c.d)} kg</b>`:`<b>✓ Margin ${n0(-c.d)} kg</b>`,px=S.d1+S.d2+S.d3+S.d4;
+ return`<div class="wb wb3"><table class="it"><tr><th colspan="2">WEIGHT &amp; BALANCE (kg/m) — H155</th></tr>${ip("Basic Empty WG",f(S.bew)+" @ "+n3(S.bcg)+" m")}${ip("Crew",S.pi+" × "+S.kg+" = "+f(c.it.pi[0]))}${ip("Pax D1/D2/D3/D4",S.d1+"/"+S.d2+"/"+S.d3+"/"+S.d4+" = "+f(px*S.kg))}${ip("Cargo B3",f(S.cg))}${ip("ZFW",f(c.zfw))}${ip("Fuel A / B",c.fok?f(S.fa)+" / "+f(S.fb)+" = "+f(c.fuel):"-")}${ip("<b>TOW / CG</b>",c.fok?"<b>"+f(c.tow)+"</b> / "+n0(MTOW)+" · <b>"+(isFinite(c.cg)?n3(c.cg)+" m":"-")+"</b>":"-")}<tr><td colspan="2">${cgr}</td></tr></table>
+<table class="it"><tr><th colspan="2">PERFORMANCE — ${esc(T.n)}</th></tr>${ip("Hp / OAT",(+S.hp).toLocaleString("en-US")+" ft · "+S.oat+" °C")}${ip("Limit",isFinite(c.w)?n0(c.lim)+" kg":"-")}${ip("Result",res)}<tr><td colspan="2" class="fine">ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</td></tr></table>
+<div class="wbch">${chart(c)}<div class="fine">CG envelope (OAT ≥ −30 °C)</div></div></div>`}
+window.H155CALC.logHtml=logHtml;
 function setK(k,v){if(k==="wt"){if(!TABS[v])return;S.wt=v;save();render();return}v=+v;if(!isFinite(v))return;
  if(["bew","kg","cg","bcg"].includes(k))v=Math.max(0,v);if(k==="bcg")v=Math.round(v*1000)/1000;if(LIM[k])v=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(v)));
  if(k==="fa")v=v>0?snapL(LA,v):0;if(k==="fb")v=v>0?snapL(LB,v):0;

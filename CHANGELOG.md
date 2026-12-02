@@ -6,6 +6,15 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.8.4 b9 (ชื่อเดิม)
+- sw.js `BUILD` b9 · meta `tpad-build` 4.8.4-b9
+- ผู้ใช้สั่ง: ใบ Flight Log มีกล่อง **WEIGHT & BALANCE + PERFORMANCE** ในที่ว่างใต้ FUEL PLAN / ACTUAL (ซ้ายของภาพเส้นทาง) ดึงจากส่วน TAKE OFF WEIGHT ตามค่าล่าสุด (`logWB(hn)` → `TOWCALC.logHtml()` / `H155CALC.logHtml()`)
+  - AW189: Basic / Pilot / Mec / Pax / Cargo / ZFW / Take off fuel / TOW (MTOW 8,600) + ตาราง WAT ที่เลือก, Hp/OAT, ลม (CAT A), WAT, Limit, ✓ Margin / ✗ Exceed
+  - H155: Basic @ CG / Crew / Pax D1–D4 / Cargo B3 / ZFW / Fuel A/B / TOW · CG + ✓ CG OK (FWD/AFT) หรือ ✗ + Hover OGE/M1 + **กราฟ CG envelope พร้อมจุด**
+  - ฮ. แบบอื่นไม่แสดงกล่อง (ผู้ใช้เลือก) · ใช้ ✓/✗ เพราะมักพิมพ์ขาวดำ · กราฟ CG ใส่สี/เส้นแบบ attribute ในตัว SVG (พิมพ์/PDF ไม่มี CSS ของแอป)
+- `.two` เปลี่ยนเป็น 2 คอลัมน์ (`.tl` = `.tl2` FUEL+ACTUAL + `.wb`, ขวา = ภาพเส้นทาง) · เส้นทางสั้นยังพอดีหน้าเดียว
+- ทดสอบ T74
+
 ## v4.8.4 b8 (ชื่อเดิม)
 - sw.js `BUILD` b8 · meta `tpad-build` 4.8.4-b8
 - ผู้ใช้สั่ง: Converter แท็บ Fuel บนสุดมี **Fuel Desire − Fuel Remain = Fuel Add** (kg) · Fuel Add แสดงตัวใหญ่พร้อม ลิตร / US gal / lb และส่งค่าเข้าช่อง kg ของส่วนแปลงหน่วยด้านล่าง · Remain มากกว่า Desire = "ไม่ต้องเติม — Remain เกิน Desire x kg"

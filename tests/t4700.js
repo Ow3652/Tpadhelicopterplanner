@@ -639,6 +639,22 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   await q.reload();await q.waitForTimeout(1300);const r2=await q.evaluate(()=>CVCALC.state().rho===0.785);await c.close();
   t('T73 v4.8.4 b7 Menu › ⇄ Converter: ปุ่มใน Menu เปิดหน้าต่าง · b8 Fuel Desire 1,500 − Remain 600 = Add 900 kg (ส่งเข้าช่องแปลง = 1,125 L) / Remain เกิน = ไม่ต้องเติม · Fuel 800 kg = 1,763.7 lb = 1,000 L = 264.2 US gal (0.80 kg/L) · กรอกช่องไหนก็ได้ · ความหนาแน่นแก้ได้ + จำค่า · Lat/Lon 1330.55N 10030.22E → DD.dddddd / DD MM.mmm / DD MM SS.s / DDMM.mm · วงเล็บ Google Maps · อ่านไม่ได้ = ข้อความ · แสดงบนแผนที่ · ปิด',
    Object.values(r).every(v=>v===true)&&r2&&er.length===0,{r,r2,er})}
+// v4.8.4 b9: ใบ Flight Log มีกล่อง WEIGHT & BALANCE + PERFORMANCE (AW189 / H155 + กราฟ CG) ใต้ FUEL PLAN/ACTUAL · ฮ. แบบอื่นซ่อน · เส้นทางสั้นยังพอดีหน้าเดียว
+ {const c=await b.newContext({viewport:{width:1366,height:900}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8773/');await q.waitForTimeout(1300);
+  const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}const o={};
+   $("fmt").value="dd";pts.length=0;pts.push({name:"AAA",lat:"14.0",lon:"100.3"},{name:"BBB",lat:"14.1",lon:"100.6"},{name:"CCC",lat:"14.3",lon:"100.9"});drawPts();calc();render();await w(200);
+   const setH=n=>{const H=$('heli');H.value=String(HELIS.findIndex(h=>h.n===n));H.dispatchEvent(new Event('change',{bubbles:true}))},pg=()=>document.querySelector('#plog .pg');
+   setH('AW189');await w(150);Object.assign(TOWCALC.state(),{bew:5500,kg:80,pi:2,me:2,px:8,cg:100,hp:0,oat:30,wt:'ca',wind:10});$('tof').value='1500';$('tof').dispatchEvent(new Event('input',{bubbles:true}));towRender();await w(100);buildLog();await w(300);
+   let t=pg().textContent;o.aw=!!pg().querySelector('.wb')&&/WEIGHT & BALANCE \(kg\) — AW189/.test(t)&&/8,060/.test(t)&&/CAT A Vertical Heliport/.test(t)&&/10 kt \(\+362 kg\)/.test(t)&&/✓ Margin 343 kg/.test(t)&&pg().scrollHeight<=pg().clientHeight+1;
+   const wb=pg().querySelector('.wb'),fp=pg().querySelector('.tl2'),pl=pg().querySelector('.two>div:last-child');o.place=wb.getBoundingClientRect().top>=fp.getBoundingClientRect().bottom-1&&wb.getBoundingClientRect().right<=pl.getBoundingClientRect().left+1;closeLog();
+   setH('H155');await w(150);Object.assign(H155CALC.state(),{bew:3077.4,bcg:4.09,kg:80,pi:2,d1:1,d2:1,d3:3,d4:2,cg:50,fa:250,fb:250,hp:0,oat:30,wt:'oge'});h155Render();await w(100);buildLog();await w(300);
+   t=pg().textContent;const sv=pg().querySelector('.wbch svg');o.h=/H155/.test(t)&&/4,347/.test(t)&&/3\.920 m/.test(t)&&/✓ CG OK/.test(t)&&/✓ Margin 438 kg/.test(t)&&!!sv&&sv.querySelector('polygon').getAttribute('fill')!==null&&!!sv.querySelector('circle')&&pg().scrollHeight<=pg().clientHeight+1;
+   Object.assign(H155CALC.state(),{d1:0,d2:0,d3:0,d4:0,cg:300});closeLog();buildLog();await w(200);o.hBad=/✗ AFT limit exceed/.test(pg().textContent);Object.assign(H155CALC.state(),{d1:1,d2:1,d3:3,d4:2,cg:50});closeLog();
+   setH('Bell 429');await w(150);buildLog();await w(200);o.hide=!pg().querySelector('.wb')&&!/WEIGHT & BALANCE/.test(pg().textContent);closeLog();
+   return o});await c.close();
+  t('T74 v4.8.4 b9 Flight Log: กล่อง WEIGHT & BALANCE + PERFORMANCE ใต้ FUEL PLAN/ACTUAL (ซ้ายของภาพเส้นทาง) · AW189 TOW 8,060 / CAT A + ลม 10 kt / ✓ Margin 343 · H155 TOW 4,347 / CG 3.920 ✓ / ✓ Margin 438 + กราฟ CG · CG เกิน = ✗ · Bell 429 ไม่มีกล่อง · เส้นทาง 2 ขาพอดีหน้าเดียว',
+   Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
 // v4.8.3 b7: หน้าต่าง Search — 🗺 ค้นใน Google Maps (เปิด google.com/maps/search/คำ/@กลางแผนที่) · 📋 วาง (คลิปบอร์ด) ลิงก์ Google Maps แบบเต็ม → พิกัด · ลิงก์ย่อ maps.app.goo.gl → ข้อความแนะนำ ไม่ค้นออนไลน์
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,permissions:['clipboard-read','clipboard-write']});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
   const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(400);let opened=null;window.open=(u)=>{opened=u;return null};
