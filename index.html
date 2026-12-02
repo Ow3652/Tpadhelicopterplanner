@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.4-b11"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.5-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -34,7 +34,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 })();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.4</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.5</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -531,7 +531,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.4</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.5</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -2789,7 +2789,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.4 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.5 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4705,7 +4705,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.8.4; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.8.5; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5070,13 +5070,13 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
 #flyB .fe2{cursor:pointer}#flyB .fe2:active{background:#0d47a1}#flyB .fe2 small:after{content:" ⇄";color:#90caf9}
 #map.fly #mac,#map.fly #msum{width:340px;max-width:calc(100% - 16px);font-size:16px;padding:8px 12px}
-#map.fly #mac .ph b,#map.fly #msum .ph b,#map.fly #msum .mh b{font-size:18px}
-#map.fly #mac .pc,#map.fly #msum .pc,#map.fly #msum .mx{min-width:44px;min-height:44px;font-size:22px}
-#map.fly #mac .mr{margin:8px 0}#map.fly #mac select{font-size:16px;height:44px}
-#map.fly #mac .st{gap:6px}#map.fly #mac .st button{width:44px;height:44px;font-size:24px;border-radius:8px}
-#map.fly #mac .st input,#map.fly #mac input{font-size:18px;height:44px;width:90px;box-sizing:border-box}
-#map.fly #msum small{font-size:13px}#map.fly #msum b{font-size:18px}#map.fly #msum .mg{gap:6px 16px}
-@media (max-width:600px){#map.fly #mac,#map.fly #msum{width:min(340px,calc(100% - 92px))}#map.fly #mac .st button{width:40px;height:40px}#map.fly #mac .st input,#map.fly #mac input{width:72px}}
+#map.fly:not(.flypc) #mac .ph b,#map.fly:not(.flypc) #msum .ph b,#map.fly:not(.flypc) #msum .mh b{font-size:18px}
+#map.fly:not(.flypc) #mac .pc,#map.fly:not(.flypc) #msum .pc,#map.fly:not(.flypc) #msum .mx{min-width:44px;min-height:44px;font-size:22px}
+#map.fly:not(.flypc) #mac .mr{margin:8px 0}#map.fly:not(.flypc) #mac select{font-size:16px;height:44px}
+#map.fly:not(.flypc) #mac .st{gap:6px}#map.fly:not(.flypc) #mac .st button{width:44px;height:44px;font-size:24px;border-radius:8px}
+#map.fly:not(.flypc) #mac .st input,#map.fly:not(.flypc) #mac input{font-size:18px;height:44px;width:90px;box-sizing:border-box}
+#map.fly:not(.flypc) #msum small{font-size:13px}#map.fly:not(.flypc) #msum b{font-size:18px}#map.fly:not(.flypc) #msum .mg{gap:6px 16px}
+@media (max-width:600px){#map.fly #mac,#map.fly #msum{width:min(340px,calc(100% - 92px))}#map.fly:not(.flypc) #mac .st button{width:40px;height:40px}#map.fly:not(.flypc) #mac .st input,#map.fly:not(.flypc) #mac input{width:72px}}
 /* v4.7.7: ปุ่ม MARK (คอลัมน์ขวา) · หน้าต่าง Marks · ปุ่ม ✕ กล่อง Aircraft */
 /* b2: ไฟส้มเฉพาะตอนกด (และค้างสั้นๆ เมื่อสร้างจุดสำเร็จ) */#flyZ button.zm{color:#fff;flex-direction:column;gap:0;line-height:1}#flyZ button.zm.lit{background:#e65100}#flyZ button.zm small{font:800 11px/1 system-ui,sans-serif;letter-spacing:.5px;margin-top:2px}#flyZ button.zm:active{background:#ff8f00}
 #flyMk .mkl{display:flex;flex-direction:column;gap:8px;padding:4px 12px 12px;max-height:60vh;overflow:auto}#flyMk .mkr{border:1px solid #444;border-radius:10px;padding:8px;background:#1d1d1d}
@@ -5084,7 +5084,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyMk small{display:block;color:#bbb;font-size:13px;margin:4px 2px 6px}#flyMk .mkb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #flyMk .mkb button{min-height:44px;border-radius:8px;border:1px solid #555;background:#2a2a2a;color:#fff;font:600 14px system-ui,sans-serif}#flyMk .mkb button.d{color:#ff8a80}
 #mac .ph span{display:flex;gap:4px;align-items:center}#mac .mx{border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px;padding:0 4px}
-#map.fly #mac .mx{min-width:44px;min-height:44px;font-size:22px}
+#map.fly:not(.flypc) #mac .mx{min-width:44px;min-height:44px;font-size:22px}
 #map.full{overflow:clip}
 /* v4.7.7 b3: My position ในคอลัมน์ขวา (เหนือ MARK) · หน้าต่าง SAR */
 #flyZ button.zme{flex-direction:column;gap:0;line-height:1}#flyZ button.zme .i{font-size:28px;color:#fff}#flyZ button.zme small{font:800 10px/1 system-ui,sans-serif;margin-top:3px;color:#fff}
@@ -5161,34 +5161,34 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #map.fly #lbr{left:8px!important;right:auto!important}
 #map.fly.curon #mpt,#map.fly.curon #lbr{margin-top:42px}
 #map.fly.curon #lbr .pb{max-height:calc(100vh - var(--flyt,66px) - var(--flyb,72px) - 162px)}
-#map.fly #mpt .ph,#map.fly #lbr .ph{font-size:18px;min-height:44px;align-items:center}
-#map.fly #mpt .ph button,#map.fly #lbr .ph button{min-width:46px;height:46px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:var(--ink)}
-#map.fly #mpt .pb{font-size:16px}
-#map.fly #mpt #pcard label{font-size:15px}
-#map.fly #mpt #fmt{height:48px;font-size:16px}
-#map.fly #mpt .hint,#map.fly #mpt .sub{font-size:13px!important;line-height:1.35}
+#map.fly:not(.flypc) #mpt .ph,#map.fly:not(.flypc) #lbr .ph{font-size:18px;min-height:44px;align-items:center}
+#map.fly:not(.flypc) #mpt .ph button,#map.fly:not(.flypc) #lbr .ph button{min-width:46px;height:46px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:var(--ink)}
+#map.fly:not(.flypc) #mpt .pb{font-size:16px}
+#map.fly:not(.flypc) #mpt #pcard label{font-size:15px}
+#map.fly:not(.flypc) #mpt #fmt{height:48px;font-size:16px}
+#map.fly:not(.flypc) #mpt .hint,#map.fly:not(.flypc) #mpt .sub{font-size:13px!important;line-height:1.35}
 #map.fly #mpt .pt{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:6px;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:rgba(127,127,127,.07)}
 #map.fly #mpt .pt .n{width:32px;height:32px;margin-top:8px;font-size:15px;grid-row:1/3}
-#map.fly #mpt .pt input{height:48px;font-size:17px;min-width:0;padding:0 8px;box-sizing:border-box}
-#map.fly #mpt .pt .nm{grid-column:2;grid-row:1}
-#map.fly #mpt .pt .acts{grid-column:3;grid-row:1;gap:6px;justify-content:flex-end}
-#map.fly #mpt .pt .acts .b{flex:1;max-width:58px;height:48px;min-width:0;padding:0;font-size:20px;border-radius:10px}
-#map.fly #mpt .pt [data-k=lat]{grid-column:2;grid-row:2}#map.fly #mpt .pt [data-k=lon]{grid-column:3;grid-row:2}
-#map.fly #mpt .pt .err{grid-column:2/-1;font-size:14px}
-#map.fly #mpt .bar,#map.fly #lbr .bar{gap:8px}
-#map.fly #mpt .bar .b{min-height:50px;font-size:16px;padding:0 14px;border-radius:10px}
+#map.fly:not(.flypc) #mpt .pt input{height:48px;font-size:17px;min-width:0;padding:0 8px;box-sizing:border-box}
+#map.fly:not(.flypc) #mpt .pt .nm{grid-column:2;grid-row:1}
+#map.fly:not(.flypc) #mpt .pt .acts{grid-column:3;grid-row:1;gap:6px;justify-content:flex-end}
+#map.fly:not(.flypc) #mpt .pt .acts .b{flex:1;max-width:58px;height:48px;min-width:0;padding:0;font-size:20px;border-radius:10px}
+#map.fly:not(.flypc) #mpt .pt [data-k=lat]{grid-column:2;grid-row:2}#map.fly:not(.flypc) #mpt .pt [data-k=lon]{grid-column:3;grid-row:2}
+#map.fly:not(.flypc) #mpt .pt .err{grid-column:2/-1;font-size:14px}
+#map.fly:not(.flypc) #mpt .bar,#map.fly:not(.flypc) #lbr .bar{gap:8px}
+#map.fly:not(.flypc) #mpt .bar .b{min-height:50px;font-size:16px;padding:0 14px;border-radius:10px}
 #map.fly #lbr .pb{font-size:16px;max-height:calc(100vh - var(--flyt,66px) - var(--flyb,72px) - 120px)}
 #map.fly #lbr .sptl{font-size:15px;gap:8px;margin-bottom:8px}
-#map.fly #lbr .b{min-height:48px;min-width:64px;padding:0 14px;font-size:16px;border-radius:10px}
-#map.fly #lbr .qrow{padding:8px 0;gap:8px;align-items:center}
-#map.fly #lbr .qrow b{font-size:18px}#map.fly #lbr .qrow small{font-size:14px}
-#map.fly #lbr .rcl,#map.fly #lbr .scol{width:46px;height:46px;border-radius:10px}
+#map.fly:not(.flypc) #lbr .b{min-height:48px;min-width:64px;padding:0 14px;font-size:16px;border-radius:10px}
+#map.fly:not(.flypc) #lbr .qrow{padding:8px 0;gap:8px;align-items:center}
+#map.fly:not(.flypc) #lbr .qrow b{font-size:18px}#map.fly:not(.flypc) #lbr .qrow small{font-size:14px}
+#map.fly:not(.flypc) #lbr .rcl,#map.fly:not(.flypc) #lbr .scol{width:46px;height:46px;border-radius:10px}
 #map.fly #lbr label,#map.fly #lbr input[type=checkbox]{font-size:15px}#map.fly #lbr input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
-#map.fly #lbr .rdt{font-size:14px}
+#map.fly:not(.flypc) #lbr .rdt{font-size:14px}
 @media (max-width:600px){#map.fly #mpt,#map.fly #lbr{left:6px!important;width:calc(100% - 82px)!important;padding:6px 8px}
-/* จอแคบ: คงชื่อ + ละติจูด + ลองจิจูดแถวเดียว (v4.7.5 b3) ปุ่ม ↑↓× แถวล่างเต็มกว้าง */#map.fly #mpt .pt{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr);padding:6px 5px;gap:4px}#map.fly #mpt .pt .n{width:24px;height:24px;font-size:12px;grid-row:1;margin-top:11px}
-#map.fly #mpt .pt input{height:46px;font-size:15px;padding:0 4px}#map.fly #mpt .pt .nm{grid-column:2}#map.fly #mpt .pt [data-k=lat]{grid-column:3;grid-row:1}#map.fly #mpt .pt [data-k=lon]{grid-column:4;grid-row:1}#map.fly #mpt .pt .acts{grid-column:2/-1;grid-row:2;gap:6px}#map.fly #mpt .pt .acts .b{max-width:none;height:44px;font-size:18px}
-#map.fly #mpt .bar .b,#map.fly #lbr .b{min-height:46px;font-size:15px;padding:0 10px}#map.fly #lbr .qrow>div:first-child{flex-basis:100%}#map.fly #lbr .qrow>.bar{flex:1;justify-content:flex-end}}
+/* จอแคบ: คงชื่อ + ละติจูด + ลองจิจูดแถวเดียว (v4.7.5 b3) ปุ่ม ↑↓× แถวล่างเต็มกว้าง */#map.fly:not(.flypc) #mpt .pt{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr);padding:6px 5px;gap:4px}#map.fly #mpt .pt .n{width:24px;height:24px;font-size:12px;grid-row:1;margin-top:11px}
+#map.fly:not(.flypc) #mpt .pt input{height:46px;font-size:15px;padding:0 4px}#map.fly:not(.flypc) #mpt .pt .nm{grid-column:2}#map.fly:not(.flypc) #mpt .pt [data-k=lat]{grid-column:3;grid-row:1}#map.fly:not(.flypc) #mpt .pt [data-k=lon]{grid-column:4;grid-row:1}#map.fly:not(.flypc) #mpt .pt .acts{grid-column:2/-1;grid-row:2;gap:6px}#map.fly:not(.flypc) #mpt .pt .acts .b{max-width:none;height:44px;font-size:18px}
+#map.fly:not(.flypc) #mpt .bar .b,#map.fly:not(.flypc) #lbr .b{min-height:46px;font-size:15px;padding:0 10px}#map.fly:not(.flypc) #lbr .qrow>div:first-child{flex-basis:100%}#map.fly:not(.flypc) #lbr .qrow>.bar{flex:1;justify-content:flex-end}}
 
 /* v4.8.1 b5: หน้าต่าง Waypoint */
 #flyWp.flyw{width:min(600px,94%)}
@@ -5266,9 +5266,9 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyPk .pkck label{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 18px system-ui,sans-serif;cursor:pointer}
 #flyPk .pkck label.on{background:#0d47a1;border-color:#64b5f6}#flyPk .pkck input{width:24px;height:24px;margin:0;accent-color:#64b5f6}
 /* v4.8.0: ปุ่มย่อ/ปิดใหญ่ — กล่องรายละเอียดสิ่งที่เลือก (เส้นทาง Active), รูปแบบ SAR, เส้นทางค้นหาที่เก็บไว้, พื้นที่ SAR ที่เก็บไว้ (โหมดบิน และจอสัมผัส) */
-#map.fly :is(#msel,#msar,#lbs,#lba) .ph{min-height:48px;align-items:center;font-size:17px}
-#map.fly :is(#msel,#msar,#lbs,#lba) .ph>span{display:flex;gap:8px;align-items:center}
-#map.fly :is(#msel,#msar,#lbs,#lba) .ph button{min-width:48px;min-height:48px;height:48px;font-size:22px;line-height:1;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin:0}
+#map.fly:not(.flypc) :is(#msel,#msar,#lbs,#lba) .ph{min-height:48px;align-items:center;font-size:17px}
+#map.fly:not(.flypc) :is(#msel,#msar,#lbs,#lba) .ph>span{display:flex;gap:8px;align-items:center}
+#map.fly:not(.flypc) :is(#msel,#msar,#lbs,#lba) .ph button{min-width:48px;min-height:48px;height:48px;font-size:22px;line-height:1;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin:0}
 @media (pointer:coarse){:is(#msel,#msar,#lbs,#lba) .ph{min-height:48px;align-items:center}:is(#msel,#msar,#lbs,#lba) .ph>span{display:flex;gap:8px;align-items:center}
 :is(#msel,#msar,#lbs,#lba) .ph button{min-width:48px;min-height:48px;height:48px;font-size:22px;line-height:1;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin:0}}
 
@@ -5304,6 +5304,30 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #pkbar .pkt{display:flex;flex-direction:column;gap:2px}#pkbar small{color:#bbb;font-size:13px}#pkbar .pkc{font:700 18px ui-monospace,Menlo,monospace;color:#ffd54f;margin-top:2px}
 #pkbar .pkbb{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:8px}#pkbar button{min-height:52px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 17px system-ui,sans-serif}#pkbar button.ok{background:#1b5e20;border-color:#66bb6a}
 #map.picking #pop{display:none!important}
+
+/* v4.8.5: PC เต็มจอ (flypc) — ปุ่มชุดเดียวกับ iPad แถวเดียว 44 px · คอลัมน์ขวา ≤ 46 px (zFit) · แถบ NAV บาง (ย่อได้ด้วยปุ่ม ▾) · Menu 4 คอลัมน์ */
+#map.fly.flypc #flyT{grid-template-columns:repeat(12,minmax(0,1fr))}
+#map.fly.flypc #flyT button{height:44px;flex-direction:row;gap:6px;font-size:13px;padding:0 4px}
+#map.fly.flypc #flyT button .i{font-size:17px}
+#map.fly.flypc #flyT button.io .i{font-size:19px}
+#map.fly.flypc #flyT button:hover{background:#2a2e34}
+#map.fly.flypc #flyT button.on{background:#0d47a1}
+#map.fly.flypc #flyB>div{display:flex;align-items:baseline;gap:8px;padding:6px 10px;min-height:0}
+#map.fly.flypc #flyB small{display:inline;font-size:11px;white-space:nowrap}
+#map.fly.flypc #flyB b{display:inline;font-size:19px;line-height:1.2}
+#map.fly.flypc #flyB .fw b{font-size:18px;line-height:1.2}
+#map.fly.flypc #flyB .fe{float:none;margin-left:4px}
+#map.fly.flypc #flyB .fbh{width:30px;height:24px;font-size:14px;top:50%;transform:translateY(-50%)}
+#map.fly.flypc #flyB .fw:hover,#map.fly.flypc #flyB .fe2:hover{background:#1f2f45}
+body.flypc #flyM.flyw{max-width:720px}
+body.flypc #flyM.flyw .fog{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.flypc #flyM.flyw .fog button{min-height:50px;font-size:15px;padding:4px 6px}
+body.flypc #flyM.flyw .fog button:hover{border-color:#90caf9}
+body.flypc .flyo .fog button{min-height:50px;font-size:15px}
+body.flypc .flyo .fog button:hover{border-color:#90caf9}
+body.flypc #flyPk .fog button,body.flypc #flySar .fog button,body.flypc #flyD .fog button,body.flypc #flyG .fog button{min-height:52px;font-size:15px}
+body.flypc .flyo .foh button{min-width:40px;min-height:40px;width:40px;height:40px;font-size:18px}
+#map.fly.flypc #mac,#map.fly.flypc #msum{width:min(260px,calc(100% - 92px));font-size:13px;padding:6px 10px}
 </style>
 <script id="enr">
 /* v4.7.7 b15: ตัวควบคุมชั้น ENR Chart — ช่อง "ซ้อน ENR" + ความทึบ (ในแถบชั้นข้อมูลหน้าหลัก และกล่องชั้นข้อมูลเต็มจอ/โหมดบิน) · โหลด meta.json ล่าสุดจาก Tpadenr เมื่อออนไลน์ */
@@ -5674,7 +5698,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.4" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.5" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -5700,7 +5724,7 @@ const BT=[["prev","◀","Prev WP"],["dto","-D→",""],["next","▶","Next WP"],[
 const BTA={dto:"Direct to",nav:"NAV / STBY",srch:"Search — ค้นหาจุด (ในแอป / ออนไลน์)"};
 const host=mp;
 const T=document.createElement("div");T.id="flyT";T.className="fly-ui";T.hidden=true;
-T.innerHTML=BT.map(b=>`<button type="button" data-fk="${b[0]}" aria-label="${BTA[b[0]]||b[2]}" class="${b[2]?"":"io"}"><span class="i">${b[1]}</span>${b[2]?`<span class="l">${b[2]}</span>`:""}</button>`).join("");
+T.innerHTML=BT.map(b=>`<button type="button" data-fk="${b[0]}" aria-label="${BTA[b[0]]||b[2]}" title="${BTA[b[0]]||b[2]}" class="${b[2]?"":"io"}"><span class="i">${b[1]}</span>${b[2]?`<span class="l">${b[2]}</span>`:""}</button>`).join("");
 const B=document.createElement("div");B.id="flyB";B.className="fly-ui";B.hidden=true;
 B.innerHTML=`<div class="fw" id="fbW" role="button" tabindex="0" aria-label="NAV TO — tap to edit route" title="แตะเพื่อแก้เส้นทาง (Edit route)"><small>NAV TO <span class="fe">✎ Edit</span></small><b id="fbN">—</b></div><div><small>DIS NM</small><b id="fbD">-</b></div><div><small>BRG</small><b id="fbB">-</b></div><div><small id="fbTl">TRK</small><b id="fbT">-</b></div><div><small>GS kt</small><b id="fbG">-</b></div><div class="fe2" id="fbEw" role="button" tabindex="0" aria-label="ETE / ETA to destination — tap to switch" title="เวลาถึงปลายทาง แตะเพื่อสลับ ETE / ETA"><small id="fbEl">ETE DEST</small><b id="fbE">-</b></div>`;
 const Z=document.createElement("div");Z.id="flyZ";Z.className="fly-ui";Z.hidden=true;Z.innerHTML=`<div class="zh"><button type="button" data-fk="nav" class="zu znav" aria-label="NAV / STBY" title="NAV / STBY: เริ่ม/หยุดนำทางตามเส้นทาง"><span class="i">STBY</span></button><button type="button" data-fk="me" class="zu zme" aria-label="My position" title="My position: ไปที่ตำแหน่งปัจจุบัน"><span class="i">✈︎</span><small>MY POS</small></button><button type="button" data-fk="mark" class="zu zm" aria-label="Mark — สร้างจุดที่ตำแหน่งปัจจุบัน" title="Mark: สร้างจุด Mark 1, 2, 3 … ที่ตำแหน่งปัจจุบัน"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5" fill="currentColor"/></svg><small>MARK</small></button><button type="button" data-fk="un" class="zu" aria-label="Undo" title="Undo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" data-fk="re" class="zu" aria-label="Redo" title="Redo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div><button type="button" data-fk="rot" class="zr" aria-label="North up / Track up"><span class="i">N↑</span><span class="l">North up</span></button><button type="button" data-fk="zi" aria-label="Zoom in">+</button><button type="button" data-fk="zo" aria-label="Zoom out">−</button>`;
@@ -5731,16 +5755,20 @@ setInterval(()=>{if(document.hidden||!(isFly()||mp.classList.contains("full")))r
 /* v4.8.3: ขนาดปุ่มคอลัมน์ขวาตามความสูงจอจริง — ทุกปุ่ม (รวม NAV/STBY) อยู่ระหว่างแถวบนกับแถบล่างเสมอ */
 function zFit(){if(!isFly()||Z.hidden)return;const bs=[...Z.querySelectorAll("button")].filter(b=>getComputedStyle(b).display!=="none"),n=bs.length;if(!n)return;
  const cs=getComputedStyle(mp),ath=parseFloat(cs.getPropertyValue("--ath"))||18,fb=B.hidden?0:B.offsetHeight,top=(T.hidden?0:T.offsetHeight)+8,bot=fb+ath+6,avail=mp.clientHeight-top-bot;
- const mx=matchMedia("(max-width:600px)").matches?60:70;let g=avail<n*58?4:avail<n*66?6:8,s=Math.floor((avail-(n-1)*g)/n);s=Math.max(34,Math.min(mx,s));
+ const mx=mp.classList.contains("flypc")?46:matchMedia("(max-width:600px)").matches?60:70;let g=avail<n*58?4:avail<n*66?6:8,s=Math.floor((avail-(n-1)*g)/n);s=Math.max(34,Math.min(mx,s));
  const v=s+"px",gv=g+"px";if(Z.style.getPropertyValue("--zb")!==v)Z.style.setProperty("--zb",v);if(Z.style.getPropertyValue("--zg")!==gv)Z.style.setProperty("--zg",gv)}
 function setVars(){try{zFit()}catch(e){}const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
 function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER,RD].forEach(o=>{if(o!==except)o.hidden=true})}
 function flyOn(){if(!mp.classList.contains("full"))fsToggle();if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}
- mp.classList.add("fly");document.body.classList.add("flying");mp.classList.remove("flyh");T.hidden=B.hidden=Z.hidden=false;R.hidden=true;lsSet("heliFly",1);setVars();flyUi();
+ mp.classList.add("fly");document.body.classList.add("flying");mp.classList.remove("flyh");/* v4.8.5 */if(PCFLY){mp.classList.add("flypc");document.body.classList.add("flypc")}T.hidden=B.hidden=Z.hidden=false;R.hidden=true;lsSet("heliFly",1);setVars();flyUi();
  setTimeout(()=>{if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}setVars();try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
-function flyOff(){mp.classList.remove("fly","flyh");document.body.classList.remove("flying");[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK].forEach(e=>e.hidden=true);lsSet("heliFly",0);setVars();/* กลับสู่หน้าจอเต็มจอตามปกติ (ซ่อนเมนู เหลือแถบ ☰ เมนู) */if(mp.classList.contains("full")&&!mp.classList.contains("uih"))try{$f("hui").click()}catch(e){}setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
+function flyOff(){mp.classList.remove("fly","flyh","flypc");document.body.classList.remove("flying","flypc");[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK].forEach(e=>e.hidden=true);lsSet("heliFly",0);setVars();/* v4.8.5: PC — ออกจากโหมดบิน = ออกจากเต็มจอ (ไม่มีแถบเครื่องมือเต็มจอแบบเดิมแล้ว) */if(PCFLY&&mp.classList.contains("full")){fsToggle();setTimeout(()=>{try{dock()}catch(e){}drawMap(false)},0);return}/* กลับสู่หน้าจอเต็มจอตามปกติ (ซ่อนเมนู เหลือแถบ ☰ เมนู) */if(mp.classList.contains("full")&&!mp.classList.contains("uih"))try{$f("hui").click()}catch(e){}setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
 function flyHide(h){mp.classList.toggle("flyh",h);T.hidden=Z.hidden=h;R.hidden=!h;closeO();setVars();setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}},0)}
 window.flyOn=flyOn;window.flyOff=flyOff;
+/* v4.8.5 (ผู้ใช้เลือกแบบ B): PC แผนที่เต็มจอ = โหมดบินแบบกะทัดรัด (class flypc) ปุ่มชุดเดียวกับ iPad แถวเดียว 12 ปุ่ม · เครื่องทดสอบอัตโนมัติไม่ทำ เว้นแต่ใส่ ?pcfly=1 (ชุดทดสอบเดิมของเต็มจอ PC ยังใช้ได้) */
+function pcFly(){let mob=false;try{mob=!!MOBDEV}catch(e){}return !mob&&(!navigator.webdriver||/[?&]pcfly=1\b/.test(location.search))}
+var PCFLY=pcFly();window.PCFLY=PCFLY;
+{const o=fsToggle;window.fsToggle=fsToggle=function(){const r=o.apply(this,arguments);if(PCFLY){const f=mp.classList.contains("full");if(f&&!isFly())flyOn();else if(!f&&isFly())flyOff()}return r}}
 new MutationObserver(()=>{if(isFly()&&!mp.classList.contains("full"))flyOff()}).observe(mp,{attributes:true,attributeFilter:["class"]});
 function rotUp(){try{return NAVON?NAVUP:TUP}catch(e){return false}}
 function flyUi(){if(!isFly())return;const q=k=>T.querySelector(`[data-fk="${k}"]`)||Z.querySelector(`[data-fk="${k}"]`);
@@ -5776,6 +5804,7 @@ function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 
  ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
  ["ref","🔄 Refresh map",""],["fit","📐 Screen fit: "+FIT.k+"%",FIT.k<100?"on":""],["dl","📥 Download map/TAWS",""],
  ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["conv","⇄ Converter",""],["exit","✕ Exit flight mode","x"]];
+ /* v4.8.5: PC 4 คอลัมน์ — Fit route แทน Screen fit / Screen awake · Exit = ออกจากเต็มจอ */if(PCFLY){const g=k=>t.find(a=>a[0]===k);const o=["gps","ac","sum","fitr","rec","trk","show","log","hsi","fms","rmi","sim","mk","wpt","conv","ref","dl","man","exit"];const fr=["fitr","📐 Fit route",""],ex=["exit","✕ Exit full screen","x"];t.splice(0,t.length,...o.map(k=>k==="fitr"?fr:k==="exit"?ex:g(k)))}
  const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div><button type="button" class="fom fer${erSum().bad?" bad":""}" data-fe="1">${esc(erSum().t)}</button>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
 /* v4.8.1 b17: บันทึกปัญหา (ข้อผิดพลาด + การปิดผิดปกติ) จาก window.CRASH (สคริปต์ crashlog ต้นไฟล์) */
@@ -5867,6 +5896,7 @@ MN.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){MN.hidden=true
  else if(k==="wk"){wkSet(!WK.on)}
  else if(k==="man"){MN.hidden=true;try{if(window.manOpen)manOpen();else $f("mnl").click()}catch(x){}return}
  else if(k==="exit"){flyOff();return}
+ else if(k==="fitr"){MN.hidden=true;try{$f("fit").click()}catch(x){}return}
  setTimeout(()=>{menuRender();flyUi()},0)});
 addEventListener("resize",()=>{if(isFly())setTimeout(()=>{setVars();try{dock();lbTop()}catch(e){}},50)});
 /* ปุ่มเข้าโหมดบินในแถบเครื่องมือปกติ */

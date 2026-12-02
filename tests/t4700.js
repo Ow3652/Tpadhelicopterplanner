@@ -655,6 +655,27 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    return o});await c.close();
   t('T74 v4.8.4 b9 Flight Log: กล่อง WEIGHT & BALANCE + PERFORMANCE ใต้ FUEL PLAN/ACTUAL (ซ้ายของภาพเส้นทาง) · AW189 TOW 8,060 / CAT A + ลม 10 kt / ✓ Margin 343 · H155 TOW 4,347 / CG 3.920 ✓ / ✓ Margin 438 + กราฟ CG · CG เกิน = ✗ · Bell 429 ไม่มีกล่อง · เส้นทาง 2 ขาพอดีหน้าเดียว',
    Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
+// v4.8.5 (ผู้ใช้เลือกแบบ B): PC แผนที่เต็มจอ = โหมดบินกะทัดรัด (flypc) — 12 ปุ่มแถวเดียว ≤ 46 px · แถบ NAV ≤ 40 px ย่อได้ · คอลัมน์ขวา ≤ 46 px · Menu 4 คอลัมน์ + Fit route + Exit full screen · ออกโหมดบิน = ออกเต็มจอ · ⛶ เต็มจอ = เข้าโหมดบิน · iPad ไม่มี flypc
+ {const c=await b.newContext({viewport:{width:1600,height:900}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8773/?pcfly=1&start=auto');await q.waitForTimeout(1500);
+  const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}await w(300);const o={},g=id=>document.getElementById(id);
+   o.auto=window.PCFLY===true&&mp.classList.contains('full')&&mp.classList.contains('fly')&&mp.classList.contains('flypc');
+   const T=g('flyT'),bs=[...T.querySelectorAll('button')].filter(x=>x.offsetParent);const tops=new Set(bs.map(x=>Math.round(x.getBoundingClientRect().top)));
+   o.top=bs.length===12&&tops.size===1&&T.offsetHeight<=46&&bs.every(x=>x.title);
+   o.strip=g('flyB').offsetHeight<=40;o.col=parseFloat(g('flyZ').style.getPropertyValue('--zb'))<=46;
+   o.panel=g('mac').offsetWidth<=270||g('mac').hidden;
+   T.querySelector('[data-fk="menu"]').click();await w(250);const M=g('flyM');const od=[...M.querySelectorAll('[data-fm]')].map(x=>x.dataset.fm).join(',');
+   o.menu=od==='gps,ac,sum,fitr,rec,trk,show,log,hsi,fms,rmi,sim,mk,wpt,conv,ref,dl,man,exit'&&getComputedStyle(M.querySelector('.fog')).gridTemplateColumns.split(' ').length===4&&/Exit full screen/.test(M.querySelector('[data-fm="exit"]').textContent);
+   let fit=0;const fb=g('fit'),oc=fb.onclick;fb.addEventListener('click',()=>fit++,{once:true});M.querySelector('[data-fm="fitr"]').click();await w(150);o.fitr=fit===1&&M.hidden;
+   g('fbHide').click();await w(200);o.hide=g('flyB').hidden&&!g('flySb').hidden;g('flySb').click();await w(200);o.show=!g('flyB').hidden;
+   T.querySelector('[data-fk="menu"]').click();await w(200);M.querySelector('[data-fm="exit"]').click();await w(300);o.exit=!mp.classList.contains('full')&&!mp.classList.contains('fly')&&!mp.classList.contains('flypc');
+   g('fs').click();await w(400);o.re=mp.classList.contains('fly')&&mp.classList.contains('flypc');o.od=od;return o});await c.close();
+  const c2=await b.newContext({viewport:{width:1600,height:900}});await c2.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q2=await c2.newPage();await q2.goto('http://localhost:8773/');await q2.waitForTimeout(1000);
+  r.old=await q2.evaluate(()=>{fsToggle();return window.PCFLY===false&&mp.classList.contains('full')&&!mp.classList.contains('fly')});await c2.close();
+  const c3=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c3.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q3=await c3.newPage();await q3.goto('http://localhost:8773/?pcfly=1&start=auto');await q3.waitForTimeout(1300);
+  r.ipad=await q3.evaluate(()=>mp.classList.contains('fly')&&!mp.classList.contains('flypc')&&document.getElementById('flyT').offsetHeight>100);await c3.close();
+  const od=r.od;delete r.od;
+  t('T76 v4.8.5 PC เต็มจอ = โหมดบินกะทัดรัด: เปิดเอง · 12 ปุ่มแถวเดียว ≤ 46 px มี title · แถบ NAV ≤ 40 px ย่อ/กลับได้ · คอลัมน์ขวา ≤ 46 px · Menu 4 คอลัมน์ Fit route/Exit full screen · Exit = ออกเต็มจอ · ⛶ = กลับโหมดบิน · เครื่องทดสอบไม่มี ?pcfly = เต็มจอแบบเดิม · iPad ไม่กระทบ',Object.values(r).every(v=>v===true)&&er.length===0,{r,od,er})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
