@@ -6,6 +6,11 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.8.4 b10 (2 ธ.ค. 2569)
+- หมวด **Laos** ในชั้นข้อมูล (หน้าแรก + โหมดบิน) แยกเลือก **Airport** (19 สนามบิน, `LA`) และ **VOR / NDB** (VOR-DME 5 + NDB 6, `LV`) ปิดเป็นค่าเริ่มต้น
+- ข้อมูลจากชีต AllCoordinateRTP แท็บ "Laos Airport" / "Laos VOR" (ที่มา OurAirports public domain — ตรวจกับ AIP Laos) popup แสดงความถี่ (VOR MHz / NDB kHz) หรือความสูงสนาม + ที่มา
+- ใช้ใน Search / Waypoint List / ไม้บรรทัดดูดจุด / Flight log ได้เหมือนหมวดอื่น · ทดสอบ T75
+
 ## v4.8.4 b9 (ชื่อเดิม)
 - sw.js `BUILD` b9 · meta `tpad-build` 4.8.4-b9
 - ผู้ใช้สั่ง: ใบ Flight Log มีกล่อง **WEIGHT & BALANCE + PERFORMANCE** ในที่ว่างใต้ FUEL PLAN / ACTUAL (ซ้ายของภาพเส้นทาง) ดึงจากส่วน TAKE OFF WEIGHT ตามค่าล่าสุด (`logWB(hn)` → `TOWCALC.logHtml()` / `H155CALC.logHtml()`)

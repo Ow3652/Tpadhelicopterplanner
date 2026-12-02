@@ -655,6 +655,18 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    return o});await c.close();
   t('T74 v4.8.4 b9 Flight Log: กล่อง WEIGHT & BALANCE + PERFORMANCE ใต้ FUEL PLAN/ACTUAL (ซ้ายของภาพเส้นทาง) · AW189 TOW 8,060 / CAT A + ลม 10 kt / ✓ Margin 343 · H155 TOW 4,347 / CG 3.920 ✓ / ✓ Margin 438 + กราฟ CG · CG เกิน = ✗ · Bell 429 ไม่มีกล่อง · เส้นทาง 2 ขาพอดีหน้าเดียว',
    Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
+// v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
+ {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
+  const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}const o={},g=id=>document.getElementById(id);
+   o.data=DB.LA.length===19&&DB.LV.length===11&&DB.LV.filter(p=>/^VOR/.test(p.x)).length===5;const vt=DB.LA.find(p=>p.c==='VLVT'),vtn=DB.LV.find(p=>p.c==='VTN');o.coord=Math.abs(vt.la-17.985)<0.001&&Math.abs(vt.lo-102.5667)<0.001&&Math.abs(vtn.la-18.0103)<0.001;
+   o.chips=!!g('c_LA')&&!!g('c_LV')&&!g('c_LA').checked&&!g('c_LV').checked&&/Laos/.test(g('chips').textContent)&&g('chips').querySelector('.chipg').nextElementSibling.contains(g('c_LA'));
+   if(!mp.classList.contains('fly'))flyOn();await w(400);o.fp=!!g('f_LA')&&!!g('f_LV')&&!!document.querySelector('#fp .fpg');
+   g('c_LA').checked=true;g('c_LV').checked=true;M.z=10;const cc=wp(18.0,102.55,10);M.cx=cc[0];M.cy=cc[1];drawMap(false);await w(200);
+   o.draw=document.querySelectorAll('#ov [data-poi^="LA:"]').length>=1&&document.querySelectorAll('#ov [data-poi^="LV:"]').length>=3;
+   const iv=DB.LV.indexOf(vtn),ia=DB.LA.indexOf(vt);o.pop=/VOR-DME/.test(popHtml('LV',iv))&&/117\.50 MHz/.test(popHtml('LV',iv))&&/kHz/.test(popHtml('LV',DB.LV.findIndex(p=>p.c==='VE')))&&/ความสูงสนาม 564 ft/.test(popHtml('LA',ia))&&/OurAirports/.test(popHtml('LA',ia));
+   return o});await c.close();
+  t('T75 v4.8.4 b10 หมวด Laos: Laos Airport 19 / Laos VOR-NDB 11 (VOR-DME 5) พิกัดตรงชีต · กลุ่ม Laos ในชั้นข้อมูลหน้าแรก + โหมดบิน (ปิดเป็นค่าเริ่มต้น) · วาดบนแผนที่ · popup ความถี่ MHz/kHz, ความสูงสนาม, ที่มา OurAirports',Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
 // v4.8.3 b7: หน้าต่าง Search — 🗺 ค้นใน Google Maps (เปิด google.com/maps/search/คำ/@กลางแผนที่) · 📋 วาง (คลิปบอร์ด) ลิงก์ Google Maps แบบเต็ม → พิกัด · ลิงก์ย่อ maps.app.goo.gl → ข้อความแนะนำ ไม่ค้นออนไลน์
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,permissions:['clipboard-read','clipboard-write']});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
   const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(400);let opened=null;window.open=(u)=>{opened=u;return null};
