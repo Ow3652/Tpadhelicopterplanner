@@ -6,6 +6,13 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.8.7 (3 ธ.ค. 2569)
+- **ปุ่ม SAR** (ตามตัวอย่าง UI ที่ผู้ใช้อนุมัติ): หน้าต่างใหม่ 3 ปุ่มภาษาอังกฤษ — **SAR PATTERN** (สร้างรูปแบบการค้นหา) · **SAR ROUTE** (เส้นทางค้นหาที่เก็บไว้ + จำนวน) · **SAR AREA** (พื้นที่ค้นหาที่เก็บไว้ + จำนวน) · ตัด "สร้างใหม่" ที่ซ้ำกับรูปแบบ SAR
+- **SAR PATTERN** ภาษาอังกฤษทั้งกล่อง แบ่งเป็น 1 · Pattern / 2 · Datum / 3 · Parameters / 4 · Use (ป้าย ตัวเลือก คำอธิบาย ข้อเตือน และผลคำนวณ) · ไม่แสดงรายการเส้นทาง/พื้นที่ที่เก็บไว้ค้างในกล่องแล้ว — มีปุ่ม SAR ROUTE (n) › / SAR AREA (n) › ท้ายกล่องแทน (หน้าแรกยังแสดงรายการเหมือนเดิม)
+- หน้าต่าง SAR ROUTE / SAR AREA ภาษาอังกฤษ: เส้นทาง = Load / Show (แสดงบนแผนที่โดยไม่โหลด) / Delete · พื้นที่ = Show/Hide ทีละพื้นที่ + Go to + Show all / Hide all
+- PC: ปุ่มคอลัมน์ขวาแบบ A (พื้นขาว ตัวอักษรดำ — ผู้ใช้เลือก) ไอคอน MY POS เป็นเป้าเล็ง · ปุ่ม Hide menu เหลือแถบบาง 72×18 px มุมขวาบน
+- PC: Menu เรียงเหมือน iPad (3 คอลัมน์) + Fit route / Auto full screen ก่อน Exit full screen
+
 ## v4.8.6 (2 ธ.ค. 2569)
 - AW189 Performance (ตาราง RFM ที่ผู้ใช้ส่ง): รายการ **WAT Limit for** เรียงใหม่ 6 แบบ — 1. CAT B IGE T/O, L/D (Heater OFF/ON) · 2. HOGE Controllability 5 min AEO · 3. HOGE Controllability 30 min AEO · 4. CAT A Clear Area · 5. CAT A Ground Heliport (Shallow) + Unfactored wind dGW ของตารางนี้ (5 kt 144 · 10 kt 299 · 15 kt 439 · ≥ 20 kt 646 kg) · 6. CAT A Vertical Heliport (+ dGW เดิม)
   - ตัด Vertical T/O, L/D ออก (ซ้ำกับ CAT A Vertical) — ค่าที่เคยเลือกไว้ย้ายไป CAT A Vertical อัตโนมัติ · ค่าเริ่มต้น = CAT B IGE

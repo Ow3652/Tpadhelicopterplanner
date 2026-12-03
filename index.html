@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.6-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.7-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -34,7 +34,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 })();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.6</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.7</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -531,7 +531,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.6</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.7</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -558,39 +558,42 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </div>
 </div>
 <div class="card" style="margin-bottom:18px" id="sarc">
-<h2 class="sh2">รูปแบบ SAR<button class="b s" id="sfh" type="button">✕ ซ่อน</button></h2>
-<label>รูปแบบการค้นหา<select id="sp"></select></label>
+<h2 class="sh2">SAR PATTERN<button class="b s" id="sfh" type="button">✕ Hide</button></h2>
+<label class="sh3">1 · Pattern<select id="sp"></select></label>
 <div class="sdesc" id="sdesc"></div>
-<div class="sptl" id="sla">Datum</div>
+<div class="sh3">2 · <span id="sla">Datum</span></div>
 <div class="row2">
-<label>ละติจูด<input id="s_ala" autocomplete="off"></label>
-<label>ลองจิจูด<input id="s_alo" autocomplete="off"></label>
+<label>Lat<input id="s_ala" autocomplete="off"></label>
+<label>Lon<input id="s_alo" autocomplete="off"></label>
 </div>
-<div class="bar" style="margin:-4px 0 12px"><button class="b s" id="spa">📍 เลือกจากแผนที่</button><button class="b s" id="spm" type="button" title="ย้ายรูปแบบตัวอย่างทั้งชุดไปวางที่ตำแหน่งใหม่บนแผนที่">✥ ย้ายตัวอย่าง</button></div>
-<label>หรือเลือกจากจุดในเส้นทาง Active<select id="spsa"></select></label>
-<div class="bar" style="margin:4px 0 12px"><button class="b s" id="sua" type="button">ใช้จุดที่เลือก</button><button class="b s" id="sula" type="button">ใช้จุดสุดท้ายในเส้นทาง</button></div>
+<div class="bar" style="margin:-4px 0 12px"><button class="b s" id="spa">📍 Pick on map</button><button class="b s" id="spm" type="button" title="Move the whole preview pattern to a new place on the map">✥ Move pattern</button></div>
+<label>Or from Active route<select id="spsa"></select></label>
+<div class="bar" style="margin:4px 0 12px"><button class="b s" id="sua" type="button">Use selected</button><button class="b s" id="sula" type="button">Use last point</button></div>
 <div id="sbx" hidden>
-<div class="sptl">จุดปลายเส้นทางของอากาศยานที่หาย</div>
+<div class="sptl">End of the missing aircraft track</div>
 <div class="row2">
-<label>ละติจูด<input id="s_bla" autocomplete="off"></label>
-<label>ลองจิจูด<input id="s_blo" autocomplete="off"></label>
+<label>Lat<input id="s_bla" autocomplete="off"></label>
+<label>Lon<input id="s_blo" autocomplete="off"></label>
 </div>
-<div class="bar" style="margin:-4px 0 12px"><button class="b s" id="spb">📍 เลือกจากแผนที่</button></div>
-<label>หรือเลือกจากจุดในเส้นทาง Active<select id="spsb"></select></label>
-<div class="bar" style="margin:4px 0 12px"><button class="b s" id="sub" type="button">ใช้จุดที่เลือก</button><button class="b s" id="sulb" type="button">ใช้จุดสุดท้ายในเส้นทาง</button></div>
+<div class="bar" style="margin:-4px 0 12px"><button class="b s" id="spb">📍 Pick on map</button></div>
+<label>Or from Active route<select id="spsb"></select></label>
+<div class="bar" style="margin:4px 0 12px"><button class="b s" id="sub" type="button">Use selected</button><button class="b s" id="sulb" type="button">Use last point</button></div>
 </div>
+<div class="sh3">3 · Parameters</div>
 <div class="row2" id="sf"></div>
 <div id="sinfo"></div>
-<div class="row2" style="margin-top:10px"><label>เมื่อใส่ลงเส้นทาง<select id="s_app"><option value="r">แทนที่จุดเดิมทั้งหมด</option><option value="a">ต่อท้ายจุดเดิม (เช่น ฐาน → CSP)</option></select></label></div>
-<div class="bar" style="margin-top:0"><button class="b p" id="sgo">ใส่เป็นเส้นทาง Active</button><button class="b d" id="sclr">ลบพื้นที่ SAR</button></div>
+<div class="sh3" style="margin-top:10px">4 · Use</div>
+<div class="row2"><label>Insert into route<select id="s_app"><option value="r">Replace route</option><option value="a">Append (e.g. base → CSP)</option></select></label></div>
+<div class="bar" style="margin-top:0"><button class="b p" id="sgo">Set as Active route</button><button class="b d" id="sclr">Clear SAR area</button></div>
 <div id="sarl"></div>
 <div class="sync">
-<div class="sptl">เก็บลง Google Sheet (แท็บ SAR_route / SAR_area)</div>
-<label>ชื่อเส้นทางค้นหา<input id="srn" autocomplete="off" placeholder="เช่น SS อ่าวไทย 1"></label>
-<div class="bar" style="margin:6px 0 8px"><button class="b p" id="srs" type="button">บันทึกเส้นทางค้นหา</button><button class="b s" id="srr" type="button">รีเฟรชจากชีต</button><button class="b s d" id="srda" type="button">ลบเส้นทางค้นหาทั้งหมด</button></div>
+<div class="sptl">Save to Google Sheet (tab SAR_route / SAR_area)</div>
+<label>SAR route name<input id="srn" autocomplete="off" placeholder="e.g. SS Gulf 1"></label>
+<div class="bar" style="margin:6px 0 8px"><button class="b p" id="srs" type="button">Save SAR ROUTE</button><button class="b s" id="srr" type="button">Refresh from sheet</button><button class="b s d" id="srda" type="button">Delete all SAR routes</button></div>
 <div class="hint" id="srst" style="margin:0 0 6px"></div>
 <div id="srl"></div>
 </div>
+<div class="bar" id="sarnav"><button class="b s" type="button" data-snav="sr-list">SAR ROUTE <span id="snr"></span> ›</button><button class="b s" type="button" data-snav="sa-list">SAR AREA <span id="sna"></span> ›</button></div>
 </div>
 <div class="card" id="pcard">
 <h2>จุดพิกัดในเส้นทาง</h2>
@@ -623,8 +626,8 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 <div class="dd"><button class="b s d ddb" type="button">ล้าง ▾</button><div class="ddm" hidden><button class="b s" data-g="cl-rt" type="button">เส้นทาง</button><button class="b s" data-g="cl-sr" type="button">เส้นทางค้นหา</button><button class="b s" data-g="cl-sa" type="button">พื้นที่ SAR</button><button class="b s d" data-g="cl-all" type="button">ทั้งหมด</button></div></div>
 </div><div id="fp" class="fp pnl" hidden></div>
 <div id="lbr" class="pnl lb"><div class="ph"><b>เส้นทางที่เก็บไว้</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" data-lbx="r" type="button" aria-label="ปิด" title="ปิด">✕</button></span></div><div class="pb" id="lbrb"></div></div>
-<div id="lbs" class="pnl lb"><div class="ph"><b>เส้นทางค้นหาที่เก็บไว้</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" data-lbx="s" type="button" aria-label="ปิด" title="ปิด">✕</button></span></div><div class="pb" id="lbsb"></div></div>
-<div id="lba" class="pnl lb"><div class="ph"><b>พื้นที่ SAR ที่เก็บไว้</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" data-lbx="a" type="button" aria-label="ปิด" title="ปิด">✕</button></span></div><div class="pb" id="lbab"></div></div>
+<div id="lbs" class="pnl lb"><div class="ph"><b>SAR ROUTE</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" data-lbx="s" type="button" aria-label="ปิด" title="ปิด">✕</button></span></div><div class="pb" id="lbsb"></div></div>
+<div id="lba" class="pnl lb"><div class="ph"><b>SAR AREA</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" data-lbx="a" type="button" aria-label="ปิด" title="ปิด">✕</button></span></div><div class="pb" id="lbab"></div></div>
 <div id="msel" class="pnl lb"><div class="ph"><b>รายละเอียดสิ่งที่เลือก</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" id="mselx" type="button" aria-label="ปิด" title="ปิด">✕</button></span></div><div class="pb" id="mselb"></div></div>
 <div id="mpt" class="pnl"><div class="ph"><b>จุดพิกัดในเส้นทาง</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" id="mptx" aria-label="ซ่อน">✕</button></span></div><div class="pb" id="mptb"></div></div>
 <div id="ctm" hidden></div><div id="cur" hidden></div><div id="xh" hidden><svg viewBox="0 0 34 34" width="34" height="34"><path d="M17 2V32M2 17H32" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M17 2V32M2 17H32" stroke="#d81b60" stroke-width="2.2" stroke-linecap="round"/></svg></div>
@@ -651,7 +654,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 <label id="pdyl" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pdy" style="width:auto;margin:0">บันทึกเป็นจุดของฉันด้วย (ใช้คนเดียว)</label>
 <div class="pm" style="margin-top:6px;font-size:.75rem">พิมพ์ในช่องชื่อจุดเพื่อสร้างจากจุดอ้างอิง: <b>AAA/360/10</b> = ทิศ 360° ระยะ 10 NM จาก AAA · <b>AAA/360/BBB/090</b> = จุดตัดทิศ 360° จาก AAA กับทิศ 090° จาก BBB (AAA, BBB = ชื่อหรือรหัสจุดในฐานข้อมูล · ทิศจริง True) · หรือพิมพ์ชื่อ/รหัสจุดในฐานข้อมูลอย่างเดียว เช่น vtbs (ตัวเล็กได้) ระบบตรวจจับรูปแบบเอง ไม่ต้องกรอกพิกัด</div>
 <div class="bar" style="margin:8px 0 0"><button class="b p" id="pdok">ตกลง</button><button class="b" id="pdno">ยกเลิก</button></div></div></div>
-<div id="msar" class="pnl"><div class="ph"><b>รูปแบบ SAR</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" id="msarx" aria-label="ซ่อน">✕</button></span></div><div class="pb" id="msarb"></div></div>
+<div id="msar" class="pnl"><div class="ph"><b>SAR PATTERN</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" id="msarx" aria-label="ซ่อน">✕</button></span></div><div class="pb" id="msarb"></div></div>
 <div id="mprof" class="pnl"><div class="ph"><b>⛰ ความสูงภูมิประเทศตามเส้นทาง Active</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" id="pfx" aria-label="ซ่อน">✕</button></span></div><div class="pb" id="pfbx"><div class="pfo"><label>ความสูงบิน <input type="number" id="twalt3" min="0" max="25000" step="100" inputmode="numeric"> ft</label><label><input type="checkbox" id="twgps3">ใช้ความสูง GPS</label></div><div id="pfs"></div><canvas id="pfc"></canvas><div id="pft"></div><div id="pfl"></div><small class="twm2">แดง = ภูมิประเทศสูงกว่าหรือต่ำกว่าความสูงบินไม่ถึง 100 ft · เหลือง = ต่ำกว่าไม่เกินแถบเหลืองที่ตั้งไว้ · ข้อมูลความสูง: ในประเทศไทย <a href="https://ow3652.github.io/Tpadterrain/" target="_blank" rel="noopener">Copernicus DEM GLO-30</a> (แบบจำลองพื้นผิว รวมต้นไม้/สิ่งก่อสร้างบางส่วน ย่อขนาดด้วยค่าสูงสุด) นอกพื้นที่ใช้ <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a> (Mapzen/Tilezen) เป็นความสูงโดยประมาณ ไม่รวมเสา/สายไฟ คลาดเคลื่อนได้หลายสิบเมตร ใช้ประกอบการวางแผนเท่านั้น ไม่ใช้แทนแผนที่การบิน<br>produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</small></div></div>
 <div id="msum" class="pnl"><div class="ph"><b>Summary</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button> <button class="mx" id="msx" aria-label="ซ่อน">✕</button></span></div><div class="pb" id="msb"></div></div>
 <div id="mac" class="pnl"><div class="ph"><b>Aircraft</b><span><button class="pc" aria-label="ย่อ/ขยาย">▾</button><button class="mx" id="macx" type="button" aria-label="ปิด Aircraft" title="ปิด">✕</button></span></div><div class="pb">
@@ -2789,7 +2792,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.6 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.7 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -2974,36 +2977,36 @@ $("exp2").onclick=()=>gpxAll("route");$("exp3").onclick=()=>gpxAll("sar");
 
 /* ===== SAR search patterns — IAMSAR Manual Vol II (2022) chapter 5 ===== */
 const SP={
-SS:{n:"Expanding square (SS)",ref:"5.5.4–5.5.5 · รูป 5-2, 5-3",a:"Datum (= CSP)",d:"ใช้เมื่อรู้ตำแหน่งค่อนข้างแม่นยำ CSP อยู่ที่ datum เสมอ ขยายออกเป็นสี่เหลี่ยม ความยาว leg = S, S, 2S, 2S, 3S, 3S … เลี้ยว 90° ทุกจุด leg แรกมักบินเข้าหาลม รอบที่ 2 หมุนทิศ 45° ต้องเดินอากาศแม่นยำ เหมาะกับเฮลิคอปเตอร์"},
-VS:{n:"Sector search (VS)",ref:"5.5.1–5.5.3 · รูป 5-1",a:"Datum",d:"พื้นที่เล็ก ตำแหน่งแม่นยำ (เช่น คนตกน้ำ) ทุก leg ผ่าน datum ปกติเลี้ยวขวาทั้งหมด leg แรกบินตามทิศ drift (down-drift) รัศมีอากาศยาน 5–20 NM เรือ 2–5 NM รอบที่ 2 หมุนให้ leg ใหม่อยู่กึ่งกลาง leg เดิม ห้ามใช้หลายลำที่ระดับเดียวกัน"},
-TSR:{n:"Track line – return (TSR)",ref:"5.5.6–5.5.7 · รูป 5-4",a:"จุดเริ่มเส้นทางของอากาศยานที่หาย",b:1,d:"อากาศยาน/เรือหายระหว่างเส้นทาง ค้นหาเร็วตามเส้นทางที่ตั้งใจบิน บินขาไปห่าง ½S ด้านหนึ่ง แล้วบินกลับห่าง ½S อีกด้าน มักใช้เป็นการค้นหาขั้นแรก ความสูงกลางวัน 1,000–2,000 ft กลางคืน 2,000–3,000 ft"},
-TSN:{n:"Track line – non-return (TSN)",ref:"5.5.6–5.5.7 · รูป 5-5",a:"จุดเริ่มเส้นทางของอากาศยานที่หาย",b:1,d:"บินตามเส้นทางที่ตั้งใจบิน แล้วบินห่าง S ด้านละหนึ่งครั้ง จบที่ปลายทางโดยไม่ย้อนกลับ ความสูงกลางวัน 1,000–2,000 ft กลางคืน 2,000–3,000 ft"},
-PS:{n:"Parallel sweep (PS)",ref:"5.5.8–5.5.10, 5.11.5 · รูป 5-6",a:"จุดกึ่งกลางพื้นที่ (centre point)",d:"พื้นที่ใหญ่ ความไม่แน่นอนสูง ครอบคลุมสม่ำเสมอ leg ขนานด้านยาว CSP อยู่ห่าง ½S เข้ามาจากทั้งสองด้านของมุม leg แรกห่าง ½S จากด้านยาว ความกว้างพื้นที่ควรเป็นจำนวนเต็มเท่าของ S ควรวาง leg ขนานกับทิศ drift"},
-CS:{n:"Creeping line (CS)",ref:"5.5.11 · รูป 5-10",a:"จุดกึ่งกลางพื้นที่ (centre point)",d:"เหมือน PS แต่ leg ขนานด้านสั้น และ creep ไปตามแกนหลัก เลี้ยวมากกว่า PS จึงมีประสิทธิภาพน้อยกว่า ความยาวพื้นที่ควรเป็นจำนวนเต็มเท่าของ S"},
-CSC:{n:"Creeping line coordinated (CSC)",ref:"5.5.12–5.5.13 · รูป 5-11",a:"จุดกึ่งกลางพื้นที่ (centre point)",d:"อากาศยานบิน CS ตั้งฉากกับเส้นทางเรือ เรือแล่นตามแกนหลักไปทิศ creep อากาศยานต้องผ่านเหนือเรือที่กึ่งกลางทุก leg ความเร็วเรือ Vs = (S × Va)/(L + S) โดย Va = TAS (ใช้ค่า Groundspeed ด้านบน) L = ความยาว leg"},
-OS:{n:"Contour search (OS)",ref:"5.5.14–5.5.16 · รูป 5-12",a:"ยอดเขา / ศูนย์กลางวงแรก",d:"ภูเขา: ค้นจากบนลงล่างเท่านั้น เริ่มเหนือยอดสูงสุด ลดครั้งละ 500–1,000 ft โดยทำ descending orbit ออกห่างจากภูเขา หุบเขา: บินเป็นวง เลื่อนศูนย์กลาง S ทุกรอบ ลมไม่เกิน 30 kt ใช้แผนที่ 1:100,000 อากาศยานลำเดียวต่อพื้นที่ เส้นวงในโปรแกรมเป็นค่าประมาณ ต้องตรวจกับภูมิประเทศจริง"}};
+SS:{n:"Expanding square (SS)",ref:"5.5.4–5.5.5 · Fig. 5-2, 5-3",a:"Datum (= CSP)",d:"Datum known fairly accurately. CSP is always at the datum; the square expands outward with legs S, S, 2S, 2S, 3S, 3S … turning 90° at every point. The first leg is usually flown into the wind; round 2 is rotated 45°. Needs accurate navigation — well suited to helicopters."},
+VS:{n:"Sector search (VS)",ref:"5.5.1–5.5.3 · Fig. 5-1",a:"Datum",d:"Small area with an accurate position (e.g. person overboard). Every leg passes over the datum, normally all right turns; first leg down-drift. Aircraft radius 5–20 NM, vessels 2–5 NM. Round 2 is rotated so new legs fall midway between the old ones. Do not use several aircraft at the same level."},
+TSR:{n:"Track line – return (TSR)",ref:"5.5.6–5.5.7 · Fig. 5-4",a:"Start of missing aircraft track",b:1,d:"Aircraft/vessel lost en route: fast search along the intended track. Fly out ½S to one side, return ½S on the other side. Often the first search. Height by day 1,000–2,000 ft, by night 2,000–3,000 ft."},
+TSN:{n:"Track line – non-return (TSN)",ref:"5.5.6–5.5.7 · Fig. 5-5",a:"Start of missing aircraft track",b:1,d:"Fly the intended track, then one leg S each side, ending at the destination without returning. Height by day 1,000–2,000 ft, by night 2,000–3,000 ft."},
+PS:{n:"Parallel sweep (PS)",ref:"5.5.8–5.5.10, 5.11.5 · Fig. 5-6",a:"Centre point of area",d:"Large area, high uncertainty, even coverage. Legs parallel to the long side. CSP is ½S in from both sides of a corner; first leg ½S from the long side. Area width should be a whole multiple of S; lay legs parallel to the drift."},
+CS:{n:"Creeping line (CS)",ref:"5.5.11 · Fig. 5-10",a:"Centre point of area",d:"Like PS but legs parallel to the short side, creeping along the major axis. More turns than PS so less efficient. Area length should be a whole multiple of S."},
+CSC:{n:"Creeping line coordinated (CSC)",ref:"5.5.12–5.5.13 · Fig. 5-11",a:"Centre point of area",d:"Aircraft flies CS perpendicular to a ship sailing along the major axis in the creep direction; the aircraft passes over the ship mid-leg. Ship speed Vs = (S × Va)/(L + S), Va = TAS (uses Groundspeed above), L = leg length."},
+OS:{n:"Contour search (OS)",ref:"5.5.14–5.5.16 · Fig. 5-12",a:"Peak / centre of first orbit",d:"Mountains: search top-down only, start above the highest peak and descend 500–1,000 ft each round with a descending orbit away from the terrain. Valleys: orbit, shifting the centre by S each round. Wind ≤ 30 kt, 1:100,000 map, one aircraft per area. Orbits here are approximate — check against real terrain."}};
 const SF=[
-{id:"om",l:"ลักษณะพื้นที่",o:[["M","ภูเขา (บินรอบ ลดระดับ)"],["V","หุบเขา (เลื่อนศูนย์กลาง)"]],p:"OS"},
+{id:"om",l:"Terrain",o:[["M","Mountain (descending orbits)"],["V","Valley (shift centre)"]],p:"OS"},
 {id:"S",l:"Track spacing S (NM)",v:2,p:"SS TSR TSN PS CS CSC OSV"},
-{id:"R",l:"รัศมี (NM)",v:5,p:"VS OS"},
-{id:"dl",l:"มุมระหว่าง leg (Δ)",o:[60,45,36,30,20,15,10].map(x=>[x,x+"° · เลี้ยว "+(90+x/2)+"°"+(x===60?" (มาตรฐาน)":"")]),p:"VS"},
-{id:"b",l:"ทิศ leg แรก (°T)",v:0,p:"SS VS"},
-{id:"ax",l:"ทิศแกนหลัก major axis (°T)",v:0,p:"PS CS CSC"},
-{id:"L",l:"ความยาวพื้นที่ length (NM)",v:20,p:"PS CS CSC"},
-{id:"W",l:"ความกว้างพื้นที่ width (NM)",v:10,p:"PS CS CSC"},
-{id:"cr",l:"ทิศ creep",o:[["a",""],["b",""]],p:"PS CS CSC"},
-{id:"fl",l:"ทิศ leg แรก",o:[["a",""],["b",""]],p:"PS CS CSC"},
-{id:"N",l:"จำนวน leg",v:12,p:"SS"},
-{id:"t",l:"ทิศการเลี้ยว",o:[["R","ขวา (ตามเข็มนาฬิกา)"],["L","ซ้าย (ทวนเข็มนาฬิกา)"]],p:"SS VS OS"},
-{id:"b0",l:"ทิศจุดเริ่มจากศูนย์กลาง (°T)",v:0,p:"OS"},
-{id:"vb",l:"ทิศเลื่อนศูนย์กลาง (°T)",v:90,p:"OSV"},
-{id:"H0",l:"ระดับเริ่ม เหนือยอดสูงสุด (ft)",v:7000,p:"OSM"},
-{id:"dH",l:"ลดระดับครั้งละ (ft)",v:500,p:"OSM"},
-{id:"lv",l:"จำนวนรอบ",v:3,p:"OS"},
-{id:"side",l:"ขาแรกอยู่ด้าน",o:[["R","ขวาของเส้นทาง"],["L","ซ้ายของเส้นทาง"]],p:"TSR TSN"},
-{id:"rot",l:"รอบการค้นหา",o:[["1","รอบที่ 1"],["2","รอบที่ 2 (หมุน pattern)"]],p:"SS VS"},
-{id:"h",l:"ความสูงค้นหา (ft AGL)",v:500,p:"SS VS TSR TSN PS CS CSC"},
-{id:"sw",l:"Sweep width W (NM) ไม่บังคับ",v:"",p:"SS TSR TSN PS CS CSC OSV"}];
+{id:"R",l:"Radius (NM)",v:5,p:"VS OS"},
+{id:"dl",l:"Angle between legs (Δ)",o:[60,45,36,30,20,15,10].map(x=>[x,x+"° · turn "+(90+x/2)+"°"+(x===60?" (standard)":"")]),p:"VS"},
+{id:"b",l:"First leg (°T)",v:0,p:"SS VS"},
+{id:"ax",l:"Major axis (°T)",v:0,p:"PS CS CSC"},
+{id:"L",l:"Area length (NM)",v:20,p:"PS CS CSC"},
+{id:"W",l:"Area width (NM)",v:10,p:"PS CS CSC"},
+{id:"cr",l:"Creep direction",o:[["a",""],["b",""]],p:"PS CS CSC"},
+{id:"fl",l:"First leg",o:[["a",""],["b",""]],p:"PS CS CSC"},
+{id:"N",l:"Legs",v:12,p:"SS"},
+{id:"t",l:"Turn",o:[["R","Right (CW)"],["L","Left (CCW)"]],p:"SS VS OS"},
+{id:"b0",l:"Start bearing from centre (°T)",v:0,p:"OS"},
+{id:"vb",l:"Centre shift (°T)",v:90,p:"OSV"},
+{id:"H0",l:"Start level above highest peak (ft)",v:7000,p:"OSM"},
+{id:"dH",l:"Descend each round (ft)",v:500,p:"OSM"},
+{id:"lv",l:"Rounds",v:3,p:"OS"},
+{id:"side",l:"First leg side",o:[["R","Right of track"],["L","Left of track"]],p:"TSR TSN"},
+{id:"rot",l:"Search round",o:[["1","Round 1"],["2","Round 2 (rotated)"]],p:"SS VS"},
+{id:"h",l:"Search ALT (ft AGL)",v:500,p:"SS VS TSR TSN PS CS CSC"},
+{id:"sw",l:"Sweep width W (NM) optional",v:"",p:"SS TSR TSN PS CS CSC OSV"}];
 $("sp").innerHTML=Object.entries(SP).map(([k,s])=>`<option value="${k}">${s.n}</option>`).join("");
 $("sf").innerHTML=SF.map(f=>`<label data-p="${f.p}">${f.l}${f.o?`<select id="s_${f.id}">${f.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`:`<input id="s_${f.id}" type="number" step="any" value="${f.v}">`}</label>`).join("");
 const norm=b=>((b%360)+360)%360,f3=b=>String(Math.round(norm(b))%360).padStart(3,"0"),pad2=n=>String(n).padStart(2,"0");
@@ -3021,8 +3024,8 @@ return a&&o&&a.v!==undefined&&o.v!==undefined?{la:a.v,lo:o.v}:null}
 function sarPh(){const f=$("fmt").value;["a","b"].forEach(k=>{$("s_"+k+"la").placeholder=PH[f][0];$("s_"+k+"lo").placeholder=PH[f][1]})}
 function sarSet(k,la,lo){const f=$("fmt").value;$("s_"+k+"la").value=fc(la,true,f);$("s_"+k+"lo").value=fc(lo,false,f);SAR.hide=false;sarUpd();toast("กำหนดพิกัด "+fc(la,true,"ddmm")+" "+fc(lo,false,"ddmm")+" แล้ว")}
 function sarPick(k){if(k&&M.pvMove)pvMode(false);M.pickS=k;$("spa").classList.toggle("pkon",k==="a");$("spb").classList.toggle("pkon",k==="b");
-if(k){$("spa").textContent=k==="a"?"คลิกบนแผนที่…":"📍 เลือกจากแผนที่";$("spb").textContent=k==="b"?"คลิกบนแผนที่…":"📍 เลือกจากแผนที่";toast("คลิกบนแผนที่ (หรือจุดสนามบิน/TPAD) เพื่อกำหนดพิกัด");mp.scrollIntoView({behavior:"smooth",block:"center"})}
-else{$("spa").textContent="📍 เลือกจากแผนที่";$("spb").textContent="📍 เลือกจากแผนที่"}}
+if(k){$("spa").textContent=k==="a"?"Click on the map…":"📍 Pick on map";$("spb").textContent=k==="b"?"Click on the map…":"📍 Pick on map";toast("คลิกบนแผนที่ (หรือจุดสนามบิน/TPAD) เพื่อกำหนดพิกัด");mp.scrollIntoView({behavior:"smooth",block:"center"})}
+else{$("spa").textContent="📍 Pick on map";$("spb").textContent="📍 Pick on map"}}
 function sarFit(){const o=[];if(!SAR.hide&&SAR.prev){o.push(...SAR.prev.ll);SAR.prev.areas.forEach(a=>o.push(...a.c))}sarFlat().forEach(a=>o.push(...a.c));return o}
 function boxAround(P,ax,pad){const u=dir(ax),v=dir(ax+90);let a=1e9,b=-1e9,c=1e9,d=-1e9;
 P.forEach(q=>{const x=q[0]*u[0]+q[1]*u[1],y=q[0]*v[0]+q[1]*v[1];a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)});
@@ -3030,80 +3033,80 @@ a-=pad;b+=pad;c-=pad;d+=pad;return{c:[[a,c],[b,c],[b,d],[a,d]].map(([x,y])=>[x*u
 const circ=(r,c=[0,0],n=48)=>({c:Array.from({length:n},(_,i)=>{const u=dir(i*360/n);return[c[0]+u[0]*r,c[1]+u[1]*r]}),A:Math.PI*r*r});
 function sarGen(){
 const p=$("sp").value,o=sarPt("a");
-if(!o)return{err:"กรอกพิกัด "+SP[p].a+" หรือกด “เลือกจากแผนที่”"};
+if(!o)return{err:"Enter coordinates for "+SP[p].a+" or press “Pick on map”"};
 const S=num("S"),t=$("s_t").value==="L"?-1:1,P=[],A=[],I=[],Wn=[];let area=0,parallel=false;
 const add=(v,nm)=>P.push([v[0],v[1],nm]);
 const ad=(b,d)=>{const u=dir(b);return[u[0]*d,u[1]*d]};
 const pl=(a,b)=>[a[0]+b[0],a[1]+b[1]];
-const need=(v,n)=>{if(!(v>0))throw"กรุณากรอก "+n+" ให้มากกว่า 0"};
+const need=(v,n)=>{if(!(v>0))throw"Please enter "+n+" greater than 0"};
 try{
-if(p==="SS"){need(S,"Track spacing S");let N=Math.round(num("N"));if(!(N>=2))throw"จำนวน leg ต้องอย่างน้อย 2";if(N>60){N=60;Wn.push("จำกัดไม่เกิน 60 leg")}
+if(p==="SS"){need(S,"Track spacing S");let N=Math.round(num("N"));if(!(N>=2))throw"Legs must be at least 2";if(N>60){N=60;Wn.push("Limited to 60 legs")}
 const h0=norm((num("b")||0)+($("s_rot").value==="2"?45:0));let h=h0,c=[0,0];add(c,"DATUM");
 for(let k=0;k<N;k++){c=pl(c,ad(h,S*(Math.floor(k/2)+1)));add(c,"SS"+pad2(k+1));h+=90*t}
 const bx=boxAround(P,h0,S/2);A.push(bx);area=bx.A;parallel=true;
-I.push("leg แรก "+f3(h0)+"°T ยาว S, leg ยาวสุด "+Math.ceil(N/2)+"S = "+(Math.ceil(N/2)*S).toFixed(1)+" NM");
-if($("s_rot").value==="2")I.push("รอบที่ 2: หมุนทิศ leg 45° จากรอบแรก (รูป 5-3)")}
-else if(p==="VS"){const r=num("R");need(r,"รัศมี");const D=+$("s_dl").value,n=Math.round(180/D);
+I.push("First leg "+f3(h0)+"°T length S, longest leg "+Math.ceil(N/2)+"S = "+(Math.ceil(N/2)*S).toFixed(1)+" NM");
+if($("s_rot").value==="2")I.push("Round 2: legs rotated 45° from round 1 (Fig. 5-3)")}
+else if(p==="VS"){const r=num("R");need(r,"Radius");const D=+$("s_dl").value,n=Math.round(180/D);
 let ph=norm((num("b")||0)+($("s_rot").value==="2"?t*D/2:0));const b1=ph;add([0,0],"DATUM");let k=1;
 for(let c=0;c<n;c++){add(ad(ph,r),"VS"+pad2(k++));add(ad(ph+t*D,r),"VS"+pad2(k++));add([0,0],"DATUM");ph+=t*D+180}
 const ci=circ(r);A.push(ci);area=ci.A;
-I.push("leg แรก "+f3(b1)+"°T · "+n+" crossleg · เลี้ยว "+(90+D/2)+"° ทุกจุด");
-I.push("ระยะห่าง track ที่ปลาย leg ≈ "+(2*r*Math.sin(rad(D/2))).toFixed(2)+" NM");
-if($("s_rot").value==="2")I.push("รอบที่ 2: หมุน "+D/2+"° ให้ leg อยู่กึ่งกลาง leg รอบแรก");
-if(r<5||r>20)Wn.push("รัศมีสำหรับอากาศยานโดยปกติ 5–20 NM (เรือ 2–5 NM) — 5.5.2")}
-else if(p==="TSR"||p==="TSN"){need(S,"Track spacing S");const B=sarPt("b");if(!B)throw"กรอกพิกัดจุดปลายเส้นทางของอากาศยานที่หาย";
-const b=ll2en(o,B),lt=leg(o,B);if(lt.d<0.2)throw"จุดเริ่มและจุดปลายใกล้กันเกินไป";
+I.push("First leg "+f3(b1)+"°T · "+n+" crosslegs · turn "+(90+D/2)+"° at every point");
+I.push("Track spacing at leg ends ≈ "+(2*r*Math.sin(rad(D/2))).toFixed(2)+" NM");
+if($("s_rot").value==="2")I.push("Round 2: rotate "+D/2+"° so legs fall midway between round-1 legs");
+if(r<5||r>20)Wn.push("Aircraft radius is normally 5–20 NM (vessels 2–5 NM) — 5.5.2")}
+else if(p==="TSR"||p==="TSN"){need(S,"Track spacing S");const B=sarPt("b");if(!B)throw"Enter the end of the missing aircraft track";
+const b=ll2en(o,B),lt=leg(o,B);if(lt.d<0.2)throw"Start and end points are too close";
 const sd=$("s_side").value==="L"?-1:1,pr=dir(lt.brg+90*sd),off=(q,d)=>[q[0]+pr[0]*d,q[1]+pr[1]*d],z=[0,0];
 if(p==="TSR"){add(off(z,S/2),"TS01");add(off(b,S/2),"TS02");add(off(b,-S/2),"TS03");add(off(z,-S/2),"TS04")}
 else{add(z,"TS01");add(b,"TS02");add(off(b,S),"TS03");add(off(z,S),"TS04");add(off(z,-S),"TS05");add(off(b,-S),"TS06")}
 const hw=p==="TSR"?S:1.5*S;A.push({c:[off(z,hw),off(b,hw),off(b,-hw),off(z,-hw)]});area=lt.d*2*hw;parallel=true;
-I.push("เส้นทางอากาศยานที่หาย "+lt.d.toFixed(1)+" NM ทิศ "+f3(lt.brg)+"°T · ความกว้างค้นหา "+(2*hw).toFixed(1)+" NM");
-const h=num("h");if(h>0&&(h<1000||h>3000))Wn.push("TS โดยปกติบินที่ 1,000–2,000 ft กลางวัน หรือ 2,000–3,000 ft กลางคืน — 5.5.6");
-if(lt.d>150)Wn.push("เส้นทางยาวมาก ระยะ offset คำนวณบนระนาบจากจุดเริ่ม อาจคลาดเล็กน้อยที่ปลายเส้นทาง")}
-else if(p==="PS"||p==="CS"||p==="CSC"){need(S,"Track spacing S");const ax=norm(num("ax")||0),L=num("L"),Wd=num("W");need(L,"ความยาวพื้นที่");need(Wd,"ความกว้างพื้นที่");
-if(Wd>L)Wn.push("ความกว้างมากกว่าความยาว — แกนหลักควรเป็นด้านยาว");
+I.push("Missing aircraft track "+lt.d.toFixed(1)+" NM bearing "+f3(lt.brg)+"°T · search width "+(2*hw).toFixed(1)+" NM");
+const h=num("h");if(h>0&&(h<1000||h>3000))Wn.push("TS is normally flown at 1,000–2,000 ft by day or 2,000–3,000 ft by night — 5.5.6");
+if(lt.d>150)Wn.push("Very long track: offsets are computed on a plane from the start point and may drift slightly near the end")}
+else if(p==="PS"||p==="CS"||p==="CSC"){need(S,"Track spacing S");const ax=norm(num("ax")||0),L=num("L"),Wd=num("W");need(L,"Area length");need(Wd,"Area width");
+if(Wd>L)Wn.push("Width is greater than length — the major axis should be the long side");
 const ca=$("s_cr").value==="a",fa=$("s_fl").value==="a";let lb,cb,Ll,Sp;
 if(p==="PS"){lb=fa?ax:ax+180;cb=ca?ax+90:ax-90;Ll=L;Sp=Wd}else{cb=ca?ax:ax+180;lb=fa?ax+90:ax-90;Ll=Wd;Sp=L}
-const n=Math.max(1,Math.round(Sp/S)),hl=Ll/2-S/2;if(hl<=0)throw"ด้านที่ขนานกับ leg ต้องยาวกว่า S";
-if(Math.abs(n*S-Sp)>0.005)Wn.push((p==="PS"?"ความกว้าง":"ความยาว")+" "+Sp+" NM ไม่เป็นจำนวนเต็มเท่าของ S → ใช้ "+n+" leg (ครอบคลุม "+(n*S).toFixed(2)+" NM) แนะนำ S = "+(Sp/n).toFixed(2)+" NM — 5.10.9f");
+const n=Math.max(1,Math.round(Sp/S)),hl=Ll/2-S/2;if(hl<=0)throw"The side parallel to the legs must be longer than S";
+if(Math.abs(n*S-Sp)>0.005)Wn.push((p==="PS"?"Width":"Length")+" "+Sp+" NM is not a whole multiple of S → using "+n+" legs (covering "+(n*S).toFixed(2)+" NM), suggested S = "+(Sp/n).toFixed(2)+" NM — 5.10.9f");
 const lu=dir(lb),cu=dir(cb),q=(a,v)=>[lu[0]*a+cu[0]*v,lu[1]*a+cu[1]*v];let k=1;
 for(let i=0;i<n;i++){const v=-Sp/2+S/2+i*S,s=i%2?-1:1;add(q(-s*hl,v),i?p+pad2(k++):"CSP");add(q(s*hl,v),p+pad2(k++))}
 const ua=dir(ax),va=dir(ax+90),cr=(x,y)=>[ua[0]*x+va[0]*y,ua[1]*x+va[1]*y];
 A.push({c:[cr(-L/2,-Wd/2),cr(L/2,-Wd/2),cr(L/2,Wd/2),cr(-L/2,Wd/2)]});area=L*Wd;parallel=true;
-I.push(n+" leg · ยาว leg "+(Ll-S).toFixed(1)+" NM ทิศ "+f3(lb)+"°/"+f3(lb+180)+"°T · creep "+f3(cb)+"°T");
+I.push(n+" legs · leg length "+(Ll-S).toFixed(1)+" NM bearing "+f3(lb)+"°/"+f3(lb+180)+"°T · creep "+f3(cb)+"°T");
 I.push("Centre point method: "+fc(o.la,true,"ddmm")+" "+fc(o.lo,false,"ddmm")+" · "+L+"×"+Wd+" NM · axis "+f3(ax)+"T · S "+S+" NM · creep "+f3(cb)+"T");
 if(p==="CSC"){const gs=parseFloat($("gs").value),Lg=Ll-S;
-if(gs>0){const vs=S*gs/(Lg+S);I.push("<b>ความเร็วเรือ Vs = ("+S+" × "+gs+")/("+Lg.toFixed(1)+" + "+S+") = "+vs.toFixed(1)+" kt</b> แล่นทิศ "+f3(cb)+"°T ตามเส้นกึ่งกลาง")}
-const half=Sp/2;A.push({o:1,c:[q(0,-half),q(0,half)]});I.push("เส้นประสีน้ำเงิน = เส้นทางเรือ อากาศยานผ่านเหนือเรือที่กึ่งกลางทุก leg")}}
-else if(p==="OS"){const r=num("R");need(r,"รัศมี");let lv=Math.round(num("lv"));if(!(lv>=1))throw"จำนวนรอบต้องอย่างน้อย 1";if(lv>20){lv=20;Wn.push("จำกัดไม่เกิน 20 รอบ")}
+if(gs>0){const vs=S*gs/(Lg+S);I.push("<b>Ship speed Vs = ("+S+" × "+gs+")/("+Lg.toFixed(1)+" + "+S+") = "+vs.toFixed(1)+" kt</b> heading "+f3(cb)+"°T along the centre line")}
+const half=Sp/2;A.push({o:1,c:[q(0,-half),q(0,half)]});I.push("Blue dashes = ship track; the aircraft passes over the ship mid-leg")}}
+else if(p==="OS"){const r=num("R");need(r,"Radius");let lv=Math.round(num("lv"));if(!(lv>=1))throw"Rounds must be at least 1";if(lv>20){lv=20;Wn.push("Limited to 20 rounds")}
 const b0=norm(num("b0")||0),st=30,mo=$("s_om").value;
-if(mo==="M"){const H0=num("H0"),dH=num("dH");need(H0,"ระดับเริ่ม");need(dH,"ระยะลดระดับ");
-for(let j=0;j<lv;j++){const al=H0-j*dH;if(al<=0){Wn.push("ระดับต่ำกว่า 0 ft — หยุดที่รอบ "+j);break}const tg="OS"+Math.round(al/100);
+if(mo==="M"){const H0=num("H0"),dH=num("dH");need(H0,"Start level");need(dH,"Descent step");
+for(let j=0;j<lv;j++){const al=H0-j*dH;if(al<=0){Wn.push("Level below 0 ft — stopped at round "+j);break}const tg="OS"+Math.round(al/100);
 for(let k=0;k<12;k++)add(ad(b0+t*st*k,r),tg+"-"+pad2(k+1))}
 add(ad(b0,r),"OSEND");const ci=circ(r);A.push(ci);area=ci.A;
-I.push("เริ่มที่ "+H0.toLocaleString()+" ft ลดครั้งละ "+dH+" ft ถึง "+(H0-(lv-1)*dH).toLocaleString()+" ft · ชื่อจุด OS70 = 7,000 ft");
-I.push("ลดระดับที่จุดเริ่มของแต่ละรอบ โดยทำ descending orbit ออกห่างจากภูเขา (หรือ spiral ลงถ้าที่ไม่พอ)");
-if(dH<500||dH>1000)Wn.push("ระยะลดระดับตามคู่มือ 500–1,000 ft (150–300 m) — 5.5.14")}
+I.push("Start at "+H0.toLocaleString()+" ft, descend "+dH+" ft each round to "+(H0-(lv-1)*dH).toLocaleString()+" ft · point name OS70 = 7,000 ft");
+I.push("Descend at the start of each round with a descending orbit away from the mountain (or spiral down if space is tight)");
+if(dH<500||dH>1000)Wn.push("Manual descent step 500–1,000 ft (150–300 m) — 5.5.14")}
 else{need(S,"Track spacing S");const vb=norm(num("vb")||0);
 for(let j=0;j<lv;j++){const c=ad(vb,j*S);for(let k=0;k<12;k++)add(pl(c,ad(b0+t*st*k,r)),"OV"+(j+1)+"-"+pad2(k+1));add(pl(c,ad(b0,r)),"OV"+(j+1)+"-13");const ci=circ(r,c);A.push(ci)}
-area=Math.PI*r*r+2*r*S*(lv-1);I.push(lv+" วง รัศมี "+r+" NM เลื่อนศูนย์กลาง S = "+S+" NM ทิศ "+f3(vb)+"°T")}
-Wn.push("Contour search อันตราย: ตรวจเส้นวงกับแผนที่ภูมิประเทศ ห้ามเข้าหุบเขาที่เลี้ยว 180° ไม่ได้ ลมเกิน 30 kt งดบิน — 5.5.15")}
+area=Math.PI*r*r+2*r*S*(lv-1);I.push(lv+" orbits, radius "+r+" NM, centre shift S = "+S+" NM bearing "+f3(vb)+"°T")}
+Wn.push("Contour search is hazardous: check orbits against terrain, never enter a valley you cannot turn 180° in, no flying with wind above 30 kt — 5.5.15")}
 }catch(e){return{err:String(e)}}
 /* common checks */
 const gs=parseFloat($("gs").value),h=num("h"),sw=num("sw");
 let dist=0;for(let i=1;i<P.length;i++)dist+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
-if(gs>0&&S>0&&p!=="VS"&&!(p==="OS"&&$("s_om").value==="M")){const rt=gs/(60*Math.PI);if(S<rt)Wn.push("S ("+S+" NM) น้อยกว่ารัศมีเลี้ยว standard rate ที่ "+gs+" kt (≈ "+rt.toFixed(2)+" NM) ควรเพิ่ม S หรือค้นหา 2 รอบ — 5.10.10a")}
-if(p!=="OS"&&h>0){if(h>1500)Wn.push("Visual search ไม่ควรสูงเกิน 1,500 ft AGL — 5.3.2d");
-if(h<=200&&gs>60)Wn.push("ที่ 200 ft ความเร็วค้นหาไม่ควรเกิน 60 kt — 5.3.2g");else if(h<=500&&gs>150)Wn.push("ที่ 500 ft ความเร็วค้นหาไม่ควรเกิน 150 kt — 5.3.2g");
-if(h>500&&(p==="SS"||p==="VS"))I.push("ค้นหาคนในน้ำ ควรบินไม่สูงเกิน 500 ft — 5.3.2d")}
-const kv=[["จำนวนจุด",P.length+" จุด"],["ระยะบินค้นหา",dist.toFixed(1)+" NM"],["เวลาค้นหา",gs>0?hm(dist/gs)+" @ "+gs+" kt":"-"]];
-if(area)kv.push(["พื้นที่ SAR",area.toFixed(1)+" NM²"]);
+if(gs>0&&S>0&&p!=="VS"&&!(p==="OS"&&$("s_om").value==="M")){const rt=gs/(60*Math.PI);if(S<rt)Wn.push("S ("+S+" NM) is less than the standard-rate turn radius at "+gs+" kt (≈ "+rt.toFixed(2)+" NM) — increase S or search 2 rounds — 5.10.10a")}
+if(p!=="OS"&&h>0){if(h>1500)Wn.push("Visual search should not exceed 1,500 ft AGL — 5.3.2d");
+if(h<=200&&gs>60)Wn.push("At 200 ft search speed should not exceed 60 kt — 5.3.2g");else if(h<=500&&gs>150)Wn.push("At 500 ft search speed should not exceed 150 kt — 5.3.2g");
+if(h>500&&(p==="SS"||p==="VS"))I.push("For persons in the water fly no higher than 500 ft — 5.3.2d")}
+const kv=[["Points",P.length+""],["Search distance",dist.toFixed(1)+" NM"],["Search time",gs>0?hm(dist/gs)+" @ "+gs+" kt":"-"]];
+if(area)kv.push(["SAR area",area.toFixed(1)+" NM²"]);
 if(parallel&&S>0&&gs>0&&area)kv.push(["T = A/(V×S)",hm(area/(gs*S))]);
 if(sw>0&&S>0)kv.push(["Coverage C = W/S",(sw/S).toFixed(2)]);
 const ll=P.map(q=>({...en2ll(o,q[0],q[1]),n:q[2]}));
 const areas=A.map(a=>({o:a.o?1:0,c:a.c.map(q=>en2ll(o,q[0],q[1]))}));
 return{p,ll,areas,kv,I,Wn}}
-const SPT={SS:"รู้ตำแหน่งค่อนข้างแม่นยำ · ขยายออกเป็นสี่เหลี่ยม",VS:"พื้นที่เล็ก ตำแหน่งแม่นยำ · สามเหลี่ยมหมุนรอบ datum",TSR:"ค้นตามเส้นทางที่หายไป · บินไปและกลับ",TSN:"ค้นตามเส้นทางที่หายไป · บินทางเดียวไม่ย้อนกลับ",PS:"พื้นที่ใหญ่ · leg ขนานด้านยาว",CS:"พื้นที่ใหญ่ · leg ขนานด้านสั้น creep ตามแกนยาว",CSC:"CS ประสานกับเรือที่แล่นตามแกนยาว (เส้นประน้ำเงิน)",OS:"ค้นรอบภูเขา · วนลดระดับทีละรอบ"};
+const SPT={SS:"Datum known fairly accurately · expands outward as a square",VS:"Small area, accurate datum · triangles rotate around the datum",TSR:"Search along the missing track · out and back",TSN:"Search along the missing track · one way, no return",PS:"Large area · legs parallel to the long side",CS:"Large area · legs parallel to the short side, creeping along the long axis",CSC:"CS coordinated with a ship along the long axis (blue dashes)",OS:"Search around a mountain · descending orbit each round"};
 function sarDia(p){const L=[],Z=[],V=[],V2=[];const rot=(a,r)=>[Math.sin(rad(a))*r,Math.cos(rad(a))*r];
 if(p==="SS"){let c=[0,0],h=0;L.push([c]);const l=[c];for(let k=0;k<12;k++){const d=Math.floor(k/2)+1,u=rot(h,d);c=[c[0]+u[0],c[1]+u[1]];l.push(c);h+=90}L[0]=l;const m=7;Z.push({r:[-m,-m,2*m,2*m]})}
 else if(p==="VS"){const l=[[0,0]];let ph=90;for(let c=0;c<3;c++){l.push(rot(ph,5),rot(ph+60,5),[0,0]);ph+=240}L.push(l);const l2=[[0,0]];ph=120;for(let c=0;c<3;c++){l2.push(rot(ph,5),rot(ph+60,5),[0,0]);ph+=240}V2.push(l2);Z.push({c:5})}
@@ -3121,15 +3124,15 @@ V.forEach(l=>{g+=`<polyline points="${l.map(T).join(" ")}" fill="none" stroke="#
 L.forEach(l=>{g+=`<polyline points="${l.map(T).join(" ")}" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#sarw)"/>`});
 const st=T(L[0][0]),en=T(L[L.length-1][L[L.length-1].length-1]);
 g+=`<circle cx="${st.split(",")[0]}" cy="${st.split(",")[1]}" r="4" fill="#2e7d32"/><circle cx="${en.split(",")[0]}" cy="${en.split(",")[1]}" r="3.5" fill="#c62828"/>`;
-return`<svg class="sdia" viewBox="0 0 ${W} ${H}" role="img" aria-label="ภาพรูปแบบ ${p}"><defs><marker id="sarw" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L6,3L0,6z" fill="#d9480f"/></marker></defs>${g}</svg>`}
+return`<svg class="sdia" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pattern ${p}"><defs><marker id="sarw" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L6,3L0,6z" fill="#d9480f"/></marker></defs>${g}</svg>`}
 function sarUpd(){srPts();
 const p=$("sp").value,s=SP[p],mo=$("s_om").value,tk=new Set([p,p==="OS"?"OS"+mo:""]);
-$("sdesc").innerHTML=`${sarDia(p)}<small>${SPT[p]||""}<br><span style="color:#2e7d32">●</span> เริ่ม · <span style="color:#c62828">●</span> จบ</small><details><summary>รายละเอียด</summary>${s.d}<br><small style="color:var(--mute)">IAMSAR Vol II ข้อ ${s.ref}</small></details>`;
+$("sdesc").innerHTML=`${sarDia(p)}<small>${SPT[p]||""}<br><span style="color:#2e7d32">●</span> start · <span style="color:#c62828">●</span> end</small><details><summary>Details</summary>${s.d}<br><small style="color:var(--mute)">IAMSAR Vol II para ${s.ref}</small></details>`;
 $("sla").textContent=s.a;$("sbx").hidden=!s.b;
 document.querySelectorAll("#sf label").forEach(l=>{l.hidden=!l.dataset.p.split(" ").some(x=>tk.has(x))});
 const ax=num("ax")||0,cr=$("s_cr").options,fl=$("s_fl").options;
-if(p==="PS"){cr[0].text="ขวาของแกน ("+f3(ax+90)+"°T)";cr[1].text="ซ้ายของแกน ("+f3(ax-90)+"°T)";fl[0].text="ตามแกน ("+f3(ax)+"°T)";fl[1].text="สวนแกน ("+f3(ax+180)+"°T)"}
-else{cr[0].text="ตามแกน ("+f3(ax)+"°T)";cr[1].text="สวนแกน ("+f3(ax+180)+"°T)";fl[0].text="ขวาของแกน ("+f3(ax+90)+"°T)";fl[1].text="ซ้ายของแกน ("+f3(ax-90)+"°T)"}
+if(p==="PS"){cr[0].text="Right of axis ("+f3(ax+90)+"°T)";cr[1].text="Left of axis ("+f3(ax-90)+"°T)";fl[0].text="Along axis ("+f3(ax)+"°T)";fl[1].text="Against axis ("+f3(ax+180)+"°T)"}
+else{cr[0].text="Along axis ("+f3(ax)+"°T)";cr[1].text="Against axis ("+f3(ax+180)+"°T)";fl[0].text="Right of axis ("+f3(ax+90)+"°T)";fl[1].text="Left of axis ("+f3(ax-90)+"°T)"}
 const g=sarGen(),out=$("sinfo");
 if(g.err){SAR.prev=null;out.innerHTML=`<div class="hint" style="margin:0">${esc(g.err)}</div>`}
 else{SAR.prev=g;SAR.meta={p:g.p,n:s.n};
@@ -3159,7 +3162,7 @@ function pvEnd(e0){if(!PVD||e0.pointerId!==PVD.id)return;e0.stopImmediatePropaga
 mp.addEventListener("pointerup",pvEnd,true);mp.addEventListener("pointercancel",pvEnd,true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M.pvMove&&!PVD)pvMode(false)});
 function srPts(){const v=calcData.valid,sig=v.map(p=>(p.name||"")+p.la.toFixed(4)+p.lo.toFixed(4)).join("|");if(srPts.sig===sig)return;srPts.sig=sig;
-["a","b"].forEach(k=>{const e=$("sps"+k);if(!e)return;const cur=e.value;e.innerHTML=v.length?v.map((p,i)=>`<option value="${i}">จุดที่ ${i+1} · ${esc(p.name||"WP"+(i+1))}</option>`).join(""):'<option value="">(ยังไม่มีจุดในเส้นทาง)</option>';if(cur!==""&&+cur<v.length)e.value=cur;else if(v.length)e.value=k==="a"?"0":String(v.length-1)})}
+["a","b"].forEach(k=>{const e=$("sps"+k);if(!e)return;const cur=e.value;e.innerHTML=v.length?v.map((p,i)=>`<option value="${i}">Point ${i+1} · ${esc(p.name||"WP"+(i+1))}</option>`).join(""):'<option value="">(no points in route)</option>';if(cur!==""&&+cur<v.length)e.value=cur;else if(v.length)e.value=k==="a"?"0":String(v.length-1)})}
 function srUse(k,i){const v=calcData.valid;if(!v.length){toast("ยังไม่มีจุดที่ถูกต้องในเส้นทาง");return}const j=i<0?v.length-1:Math.min(i,v.length-1),p=v[j];sarSet(k,p.la,p.lo);toast("ใช้จุดที่ "+(j+1)+" ("+(p.name||"WP"+(j+1))+") เป็น"+(k==="a"?" Datum":"จุดปลายเส้นทาง")+" แล้ว")}
 $("sua").onclick=()=>srUse("a",+($("spsa").value||0));$("sula").onclick=()=>srUse("a",-1);
 $("sub").onclick=()=>srUse("b",+($("spsb").value||0));$("sulb").onclick=()=>srUse("b",-1);
@@ -3410,14 +3413,14 @@ function lbRender(k){const o=$(LBD[k].body);if(o)lbDraw(k,o,false)}
 var HOMEB={r:"list",s:"slist"};
 function lbHome(){["r","s"].forEach(k=>{const o=$(HOMEB[k]);if(o)lbDraw(k,o,true)})}
 function lbDraw(k,o,home){const sc=o.scrollTop;let h="";
-if(k==="a"){h=`<div class="sptl"><span>พื้นที่ SAR ที่เก็บไว้ (${SAR.list.length}) · แท็บ SAR_area</span><span class="bar" style="margin:0"><button class="b s" data-sha="0" type="button">แสดงทั้งหมด</button><button class="b s" data-sha="1" type="button">ซ่อนทั้งหมด</button><button class="b s" data-sgi="1" type="button">นำเข้า .gpx</button><button class="b s" data-sgx="all" type="button">ส่งออก .gpx</button><button class="b s" data-lb="ref" type="button">รีเฟรช</button></span></div>`;
-if(!SAR.list.length)h+='<div class="empty">ยังไม่มีพื้นที่ SAR ที่เก็บไว้ — สร้างจากเมนู “เส้นทางค้นหา → สร้างใหม่”</div>';
-SAR.list.forEach((x,i)=>{h+=`<div class="qrow"><div><button class="nm" data-sv="${i}" type="button" title="ซูมไปที่พื้นที่"><b>${esc(x.n)}</b></button><small>${esc(SP[x.p]?SP[x.p].n:x.p)} · ${sarArea(x).toFixed(1)} NM²${x.ds?" · มีจุด "+esc(x.dl||"DATUM"):""}${x.pend?" · รอส่งขึ้นชีต":""}</small></div><div class="bar"><input type="color" class="scol" data-sc="${i}" value="${x.col||SAC}" title="สีพื้นที่ ${esc(x.n)}" aria-label="สีพื้นที่ ${esc(x.n)}"><button class="b s" data-sh="${i}" type="button">${x.hid?"แสดง":"ซ่อน"}</button><button class="b s" data-sgx="${i}" type="button">.gpx</button><button class="b s d" data-sd="${i}" type="button">ลบ</button></div></div>`})}
+if(k==="a"){h=`<div class="sptl"><span>Saved SAR areas (${SAR.list.length}) · tab SAR_area</span><span class="bar" style="margin:0"><button class="b s" data-sha="0" type="button">Show all</button><button class="b s" data-sha="1" type="button">Hide all</button><button class="b s" data-sgi="1" type="button">Import .gpx</button><button class="b s" data-sgx="all" type="button">Export .gpx</button><button class="b s" data-lb="ref" type="button">Refresh</button></span></div>`;
+if(!SAR.list.length)h+='<div class="empty">No saved SAR areas yet — build one in SAR PATTERN and press “Set as Active route”</div>';
+SAR.list.forEach((x,i)=>{h+=`<div class="qrow"><div><button class="nm" data-sv="${i}" type="button" title="Go to area"><b>${esc(x.n)}</b></button><small>${esc(SP[x.p]?SP[x.p].n:x.p)} · ${sarArea(x).toFixed(1)} NM²${x.ds?" · "+esc(x.dl==="เริ่ม"?"START":(x.dl||"DATUM")):""}${x.hid?" · hidden":""}${x.pend?" · pending upload":""}</small></div><div class="bar"><input type="color" class="scol" data-sc="${i}" value="${x.col||SAC}" title="Area colour ${esc(x.n)}" aria-label="Area colour ${esc(x.n)}"><button class="b s${x.hid?" p":""}" data-sh="${i}" type="button">${x.hid?"Show":"Hide"}</button><button class="b s" data-sv="${i}" type="button">Go to</button><button class="b s" data-sgx="${i}" type="button">.gpx</button><button class="b s d" data-sd="${i}" type="button">Delete</button></div></div>`})}
 else{const src=k==="r"?"route":"sar",rows=lbRows(k);
-h=`<div class="sptl"><span>${k==="r"?"เส้นทางที่เก็บไว้ ("+rows.length+") · แท็บ My_route":"เส้นทางค้นหาที่เก็บไว้ ("+rows.length+") · แท็บ SAR_route"}</span><span class="bar" style="margin:0"><button class="b s p" data-lb="save" type="button">บันทึกเส้นทาง Active</button><button class="b s" data-lb="ref" type="button">รีเฟรช</button>${k==="r"?`<label class="ldacl" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;cursor:pointer"><input type="checkbox" class="ldac"${LDAC?" checked":""}> กับ A/C</label>`:""}</span></div>`;
-if(!rows.length)h+='<div class="empty">ยังไม่มีรายการ — กด “บันทึกเส้นทาง Active” เพื่อเก็บเส้นทางที่กำลังทำอยู่</div>';
+const EN=k!=="r";h=`<div class="sptl"><span>${k==="r"?"เส้นทางที่เก็บไว้ ("+rows.length+") · แท็บ My_route":"Saved SAR routes ("+rows.length+") · tab SAR_route"}</span><span class="bar" style="margin:0"><button class="b s p" data-lb="save" type="button">${EN?"Save Active route":"บันทึกเส้นทาง Active"}</button><button class="b s" data-lb="ref" type="button">${EN?"Refresh":"รีเฟรช"}</button>${k==="r"?`<label class="ldacl" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;cursor:pointer"><input type="checkbox" class="ldac"${LDAC?" checked":""}> กับ A/C</label>`:""}</span></div>`;
+if(!rows.length)h+=EN?'<div class="empty">No saved SAR routes yet — press “Save Active route” to keep the route you are working on</div>':'<div class="empty">ยังไม่มีรายการ — กด “บันทึกเส้นทาง Active” เพื่อเก็บเส้นทางที่กำลังทำอยู่</div>';
 rows.forEach((w,i)=>{const act=ACT.src===src&&ACT.name===w.name,ov=roFind(src,w.name);
-h+=`<div class="qrow${act?" sel":""}"><div><button class="nm" data-lb="info" data-i="${i}" type="button" title="ดูรายละเอียด"><b>${esc(w.name)}</b></button><small>${esc(w.info)}</small></div><div class="bar">${ov?`<input type="color" class="rcl" data-i="${i}" value="${ov.col}" title="สีเส้น ${esc(w.name)}" aria-label="สีเส้น ${esc(w.name)}">`:""}<button class="b s${act?"":" p"}" data-lb="load" data-i="${i}" type="button">${act?"unload":"โหลด"}</button>${act?(ACT.hid?'<button class="b s" data-lb="actshow" type="button">แสดง</button>':'<span class="tag">active</span>'):`<button class="b s" data-lb="show" data-i="${i}" type="button">${ov&&!ov.hid?"ซ่อน":"แสดง"}</button>`}${home?`<button class="b s" data-lb="gpx" data-i="${i}" type="button">ส่งออก .gpx</button>`:""}<button class="b s d" data-lb="del" data-i="${i}" type="button">ลบ</button></div>`;
+h+=`<div class="qrow${act?" sel":""}"><div><button class="nm" data-lb="info" data-i="${i}" type="button" title="${EN?"Details":"ดูรายละเอียด"}"><b>${esc(w.name)}</b></button><small>${esc(w.info)}</small></div><div class="bar">${ov?`<input type="color" class="rcl" data-i="${i}" value="${ov.col}" title="สีเส้น ${esc(w.name)}" aria-label="สีเส้น ${esc(w.name)}">`:""}<button class="b s${act?"":" p"}" data-lb="load" data-i="${i}" type="button">${act?(EN?"Unload":"unload"):(EN?"Load":"โหลด")}</button>${act?(ACT.hid?`<button class="b s" data-lb="actshow" type="button">${EN?"Show":"แสดง"}</button>`:'<span class="tag">active</span>'):`<button class="b s" data-lb="show" data-i="${i}" type="button">${ov&&!ov.hid?(EN?"Hide":"ซ่อน"):(EN?"Show":"แสดง")}</button>`}${home?`<button class="b s" data-lb="gpx" data-i="${i}" type="button">${EN?"Export .gpx":"ส่งออก .gpx"}</button>`:""}<button class="b s d" data-lb="del" data-i="${i}" type="button">${EN?"Delete":"ลบ"}</button></div>`;
 if(LBX[k]===w.name){const v=rtPts(w.r);if(v.length>1){const st=roStats({pts:v});h+=`<div class="rdt"><div class="tot">ระยะรวม <b>${st.d.toFixed(1)} NM</b> · เวลา <b>${hm(st.t)}</b> @ ${st.gs} kt${st.fuel!=null?" · เชื้อเพลิง <b>"+st.fuel.toFixed(0)+" "+$("unit").value+"</b>":""}</div><table><tr><th>#</th><th>จุด</th><th>พิกัด</th><th>ทิศ</th><th>NM</th><th>นาที</th></tr>`;
 v.forEach((p,j)=>{const l=j?st.L[j-1]:null;h+=`<tr><td>${j+1}</td><td>${esc(p.n)}</td><td>${fc(p.la,true,"ddmm")} ${fc(p.lo,false,"ddmm")}</td><td>${l?String(Math.round(l.brg)%360).padStart(3,"0")+"°":""}</td><td>${l?l.d.toFixed(1):""}</td><td>${l?Math.round(l.t*60):""}</td></tr>`});h+="</table></div>"}}
 h+="</div>"})}
@@ -3497,6 +3500,10 @@ $("msar").addEventListener("click",e=>{if(e.target.closest("#msarx"))sarShow(fal
 $("msar").addEventListener("wheel",e=>e.stopPropagation());
 sarList();sarPh();sarUpd();
 $("sclr2").onclick=()=>sarDelAll($("sclr2"));
+/* v4.8.7: ปุ่ม SAR ROUTE / SAR AREA ท้ายกล่อง SAR PATTERN (แทนการแสดงรายการค้างไว้) */
+function sarNav(){try{$("snr").textContent="("+srStore().length+")";$("sna").textContent="("+SAR.list.length+")"}catch(e){}}
+$("sarnav").addEventListener("click",e=>{const b=e.target.closest("[data-snav]");if(!b)return;try{menuAct(b.dataset.snav,b)}catch(x){}sarNav()});
+setInterval(()=>{if(M.sarp)sarNav()},1500);sarNav();
 /* ===== เก็บเส้นทางค้นหา / พื้นที่ SAR ลง Google Sheet (แท็บ SAR_route, SAR_area) — ใช้รหัสเดียวกับ "จุดของฉัน" ===== */
 function srStore(){try{const a=JSON.parse(localStorage.getItem("heliSarRoutes")||"[]");return Array.isArray(a)?a.filter(x=>x&&x.name&&Array.isArray(x.pts)):[]}catch(e){return[]}}
 function srPut(a){try{localStorage.setItem("heliSarRoutes",JSON.stringify(a))}catch(e){}}
@@ -4705,7 +4712,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.8.6; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.8.7; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5319,8 +5326,8 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #map.fly.flypc #flyB .fe{float:none;margin-left:4px}
 #map.fly.flypc #flyB .fbh{width:30px;height:24px;font-size:14px;top:50%;transform:translateY(-50%)}
 #map.fly.flypc #flyB .fw:hover,#map.fly.flypc #flyB .fe2:hover{background:#1f2f45}
-body.flypc #flyM.flyw{max-width:720px}
-body.flypc #flyM.flyw .fog{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.flypc #flyM.flyw{max-width:600px}
+body.flypc #flyM.flyw .fog{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 body.flypc #flyM.flyw .fog button{min-height:50px;font-size:15px;padding:4px 6px}
 body.flypc #flyM.flyw .fog button:hover{border-color:#90caf9}
 body.flypc .flyo .fog button{min-height:50px;font-size:15px}
@@ -5354,6 +5361,38 @@ body.flypc .flyo .foh button{min-width:40px;min-height:40px;width:40px;height:40
 #map.fly.flypc #flyB small{color:#c3c9d0;font-weight:700}
 /* b3: ปรับเฉพาะความกว้าง — ความสูงตามเนื้อหา (ไม่เกินจอ) แถบเลื่อนเดียวใน .pb */#map.fly.flypc :is(#mac,#msum,#msar){resize:horizontal;overflow:hidden;min-width:240px;max-width:calc(100% - 96px);height:auto!important}
 #map.fly.flypc #mac,#map.fly.flypc #msum{width:330px}
+
+/* v4.8.7: SAR window (3 ปุ่ม) + SAR PATTERN ไม่แสดงรายการที่เก็บไว้ในกล่อง (ใช้ปุ่ม SAR ROUTE / SAR AREA) */
+#flySar .sarw{display:flex;flex-direction:column;gap:10px;padding:4px 14px 14px}
+#flySar .sarbt{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:1px solid #3a3f46;background:#1f2226;color:#fff;text-align:left;cursor:pointer;font:inherit;min-height:0}
+#flySar .sarbt:hover{border-color:#90caf9}
+#flySar .sarbt.on{border-color:#1e88e5;background:#0f2a4a}
+#flySar .sarbt>svg{width:38px;height:38px;flex:none}
+#flySar .sbt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+#flySar .sbt b{font-size:17px;letter-spacing:.4px}
+#flySar .sbt small{font-size:12.5px;color:#aab0b8;font-weight:400}
+#flySar .sbr{font-size:14px;font-weight:700;color:#90caf9;white-space:nowrap}
+.sh3{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;color:#0d47a1;text-transform:uppercase;margin:6px 0 4px}
+label.sh3 select{text-transform:none;letter-spacing:0;font-weight:400}
+#sarnav{display:none}
+#msarb #sarnav{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#msarb #sarnav button{flex:1}
+#msarb #sarl,#msarb #srl,#msarb #srr,#msarb #srda,#msarb #srst{display:none!important}
+
+/* v4.8.7 (ผู้ใช้เลือกแบบ A): คอลัมน์ขวา PC = ปุ่มพื้นขาว ตัวอักษร/ไอคอนดำ (คมที่สุดบนทุกสเกลจอ) · ปุ่ม Hide menu เหลือแถบบาง มุมขวาบน */
+#map.fly.flypc #flyZ button{background:#fff!important;color:#111!important;box-shadow:0 1px 3px rgba(0,0,0,.4),inset 0 0 0 1px #b8bec6!important;-webkit-font-smoothing:auto!important}
+#map.fly.flypc #flyZ button:hover{background:#eef3f8!important;box-shadow:0 1px 3px rgba(0,0,0,.4),inset 0 0 0 2px #1565c0!important}
+#map.fly.flypc #flyZ button small{color:#111!important;font-size:11px!important;font-weight:700!important}
+#map.fly.flypc #flyZ [data-fk="zi"],#map.fly.flypc #flyZ [data-fk="zo"]{color:#111!important;font-weight:700!important}
+#map.fly.flypc #flyZ button.zu:disabled{background:#eceff1!important;color:#9aa0a6!important;box-shadow:inset 0 0 0 1px #cfd4d9!important}
+#map.fly.flypc #flyZ [data-fk="nav"]{color:#111!important}
+#map.fly.flypc #flyZ [data-fk="nav"].go{background:#2e7d32!important;color:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.4)!important}
+#map.fly.flypc #flyZ [data-fk="mark"]{color:#e65100!important}
+#map.fly.flypc #flyZ [data-fk="mark"] small{color:#111!important}
+#map.fly.flypc #flyZ [data-fk="me"] .i svg{fill:none!important;stroke:#111!important;color:#111!important}#map.fly.flypc #flyZ [data-fk="me"] .i svg *{stroke:#111!important}#map.fly.flypc #flyZ [data-fk="me"] .i svg circle.cc{fill:#1565c0!important;stroke:none!important}
+body.flypc #flyR{width:72px!important;height:18px!important;top:0!important;right:12px!important;border-radius:0 0 9px 9px!important;border:0!important;background:rgba(22,25,28,.9)!important;font-size:0!important;padding:0!important;display:flex;align-items:center;justify-content:center}
+body.flypc #flyR::before{content:"";width:30px;height:3px;border-radius:2px;background:#fff}
+body.flypc #flyR:hover{height:24px!important;background:#0d47a1!important}
 </style>
 <script id="enr">
 /* v4.7.7 b15: ตัวควบคุมชั้น ENR Chart — ช่อง "ซ้อน ENR" + ความทึบ (ในแถบชั้นข้อมูลหน้าหลัก และกล่องชั้นข้อมูลเต็มจอ/โหมดบิน) · โหลด meta.json ล่าสุดจาก Tpadenr เมื่อออนไลน์ */
@@ -5787,7 +5826,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.6" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.7" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -5865,7 +5904,7 @@ if(PCFLY){const sv=(d,f)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill=
   coord:sv('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'),rul:sv('<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3.5M10.5 8v2.5M14.5 8v3.5M18.5 8v2.5"/>'),sar:sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
   rrt:sv('<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-8 10-10"/>'),taws:sv('<path d="M2 20l6.5-11 4 6 3-4.5L22 20z"/>'),hide:sv('<path d="M6 15l6-6 6 6"/><path d="M5 5h14"/>')};
  T.querySelectorAll("[data-fk]").forEach(b=>{const k=b.dataset.fk,i=b.querySelector(".i");if(IC[k]&&i)i.innerHTML=IC[k]});
- /* v4.8.6: คอลัมน์ขวา — ไอคอน My position เป็น SVG (เดิมเป็นตัวอักษร ✈︎ ที่เบลอบน Windows) */{const mi=Z.querySelector('[data-fk="me"] .i');if(mi)mi.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2L13.5 9V3.8c0-.9-.7-1.8-1.5-1.8s-1.5.9-1.5 1.8V9L3 13.5v2l7.5-2.3v5L8 20v1.6l4-1.1 4 1.1V20l-2.5-1.8v-5z"/></svg>'}
+ /* v4.8.6: คอลัมน์ขวา — ไอคอน My position เป็น SVG (เดิมเป็นตัวอักษร ✈︎ ที่เบลอบน Windows) */{const mi=Z.querySelector('[data-fk="me"] .i');if(mi)mi.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle class="cc" cx="12" cy="12" r="2.6" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>'}
  /* v4.8.6 (ผู้ใช้ถาม F11): เบราว์เซอร์ไม่ยอมให้หน้าเว็บเข้าเต็มจอเองตอนเปิด — จึงเข้าเต็มจอเบราว์เซอร์ (Fullscreen API ≈ F11) เมื่อคลิก/กดปุ่มครั้งแรก ตั้งค่าใน Menu › Auto full screen (localStorage heliAfs, ค่าเริ่มต้นเปิด) */
  const AFS={on:lsGet("heliAfs",1)!==0,done:false};window.AFS=AFS;
  const afsGo=e=>{if(AFS.done||!AFS.on)return;if(e&&e.type==="keydown"&&/^F\d+$|^(Escape|Tab|Alt|Control|Shift|Meta)$/.test(e.key))return;AFS.done=true;const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;try{const r=d.requestFullscreen({navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}catch(x){}};
@@ -5912,7 +5951,7 @@ function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 
  ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
  ["ref","🔄 Refresh map",""],["fit","📐 Screen fit: "+FIT.k+"%",FIT.k<100?"on":""],["dl","📥 Download map/TAWS",""],
  ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["conv","⇄ Converter",""],["exit","✕ Exit flight mode","x"]];
- /* v4.8.5: PC 4 คอลัมน์ — Fit route แทน Screen fit / Screen awake · Exit = ออกจากเต็มจอ */if(PCFLY){const g=k=>t.find(a=>a[0]===k);const o=["gps","ac","sum","fitr","rec","trk","show","log","hsi","fms","rmi","sim","mk","wpt","conv","ref","dl","man","afs","exit"];const fr=["fitr","📐 Fit route",""],ex=["exit","✕ Exit full screen","x"],af=["afs",(window.AFS&&AFS.on)?"⛶ Auto full screen: On":"⛶ Auto full screen: Off",(window.AFS&&AFS.on)?"on":""];t.splice(0,t.length,...o.map(k=>k==="fitr"?fr:k==="exit"?ex:k==="afs"?af:g(k)))}
+ /* v4.8.5: PC 4 คอลัมน์ — Fit route แทน Screen fit / Screen awake · Exit = ออกจากเต็มจอ */if(PCFLY){const g=k=>t.find(a=>a[0]===k);const o=["gps","ac","sum","rec","trk","show","hsi","fms","rmi","sim","log","mk","ref","fit","dl","wk","man","wpt","conv","fitr","afs","exit"];/* v4.8.7 (ผู้ใช้สั่ง): ลำดับเดียวกับ iPad + Fit route / Auto full screen ก่อน Exit */const fr=["fitr","📐 Fit route",""],ex=["exit","✕ Exit full screen","x"],af=["afs",(window.AFS&&AFS.on)?"⛶ Auto full screen: On":"⛶ Auto full screen: Off",(window.AFS&&AFS.on)?"on":""];t.splice(0,t.length,...o.map(k=>k==="fitr"?fr:k==="exit"?ex:k==="afs"?af:g(k)))}
  const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div><button type="button" class="fom fer${erSum().bad?" bad":""}" data-fe="1">${esc(erSum().t)}</button>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
 /* v4.8.1 b17: บันทึกปัญหา (ข้อผิดพลาด + การปิดผิดปกติ) จาก window.CRASH (สคริปต์ crashlog ต้นไฟล์) */
@@ -6286,13 +6325,14 @@ mp.addEventListener("scroll",()=>{if(mp.scrollLeft||mp.scrollTop){mp.scrollLeft=
    เมนูย่อยอ่านจากเมนูของแผนที่เต็มจอ (.mc2 "เส้นทางค้นหา ▾" / "พื้นที่ SAR ▾") แล้วสั่ง menuAct() ตัวเดิม จึงเหมือนกันเสมอ */
 function sarSub(key){const dd=[...document.querySelectorAll(".mc2 .dd")].find(d=>{const b=d.querySelector(".ddb");return b&&b.textContent.includes(key)});
  return dd?[...dd.querySelectorAll(".ddm [data-g]")].map(b=>({g:b.dataset.g,t:b.textContent.trim()})):[]}
-function sarRender(){let on=false;try{on=!!M.sarp}catch(e){}
- const sec=(n,t,btns)=>`<div class="sarh">${n}. ${t}</div><div class="fog">${btns}</div>`;
- const bt=(a,t,cls)=>`<button type="button" ${a} class="${cls||""}">${t}</button>`;
- SW.innerHTML=`<div class="foh"><b>SAR</b><button type="button" data-fx="1" aria-label="Close">✕</button></div>`+
-  sec(1,"รูปแบบ SAR",bt('data-sp="1"',"🔍 รูปแบบ SAR"+(on?" (เปิดอยู่)":""),on?"on":""))+
-  sec(2,"เส้นทาง SAR",sarSub("เส้นทางค้นหา").map(x=>bt(`data-sg="${x.g}"`,esc(x.t))).join(""))+
-  sec(3,"พื้นที่ SAR",sarSub("พื้นที่ SAR").map(x=>bt(`data-sg="${x.g}"`,esc(x.t))).join(""))}
+/* v4.8.7 (ผู้ใช้สั่ง): หน้าต่าง SAR = 3 ปุ่ม SAR PATTERN / SAR ROUTE / SAR AREA (ภาษาอังกฤษ ไม่มี "สร้างใหม่") */
+function sarRender(){let on=false,nr=0,na=0;try{on=!!M.sarp}catch(e){}try{nr=srStore().length}catch(e){}try{na=SAR.list.length}catch(e){}
+ const ic={p:'<svg viewBox="0 0 24 24" fill="none" stroke="#90caf9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 12h3v3H9V9h9v9H6V6h12"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffb74d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-8 10-10" stroke-dasharray="3 2.5"/></svg>',a:'<svg viewBox="0 0 24 24" fill="none" stroke="#81c784" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l7-2 9 4-2 11-12 1z" fill="rgba(129,199,132,.18)"/></svg>'};
+ const it=(a,i,t,d,r,on)=>`<button type="button" ${a} class="sarbt${on?" on":""}">${i}<span class="sbt"><b>${t}</b><small>${d}</small></span><span class="sbr">${r}</span></button>`;
+ SW.innerHTML=`<div class="foh"><b>SAR</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="sarw">`+
+  it('data-sp="1"',ic.p,"SAR PATTERN","Build a search pattern — SS · VS · TSR · TSN · PS · CS · CSC · OS",on?"OPEN":"›",on)+
+  it('data-sg="sr-list"',ic.r,"SAR ROUTE","Saved search routes · Load or Show on the map",nr+" ›",false)+
+  it('data-sg="sa-list"',ic.a,"SAR AREA","Saved search areas · choose which ones show on the map",na+" ›",false)+`</div>`}
 window.sarRender=sarRender;
 SW.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){SW.hidden=true;return}let b;
  if(e.target.closest("[data-sp]")){try{sarShow(!M.sarp)}catch(x){}SW.hidden=true;setTimeout(flyUi,0);return}
