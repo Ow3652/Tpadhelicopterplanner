@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.7-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.8-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -34,7 +34,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 })();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.7</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.8</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -531,7 +531,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.7</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.8</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -1952,6 +1952,8 @@ $("rlpr").onclick=()=>protOn(!M.prot.on);
 $("rlpc").onclick=()=>{if(!M.prot.on)return;const t=protSnap(mp.clientWidth/2,mp.clientHeight/2);M.prot.la=t.la;M.prot.lo=t.lo;M.prot.n=t.n;if(!crossMode())M.prot.tgt=null;drawMap(false)};
 function protDrop(cx0,cy0){const r=mp.getBoundingClientRect(),t=protSnap(cx0-r.left,cy0-r.top);M.prot.la=t.la;M.prot.lo=t.lo;M.prot.n=t.n;M.prot.drag=0;drawMap(false)}
 var RLH0=$("rlh").textContent;
+/* v4.8.8 (ผู้ใช้แจ้งจอกระพริบบนมือถือขณะลากจุดไม้บรรทัด): เดิมวาดแผนที่ทั้งหมดทุก pointermove — รวมเป็นครั้งเดียวต่อเฟรม และบนจอสัมผัสห่างกันอย่างน้อย RULDMS ms */
+var RULDMS=70;function rulDragDraw(pt){if(rulDragDraw.q)return;const go=()=>{rulDragDraw.q=0;rulDragDraw.t=performance.now();drawMap(false)};const wait=pt==="touch"?Math.max(0,RULDMS-(performance.now()-(rulDragDraw.t||0))):0;rulDragDraw.q=1;if(wait>0)setTimeout(()=>requestAnimationFrame(go),wait);else requestAnimationFrame(go)}
 function rulUi(){try{const x=M.rul.on&&crossMode();if($("rlm").hidden!==!x)$("rlm").hidden=!x;if($("rld").hidden!==!x)$("rld").hidden=!x;const _t=(M.prot&&M.prot.on)?(x?"วัดมุม: เลื่อนแผนที่ให้กากบาทอยู่ที่เป้า = ทิศและระยะจากจุดศูนย์กลาง · ลากจุดกลางวงเพื่อย้าย · ◎ = ย้ายวงมากลางจอ":"วัดมุม: แตะ/คลิกแผนที่ = ทิศและระยะจากจุดศูนย์กลาง · ลากจุดกลางวงเพื่อย้าย · ◎ = ย้ายวงมากลางจอ"):x?"เลื่อนแผนที่ให้เครื่องหมายบวกอยู่ที่จุดที่ต้องการ แล้วกดปุ่มบวกแดง: ครั้งแรก = จุดเริ่ม · กดอีก = จุดถัดไป (ไม่รับพิกัดจากนิ้ว)":RLH0;if($("rlh").textContent!==_t)$("rlh").textContent=_t}catch(e){}}
 $("rlun").value=RU;$("rlun").onchange=()=>{RU=$("rlun").value;try{localStorage.setItem("heliRulUnit",RU)}catch(e){}drawMap(false)};
 $("rlc").onclick=()=>{M.rul.pts=[];M.rul.fin=false;drawMap(false)};$("rlu").onclick=()=>{M.rul.pts.pop();drawMap(false)};
@@ -2020,7 +2022,7 @@ if(dr.mvd){dr.mv=Math.max(dr.mv,Math.hypot(e.clientX-dr.x,e.clientY-dr.y));if(dr
 if(dr.pr){dr.mv=Math.max(dr.mv,Math.hypot(e.clientX-dr.x,e.clientY-dr.y));if(dr.mv>=3){const r=mp.getBoundingClientRect(),W=mp.clientWidth,H=mp.clientHeight,ll=wxLL(M.cx-W/2+e.clientX-r.left,M.cy-H/2+e.clientY-r.top,M.z);M.prot.la=ll[0];M.prot.lo=ll[1];M.prot.n=null;M.prot.drag=1;if(!M.hr){M.hr=1;requestAnimationFrame(()=>{M.hr=0;drawMap(false)})}}return}
 if(dr.ru!=null&&dr.rh&&!dr.ruOk){const m0=Math.hypot(e.clientX-dr.x,e.clientY-dr.y);if(Date.now()-dr.t0>=380){dr.ruOk=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}}else if(m0>=8)dr.ru=null;else return}
 if(dr.ru!=null){dr.mv=Math.max(dr.mv,Math.hypot(e.clientX-dr.x,e.clientY-dr.y));
-if(dr.mv>=3&&M.rul.pts[dr.ru]){const r=mp.getBoundingClientRect(),W=mp.clientWidth,H=mp.clientHeight,t=rulSnap(e.clientX-r.left,e.clientY-r.top,M.cx-W/2,M.cy-H/2,M.z);M.rul.pts[dr.ru]={la:t.la,lo:t.lo,n:t.n};M.rul.cur=null;drawMap(false)}return}
+if(dr.mv>=3&&M.rul.pts[dr.ru]){const r=mp.getBoundingClientRect(),W=mp.clientWidth,H=mp.clientHeight,t=rulSnap(e.clientX-r.left,e.clientY-r.top,M.cx-W/2,M.cy-H/2,M.z);M.rul.pts[dr.ru]={la:t.la,lo:t.lo,n:t.n};M.rul.cur=null;rulDragDraw(e0.pointerType)}return}
 if(M.rul.on&&!M.rul.fin){const r=mp.getBoundingClientRect();M.rul.cur={x:e.clientX-r.left,y:e.clientY-r.top}}dr.mv=Math.max(dr.mv,Math.hypot(e.clientX-dr.x,e.clientY-dr.y));if(dr.leg!=null){if(dr.mv>=5){const r=mp.getBoundingClientRect();M.drag={leg:dr.leg,x:e.clientX-r.left,y:e.clientY-r.top};drawMap(false)}return}M.cx=dr.cx-(e.clientX-dr.x);M.cy=dr.cy-(e.clientY-dr.y);M.touched=true;if(e0.pointerType==="touch")panMove(e0);else drawMap(false)});
 mp.addEventListener("pointerup",e0=>{const e=RE(e0);const d=dr;dr=null;panFlush();if(d&&d.lpT)clearTimeout(d.lpT);if(d&&d.pr){if(d.mv>=3)protDrop(e.clientX,e.clientY);return}if(d&&(d.lp||d.ru!=null))return;
 if(d&&d.mvd){const g=M.mdrag;M.mdrag=null;if(g&&M.mvi!=null){if(g.snap)movePt(M.mvi,g.snap.la,g.snap.lo,g.snap.n);else{const ll=xy2ll(e.clientX,e.clientY);movePt(M.mvi,ll[0],ll[1],"")}}else drawMap(false);return}if(d&&d.leg!=null){const g=M.drag;M.drag=null;if(g){if(g.snap){const q=DB[g.snap.c][g.snap.i];insertAt(g.leg,q.la,q.lo,q.c||q.n)}else{const ll=xy2ll(e.clientX,e.clientY);insertAt(g.leg,ll[0],ll[1])}}else{drawMap(false);if(d.mv<5){const r0=mp.getBoundingClientRect();ctmOpen({k:"act"},e.clientX-r0.left,e.clientY-r0.top)}}return}if(!d||d.mv>=5)return;
@@ -2792,7 +2794,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.7 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.8 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4712,7 +4714,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.8.7; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.8.8; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5393,6 +5395,15 @@ label.sh3 select{text-transform:none;letter-spacing:0;font-weight:400}
 body.flypc #flyR{width:72px!important;height:18px!important;top:0!important;right:12px!important;border-radius:0 0 9px 9px!important;border:0!important;background:rgba(22,25,28,.9)!important;font-size:0!important;padding:0!important;display:flex;align-items:center;justify-content:center}
 body.flypc #flyR::before{content:"";width:30px;height:3px;border-radius:2px;background:#fff}
 body.flypc #flyR:hover{height:24px!important;background:#0d47a1!important}
+
+/* v4.8.8: PC — กล่องไม้บรรทัดไม่ยืดเต็มจอ (กว้างตามเนื้อหา ปุ่ม 40 px) · MARK กดไม่ได้เมื่อยังไม่มีตำแหน่ง GPS/SIM */
+#map.fly.flypc #rulb:not(.rmin){right:auto!important;width:auto!important;max-width:min(820px,calc(100% - var(--flyzw,80px) - 30px))!important;padding:6px 10px!important;gap:6px!important;font-size:14px!important}
+#map.fly.flypc #rulb .b{min-height:40px!important;min-width:44px!important;padding:0 10px!important;font-size:15px!important}
+#map.fly.flypc #rulb select,#map.fly.flypc #rulb input[type=color]{height:40px!important}
+#map.fly.flypc #rulb #rlh{font-size:12.5px!important;contain:inline-size;min-width:0}
+#flyZ button.zm:disabled{opacity:.38;filter:grayscale(1);cursor:not-allowed}
+#map.fly.flypc #flyZ [data-fk="mark"]:disabled{background:#eceff1!important;color:#9aa0a6!important;box-shadow:inset 0 0 0 1px #cfd4d9!important;opacity:1;filter:none}
+#map.fly.flypc #flyZ [data-fk="mark"]:disabled small{color:#9aa0a6!important}
 </style>
 <script id="enr">
 /* v4.7.7 b15: ตัวควบคุมชั้น ENR Chart — ช่อง "ซ้อน ENR" + ความทึบ (ในแถบชั้นข้อมูลหน้าหลัก และกล่องชั้นข้อมูลเต็มจอ/โหมดบิน) · โหลด meta.json ล่าสุดจาก Tpadenr เมื่อออนไลน์ */
@@ -5826,7 +5837,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.7" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.8" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -5893,6 +5904,10 @@ function flyOn(){if(!mp.classList.contains("full"))fsToggle();if(mp.classList.co
 function flyOff(){mp.classList.remove("fly","flyh","flypc");document.body.classList.remove("flying","flypc");[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK].forEach(e=>e.hidden=true);lsSet("heliFly",0);setVars();/* v4.8.5: PC — ออกจากโหมดบิน = ออกจากเต็มจอ (ไม่มีแถบเครื่องมือเต็มจอแบบเดิมแล้ว) */if(PCFLY&&mp.classList.contains("full")){fsToggle();setTimeout(()=>{try{dock()}catch(e){}drawMap(false)},0);return}/* กลับสู่หน้าจอเต็มจอตามปกติ (ซ่อนเมนู เหลือแถบ ☰ เมนู) */if(mp.classList.contains("full")&&!mp.classList.contains("uih"))try{$f("hui").click()}catch(e){}setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
 function flyHide(h){mp.classList.toggle("flyh",h);T.hidden=Z.hidden=h;R.hidden=!h;closeO();setVars();setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}},0)}
 window.flyOn=flyOn;window.flyOff=flyOff;
+window.clearScreen=function(){let n=0;try{if(ACT.src||pts.some(p=>p.name||p.lat||p.lon)){actUnload();n++}}catch(x){}try{navEnsure()}catch(x){}
+ try{RO.forEach(o=>{if(!o.hid){o.hid=true;n++}});roSave()}catch(x){}
+ try{SAR.list.forEach(x=>{if(!x.hid){x.hid=true;sarEdit(x);n++}});sarList()}catch(x){}
+ try{lbAll()}catch(x){}try{selClear()}catch(x){}drawMap(false);toast(n?"Clear screen — routes unloaded/hidden, SAR routes and areas hidden (saved data kept)":"Screen is already clear");return n};
 /* v4.8.5 (ผู้ใช้เลือกแบบ B): PC แผนที่เต็มจอ = โหมดบินแบบกะทัดรัด (class flypc) ปุ่มชุดเดียวกับ iPad แถวเดียว 12 ปุ่ม · เครื่องทดสอบอัตโนมัติไม่ทำ เว้นแต่ใส่ ?pcfly=1 (ชุดทดสอบเดิมของเต็มจอ PC ยังใช้ได้) */
 function pcFly(){let mob=false;try{mob=!!MOBDEV}catch(e){}return !mob&&(!navigator.webdriver||/[?&]pcfly=1\b/.test(location.search))}
 var PCFLY=pcFly();window.PCFLY=PCFLY;
@@ -5921,7 +5936,7 @@ function rotUp(){try{return NAVON?NAVUP:TUP}catch(e){return false}}
 function flyUi(){if(!isFly())return;const q=k=>T.querySelector(`[data-fk="${k}"]`)||Z.querySelector(`[data-fk="${k}"]`);
  const up=rotUp(),rb=q("rot");rb.querySelector(".i").textContent=up?(RMODE==="H"?"HDG↑":"TRK↑"):"N↑";rb.querySelector(".l").textContent=up?(RMODE==="H"?"Heading up":"Track up"):"North up";rb.classList.toggle("on",up);
  RB.hidden=!TK.on;q("rrt").classList.toggle("on",!!($f("lbr")&&$f("lbr").classList.contains("on")));$f("fbW").classList.toggle("on",!!M.mpt);{const nb=q("nav");nb.querySelector(".i").textContent=DT?"NAV":"STBY";nb.classList.toggle("go",!!DT)}q("coord").classList.toggle("on",!!CURON);
- q("rul").classList.toggle("on",!!(M.rul&&M.rul.on));q("sar").classList.toggle("on",!!M.sarp);q("taws").classList.toggle("on",!!TW.on);
+ q("rul").classList.toggle("on",!!(M.rul&&M.rul.on));{const mb=q("mark"),ok=!!(MLP.on&&MLP.la!=null&&MLP.lo!=null);if(mb&&mb.disabled===ok){mb.disabled=!ok;mb.title=ok?"Mark current position":"MARK — needs GPS / SIM position (Menu → GPS / Position)"}}q("sar").classList.toggle("on",!!M.sarp);q("taws").classList.toggle("on",!!TW.on);
  const fp=$f("fp");q("lay").classList.toggle("on",!!(fp&&!fp.hidden));
  let L={b:[],k:-1};try{L=navList()}catch(e){}q("prev").disabled=!(L.k>0);q("next").disabled=!(L.k>=0&&L.k<L.b.length-1);
  /* แถบตัวเลข */
@@ -5950,8 +5965,8 @@ function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 
  ["hsi","HSI",HSIc()],["fms","FMS",$f("nlbtn").getAttribute("aria-pressed")==="true"?"on":""],["rmi","RMI",$f("navbtn").getAttribute("aria-pressed")==="true"?"on":""],
  ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
  ["ref","🔄 Refresh map",""],["fit","📐 Screen fit: "+FIT.k+"%",FIT.k<100?"on":""],["dl","📥 Download map/TAWS",""],
- ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["conv","⇄ Converter",""],["exit","✕ Exit flight mode","x"]];
- /* v4.8.5: PC 4 คอลัมน์ — Fit route แทน Screen fit / Screen awake · Exit = ออกจากเต็มจอ */if(PCFLY){const g=k=>t.find(a=>a[0]===k);const o=["gps","ac","sum","rec","trk","show","hsi","fms","rmi","sim","log","mk","ref","fit","dl","wk","man","wpt","conv","fitr","afs","exit"];/* v4.8.7 (ผู้ใช้สั่ง): ลำดับเดียวกับ iPad + Fit route / Auto full screen ก่อน Exit */const fr=["fitr","📐 Fit route",""],ex=["exit","✕ Exit full screen","x"],af=["afs",(window.AFS&&AFS.on)?"⛶ Auto full screen: On":"⛶ Auto full screen: Off",(window.AFS&&AFS.on)?"on":""];t.splice(0,t.length,...o.map(k=>k==="fitr"?fr:k==="exit"?ex:k==="afs"?af:g(k)))}
+ ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["conv","⇄ Converter",""],["clr","🧹 Clear screen",""],["exit","✕ Exit flight mode","x"]];
+ /* v4.8.5: PC 4 คอลัมน์ — Fit route แทน Screen fit / Screen awake · Exit = ออกจากเต็มจอ */if(PCFLY){const g=k=>t.find(a=>a[0]===k);const o=["gps","ac","sum","rec","trk","show","hsi","fms","rmi","sim","log","mk","ref","fit","dl","wk","man","wpt","conv","clr","fitr","afs","exit"];/* v4.8.7 (ผู้ใช้สั่ง): ลำดับเดียวกับ iPad + Fit route / Auto full screen ก่อน Exit */const fr=["fitr","📐 Fit route",""],ex=["exit","✕ Exit full screen","x"],af=["afs",(window.AFS&&AFS.on)?"⛶ Auto full screen: On":"⛶ Auto full screen: Off",(window.AFS&&AFS.on)?"on":""];t.splice(0,t.length,...o.map(k=>k==="fitr"?fr:k==="exit"?ex:k==="afs"?af:g(k)))}
  const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div><button type="button" class="fom fer${erSum().bad?" bad":""}" data-fe="1">${esc(erSum().t)}</button>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
 /* v4.8.1 b17: บันทึกปัญหา (ข้อผิดพลาด + การปิดผิดปกติ) จาก window.CRASH (สคริปต์ crashlog ต้นไฟล์) */
@@ -6044,6 +6059,9 @@ MN.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){MN.hidden=true
  else if(k==="man"){MN.hidden=true;try{if(window.manOpen)manOpen();else $f("mnl").click()}catch(x){}return}
  else if(k==="exit"){flyOff();return}
  else if(k==="fitr"){MN.hidden=true;try{$f("fit").click()}catch(x){}return}
+ else if(k==="clr"){/* v4.8.8 (ผู้ใช้สั่ง): Clear screen = unload เส้นทาง Active (ถ้ายังไม่เก็บต้องกดยืนยัน) + ซ่อนเส้นทาง/เส้นทางค้นหาที่แสดงทั้งหมด + ซ่อนพื้นที่ SAR ทั้งหมด (ไม่ลบข้อมูลที่เก็บไว้) */
+  const b=e.target.closest("[data-fm]");let dirty=false;try{dirty=(ACT.src?actDirty():pts.some(p=>p.name||p.lat||p.lon))}catch(x){}
+  if(dirty&&b&&!sure2(b,"Confirm? Active route not saved"))return;window.clearScreen();MN.hidden=true;setTimeout(flyUi,0);return}
  else if(k==="afs"){if(window.AFS){AFS.on=!AFS.on;lsSet("heliAfs",AFS.on?1:0);if(AFS.on){AFS.done=true;try{const r=document.documentElement.requestFullscreen&&!document.fullscreenElement&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(x){}}else if(document.fullscreenElement){try{document.exitFullscreen()}catch(x){}}}}
  setTimeout(()=>{menuRender();flyUi()},0)});
 addEventListener("resize",()=>{if(isFly())setTimeout(()=>{setVars();try{dock();lbTop()}catch(e){}},50)});
@@ -6422,6 +6440,11 @@ document.addEventListener("pointerdown",()=>{if(WK.on&&isFly()&&WK.st!=="on"&&WK
 if(wkFly)wkGet();
 })();
 </script>
+<script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */
+(function(){try{const mp=document.getElementById("map");if(!mp)return;const IDS=["msar","msel","lbs","lba"];
+function fit(){try{if(document.hidden)return;const fly=mp.classList.contains("fly");const R=mp.getBoundingClientRect();let lim=R.bottom-6;if(fly){const B=document.getElementById("flyB");if(B&&!B.hidden&&B.offsetParent){const t=B.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-8)}const sb=document.getElementById("flySb");if(sb&&!sb.hidden&&sb.offsetParent){const t=sb.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-6)}}
+IDS.forEach(id=>{const P=document.getElementById(id);if(!P)return;const pb=P.querySelector(".pb");if(!pb)return;const on=fly&&P.offsetParent&&!P.classList.contains("min");if(!on){if(pb.dataset.pf){pb.style.removeProperty("max-height");delete pb.dataset.pf}return}const pt=pb.getBoundingClientRect().top,pad=parseFloat(getComputedStyle(P).paddingBottom)||0,h=Math.max(140,Math.floor(lim-pt-pad-2));if(pb.dataset.pf!==String(h)){pb.style.setProperty("max-height",h+"px","important");pb.dataset.pf=String(h)}})}catch(e){}}
+window.pnlFit=fit;setInterval(fit,400);addEventListener("resize",()=>setTimeout(fit,60))}catch(e){}})();</script>
 <script id="bootclock">
 /* v4.8.1 b17: สถานะสำหรับบันทึกการปิดผิดปกติ (ทุก 5 วินาที) */
 window.CRASHST=function(){var o={};try{o.fly=document.getElementById("map").classList.contains("fly")?1:0}catch(e){}
