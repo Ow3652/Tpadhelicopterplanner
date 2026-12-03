@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.8-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.8-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5412,6 +5412,9 @@ body.flypc #flyR:hover{height:24px!important;background:#0d47a1!important}
 #flyB #fbEw.fbbr{position:relative}
 #flyB #fbEw .fbh{position:absolute!important;top:auto!important;left:auto!important;right:4px!important;bottom:4px!important;margin:0!important;transform:none!important}
 #map.fly.flypc #flyB #fbEw .fbh{bottom:5px!important}
+#flyB{padding-right:var(--sbw,0px)!important;box-sizing:border-box}
+#flyB>#fbHide{position:absolute!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:var(--sbw,60px)!important;height:auto!important;margin:0!important;transform:none!important;border:0!important;border-left:1px solid #3a3a3a!important;border-radius:0!important;background:#1e1e1e!important;color:#fff!important;font-size:22px!important}
+#map.fly.flypc #flyB>#fbHide{font-size:16px!important}
 #map.fly:has(#flySb:not([hidden])) #at{right:64px!important}
 @media (max-width:600px){#map.fly:has(#flySb:not([hidden])) #at{font-size:9.5px!important;white-space:nowrap}}
 #flySb{left:auto!important;right:4px!important;transform:none!important;min-width:56px!important;width:56px;padding:0!important;font-size:20px!important;text-align:center}
@@ -6407,7 +6410,7 @@ let STRIPH=!!lsGet("heliStripH",false);
 const SB=document.createElement("button");SB.id="flySb";SB.type="button";SB.className="fly-ui";SB.hidden=true;SB.textContent="▴";SB.setAttribute("aria-label","Show INFO strip");SB.title="แสดงแถบข้อมูล NAV TO / DIS / BRG / GS / ETE";mp.appendChild(SB);
 SB.addEventListener("click",e=>{e.stopPropagation();STRIPH=false;lsSet("heliStripH",false);editUi()});
 function editUi(){if(!isFly()){SB.hidden=true;if(mp.classList.contains("flyed"))mp.classList.remove("flyed");return}const m=$f("mpt"),ed=!!M.mpt&&m&&!m.classList.contains("off"),hb=ed||STRIPH,sb=STRIPH&&!ed;if(mp.classList.contains("flyed")!==ed)mp.classList.toggle("flyed",ed);if(B.hidden===hb&&SB.hidden===!sb)return;B.hidden=hb;SB.hidden=!sb;setVars();setTimeout(()=>{try{dock();lbTop()}catch(e){}},0)}
-{const bc=$f("fbEw")||($f("fbB")&&$f("fbB").parentNode);if(bc){bc.classList.add("fbbr");const hb=document.createElement("button");hb.type="button";hb.className="fbh";hb.id="fbHide";hb.textContent="▾";hb.title="ซ่อนแถบ NAV TO / DIS / BRG";hb.setAttribute("aria-label","Hide NAV strip");bc.appendChild(hb);
+{const bc=B;if(bc){const hb=document.createElement("button");hb.type="button";hb.className="fbh";hb.id="fbHide";hb.textContent="▾";hb.title="ซ่อนแถบ NAV TO / DIS / BRG";hb.setAttribute("aria-label","Hide NAV strip");bc.appendChild(hb);
  hb.addEventListener("click",e=>{e.stopPropagation();STRIPH=true;lsSet("heliStripH",true);editUi()})}}
 new MutationObserver(editUi).observe($f("mpt"),{attributes:true,attributeFilter:["class"]});new MutationObserver(editUi).observe(mp,{attributes:true,attributeFilter:["class"]});
 {const rb=$f("rulb");if(rb&&!$f("rlhide")){const hb=document.createElement("button");hb.className="b s";hb.id="rlhide";hb.type="button";hb.textContent="▾ ซ่อนเมนู";hb.title="ย่อกล่องไม้บรรทัด (เส้นที่วัดยังอยู่บนแผนที่)";
@@ -6459,7 +6462,7 @@ window.pnlFit=fit;setInterval(fit,400);/* v4.8.8 b3: ปุ่มย่อ ▾ /
 function sbFit(){try{if(document.hidden||!mp.classList.contains("fly"))return;const Z=document.getElementById("flyZ");const zb=Z&&[...Z.querySelectorAll("button")].find(b=>b.offsetWidth>0&&b.dataset.fk==="zi")||Z&&[...Z.querySelectorAll("button")].find(b=>b.offsetWidth>0);if(!zb)return;const R=mp.getBoundingClientRect(),r=zb.getBoundingClientRect(),w=Math.round(r.width),rt=Math.max(0,Math.round(R.right-r.right));
 const set=(el,k,v)=>{if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important")};
 const sb=document.getElementById("flySb");if(sb){set(sb,"width",w+"px");set(sb,"min-width",w+"px");set(sb,"right",rt+"px")}
-const hb=document.getElementById("fbHide"),c=hb&&hb.parentNode;if(hb&&c){const cr=c.getBoundingClientRect();if(cr.width){set(hb,"width",Math.min(w,Math.round(cr.width)-8)+"px");set(hb,"right",Math.max(2,Math.round(cr.right-r.right))+"px")}}}catch(e){}}
+const B=document.getElementById("flyB");if(B){const cw=w+rt;set(B,"--sbw",cw+"px")}}catch(e){}}
 window.sbFit=sbFit;setInterval(sbFit,400);addEventListener("resize",()=>setTimeout(sbFit,80));
 addEventListener("resize",()=>setTimeout(fit,60))}catch(e){}})();</script>
 <script id="bootclock">
