@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.8-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.8-b5"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5415,6 +5415,8 @@ body.flypc #flyR:hover{height:24px!important;background:#0d47a1!important}
 #flyB{padding-right:var(--sbw,0px)!important;box-sizing:border-box}
 #flyB>#fbHide{position:absolute!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:var(--sbw,60px)!important;height:auto!important;margin:0!important;transform:none!important;border:0!important;border-left:1px solid #3a3a3a!important;border-radius:0!important;background:#1e1e1e!important;color:#fff!important;font-size:22px!important}
 #map.fly.flypc #flyB>#fbHide{font-size:16px!important}
+#map.fly:has(#flySb:not([hidden])) #flyZ{bottom:calc(30px + var(--zg,8px))!important}
+#flySb{height:30px!important;min-height:30px!important;bottom:0!important}
 #map.fly:has(#flySb:not([hidden])) #at{right:64px!important}
 @media (max-width:600px){#map.fly:has(#flySb:not([hidden])) #at{font-size:9.5px!important;white-space:nowrap}}
 #flySb{left:auto!important;right:4px!important;transform:none!important;min-width:56px!important;width:56px;padding:0!important;font-size:20px!important;text-align:center}
@@ -5907,7 +5909,7 @@ setInterval(()=>{if(document.hidden||!(isFly()||mp.classList.contains("full")))r
 ["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER,RD].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
 /* v4.8.3: ขนาดปุ่มคอลัมน์ขวาตามความสูงจอจริง — ทุกปุ่ม (รวม NAV/STBY) อยู่ระหว่างแถวบนกับแถบล่างเสมอ */
 function zFit(){if(!isFly()||Z.hidden)return;const bs=[...Z.querySelectorAll("button")].filter(b=>getComputedStyle(b).display!=="none"),n=bs.length;if(!n)return;
- const cs=getComputedStyle(mp),ath=parseFloat(cs.getPropertyValue("--ath"))||18,fb=B.hidden?0:B.offsetHeight,top=(T.hidden?0:T.offsetHeight)+8,bot=fb+ath+6,avail=mp.clientHeight-top-bot;
+ /* v4.8.8 b5: ขนาดปุ่มคอลัมน์ขวาคงที่ ไม่ว่าแถบ INFO จะย่อหรือขยาย (ใช้ความสูงแถบล่าสุดที่เห็น) */if(!B.hidden&&B.offsetHeight)zFit.fbh=B.offsetHeight;const cs=getComputedStyle(mp),ath=parseFloat(cs.getPropertyValue("--ath"))||18,fb=B.hidden?(zFit.fbh||0):B.offsetHeight,top=(T.hidden?0:T.offsetHeight)+8,bot=fb+ath+6,avail=mp.clientHeight-top-bot;
  const mx=mp.classList.contains("flypc")?54:matchMedia("(max-width:600px)").matches?60:70;let g=avail<n*58?4:avail<n*66?6:8,s=Math.floor((avail-(n-1)*g)/n);s=Math.max(34,Math.min(mx,s));
  const v=s+"px",gv=g+"px";if(Z.style.getPropertyValue("--zb")!==v)Z.style.setProperty("--zb",v);if(Z.style.getPropertyValue("--zg")!==gv)Z.style.setProperty("--zg",gv)}
 function setVars(){try{zFit()}catch(e){}const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
