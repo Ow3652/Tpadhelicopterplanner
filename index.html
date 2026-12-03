@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.8-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.8-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -6455,7 +6455,13 @@ if(wkFly)wkGet();
 (function(){try{const mp=document.getElementById("map");if(!mp)return;const IDS=["msar","msel","lbs","lba"];
 function fit(){try{if(document.hidden)return;const fly=mp.classList.contains("fly");const R=mp.getBoundingClientRect();let lim=R.bottom-6;if(fly){const B=document.getElementById("flyB");if(B&&!B.hidden&&B.offsetParent){const t=B.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-8)}const sb=document.getElementById("flySb");if(sb&&!sb.hidden&&sb.offsetParent){const t=sb.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-6)}}
 IDS.forEach(id=>{const P=document.getElementById(id);if(!P)return;const pb=P.querySelector(".pb");if(!pb)return;const on=fly&&P.offsetParent&&!P.classList.contains("min");if(!on){if(pb.dataset.pf){pb.style.removeProperty("max-height");delete pb.dataset.pf}return}const pt=pb.getBoundingClientRect().top,pad=parseFloat(getComputedStyle(P).paddingBottom)||0,h=Math.max(140,Math.floor(lim-pt-pad-2));if(pb.dataset.pf!==String(h)){pb.style.setProperty("max-height",h+"px","important");pb.dataset.pf=String(h)}})}catch(e){}}
-window.pnlFit=fit;setInterval(fit,400);addEventListener("resize",()=>setTimeout(fit,60))}catch(e){}})();</script>
+window.pnlFit=fit;setInterval(fit,400);/* v4.8.8 b3: ปุ่มย่อ ▾ / เรียกกลับ ▴ ของแถบ INFO กว้างเท่าและตรงแนวกับปุ่มคอลัมน์ขวา (+ − North) */
+function sbFit(){try{if(document.hidden||!mp.classList.contains("fly"))return;const Z=document.getElementById("flyZ");const zb=Z&&[...Z.querySelectorAll("button")].find(b=>b.offsetWidth>0&&b.dataset.fk==="zi")||Z&&[...Z.querySelectorAll("button")].find(b=>b.offsetWidth>0);if(!zb)return;const R=mp.getBoundingClientRect(),r=zb.getBoundingClientRect(),w=Math.round(r.width),rt=Math.max(0,Math.round(R.right-r.right));
+const set=(el,k,v)=>{if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important")};
+const sb=document.getElementById("flySb");if(sb){set(sb,"width",w+"px");set(sb,"min-width",w+"px");set(sb,"right",rt+"px")}
+const hb=document.getElementById("fbHide"),c=hb&&hb.parentNode;if(hb&&c){const cr=c.getBoundingClientRect();if(cr.width){set(hb,"width",Math.min(w,Math.round(cr.width)-8)+"px");set(hb,"right",Math.max(2,Math.round(cr.right-r.right))+"px")}}}catch(e){}}
+window.sbFit=sbFit;setInterval(sbFit,400);addEventListener("resize",()=>setTimeout(sbFit,80));
+addEventListener("resize",()=>setTimeout(fit,60))}catch(e){}})();</script>
 <script id="bootclock">
 /* v4.8.1 b17: สถานะสำหรับบันทึกการปิดผิดปกติ (ทุก 5 วินาที) */
 window.CRASHST=function(){var o={};try{o.fly=document.getElementById("map").classList.contains("fly")?1:0}catch(e){}

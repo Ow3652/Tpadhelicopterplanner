@@ -57,3 +57,4 @@
 - v4.8.7: T29 b ตรวจหน้าต่าง SAR 3 ปุ่ม / SAR PATTERN ภาษาอังกฤษ / sarnav · T76 Menu PC ลำดับ iPad 3 คอลัมน์ + ปุ่มขาว + Hide menu แถบบาง
 - v4.8.8: T77 (PC: ไม้บรรทัดกว้าง ≤ 760 px, MARK disabled ไม่มี GPS, Menu Clear screen, `rulDragDraw` รวมการวาด) · T78 (iPad 820×1180: กล่อง SAR PATTERN จบเหนือ `#flyB` เลื่อนถึง `#sarnav`) · T28 c ตรวจ MARK disabled · T47 a/T76 Menu มี clr
 - v4.8.8 b2: T79 (iPad: nav/dto disabled ไม่มีตำแหน่ง, `#fbHide` มุมล่างขวาใน `#fbEw`, `#flySb` "▴" มุมล่างขวา, หัว `#fp` LAYER, ช่อง ENR, `#flyZl` "Zoom n") · T32/T37 ตำแหน่งใหม่ · T64/T68 "Zoom n" · T76 สีพื้นตรวจจากปุ่ม rot
+- v4.8.8 b3: T32/T37/T79 ปุ่ม ▾/▴ กว้างและตรงแนวปุ่ม `zi` · T27 c/T33 b แตะ `#fbEw` ที่ position {x:20,y:12}
