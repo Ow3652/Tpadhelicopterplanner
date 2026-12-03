@@ -39,7 +39,7 @@ t('T2 ปุ่ม North up / ซูม +/− ใหญ่ ≥ 64×64 px อย�
 t('T2 แถบบนชิดขอบบน แถบตัวเลขชิดขอบล่างของแผนที่',Math.abs(L.T.t-L.map.t)<=1&&Math.abs(L.B.b-L.map.b)<=1,{T:L.T,B:L.B,map:L.map});
 t('T2 ข้อความลิขสิทธิ์แผนที่อยู่เหนือแถบตัวเลข (ไม่ถูกบัง)',L.at.b<=L.B.t+1,{at:L.at,B:L.B});
 // แตะปุ่มโหมดบินต้องไม่เลื่อนแผนที่หรือเปิดป๊อปอัปบนแผนที่
-const c0=await p.evaluate(()=>[M.cx,M.cy]);await p.tap('#flyB .fbbr',{position:{x:10,y:30}});await p.tap('#flyT [data-fk="hide"]');await p.tap('#flyR');await W(200);
+const c0=await p.evaluate(()=>[M.cx,M.cy]);await p.tap('#flyB>div:nth-child(3)',{position:{x:10,y:30}});await p.tap('#flyT [data-fk="hide"]');await p.tap('#flyR');await W(200);
 const c1=await p.evaluate(()=>({c:[M.cx,M.cy],pop:!document.getElementById('pop')||document.getElementById('pop').hidden}));
 t('T3 แตะแถบโหมดบินไม่เลื่อนแผนที่และไม่เปิดป๊อปอัป',c1.pop&&c1.c[0]===c0[0]&&c1.c[1]===c0[1],c1);
 // ซ่อนเมนู / แสดงกลับ
@@ -276,9 +276,9 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
 // v4.7.7 b12: ปุ่ม ▴ INFO ชิดขอบล่าง · ลากแผนที่ด้วยนิ้ว = เลื่อนชั้น #rot ด้วย transform ระหว่างรอบวาด แล้ววาดจริงเมื่อยกนิ้ว
 {const W=n=>p.waitForTimeout(n);
  await p.evaluate(()=>{document.querySelector('#fbHide').click()});await W(300);
- const ib=await p.evaluate(()=>{const r=$('flySb').getBoundingClientRect(),m=mp.getBoundingClientRect();return{t:$('flySb').textContent,vis:!$('flySb').hidden,gap:Math.round(m.bottom-r.bottom),cx:Math.round(r.left+r.width/2-(m.left+m.width/2)),h:Math.round(r.height),ub:$('ubadge')&&!$('ubadge').hidden?Math.round($('ubadge').getBoundingClientRect().height):null}});
+ const ib=await p.evaluate(()=>{const r=$('flySb').getBoundingClientRect(),m=mp.getBoundingClientRect();return{t:$('flySb').textContent,vis:!$('flySb').hidden,gap:Math.round(m.bottom-r.bottom),cx:Math.round(m.right-r.right),hb:(()=>{const h=$('fbHide').getBoundingClientRect();return null})(),h:Math.round(r.height),ub:$('ubadge')&&!$('ubadge').hidden?Math.round($('ubadge').getBoundingClientRect().height):null}});
  await p.evaluate(()=>{$('flySb').click()});await W(200);
- t('T37 v4.7.7 b12–b13 ซ่อนแถบข้อมูลแล้วปุ่ม "▴ INFO" อยู่กลาง ชิดขอบล่างสุด สูงไม่เกิน 32 px (ใกล้เคียงป้ายผู้ใช้)',ib.vis&&ib.t==='▴ INFO'&&ib.gap===0&&Math.abs(ib.cx)<=2&&ib.h<=32&&(ib.ub==null||Math.abs(ib.h-ib.ub)<=6),ib);
+ t('T37 v4.7.7 b12–b13 ซ่อนแถบข้อมูลแล้วปุ่มเรียกกลับชิดขอบล่างสุด สูงไม่เกิน 32 px (v4.8.8 b2: "▴" อย่างเดียว มุมขวาล่าง)',ib.vis&&ib.t==='▴'&&ib.gap===0&&ib.cx>=0&&ib.cx<=8&&ib.h<=32&&(ib.ub==null||Math.abs(ib.h-ib.ub)<=6),ib);
  const r=await p.evaluate(()=>{let n=0;const o=drawMap;drawMap=function(){n++;return o.apply(this,arguments)};const ev=(x,y)=>({clientX:x,clientY:y});const rot=$('rot');
   try{panMove(ev(300,300));const n1=n;for(let i=1;i<=5;i++)panMove(ev(300+i*10,300+i*4));const tf=rot.style.transform,n2=n;panFlush();return{n1,n2,tf,after:rot.style.transform,n3:n,pb:PANB}}finally{drawMap=o}});
  t('T37 b ลากด้วยนิ้ว: ระหว่างรอบวาดใช้ transform เลื่อนภาพ (ไม่วาดใหม่ทุกครั้ง) · ยกนิ้วแล้ววาดจริงและล้าง transform',r.n1===1&&r.n2===1&&/translate\(50\.0px, ?20\.0px\)/.test(r.tf)&&r.after===''&&r.n3===2&&r.pb===null,r)}
@@ -665,7 +665,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    o.strip=g('flyB').offsetHeight<=40;o.col=parseFloat(g('flyZ').style.getPropertyValue('--zb'))<=54;
    o.panel=getComputedStyle(g('mac')).resize==='horizontal'&&getComputedStyle(g('mac')).overflow==='hidden'&&(g('mac').offsetWidth>=320||g('mac').hidden);
    o.svg=['prev','next','srch','lay','menu','coord','rul','sar','rrt','taws','hide'].every(k=>T.querySelector(`[data-fk="${k}"] .i svg`));
-   o.zbig=parseFloat(g('flyZ').style.getPropertyValue('--zb'))>=46&&parseFloat(getComputedStyle(g('flyZ').querySelector('small')).fontSize)>=10&&getComputedStyle(g('flyZ').querySelector('[data-fk="nav"]')).backgroundColor==='rgb(255, 255, 255)';
+   o.zbig=parseFloat(g('flyZ').style.getPropertyValue('--zb'))>=46&&parseFloat(getComputedStyle(g('flyZ').querySelector('small')).fontSize)>=10&&getComputedStyle(g('flyZ').querySelector('[data-fk="rot"]')).backgroundColor==='rgb(255, 255, 255)';
    if(!g('mac').hidden){g('mac').style.width='400px';await w(600);o.save=(JSON.parse(localStorage.getItem('heliPnlSz')||'{}').mac||[])[0]===400;window.pnlSzReset();await w(100);o.reset=!g('mac').style.width}else{o.save=o.reset=true}
    T.querySelector('[data-fk="menu"]').click();await w(250);const M=g('flyM');const od=[...M.querySelectorAll('[data-fm]')].map(x=>x.dataset.fm).join(',');
    o.menu=od==='gps,ac,sum,rec,trk,show,hsi,fms,rmi,sim,log,mk,ref,fit,dl,wk,man,wpt,conv,clr,fitr,afs,exit'&&getComputedStyle(M.querySelector('.fog')).gridTemplateColumns.split(' ').length===3&&/Exit full screen/.test(M.querySelector('[data-fm="exit"]').textContent);
@@ -698,6 +698,13 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  await q.evaluate(()=>{try{$('kyd').hidden=true}catch(e){}sarShow(true)});await q.waitForTimeout(900);
  const r=await q.evaluate(async()=>{const m=$('msar'),pb=$('msarb'),B=$('flyB').getBoundingClientRect().top;const o={fly:mp.classList.contains('fly'),inB:m.getBoundingClientRect().bottom<=B+1,scr:pb.scrollHeight>pb.clientHeight?getComputedStyle(pb).overflowY==='auto':true};pb.scrollTop=pb.scrollHeight;await new Promise(z=>setTimeout(z,150));const n=$('sarnav').getBoundingClientRect();o.nav=n.height>0&&n.bottom<=B+1;return o});
  await c.close();t('T78 v4.8.8 กล่อง SAR PATTERN บน iPad (820×1180) จบเหนือแถบล่าง เลื่อนในกล่องถึงปุ่ม SAR ROUTE/SAR AREA ได้',Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
+// v4.8.8 b2: STBY/NAV, D→ กดไม่ได้เมื่อไม่มีตำแหน่ง · ปุ่มย่อ/ขยายแถบ INFO มุมล่างขวา · LAYER · ENR · Zoom n
+{const c=await b.newContext({viewport:{width:820,height:1180},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),nb=document.querySelector('#flyZ [data-fk="nav"]'),db=document.querySelector('#flyT [data-fk="dto"]'),o={};MLP.on=false;flyUi();o.off=nb.disabled&&db.disabled;
+  MLP.on=true;MLP.la=13.7;MLP.lo=100.5;flyUi();o.on=!nb.disabled&&!db.disabled;MLP.on=false;flyUi();
+  const H=$('fbHide').getBoundingClientRect(),B=$('flyB').getBoundingClientRect();o.hide=innerWidth-H.right<=10&&B.bottom-H.bottom<=10&&H.top>=B.top;$('fbHide').click();await w(300);const S=$('flySb').getBoundingClientRect();o.sb=$('flySb').textContent==='▴'&&innerWidth-S.right<=8&&innerHeight-S.bottom<=1;$('flySb').click();await w(200);
+  o.layer=$('fp').querySelector('.ph b').textContent==='LAYER';o.enr=[...document.querySelectorAll('.enron')].every(x=>/^\s*ENR\s*$/.test(x.nextSibling.textContent));await w(500);o.zoom=/^Zoom \d+$/.test($('flyZl').textContent);return o});
+ await c.close();t('T79 v4.8.8 b2 STBY/NAV และ D→ กดไม่ได้เมื่อไม่มีตำแหน่ง GPS/SIM · ปุ่ม ▾ ย่อแถบ INFO มุมล่างขวา / ปุ่ม ▴ เรียกกลับมุมล่างขวา · กล่อง LAYER · ช่อง ENR · ป้าย Zoom n',Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
@@ -733,7 +740,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   out[W]=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('full'))fsToggle();await w(300);const u=document.getElementById('uis');if(u&&u.offsetParent)u.click();await w(500);
    const g=e=>e.getBoundingClientRect(),m1=document.querySelector('#map .mc .mr'),m2=document.querySelector('#map .mc2'),r1=Math.max(...[...m1.children].filter(x=>x.offsetParent).map(x=>g(x).right)),b2=g(m2),sb=document.getElementById('srb'),dd=m2.querySelector('.dd');
    const o={sar:document.getElementById('sfb').textContent.trim()==='SAR',row:!!sb&&sb.offsetParent&&sb.parentElement===m2&&Math.abs(g(sb).top-g(dd).top)<4,nolap:(r1+6<=b2.left)||(b2.top>=g(m1).bottom+40)};
-   const z=document.getElementById('flyZl'),zb=g(z),at=g(document.getElementById('at'));await w(500);o.zoom=z.textContent==='Z '+M.z&&zb.width>0&&innerWidth-zb.right<12&&zb.bottom<=at.top+1&&at.top-zb.bottom<12;
+   const z=document.getElementById('flyZl'),zb=g(z),at=g(document.getElementById('at'));await w(500);o.zoom=z.textContent==='Zoom '+M.z&&zb.width>0&&innerWidth-zb.right<12&&zb.bottom<=at.top+1&&at.top-zb.bottom<12;
    sb.click();await w(200);const W2=document.getElementById('flyWp'),i=W2.querySelector('[data-wq]');o.win=!W2.hidden&&g(W2).width>0&&document.activeElement===i;i.value='VTBD';i.dispatchEvent(new Event('input',{bubbles:true}));await w(200);
    const n0=pts.filter(p=>p.lat).length;W2.querySelector('[data-sa^="r:"]').click();await w(200);o.route=pts.filter(p=>p.lat).length===n0+1;W2.hidden=true;return o});await c.close()}
   t('T68 v4.8.3 b5 เต็มจอ PC: ปุ่ม SAR · 🔎 ค้นหา แถวเดียวกับ จุดในเส้นทาง ▾ → หน้าต่าง Search (โฟกัสช่อง, + Route ได้) · ป้าย Z มุมขวาล่างเหนือแถบ © · แถวปุ่มไม่ทับกันที่ 1920/1366/1280/1024 px',Object.values(out).every(o=>o.sar&&o.row&&o.nolap&&o.zoom&&o.win&&o.route),out)}
@@ -761,7 +768,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    out.s3=await q.evaluate(()=>{const w=document.querySelector('#flyWp .wsr').textContent;return{local:/ไม่พบ “zzqx” ในแอป/.test(w),online:/ไม่พบ “zzqx” จากแผนที่ออนไลน์/.test(w),toast:/ไม่พบ/.test(document.getElementById('toast').textContent)}});
    await q.tap('#flyT [data-fk="srch"]');await q.waitForTimeout(200);out.s3.closed=await q.evaluate(()=>document.getElementById('flyWp').hidden)}
   await c.close()}
-  const L=['p','l','m'].every(k=>out[k].srch&&out[k].navTop&&out[k].navT==='STBY'&&out[k].fit&&out[k].gap<=10&&out[k].low<=40&&/^Z \d+$/.test(out[k].zl)&&out[k].zlok);
+  const L=['p','l','m'].every(k=>out[k].srch&&out[k].navTop&&out[k].navT==='STBY'&&out[k].fit&&out[k].gap<=10&&out[k].low<=40&&/^Zoom \d+$/.test(out[k].zl)&&out[k].zlok);
   t('T64 v4.8.2 แถวบน: 🔎 Search แทน STBY/NAV · NAV/STBY บนสุดของคอลัมน์ขวา เหนือ MY POS · คอลัมน์ขวาชิดกัน (ห่าง ≤ 10 px) ชิดล่าง ไม่ทับแถวบน/แถบล่าง (iPad แนวตั้ง/แนวนอน, มือถือ) · ป้าย Z มุมล่างซ้าย',L,{p:out.p,l:out.l,m:out.m});
   t('T64 b Search: ค้นหาในแอป (VTBD) → + Route เพิ่มเข้าเส้นทาง · 🌐 ออนไลน์ → ⭐ My บันทึกเป็นจุดของฉัน · ไม่พบ → ข้อความ “ไม่พบ” ทั้งในแอปและออนไลน์ + toast · แตะ Search ซ้ำ = ปิด',
    out.s1.open&&out.s1.hit&&out.s1.btn&&out.s1.route&&out.s2.geo&&out.s2.my&&out.s3.local&&out.s3.online&&out.s3.toast&&out.s3.closed,{s1:out.s1,s2:out.s2,s3:out.s3})}
@@ -915,10 +922,10 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  t('T31 d กล่องไม้บรรทัดมีปุ่ม ซ่อนเมนู → ย่อเป็นป้าย 📏 (ไม้บรรทัดยังทำงาน) แตะป้ายแสดงกลับ · เปิดไม้บรรทัดใหม่เริ่มแบบเต็ม',h0&&m1.min&&m1.h<70&&/📏/.test(m1.mini)&&m1.on&&m2&&m3,{h0,m1,m2,m3})}
 // v4.7.7 b6: ซ่อนแถบ NAV TO · กล่อง GPS กลางจอ/ลากได้ · FLT ALTITUDE · ไม้บรรทัด + และกดค้างย้ายจุด
 {const W=n=>p.waitForTimeout(n);const cdp=await ctx.newCDPSession(p);const TE=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:8}]});
- const hb=await p.evaluate(()=>{const r=$('fbHide').getBoundingClientRect(),br=$('fbB').parentNode.getBoundingClientRect();return r.right>=br.right-4&&r.top<=br.top+4});
+ const hb=await p.evaluate(()=>{const r=$('fbHide').getBoundingClientRect(),br=$('fbEw').getBoundingClientRect();return r.right>=br.right-6&&r.bottom>=br.bottom-6&&innerWidth-r.right<=10});
  await p.tap('#fbHide');await W(300);const s1=await p.evaluate(()=>({B:$('flyB').hidden,sb:!$('flySb').hidden,fb:getComputedStyle(mp).getPropertyValue('--flyb').trim()}));
  await p.tap('#flySb');await W(300);const s2=await p.evaluate(()=>({B:$('flyB').hidden,sb:!$('flySb').hidden}));
- t('T32 v4.7.7 b6 โหมดบิน: ปุ่มซ่อนแถบ NAV TO อยู่มุมขวาบนของช่อง BRG · ซ่อนแล้วมีปุ่ม ▴ NAV เรียกกลับ',hb&&s1.B&&s1.sb&&s1.fb==='0px'&&!s2.B&&!s2.sb,{hb,s1,s2});
+ t('T32 v4.7.7 b6 โหมดบิน: ปุ่มซ่อนแถบ NAV TO (v4.8.8 b2: มุมขวาล่างของช่อง ETE DEST = มุมล่างขวาจอ) · ซ่อนแล้วมีปุ่ม ▴ NAV เรียกกลับ',hb&&s1.B&&s1.sb&&s1.fb==='0px'&&!s2.B&&!s2.sb,{hb,s1,s2});
  await p.evaluate(()=>{if(MLP.on)gpsOff()});await p.tap('#flyZ [data-fk="me"]');await W(300);
  const g1=await p.evaluate(()=>{const r=$('mlmenu').getBoundingClientRect(),m=mp.getBoundingClientRect();return{vis:!$('mlmenu').hidden,cy:(r.top+r.height/2-m.top)/m.height,cx:Math.abs(r.left+r.width/2-(m.left+m.width/2))}});
  const hr=await p.evaluate(()=>{const r=document.querySelector('#mlmenu .mlh').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});
