@@ -16,6 +16,14 @@ jobs:
       - name: Parse eAIP ENR 3.1 / 3.3
         working-directory: tools/aip
         run: python3 aip_routes.py
+      - name: Raw ENR 5.1-5.3 (สำหรับตัวอ่านเขต D/R/P)
+        working-directory: tools/aip
+        run: |
+          mkdir -p out/raw
+          A=$(tr -d ' \n\r' < airac.txt)
+          for p in 5.1 5.2 5.3; do curl -sSfL -A "Mozilla/5.0 (TpadHelicopterPlanner AIP areas)" "https://aip.caat.or.th/${A}-AIRAC/html/eAIP/VT-ENR-${p}-en-GB.html" -o "out/raw/ENR-${p}.html" || echo "skip ${p}"; done
+          ls -la out/raw
+          if [ -f aip_areas.py ]; then python3 aip_areas.py; fi
       - name: Publish to branch aip-data
         working-directory: tools/aip/out
         run: |
