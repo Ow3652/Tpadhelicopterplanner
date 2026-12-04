@@ -744,6 +744,21 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   const e=document.querySelector('#ov circle.ntg'),b=e.getBoundingClientRect();return {o,xy:[b.left+b.width*0.7,b.top+b.height*0.75]}},xml);
  await q.touchscreen.tap(r.xy[0],r.xy[1]);await q.waitForTimeout(300);r.o.fill=await q.evaluate(()=>!document.getElementById('ntp').hidden&&/J6612/.test(document.getElementById('ntp').textContent));
  const R=r.o;await c.close();t('T82 v4.8.9 b2 NOTAM: แตะในพื้นที่ (ไม่ใช่เฉพาะเส้นขอบ) เปิดกล่องข้อมูล · ปุ่ม ⟳ ดึงใหม่ ในแถว LAYER อ่านได้ในธีมมืด · แตะรายการใน NOTAM ON ROUTE พาไปพื้นที่ (ไฮไลต์) หน้าต่างยังเปิดแบบครึ่งจอ · ⤢ ขยาย/✕',Object.values(R).every(v=>v===true)&&er.length===0,{R,er})}
+// v4.8.9 b3: คลิกเมาส์บนป้าย/พื้นที่ NOTAM (PC) เปิดกล่องข้อมูล · ลากเริ่มบนพื้นที่ = เลื่อนแผนที่ · ระยะจากกลางแผนที่ไม่เป็น NaN · ปุ่มหน้าต่างอ่านได้ในธีมมืด
+{const c=await b.newContext({viewport:{width:1280,height:800}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const xml=fs.readFileSync(path.join(__dirname,'notam_sample.xml'),'utf8');
+ const P=await q.evaluate(async(xml)=>{try{$('kyd').hidden=true}catch(e){}NOTAMT.setData(xml,Date.now());NT.on=true;NT.mode='all';['msum','mac'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display='none'});M.fitPts=[{la:13.1,lo:101.0},{la:13.18,lo:101.09}];drawMap(true);await new Promise(r=>setTimeout(r,400));
+  const k=document.querySelector('#ov .ntk').getBoundingClientRect(),e=document.querySelector('#ov circle.ntg').getBoundingClientRect();return{k:[k.left+k.width/2,k.top+k.height/2],f:[e.left+e.width*0.75,e.top+e.height*0.75]}},xml);
+ const o={};const pop=()=>q.evaluate(()=>{const p=document.getElementById('ntp'),v=!p.hidden;p.hidden=true;return v});
+ await q.mouse.click(P.k[0],P.k[1]);await q.waitForTimeout(300);o.label=await pop();
+ await q.mouse.click(P.f[0],P.f[1]);await q.waitForTimeout(300);o.fill=await pop();
+ const c0=await q.evaluate(()=>[M.cx,M.cy]);await q.mouse.move(P.f[0],P.f[1]);await q.mouse.down();await q.mouse.move(P.f[0]+120,P.f[1]+60,{steps:6});await q.mouse.up();await q.waitForTimeout(300);
+ o.drag=await q.evaluate(c0=>document.getElementById('ntp').hidden&&(M.cx!==c0[0]||M.cy!==c0[1]),c0);
+ Object.assign(o,await q.evaluate(async()=>{document.documentElement.dataset.theme='dark';ntOpen();await new Promise(r=>setTimeout(r,300));const W=document.getElementById('ntw'),r={};
+  r.nan=![...W.querySelectorAll('.ntrw .b')].some(e=>/NaN/.test(e.textContent))&&/\d+ NM จากกลางแผนที่/.test(W.textContent);
+  const bad=[...W.querySelectorAll('.ntseg button:not(.on),.nwh button')].filter(b=>{const s=getComputedStyle(b);return s.color===s.backgroundColor||/rgb\(2[2-5]\d, 2[2-5]\d, 2[2-5]\d\)/.test(s.color)});r.dark=bad.length===0;
+  W.querySelector('.ntrw').click();await new Promise(r=>setTimeout(r,300));const x=W.querySelector('.nwexp'),s=getComputedStyle(x);r.exp=s.color==='rgb(255, 255, 255)'&&s.backgroundColor!=='rgb(236, 239, 241)';return r}));
+ await c.close();t('T83 v4.8.9 b3 NOTAM บน PC: คลิกเมาส์บนป้าย/ในพื้นที่ เปิดกล่องข้อมูล · ลากที่เริ่มบนพื้นที่ยังเลื่อนแผนที่ (ไม่เปิดกล่อง) · ระยะจากกลางแผนที่ไม่เป็น NaN · ปุ่มในหน้าต่าง NOTAM ON ROUTE อ่านได้ในธีมมืด (⤢ ขยาย สีน้ำเงิน)',Object.values(o).every(v=>v===true)&&er.length===0,{o,er})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
