@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.8-b5"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.8-b6"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -1823,7 +1823,7 @@ s+=`<text class="lt" transform="translate(${((a[0]+c[0])/2).toFixed(1)} ${((a[1]
 v.forEach((p,i)=>{s+=`<g class="hit" data-rp="${i}"><circle class="rp" cx="${sv[i][0].toFixed(1)}" cy="${sv[i][1].toFixed(1)}" r="6"/><circle cx="${sv[i][0].toFixed(1)}" cy="${sv[i][1].toFixed(1)}" r="13" fill="transparent"/></g><text class="pl" x="${(sv[i][0]+15*((z>=11?1.15:z>=8?1:.75)*IS)+2).toFixed(1)}" y="${(sv[i][1]+5).toFixed(1)}">${esc(p.name)}</text>`});
 let m="";const isc=(z>=11?1.15:z>=8?1:.75)*IS;
 /* v4.7.9 b9: วาดหมวด OSM ก่อน (อยู่ล่าง) ให้ยอดเขา x (MT) และหมวดอื่นทับด้านบน */(q=>q.filter(t=>t.k==="OH"||t.k==="OP").concat(q.filter(t=>t.k!=="OH"&&t.k!=="OP")))(mp.classList.contains("full")?CATS.map((c,i)=>[c,i]).sort((u,v)=>((({IFR:1,RP:2,AP:3,TP:4})[u[0].k]||0)-(({IFR:1,RP:2,AP:3,TP:4})[v[0].k]||0))||u[1]-v[1]).map(q=>q[0]):CATS).forEach(ct=>{if(!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach((p,i)=>{const q=wp(p.la,p.lo,z),x=q[0]-ox,y=q[1]-oy;if(x<-CULL||y<-CULL||x>W+CULL||y>H+CULL)return;
-m+=`<g class="hit" data-poi="${ct.k}:${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${isc})">${SHAPE[ct.k](ct.c)}<circle r="17" fill="transparent"/></g>`;
+m+=`<g class="hit" data-poi="${ct.k}:${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${ct.k==="AP"?(isc*1.1).toFixed(3):isc})">${SHAPE[ct.k](ct.c)}<circle r="17" fill="transparent"/></g>`;
 if(z>=ct.lz)m+=`<text class="ml${ct.k==="MT"?" mt":""}" x="${(x+15*isc+2).toFixed(1)}" y="${(y+5).toFixed(1)}">${esc(p.c||p.n)}</text>`})});
 let npin="";const pe=$("pop");
 const rp=M.pop&&M.pop.c==="R"?v[M.pop.i]:null;
@@ -2649,14 +2649,14 @@ function pnlSave(){try{localStorage.setItem("heliPanels",JSON.stringify(PNL))}ca
 function pnlPlace(){if(!mp.classList.contains("full"))return;const W=mp.clientWidth,H=mp.clientHeight;
 document.querySelectorAll(".pnl").forEach(el=>{const p=PNL[el.id];if(!p||p.x==null)return;
 const x=Math.max(0,Math.min(p.x,W-Math.min(el.offsetWidth||160,W))),y=Math.max(0,Math.min(p.y,H-Math.min(el.offsetHeight||40,H)));
-el.style.left=x+"px";el.style.top=y+"px";el.style.right="auto";el.style.bottom="auto"})}
+el.classList.add("pmv");el.style.left=x+"px";el.style.top=y+"px";el.style.right="auto";el.style.bottom="auto"})}
 document.querySelectorAll(".pnl").forEach(el=>{const p=PNL[el.id];if(p&&p.c)el.classList.add("min");
 const h=el.querySelector(".ph");
 el.querySelector(".pc").addEventListener("click",e=>{e.stopPropagation();el.classList.toggle("min");PNL[el.id]={...PNL[el.id],c:el.classList.contains("min")};pnlSave();dock()});
 h.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;e.preventDefault();const r=el.getBoundingClientRect(),m=mp.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
 h.setPointerCapture(e.pointerId);el.style.zIndex=++PZ;
 h.onpointermove=ev=>{const x=Math.max(0,Math.min(ev.clientX-m.left-dx,mp.clientWidth-el.offsetWidth)),y=Math.max(0,Math.min(ev.clientY-m.top-dy,mp.clientHeight-el.offsetHeight));
-el.style.left=x+"px";el.style.top=y+"px";el.style.right="auto";el.style.bottom="auto";PNL[el.id]={...PNL[el.id],x,y}};
+el.style.left=x+"px";el.style.top=y+"px";el.style.right="auto";el.style.bottom="auto";el.classList.add("pmv");PNL[el.id]={...PNL[el.id],x,y}};
 h.onpointerup=h.onpointercancel=()=>{h.onpointermove=null;pnlSave()}})});
 addEventListener("resize",()=>{pnlPlace();dock()});
 function popPlace(){const pe=$("pop"),full=mp.classList.contains("full");let y=full?56:46;
@@ -5167,7 +5167,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyEr .erb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 14px 14px}#flyEr .erb button{min-height:48px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:600 16px system-ui,sans-serif}#flyEr .erb button.d{color:#ff8a80}
 @media (max-width:600px){#flyM.flyw .fog{gap:6px;padding:8px}#flyM.flyw .fog button{min-height:64px;font-size:14px;padding:4px}}
 #map.fly #mpt,#map.fly #lbr{width:min(600px,calc(100% - var(--flyzw,80px) - 30px))!important;max-width:none;padding:8px 12px;border-radius:12px;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
-#map.fly #lbr{left:8px!important;right:auto!important}
+#map.fly #lbr:not(.pmv){left:8px!important;right:auto!important}
 #map.fly.curon #mpt,#map.fly.curon #lbr{margin-top:42px}
 #map.fly.curon #lbr .pb{max-height:calc(100vh - var(--flyt,66px) - var(--flyb,72px) - 162px)}
 #map.fly:not(.flypc) #mpt .ph,#map.fly:not(.flypc) #lbr .ph{font-size:18px;min-height:44px;align-items:center}
@@ -5194,7 +5194,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #map.fly:not(.flypc) #lbr .rcl,#map.fly:not(.flypc) #lbr .scol{width:46px;height:46px;border-radius:10px}
 #map.fly #lbr label,#map.fly #lbr input[type=checkbox]{font-size:15px}#map.fly #lbr input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
 #map.fly:not(.flypc) #lbr .rdt{font-size:14px}
-@media (max-width:600px){#map.fly #mpt,#map.fly #lbr{left:6px!important;width:calc(100% - 82px)!important;padding:6px 8px}
+@media (max-width:600px){#map.fly #mpt,#map.fly #lbr:not(.pmv){left:6px!important;width:calc(100% - 82px)!important;padding:6px 8px}
 /* จอแคบ: คงชื่อ + ละติจูด + ลองจิจูดแถวเดียว (v4.7.5 b3) ปุ่ม ↑↓× แถวล่างเต็มกว้าง */#map.fly:not(.flypc) #mpt .pt{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr);padding:6px 5px;gap:4px}#map.fly #mpt .pt .n{width:24px;height:24px;font-size:12px;grid-row:1;margin-top:11px}
 #map.fly:not(.flypc) #mpt .pt input{height:46px;font-size:15px;padding:0 4px}#map.fly:not(.flypc) #mpt .pt .nm{grid-column:2}#map.fly:not(.flypc) #mpt .pt [data-k=lat]{grid-column:3;grid-row:1}#map.fly:not(.flypc) #mpt .pt [data-k=lon]{grid-column:4;grid-row:1}#map.fly:not(.flypc) #mpt .pt .acts{grid-column:2/-1;grid-row:2;gap:6px}#map.fly:not(.flypc) #mpt .pt .acts .b{max-width:none;height:44px;font-size:18px}
 #map.fly:not(.flypc) #mpt .bar .b,#map.fly:not(.flypc) #lbr .b{min-height:46px;font-size:15px;padding:0 10px}#map.fly:not(.flypc) #lbr .qrow>div:first-child{flex-basis:100%}#map.fly:not(.flypc) #lbr .qrow>.bar{flex:1;justify-content:flex-end}}
@@ -5415,6 +5415,10 @@ body.flypc #flyR:hover{height:24px!important;background:#0d47a1!important}
 #flyB{padding-right:var(--sbw,0px)!important;box-sizing:border-box}
 #flyB>#fbHide{position:absolute!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:var(--sbw,60px)!important;height:auto!important;margin:0!important;transform:none!important;border:0!important;border-left:1px solid #3a3a3a!important;border-radius:0!important;background:#1e1e1e!important;color:#fff!important;font-size:22px!important}
 #map.fly.flypc #flyB>#fbHide{font-size:16px!important}
+/* v4.8.8 b6: ปุ่ม Prev/Next WP ที่ใช้ไม่ได้ จางเท่าปุ่ม D→ · เนื้อหากล่องที่ถูกจำกัดความสูง (pnlfit) เลื่อนในกล่อง */
+#map.fly #flyT [data-fk="prev"]:disabled,#map.fly #flyT [data-fk="next"]:disabled{opacity:.38;filter:grayscale(1);cursor:not-allowed}
+#map.fly.flypc #flyT [data-fk="prev"]:disabled,#map.fly.flypc #flyT [data-fk="next"]:disabled{opacity:.4;filter:none}
+#map.fly :is(#fp,#lbr,#mac,#msum,#mpt) .pb[data-pf]{overflow-y:auto!important}
 #map.fly:has(#flySb:not([hidden])) #flyZ{bottom:calc(30px + var(--zg,8px))!important}
 #flySb{height:30px!important;min-height:30px!important;bottom:0!important}
 #map.fly:has(#flySb:not([hidden])) #at{right:64px!important}
@@ -6457,9 +6461,9 @@ if(wkFly)wkGet();
 })();
 </script>
 <script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */
-(function(){try{const mp=document.getElementById("map");if(!mp)return;const IDS=["msar","msel","lbs","lba"];
+(function(){try{const mp=document.getElementById("map");if(!mp)return;/* v4.8.8 b6: + LAYER, Saved routes, Aircraft, Summary, จุดพิกัดในเส้นทาง */const IDS=["msar","msel","lbs","lba","fp","lbr","mac","msum","mpt"];
 function fit(){try{if(document.hidden)return;const fly=mp.classList.contains("fly");const R=mp.getBoundingClientRect();let lim=R.bottom-6;if(fly){const B=document.getElementById("flyB");if(B&&!B.hidden&&B.offsetParent){const t=B.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-8)}const sb=document.getElementById("flySb");if(sb&&!sb.hidden&&sb.offsetParent){const t=sb.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-6)}}
-IDS.forEach(id=>{const P=document.getElementById(id);if(!P)return;const pb=P.querySelector(".pb");if(!pb)return;const on=fly&&P.offsetParent&&!P.classList.contains("min");if(!on){if(pb.dataset.pf){pb.style.removeProperty("max-height");delete pb.dataset.pf}return}const pt=pb.getBoundingClientRect().top,pad=parseFloat(getComputedStyle(P).paddingBottom)||0,h=Math.max(140,Math.floor(lim-pt-pad-2));if(pb.dataset.pf!==String(h)){pb.style.setProperty("max-height",h+"px","important");pb.dataset.pf=String(h)}})}catch(e){}}
+IDS.forEach(id=>{const P=document.getElementById(id);if(!P)return;const pb=P.querySelector(".pb");if(!pb)return;const on=fly&&P.offsetParent&&!P.classList.contains("min");const cur=pb.style.getPropertyValue("max-height"),pri=pb.style.getPropertyPriority("max-height");if(cur&&pri!=="important")pb.dataset.pfo=cur;if(!on){if(pb.dataset.pf){pb.style.removeProperty("max-height");if(pb.dataset.pfo)pb.style.maxHeight=pb.dataset.pfo;delete pb.dataset.pf}return}const pt=pb.getBoundingClientRect().top,pad=parseFloat(getComputedStyle(P).paddingBottom)||0;let h=Math.max(140,Math.floor(lim-pt-pad-2));const o=pb.dataset.pfo;if(o&&/^[\d.]+px$/.test(o))h=Math.min(h,Math.max(140,parseFloat(o)));if(pb.dataset.pf!==String(h)||pri!=="important"){pb.style.setProperty("max-height",h+"px","important");pb.dataset.pf=String(h)}})}catch(e){}}
 window.pnlFit=fit;setInterval(fit,400);/* v4.8.8 b3: ปุ่มย่อ ▾ / เรียกกลับ ▴ ของแถบ INFO กว้างเท่าและตรงแนวกับปุ่มคอลัมน์ขวา (+ − North) */
 function sbFit(){try{if(document.hidden||!mp.classList.contains("fly"))return;const Z=document.getElementById("flyZ");const zb=Z&&[...Z.querySelectorAll("button")].find(b=>b.offsetWidth>0&&b.dataset.fk==="zi")||Z&&[...Z.querySelectorAll("button")].find(b=>b.offsetWidth>0);if(!zb)return;const R=mp.getBoundingClientRect(),r=zb.getBoundingClientRect(),w=Math.round(r.width),rt=Math.max(0,Math.round(R.right-r.right));
 const set=(el,k,v)=>{if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important")};
