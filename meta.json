@@ -1,0 +1,21 @@
+{
+ "airac": "2026-11-26",
+ "source": "https://aip.caat.or.th/2026-11-26-AIRAC/html/eAIP/",
+ "routes": 136,
+ "points": 347,
+ "missing": [
+  "G474:VTP7",
+  "W8:VTR5",
+  "L770:VTBD",
+  "L770:VTBS",
+  "L880:VTBD",
+  "L880:VTBS",
+  "Y2:VTD58",
+  "Y3:VTD58",
+  "Y11:VTP7",
+  "Y11:VTR13",
+  "Y12:VTBS"
+ ],
+ "conflicts": [],
+ "built": "2026-12-04T12:40Z"
+}
