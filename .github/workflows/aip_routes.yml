@@ -75,9 +75,10 @@ jobs:
           N="${{ steps.ac.outputs.new }}"; TT="AIRAC ${N} มีผลแล้ว — อัปเดตข้อมูล AIP ในแอป"; [ -n "${{ inputs.base }}" ] && TT="[ทดสอบ] $TT"
           if gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq '.[].title' | grep -qxF "$TT"; then echo "มี Issue แล้ว"; exit 0; fi
           BODY=$(printf '%s\n' \
-            "รอบ AIRAC **${N}** มีผลแล้ว ตรวจพบอัตโนมัติจาก eAIP Thailand" "" \
+            "@${{ github.repository_owner }} รอบ AIRAC **${N}** มีผลแล้ว ตรวจพบอัตโนมัติจาก eAIP Thailand" "" \
             "- เส้นทางบิน + เขต P/R/D ของรอบนี้สร้างไว้ในกิ่ง \`aip-data\` แล้ว (ยังไม่ได้ฝังในแอป)" \
             "- ชาร์ต ENR (รีโป Tpadenr) ตรวจและอัปเดตเองในรอบเดียวกัน" "" \
             "**สิ่งที่ต้องทำ:** บอก Claude ว่า \"อัปเดต AIRAC\" เพื่อแก้ \`tools/aip/airac.txt\` เป็น ${N} แล้วนำ \`AWY0\`/\`AREA0\` ใหม่เข้าแอป ออกบิลด์ใหม่ ทดสอบ และปิด Issue นี้" "" \
             "ระหว่างนี้แอปจะแสดงป้ายเตือนว่าข้อมูล AIP ในแอปเลยรอบแล้ว")
-          gh api "repos/${{ github.repository }}/issues" -f title="$TT" -f body="$BODY" --jq .html_url
+          # มอบหมายให้เจ้าของรีโป + @กล่าวถึง → GitHub ส่งอีเมลแจ้ง (Participating) แม้ไม่ได้ Watch รีโป
+          gh api "repos/${{ github.repository }}/issues" -f title="$TT" -f body="$BODY" -f "assignees[]=${{ github.repository_owner }}" --jq .html_url
