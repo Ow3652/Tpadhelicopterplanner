@@ -481,7 +481,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    const ih=Buffer.alloc(13);ih.writeUInt32BE(256,0);ih.writeUInt32BE(256,4);ih[8]=8;ih[9]=2;const raw=Buffer.alloc(256*(1+256*3));for(let y=0;y<256;y++){raw[y*769]=0;for(let x=0;x<256;x++){raw[y*769+1+x*3]=128;raw[y*769+2+x*3]=50}}
    return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch('IHDR',ih),ch('IDAT',zlib.deflateSync(raw)),ch('IEND',Buffer.alloc(0))])})();
   await c3.route(/terrarium|Tpadterrain\/\d/,r=>r.fulfill({contentType:'image/png',body:png,headers:{'Access-Control-Allow-Origin':'*'}}));
-  await c3.addInitScript(()=>{window.__bm={n:0,c:0};const o=window.createImageBitmap;if(o)window.createImageBitmap=async(...a)=>{const bm=await o(...a);__bm.n++;const cl=bm.close.bind(bm);bm.close=()=>{__bm.c++;cl()};return bm}});
+  await c3.addInitScript(()=>{/* v4.9.3: ปิด OffscreenCanvas ให้ถอดในเธรดหลัก เพื่อตรวจว่า ImageBitmap ถูก close ครบ (ทางเวิร์กเกอร์ตรวจใน t4500 T13) */try{window.OffscreenCanvas=undefined}catch(e){}window.__bm={n:0,c:0};const o=window.createImageBitmap;if(o)window.createImageBitmap=async(...a)=>{const bm=await o(...a);__bm.n++;const cl=bm.close.bind(bm);bm.close=()=>{__bm.c++;cl()};return bm}});
   const q=await c3.newPage();await q.goto('http://localhost:8773/');await q.waitForTimeout(1300);
   await q.evaluate(()=>{try{kyClose()}catch(e){}flyOn();pts.length=0;pts.push({name:"A",lat:"1342.00N",lon:"10024.00E"},{name:"B",lat:"1500.00N",lon:"10200.00E"});drawPts();calc();MLP.on=true;MLP.first=false;
    M.z=12;M.touched=true;try{$("mlf").checked=true}catch(e){}navGo();if(!(NAVON?NAVUP:TUP))navRzn();
@@ -894,12 +894,12 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
   const n0=PERF.drawN;for(let i=0;i<5;i++){drawMap(true);await w(30)}o.draw=PERF.drawN-n0>=5&&PERFM.st().draw>0;
   o.gps=typeof navigator.geolocation.watchPosition==='function';
   document.querySelector('#flyT [data-fk="menu"]').click();await w(200);const L=document.querySelector('#flyM .fpm'),B=document.querySelector('#flyM .fbt');
-  o.line=!!L&&/^⚙ ภาระงาน \(1 นาทีล่าสุด\): วาดแผนที่ \d+ ครั้ง\/นาที/.test(L.textContent)&&/GPS \d+ ครั้ง\/นาที/.test(L.textContent)&&/ภาพแผนที่ \d+ ภาพ\/นาที/.test(L.textContent)&&/หน้าจอหน่วงเฉลี่ย \d+ ms/.test(L.textContent);
+  o.line=!!L&&/^⚙ ภาระงาน \(1 นาทีล่าสุด\): วาดแผนที่ \d+ ครั้ง\/นาที/.test(L.textContent)&&/GPS \d+ ครั้ง\/นาที/.test(L.textContent)&&/ภาพแผนที่ \d+ ภาพ\/นาที/.test(L.textContent)&&/หน้าจอหน่วงเฉลี่ย \d+ ms/.test(L.textContent)&&/หน่วงเกิน 100 ms \d+ ครั้ง/.test(L.textContent)&&/ถอดความสูงเบื้องหลัง /.test(L.textContent);
   o.after=!!B&&B.nextElementSibling===L;
   const t1=L.textContent;for(let i=0;i<10;i++){drawMap(true)}await w(2300);o.upd=document.querySelector('#flyM .fpm').textContent!==t1||PERFM.st().draw>=15;
   document.querySelector('#flyM [data-fx]').click();return Object.values(o).every(v=>v===true)||o});
  await c.close();
- t('T92 v4.9.2 ตัววัดภาระงาน: นับ drawMap (ห่อชั้นนอก) · บรรทัด ⚙ ใน Menu ต่อจาก ⏱ (วาดแผนที่/TAWS/หน่วง/GPS/ภาพแผนที่) · อัปเดตทุก 2 วินาทีขณะเปิด',r===true&&er.length===0,{r,er})}
+ t('T92 v4.9.2 ตัววัดภาระงาน (v4.9.3: + หน่วงเกิน 100 ms พร้อมสาเหตุ, ถอดความสูงเบื้องหลัง): นับ drawMap (ห่อชั้นนอก) · บรรทัด ⚙ ใน Menu ต่อจาก ⏱ (วาดแผนที่/TAWS/หน่วง/GPS/ภาพแผนที่) · อัปเดตทุก 2 วินาทีขณะเปิด',r===true&&er.length===0,{r,er})}
 // v4.9.2: ตัวกลาง METAR proxy แบ่งแคช NOTAM เป็นชิ้น (> 100 KB) — จำลอง CacheService/UrlFetchApp
 {const src=fs.readFileSync(path.join(__dirname,'..','METAR proxy Apps Script.gs'),'utf8');const store={};const cache={get:k=>k in store?store[k]:null,put:(k,v)=>{if(v.length>100000)throw new Error('big');store[k]=v},putAll:o=>{for(const k in o){if(o[k].length>100000)throw new Error('big');store[k]=o[k]}},getAll:ks=>{const r={};ks.forEach(k=>{if(k in store)r[k]=store[k]});return r}};
  let calls=0,body='<ALL-NOTAM-MSG>'+'X'.repeat(250000)+'</ALL-NOTAM-MSG>';const G={CacheService:{getScriptCache:()=>cache},ContentService:{createTextOutput:x=>({setMimeType:()=>x}),MimeType:{TEXT:1}},UrlFetchApp:{fetch:()=>{calls++;return{getResponseCode:()=>200,getContentText:()=>body}}}};

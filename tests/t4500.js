@@ -168,6 +168,17 @@ const ms=await p3.evaluate(()=>{const a=[],f=[],z=[];for(let i=0;i<12;i++){M.cx+
 await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});
 console.log('INFO เวลาวาดแผนที่ (iPad จำลอง CPU ช้า 4 เท่า) มัธยฐาน: แพนขณะเปิด TAWS',ms.med.toFixed(1),'ms · วาด TAWS ใหม่ทั้งจอ',ms.full.toFixed(1),'ms · ปิด TAWS',ms.off.toFixed(1),'ms');
 t('T12 แพนแผนที่ขณะเปิด TAWS เร็วใกล้เคียงตอนปิด (ใช้ภาพเดิม ไม่วาดใหม่ทุกครั้ง)',ms.med<ms.off+8,ms.med.toFixed(1)+' vs '+ms.off.toFixed(1)+' ms');
+// v4.9.3: ถอดข้อมูลความสูงในเวิร์กเกอร์ (เบื้องหลัง) — ค่าความสูงต้องเหมือนการถอดในเธรดหลักทุกจุด · เวิร์กเกอร์ใช้ไม่ได้ = ถอดในเธรดหลักแทน
+{const r=await p3.evaluate(async()=>{const o={ok:TRW.ok,n:TRW.n,nm0:TRW.nm,eq:0,cmp:0};
+  const main=async b=>{const bm=await trImg(b);const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0,256,256);const d=g.getImageData(0,0,256,256).data,a=new Int16Array(65536);for(let i=0,j=0;i<65536;i++,j+=4){const v=d[j]*256+d[j+1]+d[j+2]/256-32768;a[i]=v<-1000?-1000:Math.round(v)}return a};
+  for(const [x,y] of [[3197,1880],[3198,1880],[3197,1881]]){const b=await (await fetch('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/'+x+'/'+y+'.png')).blob();const A=await trwDecode(b),B=await main(b);o.cmp++;let same=A.length===B.length;for(let i=0;same&&i<A.length;i++)if(A[i]!==B[i])same=false;if(same)o.eq++}
+  TRW.ok=false;try{TRW.w&&TRW.w.terminate()}catch(e){}TRW.w=null;TR.t.clear();TR.bad.clear();TWS.k="";drawMap(false);
+  for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,250));if(!TR.pend.size&&!TR.qs.size&&TR.t.size>0)break}o.nm=TRW.nm;o.t=TR.t.size;return o});
+ t('T13 v4.9.3 ถอดข้อมูลความสูงในเวิร์กเกอร์ (ไม่บล็อกหน้าจอ) · ค่าความสูงตรงกับถอดในเธรดหลักทุกจุด (3 แผ่น) · เวิร์กเกอร์ใช้ไม่ได้ = ถอดในเธรดหลักแทน',r.ok===true&&r.n>0&&r.nm0===0&&r.cmp===3&&r.eq===3&&r.nm>0&&r.t>0,r)}
+// v4.9.3: ชายแดนวาดจากชิ้นที่สร้างไว้ต่อซูม (เฉพาะชิ้นในจอ) — เส้นยังอยู่ และเลื่อนตามแผนที่
+{const r=await p3.evaluate(()=>{bdSet(true);const z=7,c=wp(18.5,98.0,z);M.z=z;M.cx=c[0];M.cy=c[1];drawMap(false);const g=document.querySelector('#ov .bdc');const a=g&&g.getAttribute('d').length;const tr=g&&g.parentNode.getAttribute('transform');
+  M.cx+=300;drawMap(false);const g2=document.querySelector('#ov .bdc');const tr2=g2&&g2.parentNode.getAttribute('transform');const ch=BDC.ch.length;M.cx=wp(13.0,140.0,z)[0];M.cy=wp(13.0,140.0,z)[1];drawMap(false);const far=!document.querySelector('#ov .bdc');return{a,tr,tr2,ch,far}});
+ t('T14 v4.9.3 ชายแดนแบบชิ้นต่อซูม: มีเส้นในจอ · ย้ายตามแผนที่ (transform เปลี่ยน) · นอกประเทศไม่วาด',r.a>100&&/^translate\(/.test(r.tr)&&r.tr!==r.tr2&&r.ch>10&&r.far,r)}
 if(process.env.SHOT){await p3.screenshot({path:'/tmp/tw_ipad_l.png'});await p3.setViewportSize({width:834,height:1194});await p3.waitForTimeout(800);await p3.evaluate(()=>drawMap(false));await p3.waitForTimeout(800);await p3.screenshot({path:'/tmp/tw_ipad_p.png'})}
 await c3.close();
 await c2.close();

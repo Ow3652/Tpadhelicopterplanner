@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.2-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.3-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -33,18 +33,18 @@ document.addEventListener("pointerup",function(e){var b=e.target&&e.target.close
 C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash",[])};
 })();</script>
 <script id="perfm0">/* v4.9.2: ตัววัดภาระงาน (ส่วนต้น head) — นับ GPS fix / ภาพแผนที่ / ความหน่วงหน้าจอ ตั้งแต่เปิดหน้า · ไม่ส่งข้อมูลออกนอกเครื่อง · ทุกตัวอยู่ใน try */
-(function(){try{var P=window.PERF={t0:Date.now(),gps:[],tile:[],tileN:0,tileE:0,draw:[],tws:[],drawN:0,lag:[],inD:0};
+(function(){try{var P=window.PERF={t0:Date.now(),gps:[],tile:[],tileN:0,tileE:0,draw:[],tws:[],drawN:0,lag:[],inD:0,spk:[],wk:[]};
  var cut=function(a,now){while(a.length&&now-a[0][0]>60000)a.shift()};P.cut=cut;
  try{var g=navigator.geolocation;if(g&&g.watchPosition){var w0=g.watchPosition.bind(g),c0=g.getCurrentPosition.bind(g);
   g.watchPosition=function(ok,er,o){return w0(function(p){try{P.gps.push([Date.now(),0])}catch(e){}return ok&&ok(p)},er,o)};
   g.getCurrentPosition=function(ok,er,o){return c0(function(p){try{P.gps.push([Date.now(),0])}catch(e){}return ok&&ok(p)},er,o)}}}catch(e){}
  document.addEventListener("load",function(e){try{var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest("#tl,#tlb")){P.tile.push([Date.now(),0]);P.tileN++}}catch(x){}},true);
  document.addEventListener("error",function(e){try{var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest("#tl,#tlb"))P.tileE++}catch(x){}},true);
- var nx=Date.now()+500;setInterval(function(){try{var n=Date.now();if(!document.hidden){P.lag.push([n,Math.max(0,n-nx)])}nx=n+500;cut(P.lag,n)}catch(e){}},500);
+ var nx=Date.now()+500;setInterval(function(){try{var n=Date.now();if(!document.hidden){var lg=Math.max(0,n-nx);P.lag.push([n,lg]);if(lg>100)P.spk.push([n,lg])}nx=n+500;cut(P.lag,n);cut(P.spk,n)}catch(e){}},500);
 }catch(e){}})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.2</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.3</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -542,7 +542,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.2</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.3</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -1819,7 +1819,7 @@ for(let tx=Math.floor((ox-RMX)/TS);tx<=Math.floor((ox+W+RMX)/TS);tx++){
 const wx=((tx%n)+n)%n;
 layU().forEach((u,ui)=>{const en=u===ENR.u;if(en&&!enrIn(z,wx,ty))return;const k=LAY.k+ui+"/"+z+"/"+wx+"/"+ty+"/"+tx;want.add(k);
 let im=M.cache.get(k);
-if(!im){im=new Image();im.alt="";im.draggable=false;im.className="tile";{const L=LAY;im.onerror=()=>tileOz(im,L)}im.style.zIndex=ui;im._u=u;im._z=z;im._x=wx;im._y=ty;im._d=0;im._sx=0;im._sy=0;if(en)enrTile(im);else{im.src=tileSrc(u,z,wx,ty);tileWatch(im)}tl.appendChild(im);M.cache.set(k,im)}
+if(!im){im=new Image();im.decoding="async";im.alt="";im.draggable=false;im.className="tile";{const L=LAY;im.onerror=()=>tileOz(im,L)}im.style.zIndex=ui;im._u=u;im._z=z;im._x=wx;im._y=ty;im._d=0;im._sx=0;im._sy=0;if(en)enrTile(im);else{im.src=tileSrc(u,z,wx,ty);tileWatch(im)}tl.appendChild(im);M.cache.set(k,im)}
 im.style.left=(tx*TS-ox-im._sx)+"px";im.style.top=(ty*TS-oy-im._sy)+"px"})}}
 for(const[k,im]of M.cache)if(!want.has(k)){tileDrop(im);M.cache.delete(k)}
 {const wb=$("wx");if(RMX||RMY){wb.style.inset="auto";wb.style.left=-RMX+"px";wb.style.top=-RMY+"px";wb.style.width=(W+2*RMX)+"px";wb.style.height=(H+2*RMY)+"px"}else{wb.style.inset="";wb.style.left=wb.style.top=wb.style.width=wb.style.height=""}}
@@ -2214,7 +2214,7 @@ const zr=Math.min(z,7),ts=256*2**(z-zr),n=2**zr,want=new Set(),times=new Set(WX.
 for(let ty=Math.floor(oy/ts);ty<=Math.floor((oy+H)/ts);ty++){if(ty<0||ty>=n)continue;
 for(let tx=Math.floor(ox/ts);tx<=Math.floor((ox+W)/ts);tx++){const w=((tx%n)+n)%n,p=zr+"/"+w+"/"+ty+"/"+tx;want.add(p);
 WX.frames.forEach((fr,fi)=>{if(fi!==WX.idx&&!WX.pre)return;const k=fr.time+"|"+p;let im=WX.img.get(k);
-if(!im){im=new Image();im.className="wt";im.alt="";im.draggable=false;im.dataset.p=p;im.dataset.t=fr.time;
+if(!im){im=new Image();im.decoding="async";im.className="wt";im.alt="";im.draggable=false;im.dataset.p=p;im.dataset.t=fr.time;
 im.src=WX.host+fr.path+"/256/"+zr+"/"+w+"/"+ty+"/2/1_0.png";tb.appendChild(im);WX.img.set(k,im)}
 im.style.left=(tx*ts-ox)+"px";im.style.top=(ty*ts-oy)+"px";im.style.width=im.style.height=ts+"px";im.style.display=fi===WX.idx?"":"none"})}}
 for(const[k,im]of WX.img)if(!want.has(im.dataset.p)||!times.has(im.dataset.t)){im.remove();WX.img.delete(k)}
@@ -2805,7 +2805,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.2 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.3 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -3835,9 +3835,18 @@ var MT0=[["x3084",16.9717,98.7067],["x3205",18.665,99.3733],["x3281",9.2767,98.4
 try{BDON=localStorage.getItem("heliBd")!=="0"}catch(e){}
 try{const c=JSON.parse(localStorage.getItem("heliBDCache2")||"null");BD=Array.isArray(c)&&c.length>50?c:tdArr(LB0)}catch(e){BD=tdArr(LB0)}
 function bdSet(on){BDON=!!on;try{localStorage.setItem("heliBd",on?"1":"0")}catch(e){}try{$("fbd").checked=BDON}catch(e){}}
-function bdLayer(z,ox,oy,W,H){if(!BDON||!BD||BD.length<2)return"";let d="",px=null,py=null,pla=null,plo=null;
-for(let i=0;i<BD.length;i++){const q=BD[i];if(pla!==null&&Math.hypot(q[0]-pla,(q[1]-plo)*Math.cos(q[0]*Math.PI/180))>1)px=null;pla=q[0];plo=q[1];const w=wp(q[0],q[1],z),x=w[0]-ox,y=w[1]-oy;if(px!==null&&Math.abs(x-px)<1.2&&Math.abs(y-py)<1.2&&i<BD.length-1)continue;d+=(px===null?"M":"L")+x.toFixed(1)+" "+y.toFixed(1);px=x;py=y}
-return`<path class="bdc" d="${d}"/><path class="bdw" d="${d}"/>`}
+/* v4.9.3: ชายแดน — สร้างเส้นเป็นพิกัดโลกครั้งเดียวต่อซูม แบ่งเป็นชิ้นละ 64 จุดพร้อมกรอบ แล้ววาดเฉพาะชิ้นที่อยู่ในจอ (เดิมคำนวณทุกจุดทุกครั้งที่วาด) */
+const BDC={z:-1,src:null,ch:[]};
+function bdBuild(z){const ch=[];let cur=null,px=null,py=null,pla=null,plo=null,cnt=0;
+ const open=(x,y,cont)=>{cur={d:(cont?"M"+x.toFixed(1)+" "+y.toFixed(1):""),x0:x,x1:x,y0:y,y1:y};ch.push(cur);cnt=0};
+ for(let i=0;i<BD.length;i++){const q=BD[i];let brk=pla!==null&&Math.hypot(q[0]-pla,(q[1]-plo)*Math.cos(q[0]*Math.PI/180))>1;pla=q[0];plo=q[1];const w=wp(q[0],q[1],z),x=w[0],y=w[1];
+  if(!brk&&px!==null&&Math.abs(x-px)<1.2&&Math.abs(y-py)<1.2&&i<BD.length-1)continue;
+  if(!cur||cnt>=64)open(px!==null&&!brk?px:x,px!==null&&!brk?py:y,px!==null&&!brk);
+  cur.d+=(px===null||brk?"M":"L")+x.toFixed(1)+" "+y.toFixed(1);cnt++;if(x<cur.x0)cur.x0=x;if(x>cur.x1)cur.x1=x;if(y<cur.y0)cur.y0=y;if(y>cur.y1)cur.y1=y;px=x;py=y}
+ BDC.z=z;BDC.src=BD;BDC.ch=ch}
+function bdLayer(z,ox,oy,W,H){if(!BDON||!BD||BD.length<2)return"";if(BDC.z!==z||BDC.src!==BD)bdBuild(z);const m=Math.max(W,H)*.5+120;let d="";
+ for(const c of BDC.ch)if(c.x1>=ox-m&&c.x0<=ox+W+m&&c.y1>=oy-m&&c.y0<=oy+H+m)d+=c.d;if(!d)return"";
+ return`<g transform="translate(${(-ox).toFixed(1)} ${(-oy).toFixed(1)})"><path class="bdc" d="${d}"/><path class="bdw" d="${d}"/></g>`}
 /* ===== v4.7.9 b4: สถานที่จาก OpenStreetMap — สนามบิน (OH — v4.7.9 b5 แสดงเฉพาะ aerodrome/airstrip ไม่รวมลานจอด ฮ.) และยอดเขา (OP) ในประเทศไทย
  ข้อมูล © OpenStreetMap contributors (ODbL) ดึงด้วย tools/osm/osm_places.py → ชีต "OSM Helipad-Airport"/"OSM Peak" · ฝังไว้ใช้ออฟไลน์ โหลดจากชีตเมื่อออนไลน์ (heliOHCache/heliOPCache)
  OH0: [ชื่อ, ชื่อ EN, ชนิด A/S/H/P, ICAO, ความสูง ft, lat, lon, OSM id] · OP0: [ชื่อ, ชื่อ EN, ความสูง m, lat, lon] */
@@ -4503,12 +4512,26 @@ TR.qs.add(k);if(TR.qs.size>300)TR.qs.delete(TR.qs.values().next().value);trPump(
 function trDecode(k,bm){if(!TR.cv){TR.cv=document.createElement("canvas");TR.cv.width=TR.cv.height=256}const g=TR.cv.getContext("2d",{willReadFrequently:true});g.clearRect(0,0,256,256);g.drawImage(bm,0,0,256,256);
 const d=g.getImageData(0,0,256,256).data,a=new Int16Array(65536);for(let i=0,j=0;i<65536;i++,j+=4){const v=d[j]*256+d[j+1]+d[j+2]/256-32768;a[i]=v<-1000?-1000:Math.round(v)}
 TR.t.set(k,a);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);TR.err=""}
+/* v4.9.3: ถอดข้อมูลความสูงในเธรดเบื้องหลัง (Web Worker จาก Blob — แอปยังเป็นไฟล์เดียว) ไม่ให้หน้าจอสะดุดตอนซูม/เลื่อนแผนที่ขณะเปิด TAWS
+ ต้องมี OffscreenCanvas + createImageBitmap ในเวิร์กเกอร์ (Safari 16.4+) ไม่มี/ผิดพลาด = TRW.ok=false แล้วถอดในเธรดหลักแบบเดิม (trDecode) */
+const TRW={w:null,ok:null,cb:new Map(),id:0,n:0,nm:0};window.TRW=TRW;
+function trwGet(){if(TRW.ok===false)return null;if(TRW.w)return TRW.w;try{if(typeof OffscreenCanvas==="undefined"||!window.Worker||!window.createImageBitmap||!window.Blob||!window.URL)throw new Error("unsupported");
+ const src='let cv,g;onmessage=async e=>{const m=e.data;try{const bm=await createImageBitmap(m.b);if(!cv){cv=new OffscreenCanvas(256,256);g=cv.getContext("2d",{willReadFrequently:true})}g.clearRect(0,0,256,256);g.drawImage(bm,0,0,256,256);if(bm.close)bm.close();const d=g.getImageData(0,0,256,256).data,a=new Int16Array(65536);for(let i=0,j=0;i<65536;i++,j+=4){const v=d[j]*256+d[j+1]+d[j+2]/256-32768;a[i]=v<-1000?-1000:Math.round(v)}postMessage({id:m.id,a:a},[a.buffer])}catch(x){postMessage({id:m.id,err:String(x&&x.message||x)})}}';
+ const u=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));const w=new Worker(u);
+ w.onmessage=e=>{const c=TRW.cb.get(e.data.id);if(c){TRW.cb.delete(e.data.id);c(e.data)}};
+ w.onerror=e=>{try{e.preventDefault&&e.preventDefault()}catch(x){}TRW.ok=false;try{w.terminate()}catch(x){}TRW.w=null;const L=[...TRW.cb.values()];TRW.cb.clear();L.forEach(c=>c({err:"worker"}))};
+ TRW.w=w;TRW.ok=true;return w}catch(e){TRW.ok=false;return null}}
+function trwDecode(blob){return new Promise((ok,no)=>{const w=trwGet();if(!w)return no(new Error("noworker"));const id=++TRW.id,t=setTimeout(()=>{TRW.cb.delete(id);no(new Error("timeout"))},10000);
+ TRW.cb.set(id,d=>{clearTimeout(t);if(d&&d.a){TRW.n++;ok(d.a)}else no(new Error(d&&d.err||"worker"))});try{w.postMessage({id:id,b:blob})}catch(e){clearTimeout(t);TRW.cb.delete(id);no(e)}})}
+function trStore(k,a){TR.t.set(k,a);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);TR.err=""}
 function trImg(b){if(window.createImageBitmap)return createImageBitmap(b);return new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=e=>{URL.revokeObjectURL(u);no(e)};im.src=u})}
 function trPump(){if(TOWN.st==="loading")return;while(TR.pend.size<6&&TR.qs.size){const k=TR.qs.values().next().value;TR.qs.delete(k);if(TR.t.has(k))continue;
 const p=k.split("/").map(Number),src=trSrc(p[0],p[1],p[2]);if(!src){TR.bad.set(k,Date.now());continue}TR.pend.add(k);
 /* v4.8.1 b8: จำกัดเวลา 15 วินาที — เดิมคำขอค้าง (สัญญาณแย่) ยึดช่องโหลด 6 ช่องจน TAWS/FLTA ไม่ได้ข้อมูลใหม่ */const ac=new AbortController(),tmo=setTimeout(()=>ac.abort(),15000);
 fetch(src.u,{mode:"cors",credentials:"omit",signal:ac.signal}).then(async r=>{if(r.status===404&&src.own){TR.t.set(k,TR0);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);return}
-if(!r.ok)throw new Error("http "+r.status);const bm=await trImg(await r.blob());try{trDecode(k,bm)}catch(e){TR.err="cors";throw e}finally{/* v4.8.1 b6: คืนหน่วยความจำภาพทันที (iOS เก็บไว้นาน) */try{if(bm&&bm.close)bm.close()}catch(x){}}})
+if(!r.ok)throw new Error("http "+r.status);const bl=await r.blob();
+if(trwGet()){try{trStore(k,await trwDecode(bl));return}catch(e){/* เวิร์กเกอร์ถอดไม่ได้ — ถอดในเธรดหลักแทน */}}
+TRW.nm++;const bm=await trImg(bl);try{trDecode(k,bm)}catch(e){TR.err="cors";throw e}finally{/* v4.8.1 b6: คืนหน่วยความจำภาพทันที (iOS เก็บไว้นาน) */try{if(bm&&bm.close)bm.close()}catch(x){}}})
 .catch(()=>{TR.bad.set(k,Date.now())}).finally(()=>{clearTimeout(tmo);TR.pend.delete(k);trChanged();trPump()})}}
 /* หาแผ่นข้อมูลของช่อง (tx,ty) ที่ซูม ez ถ้ายังไม่มี ใช้แผ่นแม่ที่ซูมต่ำกว่า (สูงสุด 6 ระดับ) ที่โหลดไว้แล้ว */
 function trRes(ez,tx,ty,req){const n0=2**ez;if(ty<0||ty>=n0)return null;let pb=false;
@@ -4526,7 +4549,7 @@ const TW={on:false,alt:1500,gps:false,yb:1000,op:55,pf:false,fl:false,snd:true,f
 try{const o=JSON.parse(localStorage.getItem("heliTaws")||"null");if(o)for(const k in TW)if(k in o)TW[k]=o[k]}catch(e){}
 function twSave(){try{localStorage.setItem("heliTaws",JSON.stringify(TW))}catch(e){}}
 function twRef(){const g=TW.gps&&typeof MLP!=="undefined"&&MLP&&MLP.alt!=null&&MLP.t&&Date.now()-MLP.t<30000;return{ft:g?MLP.alt*FT:TW.alt,g:!!g}}
-const fnum=n=>Math.round(n).toLocaleString("en-US");
+const fnum=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");/* v4.9.3: เร็วกว่า toLocaleString (ใช้ทุกครั้งที่วาด TAWS) */
 function twSync(){const q=id=>document.getElementById(id);
 ["twon","twon2"].forEach(id=>{const e=q(id);if(e)e.checked=TW.on});["twalt","twalt2","twalt3"].forEach(id=>{const e=q(id);if(e&&document.activeElement!==e)e.value=TW.alt});
 if(q("twgps"))q("twgps").checked=TW.gps;if(q("twgps3"))q("twgps3").checked=TW.gps;if(q("twyb"))q("twyb").value=String(TW.yb);if(q("twop"))q("twop").value=TW.op;if(q("smalt")&&document.activeElement!==q("smalt")&&!(typeof SIM!=="undefined"&&SIM.altP!=null))q("smalt").value=TW.alt;
@@ -4556,9 +4579,11 @@ const rx=Math.floor(ox-PAD),ry=Math.floor(oy-PAD),rw=W+2*PAD,rh=H+2*PAD,cw=Math.
 if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
 const ez=Math.min(z,TEZ),f=2**(z-ez),rm=(ref.ft-100)/FT,ym=(ref.ft-TW.yb)/FT,g=cv.getContext("2d"),img=g.createImageData(cw,ch),d=img.data,A=Math.round(Math.max(5,Math.min(95,TW.op))/100*255),cache=new Map();let miss=0,tot=0;
 const vx0=Math.floor((ox-rx)/S),vx1=Math.ceil((ox+W-rx)/S),vy0=Math.floor((oy-ry)/S),vy1=Math.ceil((oy+H-ry)/S);
-for(let j=0;j<ch;j++){const py=(ry+(j+.5)*S)/f,ty=Math.floor(py/256),inY=j>=vy0&&j<vy1;for(let i=0;i<cw;i++){const px=(rx+(i+.5)*S)/f,tx=Math.floor(px/256),ck=(tx+1e6)*4096+ty,inV=inY&&i>=vx0&&i<vx1;
-let r=cache.get(ck);if(r===undefined){r=trRes(ez,tx,ty,true);cache.set(ck,r)}if(inV)tot++;if(!r){if(inV)miss++;continue}
-const e=trVal(r,px,py);if(e>=ym){const o=(j*cw+i)*4;if(e>=rm){d[o]=225;d[o+1]=20;d[o+2]=20}else{d[o]=255;d[o+1]=196;d[o+2]=0}d[o+3]=A}}}
+/* v4.9.3: หาแผ่นข้อมูลใหม่เฉพาะเมื่อข้ามแผ่น (ltx) และอ่านค่าตรงจากอาร์เรย์ (เดิมค้น Map + เรียก trVal ทุกจุด) — ผลเหมือนเดิม */
+for(let j=0;j<ch;j++){const py=(ry+(j+.5)*S)/f,ty=Math.floor(py/256),inY=j>=vy0&&j<vy1;let ltx=NaN,r=null,a=null,rf=1,bx=0,Yo=0;for(let i=0;i<cw;i++){const px=(rx+(i+.5)*S)/f,tx=Math.floor(px/256),inV=inY&&i>=vx0&&i<vx1;
+if(tx!==ltx){ltx=tx;const ck=(tx+1e6)*4096+ty;r=cache.get(ck);if(r===undefined){r=trRes(ez,tx,ty,true);cache.set(ck,r)}if(r){a=r.a;rf=r.f;bx=r.bx;let Y=Math.floor(py/rf)-r.by;Y=Y<0?0:Y>255?255:Y;Yo=Y*256}}
+if(inV)tot++;if(!r){if(inV)miss++;continue}
+let X=Math.floor(px/rf)-bx;X=X<0?0:X>255?255:X;const e=a[Yo+X];if(e>=ym){const o=(j*cw+i)*4;if(e>=rm){d[o]=225;d[o+1]=20;d[o+2]=20}else{d[o]=255;d[o+1]=196;d[o+2]=0}d[o+3]=A}}}
 g.putImageData(img,0,0);TWS.miss=tot?miss/tot:0}
 const Q=TWS.r;cv.style.left=(Q.x-(ox-L))+"px";cv.style.top=(Q.y-(oy-T))+"px";cv.style.width=Q.w+"px";cv.style.height=Q.h+"px";
 if(TWS.miss>.02)st=(TR.pend.size||TR.qs.size)?"กำลังโหลดข้อมูลความสูง…":(navigator.onLine===false?"ออฟไลน์: ไม่มีข้อมูลความสูงที่เก็บไว้บางส่วนของจอ":(TR.err==="cors"?"อ่านข้อมูลความสูงไม่ได้ (เบราว์เซอร์ปฏิเสธ)":"โหลดข้อมูลความสูงบางส่วนไม่ได้"))}
@@ -4725,7 +4750,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.9.2; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.9.3; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5868,7 +5893,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.2" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.3" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -7076,13 +7101,18 @@ window.sbFit=sbFit;setInterval(sbFit,400);addEventListener("resize",()=>setTimeo
 addEventListener("resize",()=>setTimeout(fit,60))}catch(e){}})();</script>
 <script id="perfm">/* v4.9.2: ตัววัดภาระงาน (ห่อ drawMap/twsDraw ชั้นนอกสุด) → window.PERFM.txt() บรรทัด .fpm ใน Menu ต่อจาก ⏱ (อัปเดตทุก 2 วินาทีขณะ Menu เปิด) */
 (function(){try{var P=window.PERF;if(!P)return;var pn=function(){return performance&&performance.now?performance.now():Date.now()};
- if(typeof window.drawMap==="function"){var d0=window.drawMap;window.drawMap=function(){var a=pn();P.inD++;try{return d0.apply(this,arguments)}finally{P.inD--;try{var n=Date.now();P.draw.push([n,pn()-a]);P.drawN++}catch(e){}}}}
- if(typeof window.twsDraw==="function"){var t0=window.twsDraw;window.twsDraw=function(){var a=pn(),inside=P.inD>0;try{return t0.apply(this,arguments)}finally{try{P.tws.push([Date.now(),pn()-a,inside?1:0])}catch(e){}}}}
+ var wk=function(n,dur,lab){P.wk.push([n,dur,lab]);if(P.wk.length>400)P.wk.splice(0,P.wk.length-400)};
+ if(typeof window.drawMap==="function"){var d0=window.drawMap;window.drawMap=function(){var a=pn();P.inD++;try{return d0.apply(this,arguments)}finally{P.inD--;try{var n=Date.now(),du=pn()-a;P.draw.push([n,du]);P.drawN++;wk(n,du,"วาดแผนที่")}catch(e){}}}}
+ /* v4.9.3: ถอดข้อมูลความสูงในเธรดหลัก (เมื่อใช้เวิร์กเกอร์ไม่ได้) */if(typeof window.trDecode==="function"){var r0=window.trDecode;window.trDecode=function(){var a=pn();try{return r0.apply(this,arguments)}finally{try{wk(Date.now(),pn()-a,"ถอดความสูง")}catch(e){}}}}
+ if(typeof window.twsDraw==="function"){var t0=window.twsDraw;window.twsDraw=function(){var a=pn(),inside=P.inD>0;try{return t0.apply(this,arguments)}finally{try{var n=Date.now(),du=pn()-a;P.tws.push([n,du,inside?1:0]);if(!inside)wk(n,du,"TAWS")}catch(e){}}}}
+ /* v4.9.3: หน่วงเกิน 100 ms แต่ละครั้ง → งานที่ใช้เวลานานสุดในช่วงนั้น · ไม่มีงานของแอป แต่มีภาพแผนที่เข้ามา ≥ 3 ภาพ = ถอดภาพแผนที่ · นอกนั้น = เบราว์เซอร์ */
+ function why(){var o={};P.spk.forEach(function(s){var t=s[0],w0=t-s[1]-80,best=null;P.wk.forEach(function(x){if(x[0]>=w0&&x[0]-x[1]<=t&&(!best||x[1]>best[1]))best=x});
+  var lab=best&&best[1]>=30?best[2]:(P.tile.filter(function(x){return x[0]>=w0&&x[0]<=t}).length>=3?"ภาพแผนที่":"เบราว์เซอร์");o[lab]=(o[lab]||0)+1});return o}
  function st(){var n=Date.now();["gps","tile","draw","tws","lag"].forEach(function(k){P.cut(P[k],n)});
   var span=Math.min(60000,n-P.t0)||1,sum=function(a){return a.reduce(function(s,x){return s+x[1]},0)},per=function(a){return Math.round(a.length*60000/span)};
   var dS=sum(P.draw),tO=P.tws.filter(function(x){return!x[2]}),busy=(dS+sum(tO))/span*100,lagA=P.lag.length?sum(P.lag)/P.lag.length:0,lagM=P.lag.reduce(function(m,x){return Math.max(m,x[1])},0);
-  return{draw:per(P.draw),drawMs:P.draw.length?dS/P.draw.length:0,tws:per(P.tws),twsMs:P.tws.length?sum(P.tws)/P.tws.length:0,busy:busy,lagA:lagA,lagM:lagM,gps:per(P.gps),tile:per(P.tile),tileN:P.tileN,tileE:P.tileE,drawN:P.drawN,span:span}}
- function txt(){var o=st(),r=function(x){return Math.round(x)};return"⚙ ภาระงาน (1 นาทีล่าสุด): วาดแผนที่ "+o.draw+" ครั้ง/นาที · เฉลี่ย "+r(o.drawMs)+" ms · TAWS "+o.tws+" ครั้ง · "+r(o.twsMs)+" ms · ใช้เวลาวาด "+o.busy.toFixed(1)+"% · หน้าจอหน่วงเฉลี่ย "+r(o.lagA)+" ms สูงสุด "+r(o.lagM)+" ms · GPS "+o.gps+" ครั้ง/นาที · ภาพแผนที่ "+o.tile+" ภาพ/นาที (รวม "+o.tileN+(o.tileE?", โหลดไม่ได้ "+o.tileE:"")+")"}
+  return{why:why(),spk:P.spk.length,wkr:(window.TRW?(TRW.ok===false?"ไม่ได้":TRW.n):"-"),draw:per(P.draw),drawMs:P.draw.length?dS/P.draw.length:0,tws:per(P.tws),twsMs:P.tws.length?sum(P.tws)/P.tws.length:0,busy:busy,lagA:lagA,lagM:lagM,gps:per(P.gps),tile:per(P.tile),tileN:P.tileN,tileE:P.tileE,drawN:P.drawN,span:span}}
+ function txt(){var o=st(),r=function(x){return Math.round(x)};return"⚙ ภาระงาน (1 นาทีล่าสุด): วาดแผนที่ "+o.draw+" ครั้ง/นาที · เฉลี่ย "+r(o.drawMs)+" ms · TAWS "+o.tws+" ครั้ง · "+r(o.twsMs)+" ms · ใช้เวลาวาด "+o.busy.toFixed(1)+"% · หน้าจอหน่วงเฉลี่ย "+r(o.lagA)+" ms สูงสุด "+r(o.lagM)+" ms · GPS "+o.gps+" ครั้ง/นาที · ภาพแผนที่ "+o.tile+" ภาพ/นาที (รวม "+o.tileN+(o.tileE?", โหลดไม่ได้ "+o.tileE:"")+") · หน่วงเกิน 100 ms "+o.spk+" ครั้ง"+(o.spk?" ("+Object.keys(o.why).map(function(k){return k+" "+o.why[k]}).join(", ")+")":"")+" · ถอดความสูงเบื้องหลัง "+o.wkr}
  window.PERFM={st:st,txt:txt};
  setInterval(function(){try{var e=document.querySelector("#flyM:not([hidden]) .fpm");if(e)e.textContent=txt()}catch(x){}},2000);
 }catch(e){}})();</script>
