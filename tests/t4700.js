@@ -715,6 +715,22 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   lbOpen('r');await w(300);return o});
  const h=await q.$('#lbr .ph b');const bb=await h.boundingBox();await q.mouse.move(bb.x+5,bb.y+5);await q.mouse.down();await q.mouse.move(bb.x+205,bb.y+105,{steps:5});await q.mouse.up();await q.waitForTimeout(300);r.lbr=await q.evaluate(x=>$('lbr').getBoundingClientRect().left-x>150,bb.x);
  await c.close();t('T80 v4.8.8 b6 ปุ่ม Prev/Next ที่ใช้ไม่ได้จางเท่า D→ · ไอคอน Airport ใหญ่กว่าไอคอนจุดอื่น/OSM Airport 10% · กล่องเส้นทางที่เก็บไว้ลากซ้าย-ขวาได้ · กล่อง LAYER ลากลงล่างแล้วหดไม่เลยแถบ INFO',Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
+// v4.8.9: NOTAM (ตัวอ่านข้อความ / เส้นทาง VIP ตาม airway AIP / ชั้นแผนที่ / NOTAM ON ROUTE / แถบเตือนไม่มีเสียง)
+{const c=await b.newContext({viewport:{width:820,height:1180},deviceScaleFactor:1,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const xml=fs.readFileSync(path.join(__dirname,'notam_sample.xml'),'utf8');
+ const r=await q.evaluate(async(xml)=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={};try{$('kyd').hidden=true}catch(e){}const N=NOTAMT;N.setData(xml,Date.now());const L=N.state.list,f=id=>L.find(n=>n.id===id);
+  o.n=L.length===13&&!f('J7200/26')&&!f('J7300/26');/* NOTAMC ยกเลิกฉบับเดิม */
+  const c=f('J6612/26').g[0];o.circle=c.t==='c'&&Math.abs(c.r-3)<1e-6&&Math.abs(c.la-13.1403)<0.001&&Math.abs(c.lo-101.0467)<0.001&&f('J6612/26').hi===9000&&f('J6612/26').cat==='PJE';
+  o.poly=f('J7100/26').g[0].t==='p'&&f('J7100/26').cat==='RES';
+  const v=f('H1761/26');o.vip=v.cat==='VIP'&&v.g.length===2&&v.g[0].w===5&&v.g.map(g=>g.pts.map(p=>p.n).join('-')).join('|')==='SAV-OKENA-GUROK-RAMEI-KRT-UBLOD|UBLOD-MALKI-BKK-VTBD'&&v.g[0].alo===32000&&v.g[1].alo===0;
+  o.sched=N.actAt(f('J6612/26'),Date.UTC(2026,11,4,5,0))&&!N.actAt(f('J6612/26'),Date.UTC(2026,11,4,12,0));
+  N.state.on=true;N.state.mode='all';M.fitPts=[{la:12.5,lo:100},{la:16.7,lo:105}];drawMap(true);await w(400);o.layer=document.querySelectorAll('#ov .ntly [data-nt]').length>=5&&!!document.getElementById('ntc2');
+  pts=[{name:'VTBD',lat:'1354.75N',lon:'10036.38E'},{name:'KRT',lat:'1455.03N',lon:'10208.38E'}];drawPts();TW.alt=1500;ntOpen();await w(300);const W=document.getElementById('ntw'),rows=[...W.querySelectorAll('.ntrw')].map(x=>x.textContent);
+  o.route=!W.hidden&&rows.some(t=>/J7100\/26/.test(t)&&/ตัดเส้นทาง/.test(t))&&rows.some(t=>/H1761\/26/.test(t)&&/ตัดเส้นทาง/.test(t)&&!/นอกช่วง/.test(t));W.hidden=true;
+  MLP.on=true;MLP.la=13.92;MLP.lo=100.27;MLP.sp=60;MLP.hd=90;N.tick(true);const B=document.getElementById('ntb');o.bar=!B.hidden&&/RESTR ahead/.test(B.textContent);B.click();o.min=B.hidden&&!document.getElementById('ntic').hidden;MLP.on=false;N.tick(true);
+  document.querySelector('#ov [data-nt]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(100);const P=document.getElementById('ntp');o.pop=!P.hidden&&/NOTAMN/.test(P.textContent)&&/AEROTHAI/.test(P.textContent);P.hidden=true;
+  o.awy=Object.keys(N.AW).length>=130&&!!N.PI.UBLOD;return o},xml);
+ await c.close();t('T81 v4.8.9 NOTAM: อ่านวงกลม/รูปหลายเหลี่ยม/เส้นทาง VIP (A202/Y20 จาก AIP) · NOTAMC ยกเลิกฉบับเดิม · ตาราง DAILY · ชั้นแผนที่ + แถว LAYER · NOTAM ON ROUTE ตัดเส้นทาง (ตามช่วงความสูง) · แถบเตือน (แตะย่อเป็นไอคอน) · กล่องข้อความต้นฉบับ',Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
@@ -891,7 +907,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  await p.tap('#flyPk [data-pr="cl-rt"]');await W(200);const c1=await p.evaluate(()=>({txt:document.querySelector('#flyPk [data-pr="cl-rt"]').textContent,open:!$("flyPk").hidden,n:pts.filter(q=>q.name).length}));
  await p.tap('#flyPk [data-pr="cl-rt"]');await W(300);const c2=await p.evaluate(()=>({n:pts.filter(q=>q.name).length,closed:$('flyPk').hidden}));
  await p.tap('#flyT [data-fk="rrt"]');await W(300);await p.tap('#flyPk [data-pr="rt-new"]');await W(400);const nw=await p.evaluate(()=>({mpt:!!M.mpt,closed:$('flyPk').hidden}));await p.evaluate(()=>{try{mptShow(false)}catch(e){}});
- t('T30 v4.7.7 b4 ปุ่ม Route มีเมนูย่อย New Route / Saved Route / Clear · Clear ต้องยืนยันเมื่อยังไม่บันทึก · New Route เปิดกล่องจุดพิกัด',r.vis&&r.b.length===5&&/New Route/.test(r.b[0])&&/Saved Route/.test(r.b[1])&&/GPX/.test(r.b[2])&&/Offline check/.test(r.b[3])&&/Clear/.test(r.b[4])&&c1.open&&c1.n===2&&/ยืนยัน/.test(c1.txt)&&c2.n===0&&c2.closed&&nw.mpt&&nw.closed,{r,c1,c2,nw});
+ t('T30 v4.7.7 b4 ปุ่ม Route มีเมนูย่อย New Route / Saved Route / Clear · Clear ต้องยืนยันเมื่อยังไม่บันทึก · New Route เปิดกล่องจุดพิกัด',r.vis&&r.b.length===6&&r.b.some(x=>/NOTAM/.test(x))&&/New Route/.test(r.b[0])&&/Saved Route/.test(r.b[1])&&/GPX/.test(r.b[2])&&/Offline check/.test(r.b[3])&&/NOTAM/.test(r.b[4])&&/Clear/.test(r.b[5])&&c1.open&&c1.n===2&&/ยืนยัน/.test(c1.txt)&&c2.n===0&&c2.closed&&nw.mpt&&nw.closed,{r,c1,c2,nw});
  await p.evaluate(()=>{if(TW.on)$('twb').click();if(TW.fl)flSet({fl:false})});await W(200);
  await p.tap('#flyT [data-fk="taws"]');await W(300);const t0=await p.evaluate(()=>[...document.querySelectorAll('#flyPk [data-pt]')].map(x=>x.textContent.trim()));
  await p.tap('#flyPk [data-pt="taws"]');await W(300);await p.tap('#flyPk [data-pt="fl"]');await W(300);

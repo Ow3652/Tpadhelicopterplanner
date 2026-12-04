@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.8-b6"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.9-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -34,7 +34,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 })();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.8</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.9</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -531,7 +531,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.8</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.9</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -1896,7 +1896,7 @@ P.forEach((a,i)=>{const e=i===0||i===P.length-1;rv+=`<circle cx="${a[0].toFixed(
  const D=18,cx=(A[0]+B[0])/2+nx*D,cy=(A[1]+B[1])/2+ny*D,an=nx>.35?"start":nx<-.35?"end":"middle";
  rv+=`<text class="sal" style="fill:${r.col}" text-anchor="${an}" x="${cx.toFixed(1)}" y="${(cy+(ny>-.35?4:0)).toFixed(1)}">${esc(r.name)}</text></g>`}});
 if(ACT.hid){s="";lh=""}
-$("ov").innerHTML=rtx(pvLayer(z,ox,oy,W,H)+bdLayer(z,ox,oy,W,H)+tdLayer(z,ox,oy,W,H)+rzs+rv+gx+lh+m+ar+s+dg+npin+edHandles(z,ox,oy)+acLayer(z,ox,oy,W,H)+myLeg(z,ox,oy)+(typeof courseLayer==="function"?courseLayer(z,ox,oy):"")+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"g"):"")+gpsLayer(z,ox,oy)+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"p"):""));if($("qv").checked){clearTimeout(M.qt);M.qt=setTimeout(qrender,250)}}
+$("ov").innerHTML=rtx(pvLayer(z,ox,oy,W,H)+bdLayer(z,ox,oy,W,H)+tdLayer(z,ox,oy,W,H)+rzs+(typeof ntLayer==="function"?(()=>{try{return ntLayer(z,ox,oy,W,H)}catch(e){return""}})():"")+rv+gx+lh+m+ar+s+dg+npin+edHandles(z,ox,oy)+acLayer(z,ox,oy,W,H)+myLeg(z,ox,oy)+(typeof courseLayer==="function"?courseLayer(z,ox,oy):"")+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"g"):"")+gpsLayer(z,ox,oy)+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"p"):""));if($("qv").checked){clearTimeout(M.qt);M.qt=setTimeout(qrender,250)}}
 var OVB=null;
 /* v4.7.9: ระยะวาดเกินขอบจอของจุด/พื้นที่ห้ามบิน — จอสัมผัส 256 px เพื่อให้ขอบที่เลื่อนเข้ามาระหว่างลาก (ไม่สร้าง SVG ใหม่) ยังมีจุดให้เห็น · เมาส์ 40 px เท่าเดิม */
 var CULL=40;try{if(matchMedia("(pointer:coarse)").matches)CULL=256}catch(e){}
@@ -2794,7 +2794,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.8 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.9 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4714,7 +4714,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.8.8; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.8.9; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5857,7 +5857,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.8" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.9" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -6380,7 +6380,7 @@ SW.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){SW.hidden=true
 /* v4.7.7 b4: ปุ่ม Route → New Route / Saved Route / Clear · ปุ่ม TAWS → TAWS / FLTA (หน้าต่าง #flyPk) · v4.7.9 b2: Route + GPX (Import/Export) · TAWS + Terrain profile (ย้ายจาก Menu) */
 function pkRender(k){PK.k=k;const bt=(a,t,cls)=>`<button type="button" ${a} class="${cls||""}">${t}</button>`;let h;
  if(k==="rt"){const lb=$f("lbr"),on=!!(lb&&lb.classList.contains("on"));
-  h=`<div class="foh"><b>Route</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pr="rt-new"',"➕ New Route")+bt('data-pr="rt-list"',"🗂 Saved Route"+(on?" (เปิดอยู่)":""),on?"on":"")+bt('data-pr="gpx"',"📄 GPX")+bt('data-pr="rd"',"✅ Offline check")+bt('data-pr="cl-rt"',"🧹 Clear","x")+`</div><div class="fom pkn">Offline check = ตรวจว่าแผนที่/ข้อมูลความสูงตามแนวเส้นทางอยู่ในเครื่องครบหรือยัง · GPX = นำเข้า/ส่งออกไฟล์ .gpx · Clear = ล้างเส้นทาง Active ออกจากแผนที่ (เส้นทางที่บันทึกไว้ไม่ถูกลบ) ถ้ายังไม่ได้บันทึกต้องแตะยืนยันอีกครั้ง</div>`}
+  h=`<div class="foh"><b>Route</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pr="rt-new"',"➕ New Route")+bt('data-pr="rt-list"',"🗂 Saved Route"+(on?" (เปิดอยู่)":""),on?"on":"")+bt('data-pr="gpx"',"📄 GPX")+bt('data-pr="rd"',"✅ Offline check")+bt('data-pr="nt"',"📋 NOTAM")+bt('data-pr="cl-rt"',"🧹 Clear","x")+`</div><div class="fom pkn">Offline check = ตรวจว่าแผนที่/ข้อมูลความสูงตามแนวเส้นทางอยู่ในเครื่องครบหรือยัง · NOTAM = ตรวจ NOTAM (AEROTHAI) ที่ตัดแนวเส้นทาง · GPX = นำเข้า/ส่งออกไฟล์ .gpx · Clear = ล้างเส้นทาง Active ออกจากแผนที่ (เส้นทางที่บันทึกไว้ไม่ถูกลบ) ถ้ายังไม่ได้บันทึกต้องแตะยืนยันอีกครั้ง</div>`}
  else if(k==="gpx"){h=`<div class="foh"><b>GPX</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pg="imp"',"📂 Import GPX")+bt('data-pg="exp"',"💾 Export GPX")+bt('data-pg="back"',"◀ Route")+`</div><div class="fom pkn">Import = เปิดไฟล์ .gpx แล้วเลือก “ใช้เป็นเส้นทาง Active” ในกล่องที่ขึ้นบนแผนที่ · Export = บันทึกเส้นทาง Active (และพื้นที่ SAR) เป็นไฟล์ .gpx</div>`}
  else{const tw=!!TW.on,fl=!!TW.fl;
   h=`<div class="foh"><b>TAWS</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pt="taws"',"⛰ TAWS: "+(tw?"On":"Off"),tw?"on":"")+bt('data-pt="fl"',"⚠ FLTA: "+(fl?"On":"Off"),fl?"on":"")+bt('data-pt="prf"',"📈 Terrain profile: "+(TW.pf?"On":"Off"),TW.pf?"on":"")+`</div><div class="pkalt"><span>FLT ALTITUDE</span><button type="button" data-pa="-100" aria-label="FLT ALTITUDE −100 ft">−</button><input id="pkAlt" inputmode="numeric" maxlength="5" value="${Math.round(+TW.alt||0)}" aria-label="FLT ALTITUDE (ft)"><button type="button" data-pa="100" aria-label="FLT ALTITUDE +100 ft">+</button><span>ft</span></div><div class="pkop"><span>TAWS intensity</span><input type="range" id="pkOp" min="5" max="90" step="5" value="${Math.round(+TW.op||55)}" aria-label="TAWS intensity"><b id="pkOpV">${Math.round(+TW.op||55)}%</b></div><div class="pkck"><label class="${TW.gps?"on":""}"><input type="checkbox" data-pc="gps"${TW.gps?" checked":""}>GPS ALT</label><label class="${TW.snd?"on":""}" title="FLTA audio"><input type="checkbox" data-pc="snd"${TW.snd?" checked":""} aria-label="FLTA audio">🔊</label></div><div class="fom pkn">TAWS = ระบายสีภูมิประเทศเทียบกับความสูงบิน · FLTA = เตือนภูมิประเทศข้างหน้า (เครื่องช่วยเตือนเท่านั้น ไม่รวมสิ่งกีดขวาง)</div>`}
@@ -6397,6 +6397,7 @@ PK.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){PK.hidden=true
   if(g==="rt-list"){PK.hidden=true;act("rrtx");setTimeout(flyUi,0);return}
   if(g==="gpx"){pkRender("gpx");return}
   if(g==="rd"){PK.hidden=true;rdOpen();return}
+  if(g==="nt"){PK.hidden=true;try{window.ntOpen()}catch(x){}return}
   try{menuAct(g,b)}catch(x){}if(b.dataset.sure!=="1"){PK.hidden=true;setTimeout(flyUi,0)}return}
  if((b=e.target.closest("[data-pa]"))){twSet({alt:Math.max(0,(Math.round((+TW.alt||0)/100)*100)+(+b.dataset.pa))});const i=$f("pkAlt");if(i)i.value=Math.round(TW.alt);return}
  if((b=e.target.closest("[data-pt]"))){if(b.dataset.pt==="taws")$f("twb").click();else if(b.dataset.pt==="prf")$f("pfb").click();else flSet({fl:!TW.fl});setTimeout(()=>{pkRender("tw");flyUi()},50)}});
@@ -6460,6 +6461,373 @@ document.addEventListener("pointerdown",()=>{if(WK.on&&isFly()&&WK.st!=="on"&&WK
 if(wkFly)wkGet();
 })();
 </script>
+<script id="notam">
+/* v4.8.9: NOTAM ห้วงอากาศจาก AEROTHAI (หน้า Airspace NOTAM) ผ่านตัวกลาง METAR_URL?type=notam&display=all
+   ชั้นแผนที่ (LAYER › NOTAM) · หน้าต่าง NOTAM ON ROUTE (Route › 📋 NOTAM) · แถบเตือนระหว่างบิน (ไม่มีเสียง)
+   รูปทรงอ่านจากข้อความ E) (วงกลม / รูปหลายเหลี่ยม / เส้นทาง VIP กว้าง ±NM ตาม airway ใน AWY0) สำรองด้วยบรรทัด Q)
+   ใช้ประกอบเท่านั้น — ต้องตรวจกับ NOTAM ทางการก่อนบิน */
+var AWY0_AIRAC="2026-11-26";
+var AWY0=`A1|BKK,13.8936,100.5961;ROBKA,14.1786,101.4189;SELKA,14.3389,101.8864;TOPER,14.6356,102.7606;SANOT,14.8594,103.4300;PASAT,14.9575,103.7906;VENPO,15.1125,104.3672;UBL,15.2453,104.8658;POTEV,15.3647,105.3683;BUTRA,15.4183,105.5961
+A202|RAMEI,15.0444,103.0111;GUROK,16.0581,104.1850;OKENA,16.2689,104.4258;SAV,16.5617,104.7656
+A334|HTY,6.9342,100.3881;TAXEB,6.7781,100.7792;PASVA,6.2581,102.0753
+A457|HTY,6.9342,100.3881;TAMOS,6.5356,100.4019
+A464|CMA,18.7661,98.9611;ENBAT,18.1614,99.1678;TOPAS,17.4878,99.3994;BEKOD,16.3547,99.7767;SEMBO,14.8997,100.2633;BKK,13.8936,100.5961;POLAK,13.3517,100.5817;GUTSO,12.8056,100.5817;REGOS,12.0019,100.5817;DIRAX,11.0019,100.5467;TUSPU,10.3300,100.5189;UPNEP,9.7036,100.4933;APOBI,9.0297,100.4706;GUPMO,8.8367,100.4639;RELIP,8.0756,100.4386;PIMER,7.5125,100.4136;HTY,6.9342,100.3881;KARMI,6.4944,100.5225
+A581|BOMAS,17.3847,98.0969;BIGVO,17.4750,98.6983;PUMAM,18.1419,98.8336;CMA,18.7661,98.9611;ADLUS,19.1028,99.2222;NUMDO,19.5453,99.5672;CTR,19.9489,99.8831;PONUK,20.3161,100.3850
+B202|UBL,15.2453,104.8658;PAK,15.1967,105.7381
+B204|GOMES,13.4017,101.5850;AGEDO,13.4053,102.3608
+B205|RYN,12.7786,101.6764;OLDIR,12.9003,102.2236;BOKAK,12.9600,102.4964
+B218|VTN,18.0103,102.5406;NOGAD,17.6428,102.0058;LOY,17.4469,101.7231;BOVGO,17.1278,101.8264;CMP,16.6353,101.9889
+B346|BKK,13.8936,100.5961;NOBER,15.2767,100.6683;PCB,16.6761,101.1967;UDIKU,17.1264,101.3311;OMGIV,17.2858,101.3786;YAKUA,17.7375,101.5144
+B460|KRT,14.9172,102.1397;BODUR,15.8147,103.3575;ROT,16.1169,103.7722;RURAR,16.3286,104.2433;SAV,16.5617,104.7656
+B579|PUT,8.1139,98.3069;REBED,7.7256,98.6267;NUTGU,7.4675,98.8389;DALAN,6.4689,99.6556
+G331|PADET,10.0019,98.2886;DADSA,9.1203,98.2969;SUSID,8.6164,98.3022;PUT,8.1139,98.3069
+G458|BKK,13.8936,100.5961;MOTNA,13.1861,100.3850;HOTEL,13.0017,100.3300;UKERA,12.0353,100.0194;MENEX,11.1419,99.7619;APRIL,11.0019,99.7186;IKERA,9.5294,99.2589;STN,9.1294,99.1347;LAMUL,8.8050,98.8689;SAVSA,8.5044,98.6247;PUT,8.1139,98.3069
+G463|BKK,13.8936,100.5961;TARED,14.4389,99.5247;BETNO,15.0983,98.2086
+G473|MAKAS,16.8297,98.4969;PSL,16.7703,100.2914;CMP,16.6353,101.9889;VESUD,15.3522,104.6483;OBKIB,15.3203,104.7136;SAGAL,15.2992,104.7561;UBL,15.2453,104.8658
+G474|BKK,13.8936,100.5961;ANKOS,13.8833,101.4617;DOSBU,13.8778,101.8339;ANREN,13.8700,102.3106;OMURO,13.8619,102.7664
+R201|BKK,13.8936,100.5961;BUT,12.6667,101.0006
+R202|BIGVO,17.4750,98.6983;PAE,18.1342,100.1661;SUNGO,18.3867,100.3961;NAN,18.8092,100.7825
+R203|PUT,8.1139,98.3069;UBNEN,8.0889,97.8033;SAPAM,8.0761,97.5500
+R207|SISUK,19.8011,98.0453;MACHI,19.2183,98.5628;LAMUN,19.0869,98.6789;CMA,18.7661,98.9611;MONLO,18.7839,99.6286;IKISU,18.7942,100.0636;CRIST,18.7978,100.2261;NAN,18.8092,100.7825;ANBOK,18.6097,101.2133
+R215|CTR,19.9489,99.8831;DUBEN,19.5469,100.2019;NAN,18.8092,100.7825;TOMIP,19.1847,101.2633
+R325|IKULA,10.0019,97.3539;MUDMA,9.0139,97.8542;UPSAB,8.5633,98.0811;PUT,8.1139,98.3069;URGAD,7.7708,98.6753;OSVIP,7.7147,98.7358;UTHAI,7.0022,99.4969;DUBAX,6.4322,100.1269
+R334|RYN,12.7786,101.6764;SAKDA,11.6150,103.0000
+R345|ROT,16.1169,103.7722;GRASO,15.1547,103.7872;PASAT,14.9575,103.7906;PEKBA,14.8022,103.7925;BIDEM,14.3650,103.7972
+R468|BKK,13.8936,100.5961;UGIPA,13.7567,100.8725;GORSI,13.5153,101.3578;GOMES,13.4017,101.5850;BERLU,13.2306,101.9389;BOKAK,12.9600,102.4964
+R470|VTN,18.0103,102.5406;ELNET,17.7736,102.6294;UDN,17.3847,102.7750;POVEX,16.9847,103.0917;DOTUS,16.5175,103.4589;ROT,16.1169,103.7722;ENTEK,15.7986,104.1733;ENLEP,15.5647,104.4667;UBL,15.2453,104.8658
+R474|BKK,13.8936,100.5961;ALBOS,14.7450,101.0283;CMP,16.6353,101.9889;LEDER,17.8456,102.4736;VTN,18.0103,102.5406
+R575|PUT,8.1139,98.3069;ONETI,8.2992,98.7758;RECNO,8.5736,99.4736;MESEM,9.1219,99.8044;SMU,9.5469,100.0617;VININ,9.6317,100.2944;UPNEP,9.7036,100.4933;EMELA,10.2136,101.1247;ANBUX,10.3603,101.3189;ALUMO,10.7650,101.8564;ANOBO,11.0564,102.2450;SAKDA,11.6150,103.0000
+R588|PUT,8.1139,98.3069;EMRIT,8.1058,98.8111;KBI,8.1075,98.9775;RELIP,8.0756,100.4386;IDRUK,8.4567,100.9203;SUPIN,8.5764,101.0719;MUBAN,8.9114,101.4978;OSROG,8.9722,101.5753;TONIK,9.2933,101.9853;BASIT,9.5797,102.3522
+W1|BKK,13.8936,100.5961;MALKI,14.5197,101.1981;UBLOD,14.6208,101.4367;KRT,14.9172,102.1397;RAMEI,15.0444,103.0111;RAMBU,15.0983,103.3886;GRASO,15.1547,103.7872;ASABO,15.2025,104.3506;UBL,15.2453,104.8658
+W4|UDN,17.3847,102.7750;POVEX,16.9847,103.0917;DOTUS,16.5175,103.4589;ROT,16.1169,103.7722;ENTEK,15.7986,104.1733;ENLEP,15.5647,104.4667;UBL,15.2453,104.8658
+W5|UDN,17.3847,102.7750;ANPUS,16.9667,102.7808;ALGIT,16.8833,102.7819;KKN,16.4708,102.7881;SEDNO,16.2925,103.2853;ROT,16.1169,103.7722;ENTEK,15.7986,104.1733;ENLEP,15.5647,104.4667;UBL,15.2453,104.8658
+W6|KRT,14.9172,102.1397;EMRUT,16.0056,102.5925;KKN,16.4708,102.7881;AKRET,16.6711,103.1489;SKN,17.2142,104.1367;NKP,17.3883,104.6383
+W7|CMA,18.7661,98.9611;PUMAM,18.1419,98.8336;BIGVO,17.4750,98.6983;VEGRA,17.0592,98.6147;MST,16.6978,98.5417
+W8|TL,15.2758,100.2975;KRT,14.9172,102.1397
+W9|MHS,19.3197,97.9122;BOKIB,19.0761,98.3736;VISES,18.9697,98.5772;CMA,18.7661,98.9611;PANTA,18.2308,99.3214;IGNAX,17.8622,99.5608;SARIM,17.5083,99.7936;PIBIK,17.1917,100.0078;PSL,16.7703,100.2914;PEBLI,16.2683,100.2933;BLAFF,15.2758,100.2975;BKK,13.8936,100.5961
+W10|KPS,14.1656,99.9542;VUTHI,14.8353,99.9569;TL,15.2758,100.2975
+W12|CMA,18.7661,98.9611;MONLO,18.7839,99.6286;IKISU,18.7942,100.0636;CRIST,18.7978,100.2261;NAN,18.8092,100.7825
+W13|LPN,18.2767,99.5022;OMDIL,18.1853,99.9294;PAE,18.1342,100.1661
+W14|PUT,8.1139,98.3069;EPGOT,7.9044,98.7653;TRN,7.5089,99.6261;PADPA,7.2833,99.9256;HTY,6.9342,100.3881
+W15|CMA,18.7661,98.9611;MEMAN,18.5811,99.3164;KABMU,18.4608,99.5464;OTBAD,18.2539,99.9394;PAE,18.1342,100.1661;PANKU,17.3431,100.9350;BARCE,17.3792,101.2053;LOY,17.4469,101.7231;SWENI,17.4319,101.9842;ESGIB,17.4161,102.2539;UDN,17.3847,102.7750;GULNO,17.3208,103.2931;SKN,17.2142,104.1367
+W16|PANKU,17.3431,100.9350;CMP,16.6353,101.9889;ONUVI,16.5411,102.4486;KKN,16.4708,102.7881
+W17|RAN,9.7781,98.5836;TOGIM,9.4497,98.8633;STN,9.1294,99.1347;EMVEL,8.7439,99.3561;ELREM,7.4378,100.1019;HTY,6.9342,100.3881
+W19|BKK,13.8936,100.5961;POLAK,13.3517,100.5817;GUTSO,12.8056,100.5817;REGOS,12.0019,100.5817;DIRAX,11.0019,100.5467;TUSPU,10.3300,100.5189;UPNEP,9.7036,100.4933;ROBDA,9.4328,100.5864;IDRUK,8.4567,100.9203;ADNEP,8.0622,101.0550;NUBKA,6.9094,101.5739;?,6.5272,101.7450
+W20|CMA,18.7661,98.9611;ADLUS,19.1028,99.2222;NUMDO,19.5453,99.5672;CTR,19.9489,99.8831
+W21|BKK,13.8936,100.5961;NOBER,15.2767,100.6683;CMP,16.6353,101.9889;SURGU,17.0328,102.4022;UDN,17.3847,102.7750
+W22|PSL,16.7703,100.2914;NIROP,17.2706,100.2456;IDKOR,17.6361,100.2119;PAE,18.1342,100.1661;IKISU,18.7942,100.0636;BENVI,19.4519,99.9614;CTR,19.9489,99.8831
+W23|PSL,16.7703,100.2914;POLOB,17.2192,100.0578;PIVUT,17.7789,99.7647;VENAG,17.9031,99.6994;LPN,18.2767,99.5022
+W24|STN,9.1294,99.1347;IDNAR,8.7289,99.2567;BITEN,8.4497,99.3414;TRN,7.5089,99.6261
+W25|THS,17.2353,99.8219;IBUBU,17.8578,100.0600;PAE,18.1342,100.1661;SUNGO,18.3867,100.3961;NAN,18.8092,100.7825
+W26|MST,16.6978,98.5417;KADAV,16.7983,98.8947;ISKIV,16.8400,99.0414;BEVKU,16.8994,99.2522;IGPOP,16.8339,99.7856;PSL,16.7703,100.2914;GOKON,16.7169,100.8094;PCB,16.6761,101.1967;CMP,16.6353,101.9889
+W27|PSL,16.7703,100.2914;REMER,16.9931,100.7586;OMGIV,17.2858,101.3786;RIBDO,17.3372,101.4883;LOY,17.4469,101.7231
+W28|STN,9.1294,99.1347;SEGRA,8.8833,99.4753;NKS,8.5417,99.9469;ENVON,7.4925,100.2350;HTY,6.9342,100.3881
+W29|PSL,16.7703,100.2914;GOSTA,17.2658,100.3750;UTTAR,17.7181,100.4517;NAN,18.8092,100.7825;DUBEN,19.5469,100.2019;CTR,19.9489,99.8831
+W31|SUPOJ,10.2783,100.2056;EGUBO,11.4772,100.0806;UKERA,12.0353,100.0194;HHN,12.6344,99.9511;HOTEL,13.0017,100.3300;BKK,13.8936,100.5961
+W32|REGOS,12.0019,100.5817;GOKEX,11.3042,100.4289;SUPOJ,10.2783,100.2056;ENRAG,10.0397,100.1586;SMU,9.5469,100.0617;DORNA,9.4164,99.7706;ADLAL,9.3028,99.5183;VEGNA,9.2408,99.3808;STN,9.1294,99.1347;TEDOS,8.8094,99.0853;TAVAT,8.7158,99.0711;NULMA,8.5217,99.0411;LUXIR,8.4719,99.0333;SARER,8.3575,99.0158;KBI,8.1075,98.9775;TUNRA,7.7936,99.3181;TRN,7.5089,99.6261
+W33|PUT,8.1139,98.3069;ONETI,8.2992,98.7758;RECNO,8.5736,99.4736;MESEM,9.1219,99.8044;SMU,9.5469,100.0617;VININ,9.6317,100.2944;UPNEP,9.7036,100.4933;MABKO,9.8025,100.5953;SURIX,10.9997,101.8375;TRT,12.2744,102.3139;RYN,12.7786,101.6764
+W34|MENEX,11.1419,99.7619;CPN,10.7111,99.3656;SAKUB,10.1008,98.8533;RAN,9.7781,98.5836;ELPUT,9.3658,98.5147;IGEVI,8.6111,98.3889;PUT,8.1139,98.3069
+W35|UPNEP,9.7036,100.4933;PINUN,9.4736,100.3850;PAGLU,9.2636,100.2858;NKS,8.5417,99.9469;TRN,7.5089,99.6261
+W36|CMA,18.7661,98.9611;LAMUN,19.0869,98.6789;MACHI,19.2183,98.5628;DOMKA,19.2386,98.4339;MHS,19.3197,97.9122
+W38|RAMEI,15.0444,103.0111;BRM,15.2394,103.2589;ANKID,15.6803,103.5158;ROT,16.1169,103.7722
+W39|NOBER,15.2767,100.6683;PCB,16.6761,101.1967;DUBOL,17.1678,101.5317;LOY,17.4469,101.7231
+W40|PAE,18.1342,100.1661;AIZAK,17.8839,100.3444;PCB,16.6761,101.1967
+W42|MENEX,11.1419,99.7619;EGUBO,11.4772,100.0806;UPVIL,11.6433,100.2392;SURMA,11.8561,100.4425;REGOS,12.0019,100.5817;ASEKU,12.0517,100.6514;PIDEL,12.3619,101.0872;ALEMI,12.6072,101.4333;RYN,12.7786,101.6764;RUPTA,12.9775,101.7925;NUGPA,13.0483,101.8331;BERLU,13.2306,101.9389;DULEM,13.7378,102.2333;ANREN,13.8700,102.3106;XIKMA,14.3767,102.6072;TOPER,14.6356,102.7606;PAKRI,14.8672,102.9025;RAMEI,15.0444,103.0111
+W43|CMP,16.6353,101.9889;OKENA,16.2689,104.4258
+W44|?,6.5272,101.7450;ERVES,6.2022,101.4814;BET,5.7856,101.1442
+W94|NKS,8.5417,99.9469;GUPMO,8.8367,100.4639
+W99|SMU,9.5469,100.0617;OLBAG,9.9803,100.3144;APUSA,10.0158,100.3353;DONSI,10.1272,100.4003;TUSPU,10.3300,100.5189
+L301|BKK,13.8936,100.5961;PASTO,14.0014,99.5019;TANEK,14.0517,98.9719
+L507|BKK,13.8936,100.5961;IGONI,14.4425,99.9083;NUNLI,14.8575,99.3844;LUDVI,15.4803,98.5917
+L515|IKULA,10.0019,97.3539;MUDMA,9.0139,97.8542;UPSAB,8.5633,98.0811;PUT,8.1139,98.3069
+L524|BKK,13.8936,100.5961;IBETO,14.1767,99.4961;MIGAR,14.3064,98.9853;NURDA,14.4142,98.5561
+L645|PUT,8.1139,98.3069;UBNEN,8.0889,97.8033;SAPAM,8.0761,97.5500
+L759|PUT,8.1139,98.3069;SATVA,8.4839,97.9656;ANPAN,8.8544,97.6222;TAVUN,10.0000,96.5533
+L770|NAN,18.8092,100.7825;AVLOP,19.6150,101.0636
+L877|MIGAR,14.3064,98.9853;PUMOR,14.2389,98.7300
+L880|BKK,13.8936,100.5961;ANKOS,13.8833,101.4617;DOSBU,13.8778,101.8339;ANREN,13.8700,102.3106;OMURO,13.8619,102.7664;AKATO,13.6211,99.1719;BKK,13.8936,100.5961;BKK,13.8936,100.5961
+M502|BKK,13.8936,100.5961;BONVO,13.7361,99.7686;AKATO,13.6211,99.1719
+M626|EKAVO,11.6269,99.5069;MENEX,11.1419,99.7619;NONEL,10.8836,99.8936;APUSA,10.0158,100.3353;SORTO,9.8981,100.3950;UPNEP,9.7036,100.4933;VALSI,9.5189,100.5883;SUPIN,8.5764,101.0719;IKOGA,7.6597,101.5431;KADAX,6.2672,102.2617
+M633|TANEK,14.0517,98.9719;MUBUS,13.7583,100.7283;UGIPA,13.7567,100.8725;OLTUM,13.7442,101.8322;DULEM,13.7378,102.2333;TUPGO,13.7303,102.6550
+M644|RYN,12.7786,101.6764;ALUMO,10.7650,101.8564;TONIK,9.2933,101.9853;DUGON,8.0236,102.0969;ABTOK,6.3050,102.2956
+M648|UDN,17.3847,102.7750;MUGNO,17.8519,102.9647;BOPNU,17.9739,103.0144
+M751|BKK,13.8936,100.5961;POLAK,13.3517,100.5817;GUTSO,12.8056,100.5817;REGOS,12.0019,100.5817;IDAGA,11.0019,100.8967;EMELA,10.2136,101.1247;MUBAN,8.9114,101.4978;TIKAL,8.0389,101.7467;GOLUD,6.2850,102.2775
+M757|BKK,13.8936,100.5961;KASNI,13.0806,100.6783;ASEKU,12.0517,100.6514;NULBO,10.4886,100.6119;MABKO,9.8025,100.5953;VALSI,9.5189,100.5883;ROBDA,9.4328,100.5864;LOSDA,8.8989,100.5736;OBLEX,7.4967,100.5411;KARMI,6.4944,100.5225
+M769|BKK,13.8936,100.5961;LEBIM,13.0875,100.4736;SURMA,11.8561,100.4425;GOKEX,11.3042,100.4289;DONSI,10.1272,100.4003;SORTO,9.8981,100.3950;PINUN,9.4736,100.3850;RIPMU,9.1478,100.3772;DOXAS,8.7825,100.3689;DANDO,7.5150,100.3400;RIGTO,6.7078,100.2511
+M904|BKK,13.8936,100.5961;KIGOB,13.1128,100.8517;BUT,12.6667,101.0006;PIDEL,12.3619,101.0872;DIPUN,12.0825,101.1697;SIRAT,10.5806,101.6111;TONIK,9.2933,101.9853;TIDAR,6.8750,102.8333
+N506|BKK,13.8936,100.5961;UGIPA,13.7567,100.8725;GORSI,13.5153,101.3578;GOMES,13.4017,101.5850;BERLU,13.2306,101.9389;BOKAK,12.9600,102.4964
+N891|BKK,13.8936,100.5961;DOLNI,13.2944,101.1800;RYN,12.7786,101.6764;ANOBO,11.0564,102.2450;BENSA,10.4419,102.4417
+P627|PUT,8.1139,98.3069;ANPUB,7.8614,97.8711;RUSET,7.7711,97.7158
+P629|BKK,13.8936,100.5961;MUBUS,13.7583,100.7283;DOLNI,13.2944,101.1800;NUGPA,13.0483,101.8331;OLDIR,12.9003,102.2236;VAPVU,12.7836,102.5303
+P646|BKK,13.8936,100.5961;TARED,14.4389,99.5247;BETNO,15.0983,98.2086
+Y1|UDN,17.3847,102.7750;TERCO,16.9306,102.5522;UBLOD,14.6208,101.4367;PIPOB,14.3767,101.3206
+Y2|KKN,16.4708,102.7881;NEMTE,16.0625,102.4869;UBLOD,14.6208,101.4367;PIPOB,14.3767,101.3206
+Y3|MENEX,11.1419,99.7619;DORNA,9.4164,99.7706;TEDOS,8.8094,99.0853;MONBU,8.4497,98.6822;PUT,8.1139,98.3069
+Y4|NONEL,10.8836,99.8936;SMU,9.5469,100.0617;MESEM,9.1219,99.8044;RECNO,8.5736,99.4736;BITEN,8.4497,99.3414;OSPEX,8.3375,99.2219;KBI,8.1075,98.9775
+Y5|PUT,8.1139,98.3069;IGEVI,8.6111,98.3889;ANDAX,9.0781,98.5958;NOMEK,9.5678,98.8097;CPN,10.7111,99.3656;MENEX,11.1419,99.7619;EGUBO,11.4772,100.0806;UPVIL,11.6433,100.2392;SURMA,11.8561,100.4425
+Y7|CMA,18.7661,98.9611;PANTA,18.2308,99.3214;KEXIL,17.7011,99.4983;IGPOP,16.8339,99.7856;PAKMO,16.3369,99.9489;BLAFF,15.2758,100.2975;BKK,13.8936,100.5961
+Y8|BKK,13.8936,100.5961;MOTNA,13.1861,100.3850;SABIS,12.9997,100.1903;VANKO,12.5864,99.7606;BUXEL,11.7283,99.7611;MENEX,11.1419,99.7619;IKERA,9.5294,99.2589;STN,9.1294,99.1347;LAMUL,8.8050,98.8689;SAVSA,8.5044,98.6247;PUT,8.1139,98.3069
+Y9|DANDO,7.5150,100.3400;HTY,6.9342,100.3881
+Y10|OBLEX,7.4967,100.5411;HTY,6.9342,100.3881
+Y11|KIGOB,13.1128,100.8517;BUT,12.6667,101.0006
+Y11|KIGOB,13.1128,100.8517;BUT,12.6667,101.0006;PIDEL,12.3619,101.0872;NOMEP,11.6417,101.0817;ANBUX,10.3603,101.3189;OSROG,8.9722,101.5753;TIKAL,8.0389,101.7467;PASVA,6.2581,102.0753
+Y12|DOLNI,13.2944,101.1800;ALEMI,12.6072,101.4333;ALUMO,10.7650,101.8564
+Y13|BKK,13.8936,100.5961;PIPOB,14.3767,101.3206;RUKSA,14.5642,101.9200;PAKRI,14.8672,102.9025;GRASO,15.1547,103.7872
+Y14|SELKA,14.3389,101.8864;KRT,14.9172,102.1397
+Y15|SANOT,14.8594,103.4300;GRASO,15.1547,103.7872;GUROK,16.0581,104.1850
+Y16|BKK,13.8936,100.5961;UPKUP,14.0647,101.4486;LIPLI,14.1744,101.9656;XIKMA,14.3767,102.6072;PEKBA,14.8022,103.7925;BUTRA,15.4183,105.5961
+Y17|SMU,9.5469,100.0617;OLBAG,9.9803,100.3144;APUSA,10.0158,100.3353;DONSI,10.1272,100.4003
+Y18|HTY,6.9342,100.3881;KENNE,6.7278,100.6922;TONUV,6.3886,101.1908;PETAC,6.2944,101.3292;BET,5.7856,101.1442
+Y19|POXUN,6.7883,101.1481;LERNI,6.4517,101.2717;PETAC,6.2944,101.3292;BET,5.7856,101.1442
+Y20|BKK,13.8936,100.5961;MALKI,14.5197,101.1981;UBLOD,14.6208,101.4367;KRT,14.9172,102.1397;RAMEI,15.0444,103.0111;RAMBU,15.0983,103.3886;GRASO,15.1547,103.7872;ASABO,15.2025,104.3506;UBL,15.2453,104.8658
+Y21|UDN,17.3847,102.7750;POVEX,16.9847,103.0917;DOTUS,16.5175,103.4589;ROT,16.1169,103.7722;ENTEK,15.7986,104.1733;ENLEP,15.5647,104.4667;UBL,15.2453,104.8658
+Y22|UDN,17.3847,102.7750;ANPUS,16.9667,102.7808;ALGIT,16.8833,102.7819;KKN,16.4708,102.7881;SEDNO,16.2925,103.2853;ROT,16.1169,103.7722;ENTEK,15.7986,104.1733;ENLEP,15.5647,104.4667;UBL,15.2453,104.8658
+Y23|KRT,14.9172,102.1397;EMRUT,16.0056,102.5925;KKN,16.4708,102.7881;AKRET,16.6711,103.1489;SKN,17.2142,104.1367;NKP,17.3883,104.6383
+Y24|IKOGA,7.6597,101.5431;PASVA,6.2581,102.0753
+Y25|TONIK,9.2933,101.9853;PASVA,6.2581,102.0753
+Y26|BKK,13.8936,100.5961;OLVUK,14.6578,100.2111;UPMUT,15.0119,100.0933;ELDAL,16.3517,99.6442;NUVLU,16.6961,99.5278;BEBUV,17.4536,99.2703;MARNI,18.1433,99.0969;CMA,18.7661,98.9611
+Y27|BKK,13.8936,100.5961;RIVDU,14.7100,100.3386;UGUVO,15.1431,100.1947;OVLEN,15.9678,99.9192;PAKMO,16.3369,99.9489;PIBAN,16.3872,99.9550;POLOB,17.2192,100.0578;IBUBU,17.8578,100.0600;IKISU,18.7942,100.0636;DUBEN,19.5469,100.2019;PONUK,20.3161,100.3850
+Y28|DUBEN,19.5469,100.2019;CRIST,18.7978,100.2261;PSL,16.7703,100.2914;PEBLI,16.2683,100.2933;BLAFF,15.2758,100.2975;BKK,13.8936,100.5961
+Y29|PIBAN,16.3872,99.9550;PSL,16.7703,100.2914
+Y30|NUVLU,16.6961,99.5278;URGUM,16.6983,98.8894;MST,16.6978,98.5417
+Y31|LOY,17.4469,101.7231;ANLUR,17.2250,101.4514;UDIKU,17.1264,101.3311;GOKON,16.7169,100.8094;PEBLI,16.2683,100.2933
+Y32|ELDAL,16.3517,99.6442;KIMET,16.8244,99.7414
+Y33|BEBUV,17.4536,99.2703;IBIRI,17.8731,99.3881
+Y34|POLOB,17.2192,100.0578;IDKOR,17.6361,100.2119
+Y35|LOY,17.4469,101.7231;YAKUA,17.7375,101.5144
+Y36|CMA,18.7661,98.9611;IGUDA,18.8464,99.3922;TOMIP,19.1847,101.2633
+Y37|ELDAL,16.3517,99.6442;TORAN,16.5947,98.8719;MST,16.6978,98.5417
+Y93|AKVUG,9.0636,99.3719;OTGOL,9.2183,99.5467;DORNA,9.4164,99.7706;SMU,9.5469,100.0617
+Y94|NKS,8.5417,99.9469;DOXAS,8.7825,100.3689;LOSDA,8.8989,100.5736
+Y95|SMU,9.5469,100.0617;RUMVA,9.2881,100.2667;PAGLU,9.2636,100.2858;RIPMU,9.1478,100.3772;APOBI,9.0297,100.4706;LOSDA,8.8989,100.5736;IDRUK,8.4567,100.9203;IKOGA,7.6597,101.5431
+Y96|GOKEX,11.3042,100.4289;OLSEL,11.5697,100.2803;UPVIL,11.6433,100.2392;EMTIX,11.8253,100.1372
+Y98|NONEL,10.8836,99.8936;OLSEL,11.5697,100.2803;SURMA,11.8561,100.4425;LEBIM,13.0875,100.4736;BKK,13.8936,100.5961
+Y99|PUT,8.1139,98.3069;EMRIT,8.1058,98.8111;KBI,8.1075,98.9775;OSPEX,8.3375,99.2219;BITEN,8.4497,99.3414;EMVEL,8.7439,99.3561;AKVUG,9.0636,99.3719;VEGNA,9.2408,99.3808;NIXET,9.4214,99.4369;NONEL,10.8836,99.8936;EGUBO,11.4772,100.0806;EMTIX,11.8253,100.1372;HOTEL,13.0017,100.3300;MOTNA,13.1861,100.3850;BKK,13.8936,100.5961`;
+(function(){try{
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},LSS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const NT=window.NT={...{on:false,mode:"now",al:true},...LS("heliNotamSet",{}),xml:"",at:0,list:[],err:"",busy:false,bar:{id:"",min:false,sev:0}};
+{const d=LS("heliNotamData",null);if(d&&d.xml){NT.xml=d.xml;NT.at=+d.at||0}}
+const AEROTHAI="https://notamthai.aerothai.aero/NotamLeaflet.aspx",STALE=2*3600e3,AUTO=10*60e3;
+/* ---------- เส้นทางบิน AIP (ENR 3.1/3.3) + ดัชนีจุด ---------- */
+const AW={},PI={};
+AWY0.split("\n").forEach(l=>{const i=l.indexOf("|");if(i<1)return;const r=l.slice(0,i),ps=l.slice(i+1).split(";").map(x=>{const a=x.split(",");return{n:a[0],la:+a[1],lo:+a[2]}}).filter(p=>isFinite(p.la)&&isFinite(p.lo));(AW[r]=AW[r]||[]).push(ps);ps.forEach(p=>{if(p.n!=="?"&&!PI[p.n])PI[p.n]={la:p.la,lo:p.lo}})});
+function ptIdx(){try{const K=["VOR","LV","AP","LA","IFR","RP"].concat(Object.keys(DB).filter(k=>!/^(OH|OP|MT|MK|VOR|LV|AP|LA|IFR|RP)$/.test(k)));K.forEach(k=>(DB[k]||[]).forEach(p=>{[p.c,p.n].forEach(n=>{n=String(n||"").trim().toUpperCase();if(/^[A-Z][A-Z0-9]{1,7}$/.test(n)&&!PI[n]&&isFinite(p.la))PI[n]={la:p.la,lo:p.lo}})}))}catch(e){}}
+ptIdx();
+/* ---------- ตัวช่วยเรขาคณิต (ระนาบท้องถิ่นหน่วย NM) ---------- */
+function prj(o){const c=Math.cos(o.la*Math.PI/180);return p=>[(p.lo-o.lo)*60*c,(p.la-o.la)*60]}
+function dSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function xSeg(a,b,c,d){const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0}
+function inPoly(p,P){let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])k=!k}return k}
+function dLines(A,B){let m=1e9;if(A.length===1)A=[A[0],A[0]];if(B.length===1)B=[B[0],B[0]];for(let i=0;i<A.length-1;i++)for(let j=0;j<B.length-1;j++){if(xSeg(A[i],A[i+1],B[j],B[j+1]))return 0;m=Math.min(m,dSeg(A[i],B[j],B[j+1]),dSeg(A[i+1],B[j],B[j+1]),dSeg(B[j],A[i],A[i+1]),dSeg(B[j+1],A[i],A[i+1]))}return m}
+/* ระยะ (NM) จากรูปทรงถึงเส้น L (อาร์เรย์ {la,lo}) — 0 = ตัด/อยู่ใน */
+function dShape(g,L){if(!L||!L.length)return 1e9;const o=L[0],f=prj(o),Lp=L.map(f);
+ if(g.t==="c")return Math.max(0,dLines([f(g)],Lp)-g.r);
+ if(g.t==="p"){const P=g.pts.map(f);if(Lp.some(p=>inPoly(p,P)))return 0;return dLines(P.concat([P[0]]),Lp)}
+ if(g.t==="r")return Math.max(0,dLines(g.pts.map(f),Lp)-g.w);return 1e9}
+function gCenter(g){if(g.t==="c")return{la:g.la,lo:g.lo};const P=g.pts;let a=0,o=0;P.forEach(p=>{a+=p.la;o+=p.lo});return{la:a/P.length,lo:o/P.length}}
+function gBox(g){if(g.t==="c"){const d=g.r/60;return[{la:g.la-d,lo:g.lo-d/Math.cos(g.la*Math.PI/180)},{la:g.la+d,lo:g.lo+d/Math.cos(g.la*Math.PI/180)}]}return g.pts}
+/* ---------- อ่านข้อความ NOTAM ---------- */
+function crd(s){const m=/^(\d{2})(\d{2})(\d{2}(?:\.\d+)?)?([NS])(\d{3})(\d{2})(\d{2}(?:\.\d+)?)?([EW])$/.exec(s.replace(/\s+/g,""));if(!m)return null;let la=+m[1]+m[2]/60+(m[3]?+m[3]/3600:0),lo=+m[5]+m[6]/60+(m[7]?+m[7]/3600:0);if(m[4]==="S")la=-la;if(m[8]==="W")lo=-lo;return(la>-90&&la<90&&lo>-180&&lo<180)?{la,lo}:null}
+const CRE=/(\d{4,6}(?:\.\d+)?[NS])\s?(\d{5,7}(?:\.\d+)?[EW])/g;
+function nmOf(v,u){v=parseFloat(v);return u==="KM"?v/1.852:u==="M"?v/1852:v}
+function tUTC(s){if(!s)return null;const m=/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/.exec(s);return m?Date.UTC(2000+ +m[1],+m[2]-1,+m[3],+m[4],+m[5]):null}
+function altOf(s){if(!s)return null;s=s.toUpperCase();if(/GND|SFC/.test(s))return 0;if(/UNL/.test(s))return 99999;let m=/FL\s*(\d{2,3})/.exec(s);if(m)return+m[1]*100;m=/(\d[\d ,]*)\s*FT/.exec(s);if(m)return+m[1].replace(/[ ,]/g,"");m=/(\d[\d ,]*)\s*M\b/.exec(s);if(m)return Math.round(+m[1].replace(/[ ,]/g,"")*3.2808);return null}
+const CAT={VIP:["VIP","เส้นทางบิน VIP (PINK AWY)","#c2185b",""],UAV:["UAV","อากาศยานไร้คนขับ","#5e35b1",""],PJE:["PJE","กระโดดร่ม","#ef6c00",""],MIL:["MIL","ยิงอาวุธ/กิจกรรมทางทหาร","#c62828",""],EXER:["EXER","ฝึก/ซ้อมรบ","#c62828","6 4"],RES:["RESTR","เขตจำกัด/ห้ามบินชั่วคราว","#b71c1c","6 4"],AIR:["ACT","กิจกรรมทางอากาศ","#00897b",""],OTH:["NOTAM","อื่นๆ","#546e7a","4 3"]};
+function catOf(q,t){const s=(q||"").slice(1,3);if(/PINK\s+(?:AWY|AIRWAY)/i.test(t)||(s==="AR"&&/\bVIP\b/i.test(t)))return"VIP";if(s==="WU")return"UAV";if(s==="WP")return"PJE";if(/^W[MDH]/.test(s))return"MIL";if(/^W[ETVF]/.test(s))return"EXER";if(s[0]==="R")return"RES";if(/^W[GYABLCZJ]/.test(s))return"AIR";return"OTH"}
+const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],WKD=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+/* D) → กลุ่ม {d:[[y,m,d1,d2]…]|null, wd:Set|null, w:[[นาที,นาที]…]} · อ่านไม่ออก = null (ใช้ช่วง B–C ทั้งหมด) */
+function sched(d,b){if(!d)return{g:null};const u=d.toUpperCase().replace(/\bEXC\b.*$/,"").replace(/[.;]/g," ").trim();if(/^H24\b/.test(u))return{g:null};
+ const B=new Date(b||Date.now());let y=B.getUTCFullYear(),mo=B.getUTCMonth();const G=[];let cur={d:[],wd:new Set(),w:[]},any=false;
+ const yOf=m=>(m<B.getUTCMonth()-1?y+1:y),push=()=>{if(cur.w.length){G.push({d:cur.d.length?cur.d:null,wd:cur.wd.size?cur.wd:null,w:cur.w});cur={d:[],wd:new Set(),w:[]}}};
+ const T=u.replace(/,/g," , ").split(/\s+/).filter(Boolean);
+ for(let i=0;i<T.length;i++){const t=T[i];let m;
+  if(t===","||t==="DAILY"||t==="DLY"){if(t===",")push();continue}
+  if(MON.includes(t)){mo=MON.indexOf(t);continue}
+  if(WKD.includes(t)){if(cur.w.length)push();cur.wd.add(WKD.indexOf(t));continue}
+  if((m=/^(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(t))){cur.w.push([+m[1]*60+ +m[2],+m[3]*60+ +m[4]]);any=true;continue}
+  if((m=/^(\d{1,2})-(\d{1,2})$/.exec(t))){if(cur.w.length)push();cur.d.push([yOf(mo),mo,+m[1],+m[2]]);continue}
+  if((m=/^(\d{1,2})-([A-Z]{3})$/.exec(t))&&MON.includes(m[2])&&/^\d{1,2}$/.test(T[i+1]||"")){if(cur.w.length)push();const m2=MON.indexOf(m[2]),d2=+T[i+1];i++;let mm=mo,dd=+m[1];
+   for(let k=0;k<14;k++){const last=new Date(Date.UTC(yOf(mm),mm+1,0)).getUTCDate();cur.d.push([yOf(mm),mm,dd,mm===m2?d2:last]);if(mm===m2)break;mm=(mm+1)%12;dd=1}mo=m2;continue}
+  if(/^\d{1,2}$/.test(t)){if(cur.w.length)push();cur.d.push([yOf(mo),mo,+t,+t]);continue}
+  return{g:null,raw:d}}
+ push();return any?{g:G}:{g:null,raw:d}}
+function resolveRoute(tok){/* SAV/A202/RAMEI/Y20/UBLOD → [{la,lo}...] หรือ null */
+ const T=tok.split("/").map(x=>x.trim().toUpperCase()).filter(Boolean),out=[];let i=0;const P=n=>PI[n]||null;
+ if(!T.length||!P(T[0]))return null;out.push({...P(T[0]),n:T[0]});
+ while(i<T.length-1){const aw=T[i+1],b=T[i+2];if(b===undefined){if(P(aw)){out.push({...P(aw),n:aw});i++;continue}return null}
+  if(aw==="DCT"||!AW[aw]){if(P(aw)&&!AW[aw]){out.push({...P(aw),n:aw});i++;continue}if(!P(b))return null;out.push({...P(b),n:b});i+=2;continue}
+  const a=T[i];let seg=null;for(const L of AW[aw]){const ia=L.findIndex(p=>p.n===a);if(ia<0)continue;let ib=L.findIndex(p=>p.n===b);
+   if(ib<0&&P(b)){/* ปลายไม่อยู่บน airway (เช่น สนามบิน) → ไปตาม airway ถึงจุดที่ใกล้ปลายที่สุดแล้วตรงไป */const B=P(b);let best=1e9;L.forEach((p,k)=>{const d=leg(p,B).d;if(d<best){best=d;ib=k}})}
+   if(ib<0)continue;seg=(ia<=ib?L.slice(ia,ib+1):L.slice(ib,ia+1).reverse());break}
+  if(!seg){if(!P(b))return null;seg=[{...P(a),n:a},{...P(b),n:b}]}
+  seg.slice(1).forEach(p=>out.push({la:p.la,lo:p.lo,n:p.n}));if(P(b)&&out[out.length-1].n!==b)out.push({...P(b),n:b});i+=2}
+ return out.length>1?out:null}
+function geomOf(n){const E=n.e||"",G=[];let used=false;
+ /* เส้นทาง VIP / airway: "x NM EITHER SIDE" + บรรทัด AAA: P/AWY/P FM .. TO .. */
+ const wm=/([\d.]+)\s*(NM|KM)\s+(?:EITHER|EACH|BOTH)\s+SIDES?/i.exec(E);
+ if(wm){const w=nmOf(wm[1],wm[2].toUpperCase());const re=/(?:^|\s)(?:[A-Z]{2,4}:\s*)?([A-Z0-9]{2,8}(?:\/[A-Z0-9]{2,8}){1,})(?:\s+FM\s+([A-Z0-9 ]+?)\s+(?:UP\s+)?TO\s+(FL\s?\d{2,3}|[\d ]+FT(?:\s+AMSL)?|UNL))?/g;let m;
+  while((m=re.exec(E))){if(/\d{4}[NS]/.test(m[1]))continue;const pts=resolveRoute(m[1]);if(pts){G.push({t:"r",w,pts,alo:m[2]?altOf(m[2]):null,ahi:m[3]?altOf(m[3]):null,txt:m[1]});used=true}else G.push({t:"x",txt:m[1]})}
+  if(!used){/* แนวเส้นจากพิกัด (เช่น "3NM EITHER SIDE OF A LINE: c1-c2-c3") และ/หรือ พิกัด + /DCT/จุด (เส้นทาง VIP) */const it=[],rx=/(\d{4,6}(?:\.\d+)?[NS]\s?\d{5,7}(?:\.\d+)?[EW])|\/DCT\/([A-Z][A-Z0-9]{1,7})\b/g;let k;while((k=rx.exec(E))){if(k[1]){const c=crd(k[1]);if(c)it.push(c)}else if(PI[k[2]])it.push({...PI[k[2]],n:k[2]})}
+   if(it.length>=2){const am=/FM\s+([A-Z0-9 ]+?)\s+(?:UP\s+)?TO\s+(FL\s?\d{2,3}|[\d ]+FT(?:\s+AMSL|\s+AGL)?|UNL)/.exec(E);G.push({t:"r",w,pts:it,alo:am?altOf(am[1]):null,ahi:am?altOf(am[2]):null});used=true}}}
+ /* วงกลม */
+ const cre=/RADIUS\s+(?:OF\s+)?([\d.]+)\s*(NM|KM|M)\b[^()]{0,40}?(?:CENTRE|CENTER|CENTRED|CENTERED)\s*(?:ON|AT)?\s*(\d{4,6}(?:\.\d+)?[NS]\s?\d{5,7}(?:\.\d+)?[EW])|(?:CIRCLE|CENTRE|CENTER)[^()]{0,30}?(\d{4,6}(?:\.\d+)?[NS]\s?\d{5,7}(?:\.\d+)?[EW])[^()]{0,30}?RADIUS\s+(?:OF\s+)?([\d.]+)\s*(NM|KM|M)\b/gi;let m;const cused=new Set();
+ while((m=cre.exec(E))){const c=crd(m[3]||m[4]),r=m[1]?nmOf(m[1],m[2].toUpperCase()):nmOf(m[5],m[6].toUpperCase());if(c&&r>0&&r<300){G.push({t:"c",la:c.la,lo:c.lo,r});cused.add((m[3]||m[4]).replace(/\s/g,""));used=true}}
+ /* รูปหลายเหลี่ยม: ลำดับพิกัด ≥ 3 ที่ต่อกันด้วย - , / TO */
+ if(!wm){const re=/(\d{4,6}(?:\.\d+)?[NS]\s?\d{5,7}(?:\.\d+)?[EW])((?:\s*(?:-|,|\/|TO|AND)?\s*\d{4,6}(?:\.\d+)?[NS]\s?\d{5,7}(?:\.\d+)?[EW]){2,})/gi;let q;
+  while((q=re.exec(E))){const all=(q[0].match(CRE)||[]).map(crd).filter(Boolean);if(all.length>=3){G.push({t:"p",pts:all});used=true}}}
+ /* สำรอง: บรรทัด Q) ศูนย์กลาง/รัศมี (ไม่ใช้รัศมี 999 หรือ > 60 NM) */
+ if(!used&&n.qc&&n.qr>0&&n.qr<=60){G.push({t:"c",la:n.qc.la,lo:n.qc.lo,r:n.qr,q:1})}
+ return G.filter(g=>g.t!=="x").length?G.filter(g=>g.t!=="x"):[]}
+function parseOne(raw){const t=raw.replace(/\r/g,"").trim(),n={raw:t};
+ let m=/^\(?\s*([A-Z]\d{4}\/\d{2})\s+NOTAM([NRC])(?:\s+([A-Z]\d{4}\/\d{2}))?/.exec(t);if(!m)return null;n.id=m[1];n.kind=m[2];n.ref=m[3]||"";
+ const sec={};const re=/(?:^|\s)([QABCDEFG])\)\s/g;const idx=[];while((m=re.exec(t)))idx.push([m[1],m.index+m[0].length]);idx.forEach((x,k)=>{const end=k<idx.length-1?idx[k+1][1]-3:t.length;sec[x[0]]=t.slice(x[1],end).trim().replace(/\)\s*$/,"")});
+ n.e=(sec.E||"").replace(/\s+/g," ").trim();n.d=sec.D||"";n.a=sec.A||"";
+ const q=(sec.Q||"").split("/").map(x=>x.trim());n.q=q[1]||"";
+ if(q[5]&&/^\d{3}$/.test(q[5]))n.qlo=+q[5]*100;if(q[6]&&/^\d{3}$/.test(q[6]))n.qhi=+q[6]*100;
+ if(q[7]){const mm=/^(\d{4}[NS])(\d{5}[EW])(\d{3})/.exec(q[7]);if(mm){n.qc=crd(mm[1]+mm[2]);n.qr=+mm[3]}}
+ n.b=tUTC(sec.B);n.c=/PERM/.test(sec.C||"")?null:tUTC(sec.C);n.est=/EST/.test(sec.C||"");
+ n.lo=altOf(sec.F);n.hi=altOf(sec.G);if(n.lo==null)n.lo=n.qlo!=null?n.qlo:0;if(n.hi==null)n.hi=n.qhi!=null?n.qhi:99999;
+ n.s=sched(n.d,n.b);n.cat=catOf(n.q,n.e);n.g=geomOf(n);return n}
+function parse(xml){let msgs=[];try{const d=new DOMParser().parseFromString(xml,"text/xml");msgs=[...d.getElementsByTagName("NOTAM-MSG")].map(x=>x.textContent)}catch(e){}
+ if(!msgs.length)msgs=(xml.match(/\(\s*[A-Z]\d{4}\/\d{2}\s+NOTAM[NRC][\s\S]*?\)\s*(?=\(|$)/g)||[]);
+ const A=msgs.map(m=>{try{return parseOne(m)}catch(e){return null}}).filter(Boolean),gone=new Set(A.filter(n=>n.ref&&(n.kind==="C"||n.kind==="R")).map(n=>n.ref));/* NOTAMC ยกเลิก / NOTAMR แทนฉบับเดิม */
+ const L=A.filter(n=>n.kind!=="C"&&!gone.has(n.id));
+ const ord={VIP:0,RES:1,MIL:2,EXER:3,PJE:4,UAV:5,AIR:6,OTH:7};return L.sort((a,b)=>(ord[a.cat]-ord[b.cat])||String(a.id).localeCompare(b.id))}
+/* ---------- เวลา ---------- */
+function dayIn(g,t){const D=new Date(t);if(g.wd&&!g.wd.has(D.getUTCDay()))return false;if(!g.d)return true;const y=D.getUTCFullYear(),m=D.getUTCMonth(),d=D.getUTCDate();return g.d.some(r=>r[0]===y&&r[1]===m&&d>=r[2]&&d<=r[3])}
+function actAt(n,t){if(n.b!=null&&t<n.b)return false;if(n.c!=null&&t>=n.c)return false;const G=n.s&&n.s.g;if(!G||!G.length)return true;const D=new Date(t),mi=D.getUTCHours()*60+D.getUTCMinutes();
+ return G.some(g=>g.w.some(([a,b])=>a<b?(mi>=a&&mi<b&&dayIn(g,t)):((mi>=a&&dayIn(g,t))||(mi<b&&dayIn(g,t-864e5)))))}
+function actIn(n,t1,t2){for(let t=t1;t<=t2;t+=5*60e3)if(actAt(n,t))return true;return actAt(n,t2)}
+function endOf(n,t){/* เวลาสิ้นสุดช่วงที่มีผลปัจจุบัน */for(let k=t;k<t+2*864e5;k+=60e3)if(!actAt(n,k))return k;return n.c}
+function planWin(){const now=Date.now();let t1=now;try{const dv=$("dep").value;if(dv){const a=dv.split(":").map(Number),d=new Date();d.setHours(a[0],a[1],0,0);if(d.getTime()<now-12*3600e3)d.setDate(d.getDate()+1);t1=d.getTime()}}catch(e){}
+ let h=1;try{const gs=parseFloat($("gs").value)||100,tot=calcData.legs.reduce((s,l)=>s+l.d,0);if(tot>0)h=tot/gs}catch(e){}return[t1,t1+Math.max(0.5,h)*3600e3]}
+function shown(n){const now=Date.now();if(NT.mode==="all")return n.c==null||n.c>now;if(NT.mode==="flt"){const w=planWin();return actIn(n,w[0],w[1])}return actAt(n,now)}
+const z2=x=>String(x).padStart(2,"0");
+function zt(t){if(t==null)return"PERM";const d=new Date(t);return z2(d.getUTCDate())+" "+["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getUTCMonth()]+" "+z2(d.getUTCHours())+z2(d.getUTCMinutes())+"Z"}
+function hz(t){const d=new Date(t);return z2(d.getUTCHours())+z2(d.getUTCMinutes())+"Z"}
+function altTxt(n,g){const f=v=>v==null?"-":v===0?"GND":v>=99999?"UNL":v>=10000&&v%100===0&&v>=18000?"FL"+Math.round(v/100):v.toLocaleString("en-US")+" ft";const lo=g&&g.alo!=null?g.alo:n.lo,hi=g&&g.ahi!=null?g.ahi:n.hi;return f(lo)+" – "+f(hi)}
+function ageTxt(){if(!NT.at)return"ยังไม่มีข้อมูล";const m=Math.round((Date.now()-NT.at)/60e3),d=new Date(NT.at);return"ดึง "+z2(d.getHours())+":"+z2(d.getMinutes())+" น. ("+(m<1?"เมื่อครู่":m<60?m+" นาทีที่แล้ว":Math.floor(m/60)+" ชม. "+(m%60)+" นาทีที่แล้ว")+")"}
+const stale=()=>!NT.at||Date.now()-NT.at>STALE;
+/* ---------- ดึงข้อมูล ---------- */
+function setData(xml,at){NT.xml=xml;NT.at=at||Date.now();NT.list=parse(xml);NT.err="";LSS("heliNotamData",{xml,at:NT.at})}
+async function fetchNT(force){if(NT.busy)return;if(!force&&NT.at&&Date.now()-NT.at<AUTO&&NT.list.length)return;if(typeof METAR_URL==="undefined"||!METAR_URL){NT.err="ยังไม่ได้ตั้งค่าตัวกลาง (METAR_URL)";uiAll();return}
+ if(navigator.onLine===false){NT.err="ออฟไลน์ — ใช้ข้อมูลที่เก็บไว้";uiAll();return}
+ NT.busy=true;uiAll();const c=new AbortController(),to=setTimeout(()=>c.abort(),15000);
+ try{const r=await fetch(METAR_URL+(METAR_URL.includes("?")?"&":"?")+"type=notam&display=all",{signal:c.signal,cache:"no-store"});const t=(await r.text()).trim();
+  if(/^ERROR:/.test(t))throw new Error(t.slice(6).trim());if(t.indexOf("NOTAM-MSG")<0&&t.indexOf("ALL-NOTAM-MSG")<0)throw new Error("ตัวกลางยังไม่รองรับ NOTAM (อัปเดต Apps Script แล้วหรือยัง)");
+  setData(t,Date.now())}catch(e){NT.err=e.name==="AbortError"?"หมดเวลา 15 วินาที":String(e.message||e)}finally{clearTimeout(to);NT.busy=false;uiAll();try{drawMap(false)}catch(e){}}}
+/* ---------- ชั้นแผนที่ ---------- */
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+window.ntLayer=function(z,ox,oy,W,H){if(!NT.on||!NT.list.length)return"";let s="",lab="";const P=p=>{const q=wp(p.la,p.lo,z);return[q[0]-ox,q[1]-oy]},M2=120;
+ NT.list.forEach((n,i)=>{if(!shown(n))return;const C=CAT[n.cat];n.g.forEach((g,j)=>{let x,y,ok=false;
+  if(g.t==="c"){const c=P(g),e=P(dest(g,90,g.r)),r=Math.max(3,Math.hypot(e[0]-c[0],e[1]-c[1]));if(c[0]+r<-M2||c[1]+r<-M2||c[0]-r>W+M2||c[1]-r>H+M2)return;
+   s+=`<circle class="ntg" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r.toFixed(1)}" style="fill:${C[2]};stroke:${C[2]}"${C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`;x=c[0];y=c[1];ok=true}
+  else{const pp=g.pts.map(P);const xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]);if(Math.max(...xs)<-M2||Math.max(...ys)<-M2||Math.min(...xs)>W+M2||Math.min(...ys)>H+M2)return;const pts=pp.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+   if(g.t==="p"){s+=`<polygon class="ntg" points="${pts}" style="fill:${C[2]};stroke:${C[2]}"${C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`}
+   else{const c0=P(g.pts[0]),e0=P(dest(g.pts[0],90,g.w)),wpx=Math.max(4,2*Math.hypot(e0[0]-c0[0],e0[1]-c0[1]));s+=`<polyline class="ntr" points="${pts}" style="stroke:${C[2]};stroke-width:${wpx.toFixed(1)}" data-nt="${i}"/><polyline class="ntl" points="${pts}" style="stroke:${C[2]}" data-nt="${i}"/>`}
+   const k=Math.floor((pp.length-1)/2),a=pp[k],b=pp[Math.min(pp.length-1,k+1)];x=(a[0]+b[0])/2;y=(a[1]+b[1])/2;if(g.t==="p"){x=xs.reduce((u,v)=>u+v,0)/xs.length;y=ys.reduce((u,v)=>u+v,0)/ys.length}ok=true}
+  if(ok&&j===0&&x>-20&&y>-20&&x<W+20&&y<H+20&&z>=6){const t1=C[0]==="VIP"?"VIP PINK AWY":C[0],t2=(n.cat==="VIP"&&g.t==="r"&&n.b?hz(Math.max(n.b,0))+"–"+(n.c?hz(n.c):"PERM")+" · ":"")+altTxt(n,g);
+   lab+=`<g class="ntk" data-nt="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-58" y="-14" width="116" height="28" rx="5" style="fill:${C[2]}"/><text y="-2" text-anchor="middle" class="ntk1">${escH(t1)}</text><text y="10" text-anchor="middle" class="ntk2">${escH(t2)}</text></g>`}})});
+ return s||lab?`<g class="ntly">${s}${lab}</g>`:""};
+/* ---------- กล่องรายละเอียด (แตะรูปทรง) ---------- */
+const mp=document.getElementById("map");
+const POP=document.createElement("div");POP.id="ntp";POP.className="fly-ui";POP.hidden=true;mp.appendChild(POP);
+function popHtmlN(n){const C=CAT[n.cat],now=Date.now(),a=actAt(n,now);const unk=!n.g.length;
+ return`<div class="nth"><span class="ntt" style="background:${C[2]}">${escH(C[0]==="VIP"?"VIP":C[0])}</span><b>${escH(n.id)}</b> · ${escH(C[1])}<button type="button" data-ntx="1" aria-label="Close">✕</button></div>
+ <div class="ntm">${escH(altTxt(n))} · ${a?'<b class="nton">ACTIVE</b>':'<span class="ntoff">ไม่มีผลขณะนี้</span>'}<br>${zt(n.b)} → ${zt(n.c)}${n.est?" EST":""}${n.d?"<br>D) "+escH(n.d):""}${unk?'<br><b class="ntw">⚠ แปลงตำแหน่งไม่ได้ — อ่านจากข้อความต้นฉบับ</b>':n.g.some(g=>g.q)?'<br><span class="ntw">ตำแหน่งโดยประมาณจากบรรทัด Q)</span>':""}</div>
+ <pre>${escH(n.raw)}</pre><div class="ntf"><a href="${AEROTHAI}" target="_blank" rel="noopener">🌐 AEROTHAI</a> · ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการ</div>`}
+function popShow(i){const n=NT.list[i];if(!n)return;POP.innerHTML=popHtmlN(n);POP.hidden=false;POP.scrollTop=0}
+POP.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest("[data-ntx]"))POP.hidden=true});
+mp.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-nt]");if(!g||!mp.contains(g))return;e.stopPropagation();e.preventDefault();popShow(+g.dataset.nt)},true);
+/* ---------- แถว NOTAM ในกล่อง LAYER ---------- */
+function rowHtml(){return`<input type="checkbox" class="nton" aria-label="แสดง NOTAM บนแผนที่"> NOTAM <select class="ntmode" aria-label="ช่วงเวลา NOTAM"><option value="now">มีผลตอนนี้</option><option value="flt">ช่วงบินของฉัน</option><option value="all">ทั้งหมด</option></select> <button type="button" class="ntref" title="ดึง NOTAM ใหม่">⟳</button><small class="ntage"></small>`}
+function place(){const b=$("lay2")&&$("lay2").closest("label");if(b&&!document.getElementById("ntc2")){const l=document.createElement("label");l.className="ntc2";l.id="ntc2";l.innerHTML=rowHtml();(document.getElementById("enrc2")||b).after(l)}}
+function rowSync(){document.querySelectorAll(".nton").forEach(c=>c.checked=!!NT.on);document.querySelectorAll(".ntmode").forEach(s=>s.value=NT.mode);
+ document.querySelectorAll(".ntage").forEach(s=>{const k=NT.list.filter(shown).length;s.textContent=NT.busy?" กำลังดึง…":NT.err&&!NT.list.length?" ⚠ "+NT.err:NT.list.length?` ${k} ฉบับ · ${ageTxt()}${stale()?" ⚠ เก่า":""}`:" ยังไม่มีข้อมูล";s.classList.toggle("ntold",stale()||!!NT.err)})}
+document.addEventListener("change",e=>{const t=e.target;if(t.classList.contains("nton")){NT.on=t.checked;save();if(NT.on)fetchNT(false);uiAll();drawMap(false)}else if(t.classList.contains("ntmode")){NT.mode=t.value;save();uiAll();drawMap(false)}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ntref");if(b){e.preventDefault();e.stopPropagation();fetchNT(true)}},true);
+function save(){LSS("heliNotamSet",{on:NT.on,mode:NT.mode,al:NT.al})}
+/* ---------- หน้าต่าง NOTAM ON ROUTE ---------- */
+const WN=document.createElement("div");WN.id="ntw";WN.className="fly-ui";WN.hidden=true;mp.appendChild(WN);
+function routeLL(){try{return(calcData.valid||[]).filter(p=>isFinite(p.la)&&isFinite(p.lo)).map(p=>({la:p.la,lo:p.lo,n:p.name}))}catch(e){return[]}}
+function check(L,mode){const now=Date.now(),w=planWin(),alt=(typeof TW!=="undefined"&&TW&&isFinite(TW.alt))?TW.alt:null,R0=[];
+ NT.list.forEach((n,i)=>{const okT=mode==="all"?(n.c==null||n.c>now):mode==="flt"?actIn(n,w[0],w[1]):actAt(n,now);if(!okT)return;
+  if(!n.g.length){R0.push({n,i,d:null});return}let best=null;n.g.forEach(g=>{const d=L.length?dShape(g,L):1e9,lo=g.alo!=null?g.alo:n.lo,hi=g.ahi!=null?g.ahi:n.hi,inAlt=alt==null||(alt>=lo-100&&alt<=hi+100),k=(inAlt&&d<=5?0:1)*1e6+d;if(!best||k<best.k)best={k,d,g,inAlt}});
+  R0.push({n,i,d:best.d,g:best.g,inAlt:best.inAlt})});return R0}
+function wnRender(){const L=routeLL(),mode=NT.mode,R0=check(L,mode),C5=5;let rows="";
+ const on=R0.filter(r=>r.d!=null&&r.d<=C5).sort((a,b)=>(b.inAlt-a.inAlt)||(a.d-b.d)),near=R0.filter(r=>r.d!=null&&r.d>C5&&r.d<=25).sort((a,b)=>a.d-b.d),unk=R0.filter(r=>r.d==null);
+ const row=(r,tag)=>{const C=CAT[r.n.cat];return`<div class="ntrw${r.inAlt===false?" ntlow":""}" data-ntg="${r.i}" style="border-left-color:${C[2]}"><div class="a">${r.d===0&&r.inAlt!==false&&r.n.cat==="VIP"?"⚠ ":""}${escH(C[0]==="VIP"?"VIP PINK AWY":C[1])} · ${escH(r.n.id)}</div><div class="b">${tag} · ${escH(altTxt(r.n,r.g))}${r.inAlt===false?" (นอกช่วง FLT ALT)":""} · ${zt(r.n.b)} → ${zt(r.n.c)}${r.n.d?" · D) "+escH(r.n.d.slice(0,40)):""}</div></div>`};
+ if(L.length>1){rows+=on.length?on.map(r=>row(r,r.d===0?"ตัดเส้นทาง":"ห่างเส้นทาง "+r.d.toFixed(1)+" NM")).join(""):'<div class="ntok">✓ ไม่พบ NOTAM ที่ตัดผ่านแนวเส้นทาง (±5 NM)</div>';
+  if(near.length)rows+=`<div class="ntsub">ใกล้เส้นทาง (5–25 NM)</div>`+near.map(r=>row(r,"ห่าง "+r.d.toFixed(1)+" NM")).join("")}
+ else{const c=(()=>{try{return ctrLL()}catch(e){return null}})();const all=R0.filter(r=>r.d!=null).map(r=>{const g=r.n.g[0],cc=gCenter(g);return{...r,dc:c?leg(c,cc).d:0}}).sort((a,b)=>a.dc-b.dc);rows+='<div class="ntsub">ยังไม่มีเส้นทาง Active — แสดงทั้งหมด เรียงจากกลางแผนที่</div>'+all.map(r=>row(r,Math.round(r.dc)+" NM จากกลางแผนที่")).join("")}
+ if(unk.length)rows+=`<div class="ntsub">แปลงตำแหน่งไม่ได้ ${unk.length} ฉบับ — แตะเพื่ออ่านต้นฉบับ</div>`+unk.map(r=>row(r,"ไม่ทราบตำแหน่ง")).join("");
+ const w=planWin(),f=t=>{const d=new Date(t);return z2(d.getUTCHours())+":"+z2(d.getUTCMinutes())+"Z"};
+ const rt=L.length>1?escH(L[0].n+" → "+L[L.length-1].n)+` · ${L.length} จุด · ±5 NM`:"";
+ WN.innerHTML=`<div class="nwh"><b>📋 NOTAM ON ROUTE</b><button type="button" data-ntx="1" aria-label="Close">✕</button></div>
+ <div class="nwb"><div class="ntrt">${rt}${(typeof TW!=="undefined"&&TW&&TW.alt!=null)?" · FLT ALT "+Number(TW.alt).toLocaleString("en-US")+" ft":""}</div>
+ <div class="ntseg"><button type="button" data-ntm="now" class="${mode==="now"?"on":""}">มีผลตอนนี้</button><button type="button" data-ntm="flt" class="${mode==="flt"?"on":""}">ช่วงบิน ${f(w[0])}–${f(w[1])}</button><button type="button" data-ntm="all" class="${mode==="all"?"on":""}">ทั้งหมด</button></div>
+ ${NT.err?`<div class="ntwarn">⚠ ${escH(NT.err)}</div>`:""}${stale()&&NT.list.length?`<div class="ntwarn">⚠ ข้อมูลเก่ากว่า 2 ชั่วโมง — กด ⟳ Refresh เมื่อมีเน็ต</div>`:""}${!NT.list.length&&!NT.busy?'<div class="ntwarn">ยังไม่มีข้อมูล NOTAM — กด ⟳ Refresh</div>':""}${NT.busy?'<div class="ntsub">กำลังดึง NOTAM…</div>':""}${rows}</div>
+ <div class="nwbt"><button type="button" data-nta="map">🗺 Show on map</button><a href="${AEROTHAI}" target="_blank" rel="noopener">🌐 AEROTHAI</a><button type="button" data-nta="ref">⟳ Refresh</button></div>
+ <div class="nwf">${escH(ageTxt())} · ข้อมูล AEROTHAI · เส้นทางบิน AIP AIRAC ${AWY0_AIRAC} · ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการก่อนบิน</div>`}
+window.ntOpen=function(){WN.hidden=false;wnRender();fetchNT(false)};
+WN.addEventListener("click",e=>{e.stopPropagation();let b;if(e.target.closest("[data-ntx]")){WN.hidden=true;return}
+ if((b=e.target.closest("[data-ntm]"))){NT.mode=b.dataset.ntm;save();uiAll();drawMap(false);return}
+ if((b=e.target.closest("[data-nta]"))){if(b.dataset.nta==="ref")fetchNT(true);else{NT.on=true;save();WN.hidden=true;uiAll();drawMap(false)}return}
+ if((b=e.target.closest("[data-ntg]"))){const n=NT.list[+b.dataset.ntg];if(!n)return;if(n.g.length){NT.on=true;save();WN.hidden=true;M.fitPts=n.g.flatMap(gBox).map(p=>({la:p.la,lo:p.lo}));drawMap(true);uiAll()}popShow(+b.dataset.ntg)}});
+/* ---------- แถบเตือนระหว่างบิน (ไม่มีเสียง) ---------- */
+const BAR=document.createElement("div");BAR.id="ntb";BAR.className="fly-ui";BAR.hidden=true;mp.appendChild(BAR);
+const IC=document.createElement("button");IC.id="ntic";IC.type="button";IC.className="fly-ui";IC.hidden=true;IC.textContent="NOTAM";mp.appendChild(IC);
+BAR.addEventListener("click",e=>{e.stopPropagation();NT.bar.min=true;BAR.hidden=true;IC.hidden=false});
+IC.addEventListener("click",e=>{e.stopPropagation();const i=NT.list.findIndex(n=>n.id===NT.bar.id);if(i>=0)popShow(i);NT.bar.min=false;tick(true)});
+function tick(force){try{const fly=mp.classList.contains("fly");if(!fly||!NT.al||!NT.list.length||!MLP.on||MLP.la==null){BAR.hidden=IC.hidden=true;return}
+ const kt=(MLP.sp||0)*1.943844,tr=(typeof navTR==="function")?navTR():null,pos={la:MLP.la,lo:MLP.lo},Ld=Math.max(2,kt*5/60);
+ const seg=tr!=null&&kt>=20?[pos,dest(pos,tr,Ld)]:[pos];const now=Date.now(),alt=(typeof TW!=="undefined"&&TW&&TW.gps&&MLP.alt!=null)?MLP.alt*3.2808:(typeof TW!=="undefined"&&TW&&isFinite(TW.alt)?TW.alt:null);
+ let best=null;NT.list.forEach(n=>{if(!actAt(n,now))return;n.g.forEach(g=>{const lo=g.alo!=null?g.alo:n.lo,hi=g.ahi!=null?g.ahi:n.hi;if(alt!=null&&(alt<lo-100||alt>hi+100))return;const dIn=dShape(g,[pos]);const dAh=dShape(g,seg);if(dAh>0)return;const sev=dIn===0?2:1+(n.cat==="VIP"?.5:0);if(!best||sev>best.sev||(sev===best.sev&&dIn<best.d))best={n,g,d:dIn,sev}})});
+ if(!best){NT.bar.id="";NT.bar.sev=0;BAR.hidden=IC.hidden=true;return}
+ if(best.n.id!==NT.bar.id||best.sev>NT.bar.sev){NT.bar.min=false}NT.bar.id=best.n.id;NT.bar.sev=best.sev;
+ if(NT.bar.min){BAR.hidden=true;IC.hidden=false;IC.classList.toggle("vip",best.n.cat==="VIP");return}
+ const C=CAT[best.n.cat],end=endOf(best.n,now),left=end?Math.round((end-now)/60e3):null,eta=kt>=20&&best.d>0?Math.max(1,Math.round(best.d/kt*60)):null;
+ BAR.style.background=best.n.cat==="VIP"?"#ad1457":best.sev>=2?"#b71c1c":"#e65100";
+ BAR.innerHTML=`<b>${escH(C[0]==="VIP"?"VIP PINK AWY":C[0])} ${best.d===0?"— INSIDE AREA":"ahead · "+best.d.toFixed(1)+" NM"+(eta?" · "+eta+" min":"")}</b><small>${escH(best.n.id)} · ACTIVE${end?" until "+(left!=null&&left<=1440?hz(end)+" (อีก "+(left<60?left+" นาที":Math.floor(left/60)+" ชม. "+(left%60)+" นาที")+")":zt(end)):""} · ${escH(altTxt(best.n,best.g))} — แตะเพื่อย่อ</small>`;
+ BAR.hidden=false;IC.hidden=true;try{const T=$("flyT"),fb=$("flb");let top=(T&&!T.hidden?T.getBoundingClientRect().bottom-mp.getBoundingClientRect().top:0)+6;if(fb&&!fb.hidden&&fb.offsetParent)top=Math.max(top,fb.getBoundingClientRect().bottom-mp.getBoundingClientRect().top+6);BAR.style.top=top+"px"}catch(e){}}catch(e){}}
+setInterval(()=>{if(!document.hidden)tick(false)},3000);
+/* ---------- รวม UI ---------- */
+function uiAll(){place();rowSync();if(!WN.hidden)wnRender();if(!POP.hidden&&NT.list.length===0)POP.hidden=true}
+NT.list=NT.xml?parse(NT.xml):[];
+setTimeout(()=>{ptIdx();if(NT.xml)NT.list=parse(NT.xml);uiAll();if(NT.on||MOBDEV)setTimeout(()=>fetchNT(false),4000)},600);
+setInterval(()=>{if(!document.hidden&&(NT.on||!WN.hidden||mp.classList.contains("fly")))fetchNT(false)},AUTO);
+setInterval(()=>{try{rowSync()}catch(e){}},60000);
+window.NOTAMT={parse,parseOne,resolveRoute,setData:(x,a)=>{setData(x,a);uiAll();drawMap(false)},check,dShape,actAt,tick,AW,PI,state:NT,fetchNT};
+}catch(e){console.error("notam",e)}})();
+</script>
+<style id="ntcss">
+#ov .ntly .ntg{fill-opacity:.16;stroke-width:2.2;pointer-events:stroke;cursor:pointer}
+#ov .ntly .ntr{fill:none;stroke-opacity:.26;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#ov .ntly .ntl{fill:none;stroke-width:2.5;stroke-dasharray:7 4;pointer-events:stroke;cursor:pointer}
+#ov .ntly .ntk{cursor:pointer;pointer-events:all}#ov .ntly .ntk text{fill:#fff;paint-order:normal}#ov .ntly .ntk1{font:800 10.5px system-ui,sans-serif}#ov .ntly .ntk2{font:600 9px system-ui,sans-serif}
+#ntp{position:absolute;left:8px;top:calc(var(--flyt,56px) + 8px);z-index:40;width:min(380px,calc(100% - var(--flyzw,70px) - 30px));max-height:calc(100% - var(--flyt,56px) - var(--flyb,60px) - 30px);overflow:auto;background:#fff;color:#1f2328;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45);padding:8px 10px;font:13px/1.4 system-ui,sans-serif}
+#ntp[hidden],#ntw[hidden],#ntb[hidden],#ntic[hidden]{display:none}
+#ntp .nth{display:flex;align-items:center;gap:6px;font-size:13px}#ntp .nth button,#ntw .nwh button{margin-left:auto;min-width:40px;min-height:40px;border:0;border-radius:8px;background:#eceff1;font-size:18px}
+#ntp .ntt{color:#fff;border-radius:5px;padding:1px 6px;font:800 11px system-ui}
+#ntp .ntm{margin:4px 0;font-size:12.5px}#ntp .nton{color:#1b5e20}#ntp .ntoff{color:#777}#ntp .ntw{color:#b26a00}
+#ntp pre{margin:4px 0;font:11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:#f6f7f9;border-radius:6px;padding:6px}
+#ntp .ntf{font-size:11px;color:#666}
+#ntw{position:absolute;left:10px;right:calc(var(--flyzw,70px) + 16px);top:calc(var(--flyt,56px) + 8px);bottom:calc(var(--flyb,60px) + 10px);z-index:41;max-width:640px;background:#fff;color:#1f2328;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;font:14px/1.4 system-ui,sans-serif}
+#ntw .nwh{display:flex;align-items:center;background:#263238;color:#fff;padding:4px 6px 4px 12px;font-size:15px}
+#ntw .nwb{flex:1 1 auto;overflow:auto;padding:8px 10px;min-height:0}
+#ntw .ntrt{font-size:12.5px;color:#555;margin-bottom:6px}
+#ntw .ntseg{display:flex;gap:6px;margin-bottom:8px}#ntw .ntseg button{flex:1;min-height:40px;border:1px solid #90a4ae;border-radius:8px;background:#fff;font-size:13px}#ntw .ntseg button.on{background:#0d47a1;border-color:#0d47a1;color:#fff}
+#ntw .ntrw{border:1px solid #e3e6ea;border-left:6px solid #999;border-radius:8px;padding:6px 8px;margin-bottom:6px;cursor:pointer}#ntw .ntrw .a{font-weight:700;font-size:13.5px}#ntw .ntrw .b{font-size:12px;color:#555}#ntw .ntrw.ntlow{opacity:.62}
+#ntw .ntsub{font-size:12px;color:#666;margin:8px 0 4px}#ntw .ntok{color:#1b5e20;font-weight:700;margin:6px 0}#ntw .ntwarn{background:#fff3e0;color:#8a4b00;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:12.5px}
+#ntw .nwbt{display:flex;gap:6px;padding:6px 10px}#ntw .nwbt>*{flex:1;min-height:42px;border:0;border-radius:8px;background:#eceff1;font:700 13px system-ui;display:flex;align-items:center;justify-content:center;color:#1f2328;text-decoration:none}
+#ntw .nwf{font-size:11px;color:#777;border-top:1px solid #eee;padding:6px 10px}
+#ntb{position:absolute;left:8px;right:calc(var(--flyzw,70px) + 16px);max-width:560px;z-index:33;color:#fff;border-radius:10px;padding:7px 12px;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer;font:700 14px/1.3 system-ui,sans-serif}
+#ntb small{display:block;font-weight:500;font-size:12px;opacity:.92}
+#ntic{position:absolute;right:calc(var(--flyzw,70px) + 16px);top:calc(var(--flyt,56px) + 8px);z-index:33;border:0;border-radius:8px;background:#e65100;color:#fff;font:800 12px system-ui;padding:8px 10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}#ntic.vip{background:#ad1457}
+.ntc2{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.ntc2 input[type=checkbox]{width:22px;height:22px;margin:0}.ntc2 select{width:auto!important;min-height:34px}.ntc2 .ntref{min-width:36px;min-height:34px;border-radius:6px;border:1px solid #90a4ae;background:#fff}.ntc2 .ntage{flex-basis:100%;font-size:11.5px;color:#666}.ntc2 .ntage.ntold{color:#b3261e}
+@media (max-width:600px){#ntw{left:6px;right:calc(var(--flyzw,64px) + 10px)}#ntb{left:6px;right:calc(var(--flyzw,64px) + 10px);font-size:13px}}
+</style>
+
 <script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */
 (function(){try{const mp=document.getElementById("map");if(!mp)return;/* v4.8.8 b6: + LAYER, Saved routes, Aircraft, Summary, จุดพิกัดในเส้นทาง */const IDS=["msar","msel","lbs","lba","fp","lbr","mac","msum","mpt"];
 function fit(){try{if(document.hidden)return;const fly=mp.classList.contains("fly");const R=mp.getBoundingClientRect();let lim=R.bottom-6;if(fly){const B=document.getElementById("flyB");if(B&&!B.hidden&&B.offsetParent){const t=B.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-8)}const sb=document.getElementById("flySb");if(sb&&!sb.hidden&&sb.offsetParent){const t=sb.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-6)}}
