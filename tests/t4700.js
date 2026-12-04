@@ -770,7 +770,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  for(const [k,sel] of [['srch','#flyWp'],['menu','#flyM'],['sar','#flySar'],['rrt','#flyPk'],['taws','#flyPk']]){await q.evaluate(k=>{document.querySelectorAll('.flyo').forEach(w=>w.hidden=true);document.querySelector('#flyT [data-fk="'+k+'"]').click()},k);await q.waitForTimeout(300);o['drag_'+k]=await drag(sel)}
  await q.evaluate(()=>{document.querySelectorAll('.flyo').forEach(w=>w.hidden=true);ntOpen()});await q.waitForTimeout(300);o.drag_ntw=await drag('#ntw');
  Object.assign(o,await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),r={};$('ntw').hidden=true;$('fp').hidden=false;NOTAMT.setData(NT.xml,Date.now());await w(200);const d=$('ntcat');r.collapsed=!d.querySelector('.ntcg');d.querySelector('[data-ntcx]').click();await w(150);
-  r.box=!!d&&!d.hidden&&d.querySelectorAll('.ntck').length===9&&!!d.querySelector('[data-ntc="UNK"]');
+  r.box=!!d&&!d.hidden&&d.querySelectorAll('.ntck').length===10&&!!d.querySelector('[data-ntc="VMV"]')&&!!d.querySelector('[data-ntc="UNK"]');
   const n0=document.querySelectorAll('#ov .ntk').length;d.querySelector('[data-ntc="PJE"]').click();await w(200);r.hidePJE=NT.hid.includes('PJE')&&![...document.querySelectorAll('#ov .ntk')].some(e=>/PJE/.test(e.textContent))&&document.querySelectorAll('#ov .ntk').length<n0;
   ntOpen();await w(200);r.list=![...$('ntw').querySelectorAll('.ntrw')].some(e=>/กระโดดร่ม/.test(e.textContent));$('ntw').hidden=true;
   d.querySelector('[data-ntc="UNK"]').click();await w(150);r.unk=NT.hid.includes('UNK')&&!NT.list.filter(n=>n.g.length&&n.g.every(g=>g.q)).some(n=>document.querySelector('#ov [data-nt="'+NT.list.indexOf(n)+'"]'));
@@ -787,6 +787,20 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   const d=$('ntcat');r.col=!d.querySelector('.ntcg')&&d.getBoundingClientRect().height<60;d.querySelector('[data-ntcx]').click();await w(150);r.exp=!!d.querySelector('.ntcg')&&JSON.parse(localStorage.getItem('heliNotamSet')).catx===true;d.querySelector('[data-ntcx]').click();await w(100);r.col2=!d.querySelector('.ntcg');return Object.values(r).every(v=>v===true)||r},xml);
  await c.close()}
  t('T85 v4.8.9 b5 กล่อง LAYER (iPad/มือถือ/PC): ENR + % แถวเดียวกับชนิดแผนที่ · ส่วน NOTAM ย้ายไปท้ายกล่องก่อน Traffic · ตัวเลือกประเภท NOTAM ย่อ/ขยายได้ (เริ่มย่อ, จำค่า) · ป้าย LAOS (ไม่มีธงที่ Windows แสดงเป็น LA)',Object.values(o).every(v=>v===true)&&er.length===0,{o,er})}
+// v4.8.9 b6: หมวด VIP MOV (VVIP/VIP Movement ที่สนามบิน, สีเหลือง) · ปุ่ม Decode ถอดความ NOTAM เป็นไทยตามโครง Q)–G)
+{const c=await b.newContext({viewport:{width:1280,height:800}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const xml=fs.readFileSync(path.join(__dirname,'notam_sample.xml'),'utf8');
+ const o=await q.evaluate(async(xml)=>{const w=n=>new Promise(z=>setTimeout(z,n)),r={};try{$('kyd').hidden=true}catch(e){}NOTAMT.setData(xml,Date.now());NT.on=true;NT.mode='all';NT.hid=[];NT.dec=false;const L=NT.list,f=id=>L.find(n=>n.id===id);
+  r.cat=f('H1762/26').cat==='VMV'&&f('H1761/26').cat==='VIP'&&NOTAMT.parseOne('(A0001/26 NOTAMN\nQ) VTBB/QFALT/IV/NBO/A/000/999/1341N10045E005\nA) VTBS B) 2612041313 C) 2612041343\nE) AD DEP/ARR ACFT WILL BE DLA DUE TO VVIP MOVEMENT)').cat==='VMV';
+  const i=L.indexOf(f('H1762/26'));M.fitPts=[{la:13.85,lo:100.55},{la:13.98,lo:100.66}];drawMap(true);await w(300);const k=document.querySelector('#ov .ntk[data-nt="'+i+'"]');
+  r.yellow=!!k&&k.classList.contains('ntky')&&/f9c400/i.test(k.querySelector('rect').getAttribute('style'))&&/VIP MOV/.test(k.textContent);
+  k.dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(150);const P=$('ntp');r.pre=/AD DEP\/ARR ACFT/.test(P.querySelector('pre').textContent);
+  P.querySelector('[data-ntd]').click();await w(150);const tx=P.querySelector('pre').textContent;
+  r.dec=NT.dec===true&&/NOTAM ใหม่/.test(tx)&&/Q\) FIR VTBB/.test(tx)&&/B\) เริ่ม 4 ธ\.ค\. 2026 08:53 UTC \(15:53 น\. เวลาไทย\)/.test(tx)&&/E\) อากาศยานออก\/ลงที่สนามบิน จะล่าช้า เนื่องจาก การเดินทางของบุคคลสำคัญ \(VIP\)/.test(tx)&&/ยึดต้นฉบับ/.test(P.textContent);
+  const d2=ntDecode('(J7586/26 NOTAMN\nQ) VTBB/QWULW/IV/BO/W/000/035/1450N10111E006\nA) VTBB B) 2612050100 C) 2702281030\nD) DEC 05-20 26-FEB 28 0100-1030\nE) UNMANNED AIRCRAFT WILL TAKE PLACE WI AREA 145417.14N1011029.86E-145357.83N1011448.91E-145417.14N1011029.86E\n(SARABURI PROVINCE)\nF) GND G) 3500FT AMSL)');
+  r.dec2=/อากาศยานไร้คนขับ จะมีขึ้น ภายในพื้นที่ 145417\.14N1011029\.86E/.test(d2)&&/\(จังหวัด SARABURI\)/.test(d2)&&/G\) ขอบบน 3500 ฟุต เหนือระดับน้ำทะเล/.test(d2)&&/0100-1030 UTC \(08:00–17:30 น\.\)/.test(d2)&&/รัศมี 6 ไมล์ทะเล/.test(d2);
+  P.querySelector('[data-ntd]').click();await w(100);r.back=NT.dec===false&&/AD DEP\/ARR ACFT/.test(P.querySelector('pre').textContent);return r},xml);
+ await c.close();t('T86 v4.8.9 b6 หมวด VIP MOV (VVIP/VIP Movement ที่สนามบิน ป้ายสีเหลืองตัวหนังสือเข้ม · PINK AWY ยังเป็น VIP) · ปุ่ม Decode ในกล่อง NOTAM ถอดความเป็นไทยตามโครงเดิม (ประเภท NOTAM, Q) แยกความหมาย, B)/C) UTC + เวลาไทย, D) ช่วงเวลา, E) แปลวลี/คำย่อ, จังหวัด, ฟุต) · กดอีกครั้งกลับเป็นต้นฉบับ',Object.values(o).every(v=>v===true)&&er.length===0,{o,er})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
