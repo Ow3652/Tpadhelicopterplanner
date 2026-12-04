@@ -67,3 +67,4 @@
 - T84 (t4700, v4.8.9 b4): ตัวเลือกประเภท NOTAM ใน LAYER · ลากหน้าต่าง Search/Menu/SAR/Route/TAWS/NOTAM ON ROUTE
 - T85 (t4700, v4.8.9 b5): LAYER — ENR แถวเดียวกับชนิดแผนที่ · NOTAM ท้ายกล่องก่อน Traffic ย่อ/ขยายได้ · ป้าย LAOS
 - T86 (t4700, v4.8.9 b6): หมวด VIP MOV สีเหลือง · ปุ่ม Decode ถอดความ NOTAM เป็นไทย
+- T87 (t4700, v4.8.9 b7): ป้าย NOTAM ทับกันเรียงต่อกัน · VIP MOV แสดงเวลา
