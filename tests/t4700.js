@@ -846,6 +846,24 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
   k.dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(100);r.pop=/พื้นที่ตาม AIP ENR 5\.1: VT D30W Area 1/.test($('ntp').textContent)&&!/ตำแหน่งโดยประมาณ/.test($('ntp').textContent);return Object.values(r).every(v=>v===true)||r},N);
  await c.close()}
  t('T89 v4.9.1 NOTAM อ้างชื่อเขต AIP: VT D43 / VT D30W AREA 1 / VT D21 AREA 2 AND 3 ใช้รูปเขตจริงจาก ENR 5.1 (≥ 80 เขต) กล่องข้อมูลบอกชื่อเขต · ชื่อที่ไม่มีใน AIP ใช้วง Q) · ปุ่มคอลัมน์ขวาสีเดียวกับแถบเมนูบน (#1c1c1c, + − เหลือง, ปุ่มกดไม่ได้ #141414) ทั้ง iPad/มือถือ/PC',Object.values(o).every(v=>v===true)&&er.length===0,{o,er})}
+// v4.9.1 b2: ข้อมูล AIP ในแอป (AWY0/AREA0) เลยรอบ AIRAC → ป้ายเตือนในกล่อง LAYER (แถว NOTAM) + toast วันละครั้ง + กล่อง NOTAM + หน้าต่าง NOTAM ON ROUTE
+{const er=[];const c=await b.newContext({viewport:{width:1148,height:798},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.addInitScript(NTCLK);await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={};try{$('kyd').hidden=true}catch(e){}if(!$('map').classList.contains('fly'))flyOn();await w(300);
+  const A=NOTAMT.aipAge,D=(y,m,d,h)=>Date.UTC(y,m-1,d,h||0);const a0=A(D(2026,12,23,23)),a1=A(D(2026,12,24)),a2=A(D(2027,1,22));
+  o.calc=a0.base===AWY0_AIRAC&&a0.next==='2026-12-24'&&!a0.stale&&a1.stale&&a2.cur==='2027-01-21';
+  const N='(J7647/26 NOTAMN\nQ) VTBB/QRDCA/IV/BO/W/000/999/1532N10152E056\nA) VTBB B) 2612010100 C) 2612310400\nE) VT D30W AREA 1 ACT\nF) GND G) UNL)';NOTAMT.setData('<?xml version="1.0"?><NOTAMS><NOTAM-MSG>'+N+'</NOTAM-MSG></NOTAMS>',Date.now());
+  NT.on=true;NT.mode='all';$('fp').hidden=false;NOTAMT.setData(NT.xml,Date.now());await w(100);const wv=()=>{const e=document.querySelector('#fp .ntaipw');return e&&!e.hidden&&e.getClientRects().length>0};
+  o.fresh=!wv()&&!localStorage.getItem('heliAipWarn');
+  const sv=[AWY0_AIRAC,AREA0_AIRAC];window.AWY0_AIRAC='2026-10-29';window.AREA0_AIRAC='2026-10-29';NOTAMT.setData(NT.xml,Date.now());await w(100);
+  o.row=wv()&&/รอบ AIRAC 2026-10-29/.test(document.querySelector('#fp .ntaipw').textContent)&&/2026-11-26/.test(document.querySelector('#fp .ntaipw').textContent)&&getComputedStyle(document.querySelector('#fp .ntaipw')).color==='rgb(179, 38, 30)';
+  o.toast=localStorage.getItem('heliAipWarn')===new Date().toDateString();
+  M.fitPts=[{la:14.5,lo:100.6},{la:16.6,lo:102.6}];drawMap(true);await w(300);const k=document.querySelector('#ov polygon[data-nt="0"]');k.dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(100);
+  o.pop=/รูปเขตจาก AIP รอบ 2026-10-29 \(เลยรอบแล้ว/.test($('ntp').textContent);$('ntp').hidden=true;
+  window.ntOpen();await w(200);o.win=/ข้อมูล AIP ในแอป/.test(document.querySelector('#ntw .ntaipw')?.textContent||'');document.querySelector('#ntw [data-ntx]').click();
+  NT.on=false;NOTAMT.setData(NT.xml,Date.now());await w(50);o.offHide=!wv();
+  window.AWY0_AIRAC=sv[0];window.AREA0_AIRAC=sv[1];NT.on=true;NOTAMT.setData(NT.xml,Date.now());await w(50);o.back=!wv();return Object.values(o).every(v=>v===true)||o});
+ await c.close();
+ t('T90 v4.9.1 b2 ข้อมูล AIP ในแอป (เส้นทางบิน/เขต) เลยรอบ AIRAC: คำนวณรอบ 28 วัน (เริ่มเตือน 0000 UTC วันรอบใหม่) · ป้ายแดงในแถว NOTAM ของ LAYER + toast วันละครั้ง + กล่อง NOTAM + หน้าต่าง NOTAM ON ROUTE · ปิด NOTAM = ไม่แสดง',r===true&&er.length===0,{r,er})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.addInitScript(NTCLK);await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);

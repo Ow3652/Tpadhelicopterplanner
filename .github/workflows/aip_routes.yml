@@ -1,34 +1,83 @@
-# ดึงเส้นทางบิน ATS (ENR 3.1 + 3.3) จาก eAIP Thailand → กิ่ง aip-data (แยกจาก main ไม่กระทบหน้าเว็บ)
+# ดึงเส้นทางบิน ATS (ENR 3.1 + 3.3) + เขต P/R/D (ENR 5.1) จาก eAIP Thailand → กิ่ง aip-data (แยกจาก main ไม่กระทบหน้าเว็บ)
 # อัปเดตทุกรอบ AIRAC: แก้วันที่ใน tools/aip/airac.txt แล้ว push (หรือสั่ง Run workflow เอง)
+# ตรวจเองทุกวัน 07:37 น. (00:37 UTC): ถ้ารอบ AIRAC ถัดไปมีผลแล้ว (≤ วันนี้ UTC) และ eAIP รอบนั้นเปิดได้ → สร้าง aip-data ของรอบใหม่
+#   แล้วเปิด Issue แจ้งให้นำข้อมูลเข้าแอป (GitHub ส่งอีเมลแจ้งเจ้าของรีโป) — ไม่แก้ airac.txt บน main (PC เป็นต้นฉบับ)
 name: AIP routes
 on:
   workflow_dispatch:
+    inputs:
+      check:
+        description: "ตรวจรอบ AIRAC ใหม่ตอนนี้ (เหมือนการตรวจรายวัน)"
+        type: boolean
+        default: false
+      base:
+        description: "(ทดสอบ) เริ่มตรวจจากวันที่นี้แทน — เว้นว่างไว้"
+        default: ""
   push:
     paths: ["tools/aip/**"]
+  schedule:
+    - cron: "37 0 * * *"
 permissions:
   contents: write
+  issues: write
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: เลือกรอบ AIRAC
+        id: ac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          A=$(tr -d ' \r\n' < tools/aip/airac.txt); GO=1; NEW=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.check }}" = "true" ]; then
+            # รอบล่าสุดที่สร้างไว้แล้ว = ค่าที่ใหม่กว่าระหว่าง airac.txt กับ meta.json บนกิ่ง aip-data
+            M=$(curl -sSfL "https://raw.githubusercontent.com/${{ github.repository }}/aip-data/meta.json" | python3 -c "import json,sys;print(json.load(sys.stdin).get('airac',''))" 2>/dev/null || true)
+            [ -n "$M" ] && [ "$M" \> "$A" ] && A=$M
+            B="${{ inputs.base }}"; [ -n "$B" ] && A="$B"; T=$(date -u +%F)
+            for k in 1 2 3; do
+              C=$(date -u -d "$A + $((28*k)) days" +%F)
+              [ "$C" \> "$T" ] && break
+              if curl -sSfL -o /dev/null -A "Mozilla/5.0 (TpadHelicopterPlanner AIRAC check)" "https://aip.caat.or.th/${C}-AIRAC/html/eAIP/VT-ENR-3.1-en-GB.html"; then NEW=$C; fi
+            done
+            if [ -n "$NEW" ]; then A=$NEW; echo "รอบใหม่: $NEW"; else GO=0; echo "ไม่มีรอบใหม่ (ล่าสุด $A, วันนี้ $T) — ข้าม"; fi
+          fi
+          echo "a=$A" >> "$GITHUB_OUTPUT"; echo "go=$GO" >> "$GITHUB_OUTPUT"; echo "new=$NEW" >> "$GITHUB_OUTPUT"
       - name: Parse eAIP ENR 3.1 / 3.3
+        if: steps.ac.outputs.go == '1'
         working-directory: tools/aip
-        run: python3 aip_routes.py
+        run: python3 aip_routes.py "${{ steps.ac.outputs.a }}"
       - name: Raw ENR 5.1-5.3 (สำหรับตัวอ่านเขต D/R/P)
+        if: steps.ac.outputs.go == '1'
         working-directory: tools/aip
         run: |
           mkdir -p out/raw
-          A=$(tr -d ' \n\r' < airac.txt)
+          A="${{ steps.ac.outputs.a }}"
           for p in 5.1 5.2 5.3; do curl -sSfL -A "Mozilla/5.0 (TpadHelicopterPlanner AIP areas)" "https://aip.caat.or.th/${A}-AIRAC/html/eAIP/VT-ENR-${p}-en-GB.html" -o "out/raw/ENR-${p}.html" || echo "skip ${p}"; done
           ls -la out/raw
           if [ -f aip_areas.py ]; then python3 aip_areas.py; fi
       - name: Publish to branch aip-data
+        if: steps.ac.outputs.go == '1'
         working-directory: tools/aip/out
         run: |
           git init -q . && git checkout -q -b aip-data
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           printf 'ที่มา: eAIP Thailand (CAAT) ENR 3.1/3.3 (เส้นทางบิน) + ENR 5.1 (เขต P/R/D: areas.txt) — ใช้ประกอบการวางแผนเท่านั้น\n' > SOURCE.txt
-          git add -A && git commit -q -m "AIP routes $(date -u +%F)"
+          git add -A && git commit -q -m "AIP routes ${{ steps.ac.outputs.a }} ($(date -u +%F))"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aip-data
+      - name: แจ้งเตือน (Issue) ให้นำข้อมูล AIRAC ใหม่เข้าแอป
+        if: steps.ac.outputs.go == '1' && steps.ac.outputs.new != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="${{ steps.ac.outputs.new }}"; TT="AIRAC ${N} มีผลแล้ว — อัปเดตข้อมูล AIP ในแอป"; [ -n "${{ inputs.base }}" ] && TT="[ทดสอบ] $TT"
+          if gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq '.[].title' | grep -qxF "$TT"; then echo "มี Issue แล้ว"; exit 0; fi
+          BODY=$(printf '%s\n' \
+            "รอบ AIRAC **${N}** มีผลแล้ว ตรวจพบอัตโนมัติจาก eAIP Thailand" "" \
+            "- เส้นทางบิน + เขต P/R/D ของรอบนี้สร้างไว้ในกิ่ง \`aip-data\` แล้ว (ยังไม่ได้ฝังในแอป)" \
+            "- ชาร์ต ENR (รีโป Tpadenr) ตรวจและอัปเดตเองในรอบเดียวกัน" "" \
+            "**สิ่งที่ต้องทำ:** บอก Claude ว่า \"อัปเดต AIRAC\" เพื่อแก้ \`tools/aip/airac.txt\` เป็น ${N} แล้วนำ \`AWY0\`/\`AREA0\` ใหม่เข้าแอป ออกบิลด์ใหม่ ทดสอบ และปิด Issue นี้" "" \
+            "ระหว่างนี้แอปจะแสดงป้ายเตือนว่าข้อมูล AIP ในแอปเลยรอบแล้ว")
+          gh api "repos/${{ github.repository }}/issues" -f title="$TT" -f body="$BODY" --jq .html_url
