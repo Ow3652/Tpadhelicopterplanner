@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.9-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.8.9-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -6721,10 +6721,10 @@ const escH=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 window.ntLayer=function(z,ox,oy,W,H){if(!NT.on||!NT.list.length)return"";let s="",lab="";const P=p=>{const q=wp(p.la,p.lo,z);return[q[0]-ox,q[1]-oy]},M2=120;
  NT.list.forEach((n,i)=>{if(!shown(n))return;const C=CAT[n.cat];n.g.forEach((g,j)=>{let x,y,ok=false;
   if(g.t==="c"){const c=P(g),e=P(dest(g,90,g.r)),r=Math.max(3,Math.hypot(e[0]-c[0],e[1]-c[1]));if(c[0]+r<-M2||c[1]+r<-M2||c[0]-r>W+M2||c[1]-r>H+M2)return;
-   s+=`<circle class="ntg" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r.toFixed(1)}" style="fill:${C[2]};stroke:${C[2]}"${C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`;x=c[0];y=c[1];ok=true}
+   const sl=i===NT.sel?" ntsel":"";s+=`<circle class="ntg${sl}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r.toFixed(1)}" style="fill:${C[2]};stroke:${C[2]}"${C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`;x=c[0];y=c[1];ok=true}
   else{const pp=g.pts.map(P);const xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]);if(Math.max(...xs)<-M2||Math.max(...ys)<-M2||Math.min(...xs)>W+M2||Math.min(...ys)>H+M2)return;const pts=pp.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
-   if(g.t==="p"){s+=`<polygon class="ntg" points="${pts}" style="fill:${C[2]};stroke:${C[2]}"${C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`}
-   else{const c0=P(g.pts[0]),e0=P(dest(g.pts[0],90,g.w)),wpx=Math.max(4,2*Math.hypot(e0[0]-c0[0],e0[1]-c0[1]));s+=`<polyline class="ntr" points="${pts}" style="stroke:${C[2]};stroke-width:${wpx.toFixed(1)}" data-nt="${i}"/><polyline class="ntl" points="${pts}" style="stroke:${C[2]}" data-nt="${i}"/>`}
+   const sl=i===NT.sel?" ntsel":"";if(g.t==="p"){s+=`<polygon class="ntg${sl}" points="${pts}" style="fill:${C[2]};stroke:${C[2]}"${C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`}
+   else{const c0=P(g.pts[0]),e0=P(dest(g.pts[0],90,g.w)),wpx=Math.max(4,2*Math.hypot(e0[0]-c0[0],e0[1]-c0[1]));s+=`<polyline class="ntr${sl}" points="${pts}" style="stroke:${C[2]};stroke-width:${wpx.toFixed(1)}" data-nt="${i}"/><polyline class="ntl" points="${pts}" style="stroke:${C[2]}" data-nt="${i}"/>`}
    const k=Math.floor((pp.length-1)/2),a=pp[k],b=pp[Math.min(pp.length-1,k+1)];x=(a[0]+b[0])/2;y=(a[1]+b[1])/2;if(g.t==="p"){x=xs.reduce((u,v)=>u+v,0)/xs.length;y=ys.reduce((u,v)=>u+v,0)/ys.length}ok=true}
   if(ok&&j===0&&x>-20&&y>-20&&x<W+20&&y<H+20&&z>=6){const t1=C[0]==="VIP"?"VIP PINK AWY":C[0],t2=(n.cat==="VIP"&&g.t==="r"&&n.b?hz(Math.max(n.b,0))+"–"+(n.c?hz(n.c):"PERM")+" · ":"")+altTxt(n,g);
    lab+=`<g class="ntk" data-nt="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-58" y="-14" width="116" height="28" rx="5" style="fill:${C[2]}"/><text y="-2" text-anchor="middle" class="ntk1">${escH(t1)}</text><text y="10" text-anchor="middle" class="ntk2">${escH(t2)}</text></g>`}})});
@@ -6738,9 +6738,9 @@ function popHtmlN(n){const C=CAT[n.cat],now=Date.now(),a=actAt(n,now);const unk=
  <pre>${escH(n.raw)}</pre><div class="ntf"><a href="${AEROTHAI}" target="_blank" rel="noopener">🌐 AEROTHAI</a> · ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการ</div>`}
 function popShow(i){const n=NT.list[i];if(!n)return;POP.innerHTML=popHtmlN(n);POP.hidden=false;POP.scrollTop=0}
 POP.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest("[data-ntx]"))POP.hidden=true});
-mp.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-nt]");if(!g||!mp.contains(g))return;e.stopPropagation();e.preventDefault();popShow(+g.dataset.nt)},true);
+mp.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-nt]");if(!g||!mp.contains(g))return;if(M.mpt||(M.rul&&M.rul.on)||mp.classList.contains("picking"))return;/* ขณะแก้เส้นทาง/ไม้บรรทัด/เลือกจุด ให้แตะผ่านไปที่แผนที่ */e.stopPropagation();e.preventDefault();popShow(+g.dataset.nt)},true);
 /* ---------- แถว NOTAM ในกล่อง LAYER ---------- */
-function rowHtml(){return`<input type="checkbox" class="nton" aria-label="แสดง NOTAM บนแผนที่"> NOTAM <select class="ntmode" aria-label="ช่วงเวลา NOTAM"><option value="now">มีผลตอนนี้</option><option value="flt">ช่วงบินของฉัน</option><option value="all">ทั้งหมด</option></select> <button type="button" class="ntref" title="ดึง NOTAM ใหม่">⟳</button><small class="ntage"></small>`}
+function rowHtml(){return`<input type="checkbox" class="nton" aria-label="แสดง NOTAM บนแผนที่"> NOTAM <select class="ntmode" aria-label="ช่วงเวลา NOTAM"><option value="now">มีผลตอนนี้</option><option value="flt">ช่วงบินของฉัน</option><option value="all">ทั้งหมด</option></select> <button type="button" class="ntref" title="ดึง NOTAM ใหม่">⟳ ดึงใหม่</button><small class="ntage"></small>`}
 function place(){const b=$("lay2")&&$("lay2").closest("label");if(b&&!document.getElementById("ntc2")){const l=document.createElement("label");l.className="ntc2";l.id="ntc2";l.innerHTML=rowHtml();(document.getElementById("enrc2")||b).after(l)}}
 function rowSync(){document.querySelectorAll(".nton").forEach(c=>c.checked=!!NT.on);document.querySelectorAll(".ntmode").forEach(s=>s.value=NT.mode);
  document.querySelectorAll(".ntage").forEach(s=>{const k=NT.list.filter(shown).length;s.textContent=NT.busy?" กำลังดึง…":NT.err&&!NT.list.length?" ⚠ "+NT.err:NT.list.length?` ${k} ฉบับ · ${ageTxt()}${stale()?" ⚠ เก่า":""}`:" ยังไม่มีข้อมูล";s.classList.toggle("ntold",stale()||!!NT.err)})}
@@ -6756,24 +6756,28 @@ function check(L,mode){const now=Date.now(),w=planWin(),alt=(typeof TW!=="undefi
   R0.push({n,i,d:best.d,g:best.g,inAlt:best.inAlt})});return R0}
 function wnRender(){const L=routeLL(),mode=NT.mode,R0=check(L,mode),C5=5;let rows="";
  const on=R0.filter(r=>r.d!=null&&r.d<=C5).sort((a,b)=>(b.inAlt-a.inAlt)||(a.d-b.d)),near=R0.filter(r=>r.d!=null&&r.d>C5&&r.d<=25).sort((a,b)=>a.d-b.d),unk=R0.filter(r=>r.d==null);
- const row=(r,tag)=>{const C=CAT[r.n.cat];return`<div class="ntrw${r.inAlt===false?" ntlow":""}" data-ntg="${r.i}" style="border-left-color:${C[2]}"><div class="a">${r.d===0&&r.inAlt!==false&&r.n.cat==="VIP"?"⚠ ":""}${escH(C[0]==="VIP"?"VIP PINK AWY":C[1])} · ${escH(r.n.id)}</div><div class="b">${tag} · ${escH(altTxt(r.n,r.g))}${r.inAlt===false?" (นอกช่วง FLT ALT)":""} · ${zt(r.n.b)} → ${zt(r.n.c)}${r.n.d?" · D) "+escH(r.n.d.slice(0,40)):""}</div></div>`};
+ const row=(r,tag)=>{const C=CAT[r.n.cat];return`<div class="ntrw${r.inAlt===false?" ntlow":""}${r.i===NT.sel?" ntcur":""}" data-ntg="${r.i}" style="border-left-color:${C[2]}"><div class="a">${r.d===0&&r.inAlt!==false&&r.n.cat==="VIP"?"⚠ ":""}${escH(C[0]==="VIP"?"VIP PINK AWY":C[1])} · ${escH(r.n.id)}</div><div class="b">${tag} · ${escH(altTxt(r.n,r.g))}${r.inAlt===false?" (นอกช่วง FLT ALT)":""} · ${zt(r.n.b)} → ${zt(r.n.c)}${r.n.d?" · D) "+escH(r.n.d.slice(0,40)):""}</div></div>`};
  if(L.length>1){rows+=on.length?on.map(r=>row(r,r.d===0?"ตัดเส้นทาง":"ห่างเส้นทาง "+r.d.toFixed(1)+" NM")).join(""):'<div class="ntok">✓ ไม่พบ NOTAM ที่ตัดผ่านแนวเส้นทาง (±5 NM)</div>';
   if(near.length)rows+=`<div class="ntsub">ใกล้เส้นทาง (5–25 NM)</div>`+near.map(r=>row(r,"ห่าง "+r.d.toFixed(1)+" NM")).join("")}
  else{const c=(()=>{try{return ctrLL()}catch(e){return null}})();const all=R0.filter(r=>r.d!=null).map(r=>{const g=r.n.g[0],cc=gCenter(g);return{...r,dc:c?leg(c,cc).d:0}}).sort((a,b)=>a.dc-b.dc);rows+='<div class="ntsub">ยังไม่มีเส้นทาง Active — แสดงทั้งหมด เรียงจากกลางแผนที่</div>'+all.map(r=>row(r,Math.round(r.dc)+" NM จากกลางแผนที่")).join("")}
  if(unk.length)rows+=`<div class="ntsub">แปลงตำแหน่งไม่ได้ ${unk.length} ฉบับ — แตะเพื่ออ่านต้นฉบับ</div>`+unk.map(r=>row(r,"ไม่ทราบตำแหน่ง")).join("");
  const w=planWin(),f=t=>{const d=new Date(t);return z2(d.getUTCHours())+":"+z2(d.getUTCMinutes())+"Z"};
  const rt=L.length>1?escH(L[0].n+" → "+L[L.length-1].n)+` · ${L.length} จุด · ±5 NM`:"";
- WN.innerHTML=`<div class="nwh"><b>📋 NOTAM ON ROUTE</b><button type="button" data-ntx="1" aria-label="Close">✕</button></div>
+ WN.innerHTML=`<div class="nwh"><b>📋 NOTAM ON ROUTE</b>${WN.classList.contains("half")?'<button type="button" data-nth="1" class="nwexp" aria-label="Expand">⤢ ขยาย</button>':""}<button type="button" data-ntx="1" aria-label="Close">✕</button></div>
  <div class="nwb"><div class="ntrt">${rt}${(typeof TW!=="undefined"&&TW&&TW.alt!=null)?" · FLT ALT "+Number(TW.alt).toLocaleString("en-US")+" ft":""}</div>
  <div class="ntseg"><button type="button" data-ntm="now" class="${mode==="now"?"on":""}">มีผลตอนนี้</button><button type="button" data-ntm="flt" class="${mode==="flt"?"on":""}">ช่วงบิน ${f(w[0])}–${f(w[1])}</button><button type="button" data-ntm="all" class="${mode==="all"?"on":""}">ทั้งหมด</button></div>
  ${NT.err?`<div class="ntwarn">⚠ ${escH(NT.err)}</div>`:""}${stale()&&NT.list.length?`<div class="ntwarn">⚠ ข้อมูลเก่ากว่า 2 ชั่วโมง — กด ⟳ Refresh เมื่อมีเน็ต</div>`:""}${!NT.list.length&&!NT.busy?'<div class="ntwarn">ยังไม่มีข้อมูล NOTAM — กด ⟳ Refresh</div>':""}${NT.busy?'<div class="ntsub">กำลังดึง NOTAM…</div>':""}${rows}</div>
  <div class="nwbt"><button type="button" data-nta="map">🗺 Show on map</button><a href="${AEROTHAI}" target="_blank" rel="noopener">🌐 AEROTHAI</a><button type="button" data-nta="ref">⟳ Refresh</button></div>
  <div class="nwf">${escH(ageTxt())} · ข้อมูล AEROTHAI · เส้นทางบิน AIP AIRAC ${AWY0_AIRAC} · ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการก่อนบิน</div>`}
-window.ntOpen=function(){WN.hidden=false;wnRender();fetchNT(false)};
-WN.addEventListener("click",e=>{e.stopPropagation();let b;if(e.target.closest("[data-ntx]")){WN.hidden=true;return}
+window.ntOpen=function(){WN.hidden=false;WN.classList.remove("half");wnRender();fetchNT(false)};
+WN.addEventListener("click",e=>{e.stopPropagation();let b;if(e.target.closest("[data-ntx]")){WN.hidden=true;WN.classList.remove("half");NT.sel=null;drawMap(false);return}
  if((b=e.target.closest("[data-ntm]"))){NT.mode=b.dataset.ntm;save();uiAll();drawMap(false);return}
  if((b=e.target.closest("[data-nta]"))){if(b.dataset.nta==="ref")fetchNT(true);else{NT.on=true;save();WN.hidden=true;uiAll();drawMap(false)}return}
- if((b=e.target.closest("[data-ntg]"))){const n=NT.list[+b.dataset.ntg];if(!n)return;if(n.g.length){NT.on=true;save();WN.hidden=true;M.fitPts=n.g.flatMap(gBox).map(p=>({la:p.la,lo:p.lo}));drawMap(true);uiAll()}popShow(+b.dataset.ntg)}});
+ if(e.target.closest("[data-nth]")){WN.classList.remove("half");return}
+ if((b=e.target.closest("[data-ntg]"))){const i=+b.dataset.ntg,n=NT.list[i];if(!n)return;NT.sel=i;if(!n.g.length){popShow(i);wnRender();return}
+  NT.on=true;save();WN.classList.add("half");const P=n.g.flatMap(gBox).map(p=>({la:p.la,lo:p.lo}));M.fitPts=P;drawMap(true);
+  try{const H=mp.clientHeight,q=P.map(p=>wp(p.la,p.lo,M.z)),hy=Math.max(...q.map(a=>a[1]))-Math.min(...q.map(a=>a[1]));if(hy>H*0.36&&M.z>3){M.z--;M.cx/=2;M.cy/=2}M.cy+=H*0.2;M.touched=true}catch(x){}
+  drawMap(false);uiAll();const r=WN.querySelector('[data-ntg="'+i+'"]');if(r)r.scrollIntoView({block:"nearest"})}});
 /* ---------- แถบเตือนระหว่างบิน (ไม่มีเสียง) ---------- */
 const BAR=document.createElement("div");BAR.id="ntb";BAR.className="fly-ui";BAR.hidden=true;mp.appendChild(BAR);
 const IC=document.createElement("button");IC.id="ntic";IC.type="button";IC.className="fly-ui";IC.hidden=true;IC.textContent="NOTAM";mp.appendChild(IC);
@@ -6801,8 +6805,8 @@ window.NOTAMT={parse,parseOne,resolveRoute,setData:(x,a)=>{setData(x,a);uiAll();
 }catch(e){console.error("notam",e)}})();
 </script>
 <style id="ntcss">
-#ov .ntly .ntg{fill-opacity:.16;stroke-width:2.2;pointer-events:stroke;cursor:pointer}
-#ov .ntly .ntr{fill:none;stroke-opacity:.26;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#ov .ntly .ntg{fill-opacity:.16;stroke-width:2.2;pointer-events:visiblePainted;cursor:pointer}#ov .ntly .ntsel{fill-opacity:.34;stroke-width:4.5}
+#ov .ntly .ntr{fill:none;stroke-opacity:.26;stroke-linecap:round;stroke-linejoin:round;pointer-events:visibleStroke;cursor:pointer}#ov .ntly .ntr.ntsel{stroke-opacity:.45}
 #ov .ntly .ntl{fill:none;stroke-width:2.5;stroke-dasharray:7 4;pointer-events:stroke;cursor:pointer}
 #ov .ntly .ntk{cursor:pointer;pointer-events:all}#ov .ntly .ntk text{fill:#fff;paint-order:normal}#ov .ntly .ntk1{font:800 10.5px system-ui,sans-serif}#ov .ntly .ntk2{font:600 9px system-ui,sans-serif}
 #ntp{position:absolute;left:8px;top:calc(var(--flyt,56px) + 8px);z-index:40;width:min(380px,calc(100% - var(--flyzw,70px) - 30px));max-height:calc(100% - var(--flyt,56px) - var(--flyb,60px) - 30px);overflow:auto;background:#fff;color:#1f2328;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45);padding:8px 10px;font:13px/1.4 system-ui,sans-serif}
@@ -6821,10 +6825,11 @@ window.NOTAMT={parse,parseOne,resolveRoute,setData:(x,a)=>{setData(x,a);uiAll();
 #ntw .ntsub{font-size:12px;color:#666;margin:8px 0 4px}#ntw .ntok{color:#1b5e20;font-weight:700;margin:6px 0}#ntw .ntwarn{background:#fff3e0;color:#8a4b00;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:12.5px}
 #ntw .nwbt{display:flex;gap:6px;padding:6px 10px}#ntw .nwbt>*{flex:1;min-height:42px;border:0;border-radius:8px;background:#eceff1;font:700 13px system-ui;display:flex;align-items:center;justify-content:center;color:#1f2328;text-decoration:none}
 #ntw .nwf{font-size:11px;color:#777;border-top:1px solid #eee;padding:6px 10px}
+#ntw.half{top:auto;height:min(46%,520px)}#ntw.half .nwf{display:none}#ntw .nwexp{margin-left:auto!important;margin-right:6px;min-width:auto!important;padding:0 10px;font-size:13px!important;font-weight:700}#ntw .nwexp+button{margin-left:0!important}#ntw .ntrw.ntcur{background:#e3f2fd;border-color:#90caf9}
 #ntb{position:absolute;left:8px;right:calc(var(--flyzw,70px) + 16px);max-width:560px;z-index:33;color:#fff;border-radius:10px;padding:7px 12px;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer;font:700 14px/1.3 system-ui,sans-serif}
 #ntb small{display:block;font-weight:500;font-size:12px;opacity:.92}
 #ntic{position:absolute;right:calc(var(--flyzw,70px) + 16px);top:calc(var(--flyt,56px) + 8px);z-index:33;border:0;border-radius:8px;background:#e65100;color:#fff;font:800 12px system-ui;padding:8px 10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}#ntic.vip{background:#ad1457}
-.ntc2{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.ntc2 input[type=checkbox]{width:22px;height:22px;margin:0}.ntc2 select{width:auto!important;min-height:34px}.ntc2 .ntref{min-width:36px;min-height:34px;border-radius:6px;border:1px solid #90a4ae;background:#fff}.ntc2 .ntage{flex-basis:100%;font-size:11.5px;color:#666}.ntc2 .ntage.ntold{color:#b3261e}
+.ntc2{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.ntc2 input[type=checkbox]{width:22px;height:22px;margin:0}.ntc2 select{width:auto!important;min-height:34px;background:var(--field,#fff)!important;color:inherit!important}.ntc2 .ntref{min-height:34px;padding:0 10px;border-radius:6px;border:1px solid #90a4ae;background:var(--field,#fff);color:inherit;font:600 13px system-ui,sans-serif;white-space:nowrap}.ntc2 .ntage{flex-basis:100%;font-size:11.5px;color:#666}.ntc2 .ntage.ntold{color:#b3261e}
 @media (max-width:600px){#ntw{left:6px;right:calc(var(--flyzw,64px) + 10px)}#ntb{left:6px;right:calc(var(--flyzw,64px) + 10px);font-size:13px}}
 </style>
 
