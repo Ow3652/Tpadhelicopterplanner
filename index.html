@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.8.9-b7"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.0-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -34,7 +34,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 })();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.9</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.0</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -532,7 +532,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.8.9</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.0</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -2795,7 +2795,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.8.9 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.0 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4715,7 +4715,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.8.9; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.9.0; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5858,7 +5858,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.8.9" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.0" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -6606,7 +6606,7 @@ Y98|NONEL,10.8836,99.8936;OLSEL,11.5697,100.2803;SURMA,11.8561,100.4425;LEBIM,13
 Y99|PUT,8.1139,98.3069;EMRIT,8.1058,98.8111;KBI,8.1075,98.9775;OSPEX,8.3375,99.2219;BITEN,8.4497,99.3414;EMVEL,8.7439,99.3561;AKVUG,9.0636,99.3719;VEGNA,9.2408,99.3808;NIXET,9.4214,99.4369;NONEL,10.8836,99.8936;EGUBO,11.4772,100.0806;EMTIX,11.8253,100.1372;HOTEL,13.0017,100.3300;MOTNA,13.1861,100.3850;BKK,13.8936,100.5961`;
 (function(){try{
 const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},LSS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const NT=window.NT={...{on:false,mode:"now",al:true,hid:[]},...LS("heliNotamSet",{}),xml:"",at:0,list:[],err:"",busy:false,bar:{id:"",min:false,sev:0}};
+const NT=window.NT={...{on:false,mode:"now",al:true,hid:[],op:40},...LS("heliNotamSet",{}),xml:"",at:0,list:[],err:"",busy:false,bar:{id:"",min:false,sev:0}};
 {const d=LS("heliNotamData",null);if(d&&d.xml){NT.xml=d.xml;NT.at=+d.at||0}}
 const AEROTHAI="https://notamthai.aerothai.aero/NotamLeaflet.aspx",STALE=2*3600e3,AUTO=10*60e3;
 /* ---------- เส้นทางบิน AIP (ENR 3.1/3.3) + ดัชนีจุด ---------- */
@@ -6726,7 +6726,7 @@ const escH=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 window.ntLayer=function(z,ox,oy,W,H){if(!NT.on||!NT.list.length)return"";let s="",lab="";const LB=[];const P=p=>{const q=wp(p.la,p.lo,z);return[q[0]-ox,q[1]-oy]},M2=120;
  NT.list.forEach((n,i)=>{if(!shownF(n))return;const C=CAT[n.cat];n.g.forEach((g,j)=>{let x,y,ok=false;
   if(g.t==="c"){const c=P(g),e=P(dest(g,90,g.r)),r=Math.max(3,Math.hypot(e[0]-c[0],e[1]-c[1]));if(c[0]+r<-M2||c[1]+r<-M2||c[0]-r>W+M2||c[1]-r>H+M2)return;
-   const sl=i===NT.sel?" ntsel":"";s+=`<circle class="ntg${sl}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r.toFixed(1)}" style="fill:${C[2]};stroke:${C[2]}${g.q?";fill-opacity:.08":""}"${g.q?' stroke-dasharray="2 6"':C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`;x=c[0];y=c[1];ok=true}
+   const sl=i===NT.sel?" ntsel":"";s+=`<circle class="ntg${sl}${g.q?" ntq":""}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r.toFixed(1)}" style="fill:${C[2]};stroke:${C[2]}"${g.q?' stroke-dasharray="2 6"':C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`;x=c[0];y=c[1];ok=true}
   else{const pp=g.pts.map(P);const xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]);if(Math.max(...xs)<-M2||Math.max(...ys)<-M2||Math.min(...xs)>W+M2||Math.min(...ys)>H+M2)return;const pts=pp.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
    const sl=i===NT.sel?" ntsel":"";if(g.t==="p"){s+=`<polygon class="ntg${sl}" points="${pts}" style="fill:${C[2]};stroke:${C[2]}"${C[3]?` stroke-dasharray="${C[3]}"`:""} data-nt="${i}"/>`}
    else{const c0=P(g.pts[0]),e0=P(dest(g.pts[0],90,g.w)),wpx=Math.max(4,2*Math.hypot(e0[0]-c0[0],e0[1]-c0[1]));s+=`<polyline class="ntr${sl}" points="${pts}" style="stroke:${C[2]};stroke-width:${wpx.toFixed(1)}" data-nt="${i}"/><polyline class="ntl" points="${pts}" style="stroke:${C[2]}" data-nt="${i}"/>`}
@@ -6783,7 +6783,7 @@ mp.addEventListener("click",e=>{if(Date.now()-NTUP<600){e.stopPropagation();e.pr
 function rowHtml(){return`<input type="checkbox" class="nton" aria-label="แสดง NOTAM บนแผนที่"> NOTAM <select class="ntmode" aria-label="ช่วงเวลา NOTAM"><option value="now">มีผลตอนนี้</option><option value="flt">ช่วงบินของฉัน</option><option value="all">ทั้งหมด</option></select> <button type="button" class="ntref" title="ดึง NOTAM ใหม่">⟳ ดึงใหม่</button><small class="ntage"></small>`}
 function place(){const b=$("lay2")&&$("lay2").closest("label");if(!b||document.getElementById("ntbox"))return;
  /* b5: ส่วน NOTAM อยู่ท้ายกล่อง LAYER ก่อน Traffic (.acs) */const x=document.createElement("div");x.id="ntbox";x.className="ntbox";
- const l=document.createElement("label");l.className="ntc2";l.id="ntc2";l.innerHTML=rowHtml();const d=document.createElement("div");d.id="ntcat";d.className="ntcat";x.append(l,d);
+ const l=document.createElement("label");l.className="ntc2";l.id="ntc2";l.innerHTML=rowHtml();const d=document.createElement("div");d.id="ntcat";d.className="ntcat";const o=document.createElement("label");o.className="ntop";o.id="ntop";o.innerHTML='ความเข้ม NOTAM <input type="range" min="0" max="100" step="5" aria-label="ความเข้มพื้นที่ NOTAM"> <b></b>';x.append(l,o,d);
  const fp=b.closest(".pb")||b.closest("#fp"),acs=fp&&fp.querySelector(".acs");if(acs)acs.before(x);else(fp||b.parentElement).append(x)}
 const TK8=["VIP","VMV","RES","MIL","EXER","PJE","UAV","AIR","OTH"];
 function catSync(){const d=document.getElementById("ntcat");if(!d)return;d.hidden=!NT.on;if(!NT.on)return;const h=NT.hid||[],L=NT.list.filter(shown),cnt=k=>L.filter(n=>n.cat===k).length,cu=L.filter(posUnk).length,nu=L.filter(n=>!n.g.length).length;
@@ -6792,13 +6792,16 @@ function catSync(){const d=document.getElementById("ntcat");if(!d)return;d.hidde
  const html=`<div class="ntch"><button type="button" class="ntcx" data-ntcx="1" aria-expanded="${op}">${op?"▾":"▸"} ประเภท NOTAM ที่แสดง <small>${nOn}/${TK8.length+1}</small></button>${op?'<button type="button" data-ntca="1">ทั้งหมด</button><button type="button" data-ntca="0">ไม่เลือก</button>':""}</div>`+(op?`<div class="ntcg">`+TK8.map(k=>ch(k,CAT[k][2],CAT[k][0],CAT[k][1],cnt(k))).join("")+ch("UNK","repeating-linear-gradient(45deg,#78909c 0 3px,#fff 3px 6px)","≈ ?","ตำแหน่งไม่ชัดเจน",cu)+`</div>`+
   (cu?`<div class="ntcn">ตำแหน่งไม่ชัดเจน = วาดเป็นวงประมาณจากบรรทัด Q)${nu?` · ไม่ทราบตำแหน่ง ${nu} ฉบับ วาดบนแผนที่ไม่ได้ — <button type="button" data-ntcl="1">ดูรายการ</button>`:""}</div>`:"")+`<div class="ntcn">ตัวเลือกนี้ใช้กับแผนที่และรายการ NOTAM ON ROUTE · แถบเตือนขณะบินยังเตือนทุกประเภท</div>`:"");
  if(d._h!==html){d._h=html;d.innerHTML=html}}
+document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest(".ntop"))return;NT.op=+t.value;opApply();clearTimeout(opApply.t);opApply.t=setTimeout(save,300)});
 document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.ntc)return;const k=t.dataset.ntc,h=new Set(NT.hid||[]);t.checked?h.delete(k):h.add(k);NT.hid=[...h];save();uiAll();drawMap(false)});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ntca],[data-ntcl],[data-ntcx]");if(!b||!b.closest("#ntcat"))return;e.preventDefault();e.stopPropagation();if(b.dataset.ntcx){NT.catx=!NT.catx;save();catSync();return}if(b.dataset.ntcl){window.ntOpen();return}NT.hid=b.dataset.ntca==="1"?[]:TK8.concat("UNK");save();uiAll();drawMap(false)},true);
 function rowSync(){document.querySelectorAll(".nton").forEach(c=>c.checked=!!NT.on);document.querySelectorAll(".ntmode").forEach(s=>s.value=NT.mode);
  document.querySelectorAll(".ntage").forEach(s=>{const k=NT.list.filter(shownF).length;s.textContent=NT.busy?" กำลังดึง…":NT.err&&!NT.list.length?" ⚠ "+NT.err:NT.list.length?` ${k} ฉบับ · ${ageTxt()}${stale()?" ⚠ เก่า":""}`:" ยังไม่มีข้อมูล";s.classList.toggle("ntold",stale()||!!NT.err)})}
 document.addEventListener("change",e=>{const t=e.target;if(t.classList.contains("nton")){NT.on=t.checked;save();if(NT.on)fetchNT(false);uiAll();drawMap(false)}else if(t.classList.contains("ntmode")){NT.mode=t.value;save();uiAll();drawMap(false)}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ntref");if(b){e.preventDefault();e.stopPropagation();fetchNT(true)}},true);
-function save(){LSS("heliNotamSet",{on:NT.on,mode:NT.mode,al:NT.al,hid:NT.hid,catx:!!NT.catx,dec:!!NT.dec})}
+function save(){LSS("heliNotamSet",{on:NT.on,mode:NT.mode,al:NT.al,hid:NT.hid,catx:!!NT.catx,dec:!!NT.dec,op:NT.op})}
+/* v4.9.0: ความเข้มพื้นที่ NOTAM (0–100 %, 40 = ค่าเดิม fill .16) → ตัวแปร CSS --ntf บน #map */
+function opApply(){const v=Math.max(0,Math.min(100,+NT.op||0)),f=(v/100*0.4);mp.style.setProperty("--ntf",f.toFixed(3));document.querySelectorAll(".ntop input").forEach(x=>{if(+x.value!==v)x.value=v});document.querySelectorAll(".ntop b").forEach(x=>x.textContent=v+"%")}
 /* ---------- หน้าต่าง NOTAM ON ROUTE ---------- */
 const WN=document.createElement("div");WN.id="ntw";WN.className="fly-ui";WN.hidden=true;mp.appendChild(WN);
 function routeLL(){try{return(calcData.valid||[]).filter(p=>isFinite(p.la)&&isFinite(p.lo)).map(p=>({la:p.la,lo:p.lo,n:p.name}))}catch(e){return[]}}
@@ -6848,7 +6851,7 @@ function tick(force){try{const fly=mp.classList.contains("fly");if(!fly||!NT.al|
  BAR.hidden=false;IC.hidden=true;try{const T=$("flyT"),fb=$("flb");let top=(T&&!T.hidden?T.getBoundingClientRect().bottom-mp.getBoundingClientRect().top:0)+6;if(fb&&!fb.hidden&&fb.offsetParent)top=Math.max(top,fb.getBoundingClientRect().bottom-mp.getBoundingClientRect().top+6);BAR.style.top=top+"px"}catch(e){}}catch(e){}}
 setInterval(()=>{if(!document.hidden)tick(false)},3000);
 /* ---------- รวม UI ---------- */
-function uiAll(){place();rowSync();try{catSync()}catch(e){}if(!WN.hidden)wnRender();if(!POP.hidden&&NT.list.length===0)POP.hidden=true}
+function uiAll(){place();rowSync();try{catSync()}catch(e){}try{const o=document.getElementById("ntop");if(o)o.hidden=!NT.on;opApply()}catch(e){}if(!WN.hidden)wnRender();if(!POP.hidden&&NT.list.length===0)POP.hidden=true}
 NT.list=NT.xml?parse(NT.xml):[];
 setTimeout(()=>{ptIdx();if(NT.xml)NT.list=parse(NT.xml);uiAll();if(NT.on||MOBDEV)setTimeout(()=>fetchNT(false),4000)},600);
 setInterval(()=>{if(!document.hidden&&(NT.on||!WN.hidden||mp.classList.contains("fly")))fetchNT(false)},AUTO);
@@ -6857,8 +6860,8 @@ window.ntRerender=()=>{if(!WN.hidden)wnRender()};window.NOTAMT={parse,parseOne,r
 }catch(e){console.error("notam",e)}})();
 </script>
 <style id="ntcss">
-#ov .ntly .ntg{fill-opacity:.16;stroke-width:2.2;pointer-events:visiblePainted;cursor:pointer}#ov .ntly .ntsel{fill-opacity:.34;stroke-width:4.5}
-#ov .ntly .ntr{fill:none;stroke-opacity:.26;stroke-linecap:round;stroke-linejoin:round;pointer-events:visibleStroke;cursor:pointer}#ov .ntly .ntr.ntsel{stroke-opacity:.45}
+#ov .ntly .ntg{fill-opacity:var(--ntf,.16);stroke-width:2.2;pointer-events:visiblePainted;cursor:pointer}#ov .ntly .ntsel{fill-opacity:calc(var(--ntf,.16) + .18);stroke-width:4.5}#ov .ntly .ntq{fill-opacity:calc(var(--ntf,.16) * .5)}
+#ov .ntly .ntr{fill:none;stroke-opacity:calc(var(--ntf,.16) * 1.6);stroke-linecap:round;stroke-linejoin:round;pointer-events:visibleStroke;cursor:pointer}#ov .ntly .ntr.ntsel{stroke-opacity:calc(var(--ntf,.16) * 1.6 + .2)}
 #ov .ntly .ntl{fill:none;stroke-width:2.5;stroke-dasharray:7 4;pointer-events:stroke;cursor:pointer}
 #ov .ntly .ntk{cursor:pointer;pointer-events:all}#ov .ntly .ntk text{fill:#fff;paint-order:normal}#ov .ntly .ntky text{fill:#212121}#ov .ntly .ntkl{stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}#ov .ntly .ntkd{pointer-events:none;stroke:#fff;stroke-width:1}#ov .ntly .ntk1{font:800 10.5px system-ui,sans-serif}#ov .ntly .ntk2{font:600 9px system-ui,sans-serif}
 #ntp{position:absolute;left:8px;top:calc(var(--flyt,56px) + 8px);z-index:40;width:min(380px,calc(100% - var(--flyzw,70px) - 30px));max-height:calc(100% - var(--flyt,56px) - var(--flyb,60px) - 30px);overflow:auto;background:#fff;color:#1f2328;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45);padding:8px 10px;font:13px/1.4 system-ui,sans-serif}
@@ -6883,6 +6886,7 @@ window.ntRerender=()=>{if(!WN.hidden)wnRender()};window.NOTAMT={parse,parseOne,r
 #ntic{position:absolute;right:calc(var(--flyzw,70px) + 16px);top:calc(var(--flyt,56px) + 8px);z-index:33;border:0;border-radius:8px;background:#e65100;color:#fff;font:800 12px system-ui;padding:8px 10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}#ntic.vip{background:#ad1457}
 .ntc2{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.ntc2 input[type=checkbox]{width:22px;height:22px;margin:0}.ntc2 select{width:auto!important;min-height:34px;background:var(--field,#fff)!important;color:inherit!important}.ntc2 .ntref{min-height:34px;padding:0 10px;border-radius:6px;border:1px solid #90a4ae;background:var(--field,#fff);color:inherit;font:600 13px system-ui,sans-serif;white-space:nowrap}.ntc2 .ntage{flex-basis:100%;font-size:11.5px;color:#666}.ntc2 .ntage.ntold{color:#b3261e}
 .ntbox{display:flex;flex-direction:column;gap:4px;margin:8px 0 6px;padding-top:8px;border-top:1px solid var(--line,#cfd8dc)}
+.ntop{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:13px;margin:0}.ntop[hidden]{display:none!important}.ntop input{flex:1;min-width:80px}.ntop b{min-width:40px;text-align:right;font-size:12px}#map.fly .ntop{min-height:40px}
 .ntcat{border:1px solid var(--line,#cfd8dc);border-radius:8px;padding:4px 8px;margin:0}
 .ntcat .ntcx{flex:1;text-align:left;border:0!important;background:none!important;padding:0!important;min-height:32px!important;font:700 13px system-ui,sans-serif!important;color:inherit;cursor:pointer}.ntcat .ntcx small{font-weight:500;opacity:.7;margin-left:4px}#map.fly .ntcat .ntcx{min-height:40px!important;font-size:14px!important}.ntcat[hidden]{display:none}
 .ntcat .ntch{display:flex;align-items:center;gap:6px}.ntcat .ntcg{margin-top:4px}.ntcat .ntch button,.ntcat .ntcn button{min-height:30px;padding:0 10px;border-radius:6px;border:1px solid #90a4ae;background:var(--field,#fff);color:inherit;font:600 12px system-ui,sans-serif}
@@ -6895,6 +6899,25 @@ window.ntRerender=()=>{if(!WN.hidden)wnRender()};window.NOTAMT={parse,parseOne,r
 @media (max-width:600px){#ntw{left:6px;right:calc(var(--flyzw,64px) + 10px)}#ntb{left:6px;right:calc(var(--flyzw,64px) + 10px);font-size:13px}}
 </style>
 
+<style id="v490css">
+/* v4.9.0: กล่อง LAYER (#fp) และไม้บรรทัด (#rulb) ในโหมดบินใช้ธีมเดียวกับหน้าต่าง Menu (พื้นดำ หัวเทาเข้ม ปุ่ม #1e1e1e ขอบ #555) ทั้งธีมสว่าง/มืด */
+#map.fly #fp,#map.fly #rulb{--surface:#0a0a0a;--field:#1e1e1e;--ink:#fff;--mute:#b8bec6;--line:#555;color-scheme:dark;background:rgba(10,10,10,.95)!important;color:#fff!important;border:1px solid #666!important;border-radius:14px!important;box-shadow:0 6px 24px rgba(0,0,0,.55)!important}
+#map.fly #fp select,#map.fly #fp input:not([type=checkbox]):not([type=range]):not([type=color]),#map.fly #rulb select,#map.fly #rulb input:not([type=checkbox]):not([type=range]):not([type=color]){background:#1e1e1e!important;color:#fff!important;border:1px solid #555!important}
+#map.fly #fp .b,#map.fly #fp button:not(.sw),#map.fly #rulb .b,#map.fly #rulb button:not(.sw){background:#1e1e1e;color:#fff;border-color:#555}
+#map.fly #fp .chip,#map.fly #rulb .chip{background:#1e1e1e;color:#fff;border-color:#555}
+#map.fly #fp input[type=checkbox],#map.fly #rulb input[type=checkbox]{accent-color:#1e6fd9}
+/* แถวหัว LAYER แบบหัวหน้าต่าง Menu + แถบเลื่อนเดียว (เลื่อนเฉพาะ .pb) */
+#map.fly #fp:not([hidden]){display:flex!important;flex-direction:column;overflow:hidden!important;padding:0!important}
+#map.fly #fp>.ph{flex:0 0 auto;margin:0!important;padding:8px 10px 8px 14px;background:#111;border-bottom:1px solid #444;border-radius:14px 14px 0 0}
+#map.fly #fp>.pb{flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden;padding:10px 12px 12px}
+#map.fly #fp .ph .pc,#map.fly #fp .ph .mx{background:#1e1e1e!important;border-color:#555!important;color:#fff!important}
+#map.fly #fp .ntcat,#map.fly #fp .ntbox,#map.fly #fp .fpg{border-color:#444}
+#map.fly #rulb #rlh{color:#b8bec6}
+/* ENR + % ตรงแนวช่องชนิดแผนที่ (ล่างตรงกัน สูงเท่ากัน) */
+.fp .fp3{--fp3h:34px}.fp .fp3>label:first-child{margin-bottom:var(--fp3m,8px)!important}#map.fly .fp .fp3{--fp3h:44px}.fp .fp3>label:first-child select{margin-bottom:0!important;margin-top:0!important;height:var(--fp3h)!important;box-sizing:border-box}
+.fp .fp3>.enrc2{align-self:end!important;margin:0 0 var(--fp3m,8px)!important;height:var(--fp3h,auto);align-items:center}
+.fp .fp3>.enrc2 .enrop{height:var(--fp3h,auto);min-height:0!important;margin:0 0 0 4px!important;box-sizing:border-box}
+</style>
 <script id="wdrag">
 /* v4.8.9 b4: ลากหน้าต่างที่หัวกล่อง — หน้าต่างโหมดบิน (.flyo: Search/Menu/SAR/Route/TAWS/…), NOTAM ON ROUTE (#ntw), กล่อง NOTAM (#ntp) */
 (function(){try{const mp=document.getElementById("map");if(!mp)return;const HS=".flyo .foh,#ntw .nwh,#ntp .nth",WS=".flyo,#ntw,#ntp";let D=null;
