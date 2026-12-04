@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.0-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.1-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -34,7 +34,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 })();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.0</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.1</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -532,7 +532,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.0</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.1</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -2795,7 +2795,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.0 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.1 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4715,7 +4715,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.9.0; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.9.1; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5858,7 +5858,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.0" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.1" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -6467,6 +6467,93 @@ if(wkFly)wkGet();
    ชั้นแผนที่ (LAYER › NOTAM) · หน้าต่าง NOTAM ON ROUTE (Route › 📋 NOTAM) · แถบเตือนระหว่างบิน (ไม่มีเสียง)
    รูปทรงอ่านจากข้อความ E) (วงกลม / รูปหลายเหลี่ยม / เส้นทาง VIP กว้าง ±NM ตาม airway ใน AWY0) สำรองด้วยบรรทัด Q)
    ใช้ประกอบเท่านั้น — ต้องตรวจกับ NOTAM ทางการก่อนบิน */
+/* v4.9.1: เขต Prohibited/Restricted/Danger (VT P/R/D) จาก eAIP Thailand ENR 5.1 (tools/aip/aip_areas.py → กิ่ง aip-data/areas.txt)
+   บรรทัดละพื้นที่ ID|ล่าง ft|บน ft|P:lat,lon;… หรือ C:lat,lon,รัศมีNM · ID เช่น VTD43, VTD30W-1 (Area 1) · ใช้กับ NOTAM ที่อ้างชื่อเขต — ใช้ประกอบเท่านั้น */
+var AREA0_AIRAC="2026-11-26";
+var AREA0=`VTP4|0|24000|P:15.11667,100.98333;15.11667,100.83333;14.91667,100.83333;14.91667,100.98333
+VTP7|0|99999|C:12.64583,100.88333,4.00
+VTP36|0|5000|P:12.93694,102.21389;13.22009,102.21389;13.21578,102.26439;13.20299,102.31336;13.18211,102.35929;13.15378,102.40079;13.11885,102.43660;13.07839,102.46563;13.03364,102.48699;12.98596,102.50005;12.93678,102.50441;12.88762,102.49994;12.83996,102.48678;12.79525,102.46534;12.75485,102.43628;12.71998,102.40047;12.69170,102.35901;12.67086,102.31315;12.65810,102.26428;12.65380,102.21389
+VTP37|0|5000|P:12.57194,102.60972;12.40701,102.77855;12.38090,102.74665;12.36060,102.71060;12.34671,102.67150;12.33965,102.63053;12.33965,102.58892;12.34671,102.54794;12.36060,102.50884;12.38090,102.47279;12.40701,102.44090;12.43813,102.41412;12.47331,102.39328;12.51150,102.37901;12.55152,102.37175;12.59216,102.37171;12.63220,102.37890;12.67040,102.39312;12.70562,102.41392;12.73677,102.44068
+VTP38|0|5000|P:12.29361,102.24000;12.16250,102.57556;11.77500,102.89000;11.63333,102.92500;11.50000,102.50000;12.00000,102.18333
+VTR1|0|3000|C:13.76500,100.53833,10.00
+VTR2|0|6000|C:13.76811,100.52123,1.00
+VTR3|0|6000|C:12.58950,99.95297,1.00
+VTR5|0|12000|C:18.80556,98.89917,2.00
+VTR6|0|6000|C:6.42281,101.87192,5.00
+VTR8|0|7000|P:12.88333,100.33333;12.88333,100.41667;12.58333,100.28333;12.58333,100.19167
+VTR11|0|99999|C:12.46472,100.97194,2.00
+VTR12|0|9000|C:11.75833,99.83333,0.50
+VTR13|0|99999|C:12.20000,101.35000,7.10
+VTR15|0|8000|P:15.17028,104.93611;15.17944,104.94500;15.17944,104.96361;15.16167,104.94694;15.16167,104.94500
+VTR51|0|5000|P:7.28333,99.90000;7.28333,99.98333;7.25000,99.98333;7.21667,99.90000
+VTR52|0|8000|P:6.48333,100.53333;6.60000,100.53333;6.60000,100.63333;6.48333,100.63333
+VTR62|0|13000|P:11.63333,102.92500;11.50000,102.50000;12.16250,102.57556;12.93694,102.21389;13.83333,102.21389;14.46667,103.16667;14.75000,104.00000;14.75000,104.68333;14.40000,104.85000
+VTR66|0|6000|C:17.12725,104.02216,5.00
+VTR68|0|15000|P:16.68016,102.93311;16.63636,102.93498;16.68035,102.95185;16.63744,102.95231
+VTR79|0|6000|C:12.65222,100.98000,0.50
+VTR80|0|6000|C:13.74797,100.53220,1.00
+VTR81|0|6000|C:13.94675,100.52414,1.00
+VTR84|0|7500|C:14.49162,101.52941,1.00
+VTD2|0|6000|P:15.12111,100.16944;15.11667,100.83333;14.91667,100.83333;14.91667,101.09028;14.71028,101.09139;14.61028,101.09028;14.61667,100.15000
+VTD3A|0|14000|P:13.98333,102.33333;13.98333,102.84528;13.50000,102.36056;13.50000,102.33333
+VTD3B|0|14000|P:13.98333,101.90000;13.98333,102.33333;13.50000,102.33333;13.50000,101.90000
+VTD5A|0|6500|P:12.13333,99.56917;12.13333,100.16472;11.78333,100.06306;11.78333,99.64750
+VTD5B|0|6500|P:11.78333,99.64750;11.78333,100.06306;11.44750,99.91611;11.44750,99.40611
+VTD6A|0|5000|P:14.30306,100.41694;14.30556,100.67083;13.97222,100.44472;14.08333,100.21417
+VTD6B|0|5000|P:14.08333,100.21417;13.97222,100.44472;13.76778,100.37361;13.77500,100.21528
+VTD8A|0|46000|P:13.81667,99.38333;13.90278,99.97194;13.43444,100.11861;13.00000,100.07056;13.00000,99.66667
+VTD8B|0|12000|P:13.53333,100.26667;13.46833,100.22222;13.43444,100.11861;13.90278,99.97194;13.93333,100.18333;13.80000,100.18333
+VTD8C|0|9000|P:13.88139,99.82500;13.81667,99.38333;14.25000,99.38333;14.15833,99.87389;13.89356,100.59619
+VTD8D|0|6000|P:13.93333,100.18333;13.88139,99.82500;13.89356,100.59619;14.15833,99.87389;14.10000,100.18333
+VTD8E|0|8000|P:14.15833,99.87389;14.25000,99.38333;14.90000,99.95000;14.55111,100.21944;13.89356,100.59619
+VTD8F|0|6000|P:14.10000,100.18333;14.15833,99.87389;13.89356,100.59619;14.55111,100.21944;14.31667,100.40000
+VTD8G|0|8000|P:14.43278,99.38333;14.43278,99.54222;14.25000,99.38333
+VTD20|0|11000|P:13.00000,99.61667;13.00000,100.16667;12.16667,100.16667;12.14979,100.07558;12.13596,99.98620;12.13774,99.89572;12.15506,99.80696;12.18738,99.72271;12.23370,99.64558;12.29257,99.57799;12.36215,99.52206;12.44028,99.47954;12.52450,99.45177;12.61218,99.43964;12.70057,99.44355;12.78691,99.46338;12.86847,99.49854;12.94271,99.54792
+VTD21-1|0|6000|P:12.33333,100.50000;12.66667,100.50000;12.66667,100.68000;12.33333,100.68000
+VTD21-2|0|15000|P:12.33333,100.68000;12.66667,100.68000;12.66667,100.96667;12.33333,100.96667
+VTD21-3|0|15000|P:12.33333,100.96667;12.61667,100.96667;12.61667,101.25000;12.33333,101.25000
+VTD22|0|15000|P:12.85500,100.66667;12.85500,100.85000;12.66667,100.85000;12.66667,100.66667
+VTD23|0|6000|P:12.83333,100.50000;13.08333,100.50000;13.08333,100.75000;12.83333,100.75000
+VTD24|0|15000|C:12.05167,102.24333,5.00
+VTD25|0|15000|C:9.94333,99.99667,5.00
+VTD26|0|15000|P:12.55833,100.92167;12.62167,100.92167;12.62167,100.95500;12.55833,100.95500
+VTD27|0|8000|P:12.92000,102.28500;12.84333,102.34000;12.93000,102.38000;12.99167,102.35667
+VTD28|0|15000|P:12.84167,100.82833;12.85500,100.86167;12.78000,100.89167;12.76333,100.86000
+VTD29|0|15000|C:6.73333,101.73333,3.00
+VTD30W-1|0|99999|P:14.81825,101.26328;16.33483,102.17981;16.06819,102.47978;14.99325,101.99653;14.71828,101.37994
+VTD30W-2|0|99999|P:15.15158,102.32981;16.00153,102.71308;15.81822,103.36300;15.21825,103.36300
+VTD32|0|5500|C:14.93500,102.07272,50.00
+VTD33-1|0|24000|P:15.69050,99.72924;15.69004,99.85633;15.11565,100.04414;15.00172,99.95479
+VTD33-2|0|99999|P:16.61815,99.42309;15.69050,99.72924;15.00172,99.95479;15.00338,99.39094;15.64659,98.57154;16.58579,98.58956;16.61808,98.88022
+VTD34-1|0|28000|P:15.21822,101.02997;15.21822,100.44669;15.40153,100.36339;16.27307,100.36336;16.29493,100.45160;16.32885,100.53534;16.37621,100.61169;16.43556,100.67834;16.50511,100.73324;16.58283,100.77451;16.53481,101.44656
+VTD34-2|0|99999|P:15.21822,101.02997;15.21825,100.46760;15.53963,100.36336;16.27307,100.36336;16.29493,100.45160;16.32885,100.53534;16.37621,100.61169;16.43556,100.67834;16.50511,100.73324;16.58283,100.77451;16.53481,101.44656
+VTD41A|0|46000|P:19.69139,98.28167;20.33750,99.80806;18.87194,99.80806;18.85444,99.12194;18.77000,98.97000;18.93611,98.94917
+VTD41B|0|46000|P:18.78333,97.76194;18.78333,98.80000;18.33333,98.96667;17.68917,98.96667;17.50000,98.00000
+VTD43|0|35000|P:15.21822,100.79667;16.45147,101.92983;16.33483,102.17981;14.81825,101.26328
+VTD44|0|20000|P:15.35000,104.63333;15.35000,103.36667;16.25000,103.36667
+VTD45|3000|99999|P:14.96667,105.61667;15.06667,105.00000;15.03333,104.86667;14.63333,103.66667;14.41667,103.66667
+VTD46|0|20000|P:14.93500,102.07272;14.60000,102.03333;14.85000,102.41667;14.85000,103.41667;14.36667,103.41667;13.93333,102.78333;13.93333,101.93333;14.60000,102.03333
+VTD47|12000|99999|P:13.78333,100.45000;13.63333,100.45000;13.48333,100.35000;13.53333,100.26667;13.80000,100.18333
+VTD54|0|99999|P:15.26242,104.88333;15.48333,104.81667;15.48333,104.88333;16.23333,104.91667;16.23333,104.15000
+VTD55|0|99999|P:15.26242,104.88333;15.48333,104.88333;16.23333,104.91667;16.23333,105.01667;15.60000,105.61667;15.45000,105.00000
+VTD56|0|46000|P:8.14528,100.66139;8.30722,100.86639;6.93333,101.41667;6.93333,100.76667;7.18333,100.61667
+VTD58|0|39000|P:11.43176,99.39845;10.85808,99.67132;9.42167,99.66833;8.55034,98.55876;8.49845,98.63034;8.43656,98.69297;8.36480,98.74369;8.28537,98.78096;8.20073,98.80363;8.11347,98.81102;8.02627,98.80290;7.94182,98.77955;7.86269,98.74168;7.79133,98.69046;7.72991,98.62747;7.68031,98.55465;7.64406,98.47422;7.62227,98.38865;7.61560,98.30056;7.62426,98.21265;7.64797,98.12760;7.68603,98.04803;7.73725,97.97636;7.80007,97.91480;7.87258,97.86523;7.95253,97.82919;8.03749,97.80778;8.12485,97.80167;8.21192,97.81107;8.29603,97.83568;8.37459,97.87477;8.44519,97.92713;8.50565,97.99117;8.55412,98.06492;8.58909,98.14610;8.60949,98.23223;8.61469,98.32064;8.60721,98.40916;9.13833,97.85500;9.48333,97.26667;9.83333,98.41667;10.00124,98.61830
+VTD59-1|0|99999|P:10.96667,99.10000;10.96667,99.57500;9.55000,99.18333;9.54488,99.10524;9.53259,99.02893;9.50677,98.95617;9.46829,98.88943;9.41843,98.83094;9.35888,98.78266;9.29164,98.74621;9.21896,98.72281;9.14330,98.71324;9.06717,98.71781;8.99315,98.73635;8.92371,98.76824;8.87167,98.82500;8.55000,98.55833;8.58676,98.47337;8.60901,98.38355;8.61467,98.29113;8.60000,98.20000;9.48333,97.60000;9.48333,98.26667;9.83333,98.41667;9.91667,98.53333
+VTD60-1|0|99999|P:9.35235,99.53028;10.57101,99.91087;9.80855,100.29855;8.30233,100.26397;8.30796,99.73118;8.51889,99.61065;8.96199,99.61137
+VTD60-2|0|99999|P:9.47980,99.56993;10.00143,99.73257;10.00026,99.91795;9.50492,99.76319
+VTD61|0|7000|P:8.75000,99.48333;8.45000,99.85000;8.26667,99.78333;8.46667,98.70000;8.76167,98.95333;8.72574,99.03179;8.71346,99.11780;8.71887,99.20453;8.74167,99.28833;8.67333,99.32833
+VTD63|0|99999|P:17.84667,102.59167;17.79634,102.50923;17.73785,102.43412;17.66717,102.37165;17.58673,102.32395;17.49929,102.29264;17.40784,102.27878;17.31553,102.28280;17.22549,102.30454;17.14082,102.34324;17.06438,102.39755;17.00000,102.46667;17.00000,101.50000;17.73333,101.50000
+VTD64-1|0|99999|P:17.91667,102.78333;17.88333,102.79167;17.87423,102.88976;17.84989,102.98469;17.80910,103.07315;17.75328,103.15202;17.68441,103.21854;17.60493,103.27035;17.51762,103.30567;17.42550,103.32250;17.53233,104.68933
+VTD64-2|0|99999|P:17.42550,103.32250;17.33045,103.32241;17.23722,103.30269;17.15000,103.26333;16.50000,104.15333;16.50000,104.66667;17.53233,104.68933
+VTD65|0|15000|C:16.65000,102.96667,20.00
+VTD67|0|6000|P:14.90000,98.50000;14.90000,99.95000;14.25000,99.38333;13.81667,99.38333;13.81667,99.23333;14.58333,98.50000
+VTD70|0|15000|P:12.88333,102.21667;12.88333,101.88333;13.21667,101.88333;13.21667,102.21667
+VTD71|0|30000|P:11.00000,101.58333;11.00000,101.08333;12.00000,100.75000;12.00000,101.58333
+VTD74|0|15000|P:9.25000,97.25000;9.25000,97.66667;8.75000,97.66667;8.75000,97.25000
+VTD75|0|6000|P:16.50000,102.61667;16.21667,102.36667;16.50000,102.28333
+VTD76|0|6000|P:16.28333,102.83333;16.33333,103.25000;16.00000,103.25000;16.00000,102.83333
+VTD77|0|6000|P:16.00000,103.65417;15.77083,103.40833;15.84118,103.33857;15.92747,103.29099;16.02101,103.26174;16.11824,103.25197;16.21543,103.26207;16.30888,103.29168;16.39501,103.33972;16.46667,103.40833;16.23333,103.65417
+VTD461|0|6500|P:16.88250,99.37250;16.88333,99.91722;15.87111,100.25611;15.38333,100.25306;15.38333,100.08333;15.87111,99.71417`;
 var AWY0_AIRAC="2026-11-26";
 var AWY0=`A1|BKK,13.8936,100.5961;ROBKA,14.1786,101.4189;SELKA,14.3389,101.8864;TOPER,14.6356,102.7606;SANOT,14.8594,103.4300;PASAT,14.9575,103.7906;VENPO,15.1125,104.3672;UBL,15.2453,104.8658;POTEV,15.3647,105.3683;BUTRA,15.4183,105.5961
 A202|RAMEI,15.0444,103.0111;GUROK,16.0581,104.1850;OKENA,16.2689,104.4258;SAV,16.5617,104.7656
@@ -6610,7 +6697,19 @@ const NT=window.NT={...{on:false,mode:"now",al:true,hid:[],op:40},...LS("heliNot
 {const d=LS("heliNotamData",null);if(d&&d.xml){NT.xml=d.xml;NT.at=+d.at||0}}
 const AEROTHAI="https://notamthai.aerothai.aero/NotamLeaflet.aspx",STALE=2*3600e3,AUTO=10*60e3;
 /* ---------- เส้นทางบิน AIP (ENR 3.1/3.3) + ดัชนีจุด ---------- */
-const AW={},PI={};
+const AW={},PI={},ARA={};
+/* v4.9.1: ดัชนีเขต AIP (AREA0) → ARA[ID] = {lo,hi,g} */
+try{AREA0.split("\n").forEach(l=>{const a=l.split("|");if(a.length<4)return;const id=a[0],gs=a[3];let g=null;
+ if(gs.startsWith("C:")){const v=gs.slice(2).split(",").map(Number);if(v.length===3&&v.every(isFinite))g={t:"c",la:v[0],lo:v[1],r:v[2]}}
+ else if(gs.startsWith("P:")){const pts=gs.slice(2).split(";").map(x=>{const v=x.split(",").map(Number);return{la:v[0],lo:v[1]}}).filter(p=>isFinite(p.la)&&isFinite(p.lo));if(pts.length>=3)g={t:"p",pts}}
+ if(g){g.aip=id;ARA[id]={lo:a[1]===""?null:+a[1],hi:a[2]===""?null:+a[2],g}}})}catch(e){}
+/* ชื่อเขตใน E): "VT D43", "VTD30W AREA 1", "VT D21 AREA 1, 2 AND 3", "VT R5" → รายการ geometry */
+function aipAreas(E){const out=[],seen=new Set(),re=/\bVT\s?([PRD])\s?(\d{1,3}[A-Z]?)\b(?:\s*,?\s*AREAS?\s?((?:\d{1,2})(?:\s*(?:,|AND|&|-)\s*\d{1,2})*))?/gi;let m;
+ while((m=re.exec(E))){const base="VT"+m[1].toUpperCase()+m[2].toUpperCase();let ks=[];
+  if(m[3])ks=m[3].split(/\s*(?:,|AND|&|-)\s*/i).filter(Boolean).map(x=>base+"-"+(+x));
+  if(!ks.some(k=>ARA[k]))ks=ARA[base]?[base]:Object.keys(ARA).filter(k=>k.startsWith(base+"-"));
+  ks.forEach(k=>{if(ARA[k]&&!seen.has(k)){seen.add(k);out.push(Object.assign({},ARA[k].g))}})}
+ return out}
 AWY0.split("\n").forEach(l=>{const i=l.indexOf("|");if(i<1)return;const r=l.slice(0,i),ps=l.slice(i+1).split(";").map(x=>{const a=x.split(",");return{n:a[0],la:+a[1],lo:+a[2]}}).filter(p=>isFinite(p.la)&&isFinite(p.lo));(AW[r]=AW[r]||[]).push(ps);ps.forEach(p=>{if(p.n!=="?"&&!PI[p.n])PI[p.n]={la:p.la,lo:p.lo}})});
 function ptIdx(){try{const K=["VOR","LV","AP","LA","IFR","RP"].concat(Object.keys(DB).filter(k=>!/^(OH|OP|MT|MK|VOR|LV|AP|LA|IFR|RP)$/.test(k)));K.forEach(k=>(DB[k]||[]).forEach(p=>{[p.c,p.n].forEach(n=>{n=String(n||"").trim().toUpperCase();if(/^[A-Z][A-Z0-9]{1,7}$/.test(n)&&!PI[n]&&isFinite(p.la))PI[n]={la:p.la,lo:p.lo}})}))}catch(e){}}
 ptIdx();
@@ -6676,6 +6775,8 @@ function geomOf(n){const E=n.e||"",G=[];let used=false;
  /* รูปหลายเหลี่ยม: ลำดับพิกัด ≥ 3 ที่ต่อกันด้วย - , / TO */
  if(!wm){const re=/(\d{4,6}(?:\.\d+)?[NS]\s?\d{5,7}(?:\.\d+)?[EW])((?:\s*(?:-|,|\/|TO|AND)?\s*\d{4,6}(?:\.\d+)?[NS]\s?\d{5,7}(?:\.\d+)?[EW]){2,})/gi;let q;
   while((q=re.exec(E))){const all=(q[0].match(CRE)||[]).map(crd).filter(Boolean);if(all.length>=3){G.push({t:"p",pts:all});used=true}}}
+ /* v4.9.1: ไม่มีพิกัดใน E) แต่อ้างชื่อเขตใน AIP (เช่น VT D43, VT D30W AREA 1) → ใช้รูปเขตจริงจาก ENR 5.1 */
+ if(!used){const A=aipAreas(E);if(A.length){A.forEach(g=>G.push(g));used=true}}
  /* สำรอง: บรรทัด Q) ศูนย์กลาง/รัศมี (ไม่ใช้รัศมี 999 หรือ > 60 NM) */
  if(!used&&n.qc&&n.qr>0&&n.qr<=60){G.push({t:"c",la:n.qc.la,lo:n.qc.lo,r:n.qr,q:1})}
  return G.filter(g=>g.t!=="x").length?G.filter(g=>g.t!=="x"):[]}
@@ -6767,7 +6868,7 @@ function ntDecode(raw){const t=raw.replace(/\r/g,"").trim();const o=[];let m=/^\
 window.ntDecode=ntDecode;
 function popHtmlN(n){const C=CAT[n.cat],now=Date.now(),a=actAt(n,now);const unk=!n.g.length;
  return`<div class="nth"><span class="ntt" style="background:${C[2]}${C[4]?";color:#212121":""}">${escH(C[0]==="VIP"?"VIP":C[0])}</span><b>${escH(n.id)}</b> · ${escH(C[1])}<button type="button" data-ntx="1" aria-label="Close">✕</button></div>
- <div class="ntm">${escH(altTxt(n))} · ${a?'<b class="nton">ACTIVE</b>':'<span class="ntoff">ไม่มีผลขณะนี้</span>'}<br>${zt(n.b)} → ${zt(n.c)}${n.est?" EST":""}${n.d?"<br>D) "+escH(n.d):""}${unk?'<br><b class="ntw">⚠ แปลงตำแหน่งไม่ได้ — อ่านจากข้อความต้นฉบับ</b>':n.g.some(g=>g.q)?'<br><span class="ntw">ตำแหน่งโดยประมาณจากบรรทัด Q)</span>':""}</div>
+ <div class="ntm">${escH(altTxt(n))} · ${a?'<b class="nton">ACTIVE</b>':'<span class="ntoff">ไม่มีผลขณะนี้</span>'}<br>${zt(n.b)} → ${zt(n.c)}${n.est?" EST":""}${n.d?"<br>D) "+escH(n.d):""}${unk?'<br><b class="ntw">⚠ แปลงตำแหน่งไม่ได้ — อ่านจากข้อความต้นฉบับ</b>':n.g.some(g=>g.q)?'<br><span class="ntw">ตำแหน่งโดยประมาณจากบรรทัด Q)</span>':n.g.some(g=>g.aip)?'<br><span class="ntai">พื้นที่ตาม AIP ENR 5.1: '+escH([...new Set(n.g.filter(g=>g.aip).map(g=>g.aip.replace(/^VT([PRD])/,"VT $1").replace(/-(\d+)$/," Area $1")))].join(", "))+'</span>':""}</div>
  <div class="ntdb"><button type="button" data-ntd="1" class="${NT.dec?"on":""}">${NT.dec?"Original":"Decode"}</button><small>${NT.dec?"ถอดความภาษาไทยอัตโนมัติ (คำต่อคำ) — ยึดต้นฉบับเป็นหลัก":"แปลเป็นภาษาไทย"}</small></div>
  <pre${NT.dec?' class="ntth"':""}>${escH(NT.dec?ntDecode(n.raw):n.raw)}</pre><div class="ntf"><a href="${AEROTHAI}" target="_blank" rel="noopener">🌐 AEROTHAI</a> · ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการ</div>`}
 function popShow(i){const n=NT.list[i];if(!n)return;POP._i=i;POP.innerHTML=popHtmlN(n);POP.hidden=false;POP.scrollTop=0}
@@ -6856,7 +6957,7 @@ NT.list=NT.xml?parse(NT.xml):[];
 setTimeout(()=>{ptIdx();if(NT.xml)NT.list=parse(NT.xml);uiAll();if(NT.on||MOBDEV)setTimeout(()=>fetchNT(false),4000)},600);
 setInterval(()=>{if(!document.hidden&&(NT.on||!WN.hidden||mp.classList.contains("fly")))fetchNT(false)},AUTO);
 setInterval(()=>{try{rowSync()}catch(e){}},60000);
-window.ntRerender=()=>{if(!WN.hidden)wnRender()};window.NOTAMT={parse,parseOne,resolveRoute,setData:(x,a)=>{setData(x,a);uiAll();drawMap(false)},check,dShape,actAt,tick,AW,PI,state:NT,fetchNT};
+window.ntRerender=()=>{if(!WN.hidden)wnRender()};window.NOTAMT={parse,parseOne,resolveRoute,setData:(x,a)=>{setData(x,a);uiAll();drawMap(false)},check,dShape,actAt,tick,AW,PI,ARA,aipAreas,state:NT,fetchNT};
 }catch(e){console.error("notam",e)}})();
 </script>
 <style id="ntcss">
@@ -6868,7 +6969,7 @@ window.ntRerender=()=>{if(!WN.hidden)wnRender()};window.NOTAMT={parse,parseOne,r
 #ntp[hidden],#ntw[hidden],#ntb[hidden],#ntic[hidden]{display:none}
 #ntp .nth{display:flex;align-items:center;gap:6px;font-size:13px}#ntp .nth button,#ntw .nwh button{margin-left:auto;min-width:40px;min-height:40px;border:0;border-radius:8px;background:#eceff1;color:#263238;font-size:18px;font-weight:700}#ntw .nwh .nwexp{background:#0d47a1;color:#fff}
 #ntp .ntt{color:#fff;border-radius:5px;padding:1px 6px;font:800 11px system-ui;white-space:nowrap}
-#ntp .ntm{margin:4px 0;font-size:12.5px}#ntp .nton{color:#1b5e20}#ntp .ntoff{color:#777}#ntp .ntw{color:#b26a00}
+#ntp .ntm{margin:4px 0;font-size:12.5px}#ntp .ntai{color:#1565c0;font-weight:600}#ntp .nton{color:#1b5e20}#ntp .ntoff{color:#777}#ntp .ntw{color:#b26a00}
 #ntp pre{margin:4px 0;font:11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:#f6f7f9;border-radius:6px;padding:6px}
 #ntp .ntf{font-size:11px;color:#666}#ntp .ntdb{display:flex;align-items:center;gap:8px;margin:4px 0 2px}#ntp .ntdb button{min-height:34px;padding:0 14px;border-radius:8px;border:1px solid #0d47a1;background:#fff;color:#0d47a1;font:700 13px system-ui,sans-serif}#ntp .ntdb button.on{background:#0d47a1;color:#fff}#ntp .ntdb small{font-size:11.5px;color:#555}#ntp pre.ntth{font:13px/1.5 system-ui,sans-serif;background:#fffde7}#map.fly #ntp .ntdb button{min-height:42px}
 #ntw{position:absolute;left:10px;right:calc(var(--flyzw,70px) + 16px);top:calc(var(--flyt,56px) + 8px);bottom:calc(var(--flyb,60px) + 10px);z-index:41;max-width:640px;background:#fff;color:#1f2328;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;font:14px/1.4 system-ui,sans-serif}
@@ -6964,5 +7065,23 @@ var iv=setInterval(function(){var n=performance.now(),ims=[];try{M.cache.forEach
   var r={html:nv?Math.round(nv.responseEnd):null,src:(navigator.serviceWorker&&navigator.serviceWorker.controller)?"cache":"net",dcl:Math.round(B.dcl||0),map:Math.round(B.map||0),tiles:B.tiles?Math.round(B.tiles):null,at:Date.now()};
   window.BOOTR=r;try{localStorage.setItem("heliBoot",JSON.stringify(r))}catch(e){}}},250)})();
 </script>
+<style id="v491css">
+/* v4.9.1: ปุ่มคอลัมน์ขวา (#flyZ) สีเดียวกับแถบเมนูบน (#flyT) เหมือนกันทุกเครื่อง (PC/iPad/มือถือ) — แทนพื้นขาวของ PC (v4.8.7) · body นำหน้าเพื่อชนะกฎ !important เดิมของ flypc */
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button{background:#1c1c1c!important;color:#fff!important;border:1px solid #3a3a3a!important;box-shadow:0 1px 4px rgba(0,0,0,.45)!important;opacity:1;filter:none}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button:hover{background:#2a2a2a!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button:active{background:#444!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button small,html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button .l,html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button .i{color:#fff!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ [data-fk="zi"],html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ [data-fk="zo"]{color:#ffd54f!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ [data-fk="me"] .i svg,html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ [data-fk="me"] .i svg *{stroke:#fff!important;color:#fff!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button.zr.on{background:#0d47a1!important;border-color:#64b5f6!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ [data-fk="nav"].go{background:#1b5e20!important;border-color:#66bb6a!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button.zm.lit{background:#e65100!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button.zm:active{background:#ff8f00!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button:disabled{background:#141414!important;color:#5c5c5c!important;border-color:#2a2a2a!important;box-shadow:none!important;cursor:default}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button:disabled small,html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button:disabled .l,html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button:disabled .i{color:#5c5c5c!important}
+html body #map.fly:is(.fly,.flypc):is(.fly,.flypc) #flyZ button:disabled .i svg{stroke:#5c5c5c!important}
+body #map.fly #flySb{background:#1c1c1c!important;color:#fff!important;border:1px solid #3a3a3a!important}
+
+</style>
 </body>
 </html>
