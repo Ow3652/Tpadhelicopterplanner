@@ -1,0 +1,26 @@
+# ดึงเส้นทางบิน ATS (ENR 3.1 + 3.3) จาก eAIP Thailand → กิ่ง aip-data (แยกจาก main ไม่กระทบหน้าเว็บ)
+# อัปเดตทุกรอบ AIRAC: แก้วันที่ใน tools/aip/airac.txt แล้ว push (หรือสั่ง Run workflow เอง)
+name: AIP routes
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/aip/**"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse eAIP ENR 3.1 / 3.3
+        working-directory: tools/aip
+        run: python3 aip_routes.py
+      - name: Publish to branch aip-data
+        working-directory: tools/aip/out
+        run: |
+          git init -q . && git checkout -q -b aip-data
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf 'ที่มา: eAIP Thailand (CAAT) ENR 3.1/3.3 — ใช้ประกอบการวางแผนเท่านั้น\n' > SOURCE.txt
+          git add -A && git commit -q -m "AIP routes $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aip-data
