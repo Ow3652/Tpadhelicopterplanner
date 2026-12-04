@@ -44,9 +44,9 @@ const c1=await p.evaluate(()=>({c:[M.cx,M.cy],pop:!document.getElementById('pop'
 t('T3 แตะแถบโหมดบินไม่เลื่อนแผนที่และไม่เปิดป๊อปอัป',c1.pop&&c1.c[0]===c0[0]&&c1.c[1]===c0[1],c1);
 // ซ่อนเมนู / แสดงกลับ
 await p.tap('#flyT [data-fk="hide"]');await W(200);
-const h1=await p.evaluate(()=>({T:$('flyT').hidden,Z:$('flyZ').hidden,R:!$('flyR').hidden,B:!$('flyB').hidden,rh:$('flyR').getBoundingClientRect().height}));
+const h1=await p.evaluate(()=>({T:$('flyT').hidden,Z:$('flyZ').hidden,R:!$('flyR').hidden,B:!$('flyB').hidden,rh:$('flyR').getBoundingClientRect().height,rw:$('flyR').getBoundingClientRect().width,bh:getComputedStyle($('flyR'),'::before').height,top:$('flyR').getBoundingClientRect().top}));
 await p.tap('#flyR');await W(200);const h2=await p.evaluate(()=>!$('flyT').hidden&&!$('flyZ').hidden&&$('flyR').hidden);
-t('T4 ซ่อนเมนู: แถบบน/ซูมซ่อน เหลือปุ่ม ☰ (≥ 60 px) และแถบตัวเลข · แตะ ☰ แล้วกลับมา',h1.T&&h1.Z&&h1.R&&h1.B&&h1.rh>=60&&h2,h1);
+t('T4 ซ่อนเมนู: แถบบน/ซูมซ่อน เหลือแถบขีดเดียวมุมบน (v4.9.2: แถบ 20 px แบบ PC, พื้นที่แตะ ≥ 96×40) และแถบตัวเลข · แตะแถบแล้วกลับมา',h1.T&&h1.Z&&h1.R&&h1.B&&h1.rh>=40&&h1.rw>=90&&h1.bh==='20px'&&h1.top<=2&&h2,h1);
 // ซูม
 // v4.7.2 Coords
 const co0=await p.evaluate(()=>CURON);await p.tap('#flyT [data-fk="coord"]');await W(200);const co1=await p.evaluate(()=>({on:CURON,lit:document.querySelector('#flyT [data-fk="coord"]').classList.contains('on'),cur:!$('cur').hidden,top:Math.round($('cur').getBoundingClientRect().top),tb:Math.round($('flyT').getBoundingClientRect().bottom)}));
@@ -864,6 +864,51 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
   window.AWY0_AIRAC=sv[0];window.AREA0_AIRAC=sv[1];NT.on=true;NOTAMT.setData(NT.xml,Date.now());await w(50);o.back=!wv();return Object.values(o).every(v=>v===true)||o});
  await c.close();
  t('T90 v4.9.1 b2 ข้อมูล AIP ในแอป (เส้นทางบิน/เขต) เลยรอบ AIRAC: คำนวณรอบ 28 วัน (เริ่มเตือน 0000 UTC วันรอบใหม่) · ป้ายแดงในแถว NOTAM ของ LAYER + toast วันละครั้ง + กล่อง NOTAM + หน้าต่าง NOTAM ON ROUTE · ปิด NOTAM = ไม่แสดง',r===true&&er.length===0,{r,er})}
+// v4.9.2: NOTAM ช่วงเวลากำหนดเอง (mode "cus", เวลาไทย) — ตัวเลือกที่ 4 ในแถว NOTAM ของ LAYER + ช่องเริ่ม/สิ้นสุด + NOTAM ON ROUTE + จำค่า
+{const er=[];const c=await b.newContext({viewport:{width:1148,height:798},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.addInitScript(NTCLK);await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={};try{$('kyd').hidden=true}catch(e){}if(!$('map').classList.contains('fly'))flyOn();await w(300);
+  const T=NOTAMT;o.th=T.thIn('2026-12-05T08:00')===Date.UTC(2026,11,5,1,0)&&T.thOut(Date.UTC(2026,11,5,1,0))==='2026-12-05T08:00';
+  const mk=(id,b,c,d)=>'<NOTAM-MSG>('+id+' NOTAMN\nQ) VTBB/QWULW/IV/BO/W/000/010/1951N09944E001\nA) VTBB B) '+b+' C) '+c+(d?'\nD) '+d:'')+'\nE) UNMANNED AIRCRAFT WILL TAKE PLACE RADIUS 0.5NM CENTRE 195124N0994339E\nF) GND G) 1000FT AGL)</NOTAM-MSG>';
+  const X='<?xml version="1.0"?><ALL-NOTAM-MSG>'+mk('J0001/26','2612060100','2612060400')+mk('J0002/26','2612100100','2612100400')+mk('J0003/26','2612050000','2612120000','DAILY 0100-0200')+'</ALL-NOTAM-MSG>';
+  NT.on=true;NT.mode='now';$('fp').hidden=false;T.setData(X,Date.now());await w(100);
+  const sel=document.querySelector('#fp .ntmode');o.opt=[...sel.options].map(x=>x.value).join()==='now,flt,all,cus'&&[...sel.options][3].textContent==='กำหนดเอง';
+  o.hide0=$('ntcus').hidden;
+  sel.value='cus';sel.dispatchEvent(new Event('change',{bubbles:true}));await w(100);
+  const cu=$('ntcus');o.row=!cu.hidden&&!!cu.querySelector('.ntcua')&&!!cu.querySelector('.ntcub')&&/เวลาไทย/.test(cu.textContent)&&!!NT.cus;
+  const set=async(a,b2)=>{const A=document.querySelector('#ntcus .ntcua'),B=document.querySelector('#ntcus .ntcub');A.value=a;B.value=b2;B.dispatchEvent(new Event('change',{bubbles:true}));await w(80)};
+  const cnt=()=>parseInt(document.querySelector('#fp .ntage').textContent)||0;
+  await set('2026-12-06T07:00','2026-12-06T12:00');o.c1=cnt();  /* J0001 (01–04Z = 08–11 ไทย) + J0003 (DAILY 01–02Z) */
+  await set('2026-12-10T08:00','2026-12-10T08:30');o.c2=cnt();  /* J0002 + J0003 (01–02Z = 08–09) */
+  await set('2026-12-06T10:00','2026-12-06T12:00');o.c3=cnt();  /* J0001 เท่านั้น (03–04Z ยังมีผล; DAILY 01–02Z ไม่ซ้อน) */
+  o.cnt=o.c1===2&&o.c2===2&&o.c3===1;if(o.cnt){delete o.c1;delete o.c2;delete o.c3}
+  await set('2026-12-06T12:00','2026-12-06T10:00');o.swap=T.cusWin()[1]-T.cusWin()[0]===36e5;
+  o.saved=JSON.parse(localStorage.getItem('heliNotamSet')).mode==='cus'&&/^2026-12-06T12:00$/.test(JSON.parse(localStorage.getItem('heliNotamSet')).cus.a);
+  window.ntOpen();await w(200);o.win=!!document.querySelector('#ntw [data-ntm="cus"].on')&&!!document.querySelector('#ntw .ntcusw .ntcua')&&/ช่วง 06\/12 12:00 – 06\/12 13:00 \(เวลาไทย\)/.test($('ntw').textContent);
+  document.querySelector('#ntw [data-ntm="now"]').click();await w(100);o.back=NT.mode==='now'&&$('ntcus').hidden&&!document.querySelector('#ntw .ntcusw');document.querySelector('#ntw [data-ntx]').click();
+  return Object.values(o).every(v=>v===true)||o});
+ await c.close();
+ t('T91 v4.9.2 NOTAM ช่วงเวลากำหนดเอง: ตัวเลือก "กำหนดเอง" · ช่องเริ่ม/สิ้นสุดเวลาไทย · กรองตาม B)/C)/D) ถูก · สิ้นสุดก่อนเริ่ม = +1 ชม. · จำค่า · NOTAM ON ROUTE ปุ่มที่ 4 + ช่วงเวลา',r===true&&er.length===0,{r,er})}
+// v4.9.2: ตัววัดภาระงาน — บรรทัด .fpm ใน Menu ต่อจาก ⏱ (วาดแผนที่/TAWS/หน่วง/GPS/ภาพแผนที่)
+{const er=[];const c=await b.newContext({viewport:{width:1148,height:798},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={};try{$('kyd').hidden=true}catch(e){}if(!$('map').classList.contains('fly'))flyOn();await w(300);
+  const n0=PERF.drawN;for(let i=0;i<5;i++){drawMap(true);await w(30)}o.draw=PERF.drawN-n0>=5&&PERFM.st().draw>0;
+  o.gps=typeof navigator.geolocation.watchPosition==='function';
+  document.querySelector('#flyT [data-fk="menu"]').click();await w(200);const L=document.querySelector('#flyM .fpm'),B=document.querySelector('#flyM .fbt');
+  o.line=!!L&&/^⚙ ภาระงาน \(1 นาทีล่าสุด\): วาดแผนที่ \d+ ครั้ง\/นาที/.test(L.textContent)&&/GPS \d+ ครั้ง\/นาที/.test(L.textContent)&&/ภาพแผนที่ \d+ ภาพ\/นาที/.test(L.textContent)&&/หน้าจอหน่วงเฉลี่ย \d+ ms/.test(L.textContent);
+  o.after=!!B&&B.nextElementSibling===L;
+  const t1=L.textContent;for(let i=0;i<10;i++){drawMap(true)}await w(2300);o.upd=document.querySelector('#flyM .fpm').textContent!==t1||PERFM.st().draw>=15;
+  document.querySelector('#flyM [data-fx]').click();return Object.values(o).every(v=>v===true)||o});
+ await c.close();
+ t('T92 v4.9.2 ตัววัดภาระงาน: นับ drawMap (ห่อชั้นนอก) · บรรทัด ⚙ ใน Menu ต่อจาก ⏱ (วาดแผนที่/TAWS/หน่วง/GPS/ภาพแผนที่) · อัปเดตทุก 2 วินาทีขณะเปิด',r===true&&er.length===0,{r,er})}
+// v4.9.2: ตัวกลาง METAR proxy แบ่งแคช NOTAM เป็นชิ้น (> 100 KB) — จำลอง CacheService/UrlFetchApp
+{const src=fs.readFileSync(path.join(__dirname,'..','METAR proxy Apps Script.gs'),'utf8');const store={};const cache={get:k=>k in store?store[k]:null,put:(k,v)=>{if(v.length>100000)throw new Error('big');store[k]=v},putAll:o=>{for(const k in o){if(o[k].length>100000)throw new Error('big');store[k]=o[k]}},getAll:ks=>{const r={};ks.forEach(k=>{if(k in store)r[k]=store[k]});return r}};
+ let calls=0,body='<ALL-NOTAM-MSG>'+'X'.repeat(250000)+'</ALL-NOTAM-MSG>';const G={CacheService:{getScriptCache:()=>cache},ContentService:{createTextOutput:x=>({setMimeType:()=>x}),MimeType:{TEXT:1}},UrlFetchApp:{fetch:()=>{calls++;return{getResponseCode:()=>200,getContentText:()=>body}}}};
+ const fn=new Function('CacheService','ContentService','UrlFetchApp',src+';return doGet');const doGet=fn(G.CacheService,G.ContentService,G.UrlFetchApp);
+ const a1=doGet({parameter:{type:'notam',display:'all'}}),a2=doGet({parameter:{type:'notam',display:'all'}});const st=doGet({parameter:{type:'notamcache'}});
+ const big=calls===1&&a1===a2&&a1.length>250000&&/7 ชิ้น/.test(st);
+ delete store[Object.keys(store).find(k=>/_3$/.test(k))];doGet({parameter:{type:'notam',display:'all'}});const miss=calls===2;
+ for(const k in store)delete store[k];calls=0;body='<ALL-NOTAM-MSG>small</ALL-NOTAM-MSG>';doGet({parameter:{type:'notam'}});doGet({parameter:{type:'notam'}});const small=calls===1;
+ t('T93 v4.9.2 ตัวกลาง NOTAM แคชแบ่งชิ้น: XML 250 KB เรียก AEROTHAI ครั้งเดียว (7 ชิ้น) · ชิ้นหาย = ดึงใหม่ · XML เล็กแคชแบบเดิม · ?type=notamcache',big&&miss&&small,{calls,st})}
 // v4.8.4 b10: หมวด Laos (ชีต Laos Airport / Laos VOR — OurAirports) · Airport 19 · VOR/NDB 11 · กลุ่ม "Laos" ในชั้นข้อมูล (หน้าแรก + โหมดบิน) · ปิดเป็นค่าเริ่มต้น · popup ความถี่/ความสูง + ที่มา
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.addInitScript(NTCLK);await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1300);
