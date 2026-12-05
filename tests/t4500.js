@@ -173,6 +173,12 @@ t('T12 แพนแผนที่ขณะเปิด TAWS เร็วใก�
   for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,250));if(!TR.pend.size&&!TR.qs.size&&TR.t.size>0)break}o.nm=TRW.nm;o.t=TR.t.size;
   o.async=[...document.querySelectorAll('#tl img,#tlb img')].filter(i=>i.decoding==='async').length;return o});
  t('T13 v4.9.3 b2 ถอดข้อมูลความสูงในเธรดหลักแบบ v4.9.2 (ไม่มีเวิร์กเกอร์) · ภาพแผนที่ไม่ใช้ decoding=async',r.ok===false&&r.fn==='undefined'&&r.nm>r.n0&&r.t>0&&r.async===0,r)}
+// v4.9.3 b3: คิวข้อมูลความสูงแบบใหม่ก่อน (ไม่เกิน TRQMAX) + แคช LRU
+{const r=await p3.evaluate(()=>{const P0=new Set(TR.pend);for(let i=0;i<6;i++)TR.pend.add("x/"+i);const q0=new Set(TR.qs);TR.qs.clear();
+  for(let i=0;i<80;i++)trReq(12,1000+i,2000);const o={n:TR.qs.size,max:TRQMAX,nx:trNext(),old:TR.qs.has("12/1000/2000")};trReq(12,1040,2000);o.re=trNext();
+  TR.qs.clear();q0.forEach(k=>TR.qs.add(k));TR.pend.clear();P0.forEach(k=>TR.pend.add(k));
+  const A=new Int16Array(65536);TR.t.set("12/7/7",A);TR.t.set("12/8/8",A);const first=TR.t.keys().next().value;trRes(12,7,7,true);let last;for(last of TR.t.keys());o.lru=last==="12/7/7"&&first!==undefined;TR.t.delete("12/7/7");TR.t.delete("12/8/8");return o});
+ t('T15 v4.9.3 b3 คิวข้อมูลความสูง: แผ่นที่ขอล่าสุดโหลดก่อน · เก็บไม่เกิน TRQMAX (ตัดแผ่นเก่า) · ขอซ้ำ = ย้ายขึ้นหน้า · แคชเก็บแผ่นที่เพิ่งใช้ (LRU)',r.n===r.max&&r.nx==="12/1079/2000"&&!r.old&&r.re==="12/1040/2000"&&r.lru,r)}
 // v4.9.3: ชายแดนวาดจากชิ้นที่สร้างไว้ต่อซูม (เฉพาะชิ้นในจอ) — เส้นยังอยู่ และเลื่อนตามแผนที่
 {const r=await p3.evaluate(()=>{bdSet(true);const z=7,c=wp(18.5,98.0,z);M.z=z;M.cx=c[0];M.cy=c[1];drawMap(false);const g=document.querySelector('#ov .bdc');const a=g&&g.getAttribute('d').length;const tr=g&&g.parentNode.getAttribute('transform');
   M.cx+=300;drawMap(false);const g2=document.querySelector('#ov .bdc');const tr2=g2&&g2.parentNode.getAttribute('transform');const ch=BDC.ch.length;M.cx=wp(13.0,140.0,z)[0];M.cy=wp(13.0,140.0,z)[1];drawMap(false);const far=!document.querySelector('#ov .bdc');return{a,tr,tr2,ch,far}});

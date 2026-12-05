@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.3-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.3-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -4507,8 +4507,11 @@ function trSrc(z,x,y){if(trOwnIn(z,x,y)){const c=TOWN.cov,zf=c.zfull||11;if(z>zf
 return{u:TOWN.base+"terrarium/"+z+"/"+x+"/"+y+".png",own:true}}return{u:trUrl(z,x,y),own:false}}
 function trDlUrl(z,x,y){if(z>TEZ)return null;const s=trSrc(z,x,y);return s?s.u:null}
 function trDlOwn(u){return u.indexOf(TOWN.base)===0}
-function trReq(z,x,y){const k=z+"/"+x+"/"+y;if(TR.t.has(k)||TR.pend.has(k)||TR.qs.has(k))return;const b=TR.bad.get(k);if(b&&Date.now()-b<(navigator.onLine===false?15000:60000))return;
-TR.qs.add(k);if(TR.qs.size>300)TR.qs.delete(TR.qs.values().next().value);trPump()}
+/* v4.9.3 b3: คิวแบบใหม่ก่อน (แผ่นที่เพิ่งขอ = อยู่ในจอตอนนี้) — เดิมเก่าก่อนและเก็บได้ 300 แผ่น ลากแผนที่ไปไกลแล้วต้องรอแผ่นที่พ้นจอไปแล้วโหลด/ถอดจนครบ TAWS จึงค้าง "กำลังโหลด…" · เกิน TRQMAX ตัดแผ่นที่ขอนานสุดทิ้ง */
+const TRQMAX=48;
+function trReq(z,x,y){const k=z+"/"+x+"/"+y;if(TR.t.has(k)||TR.pend.has(k))return;if(TR.qs.has(k)){TR.qs.delete(k);TR.qs.add(k);return}const b=TR.bad.get(k);if(b&&Date.now()-b<(navigator.onLine===false?15000:60000))return;
+TR.qs.add(k);while(TR.qs.size>TRQMAX)TR.qs.delete(TR.qs.values().next().value);trPump()}
+function trNext(){let k;for(k of TR.qs);return k}
 function trDecode(k,bm){if(!TR.cv){TR.cv=document.createElement("canvas");TR.cv.width=TR.cv.height=256}const g=TR.cv.getContext("2d",{willReadFrequently:true});g.clearRect(0,0,256,256);g.drawImage(bm,0,0,256,256);
 const d=g.getImageData(0,0,256,256).data,a=new Int16Array(65536);for(let i=0,j=0;i<65536;i++,j+=4){const v=d[j]*256+d[j+1]+d[j+2]/256-32768;a[i]=v<-1000?-1000:Math.round(v)}
 TR.t.set(k,a);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);TR.err=""}
@@ -4516,7 +4519,7 @@ TR.t.set(k,a);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);TR.err="
  กลับมาถอดในเธรดหลัก (trDecode) แบบ v4.9.2 · TRW เหลือเป็นตัวนับให้ตัววัดภาระงาน — ห้ามใส่เวิร์กเกอร์กลับโดยไม่ทดสอบบน iPad จริง */
 const TRW={ok:false,n:0,nm:0};window.TRW=TRW;
 function trImg(b){if(window.createImageBitmap)return createImageBitmap(b);return new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=e=>{URL.revokeObjectURL(u);no(e)};im.src=u})}
-function trPump(){if(TOWN.st==="loading")return;while(TR.pend.size<6&&TR.qs.size){const k=TR.qs.values().next().value;TR.qs.delete(k);if(TR.t.has(k))continue;
+function trPump(){if(TOWN.st==="loading")return;while(TR.pend.size<6&&TR.qs.size){const k=trNext();TR.qs.delete(k);if(TR.t.has(k))continue;
 const p=k.split("/").map(Number),src=trSrc(p[0],p[1],p[2]);if(!src){TR.bad.set(k,Date.now());continue}TR.pend.add(k);
 /* v4.8.1 b8: จำกัดเวลา 15 วินาที — เดิมคำขอค้าง (สัญญาณแย่) ยึดช่องโหลด 6 ช่องจน TAWS/FLTA ไม่ได้ข้อมูลใหม่ */const ac=new AbortController(),tmo=setTimeout(()=>ac.abort(),15000);
 fetch(src.u,{mode:"cors",credentials:"omit",signal:ac.signal}).then(async r=>{if(r.status===404&&src.own){TR.t.set(k,TR0);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);return}
@@ -4526,7 +4529,7 @@ TRW.nm++;const bm=await trImg(bl);try{trDecode(k,bm)}catch(e){TR.err="cors";thro
 /* หาแผ่นข้อมูลของช่อง (tx,ty) ที่ซูม ez ถ้ายังไม่มี ใช้แผ่นแม่ที่ซูมต่ำกว่า (สูงสุด 6 ระดับ) ที่โหลดไว้แล้ว */
 function trRes(ez,tx,ty,req){const n0=2**ez;if(ty<0||ty>=n0)return null;let pb=false;
 for(let d=0;d<=6&&ez-d>=0;d++){const z=ez-d,n=2**z,f=2**d,ax=Math.floor(tx/f),ay=Math.floor(ty/f),wx=((ax%n)+n)%n,k=z+"/"+wx+"/"+ay,a=TR.t.get(k);
-if(req&&(d===0||pb))trReq(z,wx,ay);if(a)return{a,f,bx:ax*256,by:ay*256};pb=TR.bad.has(k)}return null}
+if(req&&(d===0||pb))trReq(z,wx,ay);if(a){/* v4.9.3 b3: แคชแบบใช้ล่าสุด (LRU) — แผ่นที่ยังอยู่ในจอไม่ถูกลบออกก่อน */if(req){TR.t.delete(k);TR.t.set(k,a)}return{a,f,bx:ax*256,by:ay*256}}pb=TR.bad.has(k)}return null}
 function trVal(r,px,py){let X=Math.floor(px/r.f)-r.bx,Y=Math.floor(py/r.f)-r.by;X=X<0?0:X>255?255:X;Y=Y<0?0:Y>255?255:Y;return r.a[Y*256+X]}
 function trElev(la,lo,ez,req){const p=wp(la,lo,ez),r=trRes(ez,Math.floor(p[0]/256),Math.floor(p[1]/256),req);return r?trVal(r,p[0],p[1]):null}
 /* v4.8.1 b11: ข้อมูลความสูงมาถึง = วาดเฉพาะชั้น TAWS (twsDraw ด้วยมุมมองล่าสุด TWS.full) — เดิม drawMap ทั้งชั้นทุกแผ่นที่โหลดเสร็จ/ล้มเหลว (ตอนเปิดหน้า ~10 ครั้ง และตลอดการบิน) */
