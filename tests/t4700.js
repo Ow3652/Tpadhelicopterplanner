@@ -1137,7 +1137,7 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
  const g2=await p.evaluate(()=>{const r=document.querySelector('#mlmenu .mlh').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});
  t('T32 b กด My position ตอน GPS ปิด → กล่องเลือก GPS แสดงกลางจอ และลากย้ายได้',g1.vis&&g1.cy>0.25&&g1.cy<0.6&&g1.cx<20&&Math.abs(g2[0]-(hr[0]-60))<4&&Math.abs(g2[1]-(hr[1]+120))<4,{g1,hr,g2});
  await p.evaluate(()=>{$('mlmenu').hidden=true});
- await p.evaluate(()=>{const b=document.querySelector('#flyT [data-fk="taws"]');b.click()});await W(300);const a0=await p.evaluate(()=>({t:/FLT ALTITUDE/.test($('flyPk').innerText),alt:TW.alt}));
+ await p.evaluate(()=>{const b=document.querySelector('#flyT [data-fk="taws"]');b.click()});await W(900);/* b4: รอหน้าต่างจัดตำแหน่งเสร็จ (เดิม 300 ms แตะพลาดบางรอบ) */const a0=await p.evaluate(()=>({t:/FLT ALTITUDE/.test($('flyPk').innerText),alt:TW.alt}));
  await p.tap('#flyPk [data-pa="100"]');await W(200);const a1=await p.evaluate(()=>({tw:TW.alt,inp:$('pkAlt').value}));await p.tap('#flyPk [data-pa="-100"]');await W(200);const a2=await p.evaluate(()=>TW.alt);
  await p.fill('#pkAlt','2500');await p.press('#pkAlt','Enter');await W(200);const a3=await p.evaluate(()=>TW.alt);await p.fill('#pkAlt',String(a0.alt));await p.press('#pkAlt','Enter');await p.tap('#flyPk [data-fx]');
  t('T32 c เมนูย่อย TAWS มี FLT ALTITUDE ปรับ ±100 ft และพิมพ์ค่าได้ (ใช้ค่าเดียวกับความสูงบินของ TAWS)',a0.t&&a1.tw===a0.alt+100&&a1.inp===String(a0.alt+100)&&a2===a0.alt&&a3===2500,{a0,a1,a2,a3});

@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.3-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.3-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -4971,9 +4971,15 @@ window.omReady=async function(opt){opt=opt||{};var buf=opt.buf!=null?+opt.buf:RD
  Z.forEach(function(z){var n=Math.pow(2,z);S.forEach(function(p){var w=wp(p.la,p.lo,z),x=Math.floor(w[0]/256),y=Math.floor(w[1]/256);if(x<0||y<0||x>=n||y>=n)return;
   if(L&&z<=(L.zx||99))L.u.forEach(function(u){addT("map",z,u.replace("{s}","a").replace("{z}",z).replace("{x}",x).replace("{y}",y),p.leg)});
   if(typeof trDlUrl==="function"&&z<=TEZ){var tu=trDlUrl(z,x,y);if(tu)addT("ter",z,tu,p.leg,trDlOwn(tu))}})});
- var A=await rdKeys(CR),U=await rdKeys(CA),sea=seaGet(),rows={},miss=[],au=[],legs=v.slice(0,-1).map(function(p,i){return{i:i,a:p.name,b:v[i+1].name,map:{},ter:{}}});
- T.forEach(function(t){var r=rows[t.ly+t.z]||(rows[t.ly+t.z]={ly:t.ly,z:t.z,tot:0,area:0,auto:0,miss:0});r.tot++;
-  if(A.has(t.key)||(t.own&&sea.has(seaShort(t.key))))r.area++;else if(U.has(t.key)){r.auto++;au.push(t)}else{r.miss++;miss.push(t);for(var g in t.legs)legs[g][t.ly][t.z]=1}});
+ /* v4.9.3 b4: ถามแคชเฉพาะแผ่นที่เส้นทางใช้ (cache.match ทีละ 16) — เดิมอ่านรายชื่อทั้งแคช (keys()) ซึ่งบน Safari ที่เก็บแผนที่ไว้หลายหมื่นแผ่นช้ามาก/กินหน่วยความจำ จนผู้ใช้รอแล้วข้อมูลไม่มา */
+ var sea=seaGet(),rows={},miss=[],au=[],legs=v.slice(0,-1).map(function(p,i){return{i:i,a:p.name,b:v[i+1].name,map:{},ter:{}}});
+ var cA=null,cU=null;try{if(await caches.has(CR))cA=await caches.open(CR)}catch(e){}try{if(await caches.has(CA))cU=await caches.open(CA)}catch(e){}
+ var st=new Array(T.length),nx=0,dn=0,pg=opt.prog;
+ async function one(t){if(t.own&&sea.has(seaShort(t.key)))return 1;try{if(cA&&await cA.match(t.key))return 1}catch(e){}try{if(cU&&await cU.match(t.key))return 2}catch(e){}return 0}
+ async function wk(){while(nx<T.length){var i=nx++;st[i]=await one(T[i]);dn++;if(pg&&dn%40===0)try{pg(dn,T.length)}catch(e){}}}
+ var W=[];for(var w=0;w<16;w++)W.push(wk());await Promise.all(W);
+ T.forEach(function(t,i){var r=rows[t.ly+t.z]||(rows[t.ly+t.z]={ly:t.ly,z:t.z,tot:0,area:0,auto:0,miss:0});r.tot++;
+  if(st[i]===1)r.area++;else if(st[i]===2){r.auto++;au.push(t)}else{r.miss++;miss.push(t);for(var g in t.legs)legs[g][t.ly][t.z]=1}});
  return{buf:buf,z:Z,mk:mk,mn:L?L.n:mk,rows:Object.keys(rows).map(function(k){return rows[k]}),legs:legs,miss:miss,au:au,own:TOWN.st==="ok",ms:Date.now()-t0}};
 function rdVerdict(res,ly){var rs=res.rows.filter(function(r){return r.ly===ly}).sort(function(a,b){return a.z-b.z}),zok=null,auto=0,miss=0;
  for(var i=0;i<rs.length;i++){auto+=rs[i].auto;miss+=rs[i].miss}for(i=0;i<rs.length&&rs[i].miss===0;i++)zok=rs[i].z;
@@ -5015,7 +5021,7 @@ window.omReadyUI=function(el,opt){if(!el)return;try{css()}catch(e){}el.classList
    var r=await window.omFill(el._rd,function(d,f,n,by){if(pb)pb.style.width=((d+f)/n*100).toFixed(1)+"%";if(st)st.textContent="ดาวน์โหลด "+d.toLocaleString("en-US")+" / "+n.toLocaleString("en-US")+" แผ่น · "+mb(by)+(f?" · ล้มเหลว "+f:"")});
    if(!r){if(st)st.textContent="มีการดาวน์โหลดอื่นทำงานอยู่ ลองใหม่อีกครั้ง";b.disabled=false;return}
    try{toast(r.fail?"ดาวน์โหลดส่วนที่ขาดไม่ครบ ("+r.done+"/"+r.n+")":"ดาวน์โหลดส่วนที่ขาดครบแล้ว")}catch(x){}window.omReadyUI(el,el._rdo)}})}
- el._rdo=opt;window.omReady(opt).then(function(res){el._rd=res;el.innerHTML=rdHtml(res)}).catch(function(e){el.innerHTML='<p class="rdw">ตรวจไม่ได้: '+esc2(e&&e.message||e)+"</p>"})};
+ el._rdo=opt;var o2=Object.assign({},opt||{},{prog:function(d,n){var p=el.querySelector(".rdn");if(p&&!el._rd2)p.textContent="กำลังตรวจ… "+d.toLocaleString("en-US")+" / "+n.toLocaleString("en-US")+" แผ่น"}});el._rd2=0;window.omReady(o2).then(function(res){el._rd2=1;el._rd=res;el.innerHTML=rdHtml(res)}).catch(function(e){el.innerHTML='<p class="rdw">ตรวจไม่ได้: '+esc2(e&&e.message||e)+"</p>"})};
 function open(){build();var un=q("omun"),okd=q("omok");
  if(!OK){un.hidden=false;un.textContent="ฟังก์ชันนี้ใช้ได้เมื่อเปิดแอปผ่านเว็บ (https) หรือติดตั้งลงหน้าจอโฮมเท่านั้น ไฟล์ที่เปิดจากเครื่อง/Pagira ใช้ไม่ได้";okd.hidden=true}
  else{un.hidden=true;okd.hidden=false;q("omauto").checked=cfg.auto;q("omcap").value=String(cfg.cap);
@@ -6023,7 +6029,7 @@ function erSum(){const C=window.CRASH;if(!C)return{t:"🩺 บันทึกป
  return{t:"🩺 บันทึกปัญหา: ปิดผิดปกติ "+nc+" ครั้ง · ข้อผิดพลาด "+ne+(nc||ne?" — แตะเพื่อดู":""),bad:nc?2:ne?1:0}}
 function erTime(t){const d=new Date(t);return d.toLocaleDateString("th-TH",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
 function erSt(o){o=o||{};const a=[];if(o.fly)a.push("โหมดบิน");if(o.gps)a.push("GPS"+(o.kt!=null?" "+o.kt+" kt":""));if(o.nav)a.push("NAV");if(o.sim)a.push("SIM");if(o.taws)a.push("TAWS");
- if(o.z!=null)a.push("ซูม "+o.z);if(o.lay)a.push("แผนที่ "+o.lay);if(o.tiles!=null)a.push("แผ่นภาพ "+o.tiles);if(o.ov!=null)a.push("SVG "+o.ov);if(o.dom!=null)a.push("DOM "+o.dom);if(o.mb!=null)a.push(o.mb+" MB");a.push(o.on===0?"ออฟไลน์":"ออนไลน์");return a.join(" · ")}
+ if(o.z!=null)a.push("ซูม "+o.z);if(o.lay)a.push("แผนที่ "+o.lay);if(o.tiles!=null)a.push("แผ่นภาพ "+o.tiles);if(o.ov!=null)a.push("SVG "+o.ov);if(o.dom!=null)a.push("DOM "+o.dom);if(o.mb!=null)a.push(o.mb+" MB");if(o.bri!=null)a.push("ความสว่าง "+o.bri+"%");if(o.ter!=null)a.push("ความสูง "+o.ter+" แผ่น"+(o.tq?" คิว "+o.tq:""));if(o.lag!=null)a.push("หน่วงสูงสุด "+o.lag+" ms");a.push(o.on===0?"ออฟไลน์":"ออนไลน์");return a.join(" · ")}
 function erText(){const C=window.CRASH;if(!C)return"";const L=["TPAD "+(document.querySelector('meta[name="tpad-build"]')||{}).content+" · "+navigator.userAgent,""];
  C.crash.slice().reverse().forEach((c,i)=>{L.push("ปิดผิดปกติ #"+(i+1)+": เปิด "+erTime(c.start)+" · สัญญาณล่าสุด "+erTime(c.last)+" (เปิดอยู่ "+Math.max(1,Math.round((c.last-c.start)/60000))+" นาที) · ข้อผิดพลาดระหว่างนั้น "+c.ne);
   L.push("  สถานะ: "+erSt(c.st));(c.act||[]).forEach(a=>L.push("  แตะ "+new Date(a[0]).toLocaleTimeString("th-TH")+" "+a[1]+" "+a[2]))});
@@ -7114,7 +7120,7 @@ addEventListener("resize",()=>setTimeout(fit,60))}catch(e){}})();</script>
 window.CRASHST=function(){var o={};try{o.fly=document.getElementById("map").classList.contains("fly")?1:0}catch(e){}
  try{o.gps=MLP.on?1:0;if(MLP.on&&MLP.sp!=null)o.kt=Math.round(MLP.sp*1.94384)}catch(e){}try{o.nav=NAVON?1:0;o.sim=(SIM&&SIM.on)?1:0}catch(e){}
  try{o.z=M.z;o.tiles=M.cache.size}catch(e){}try{o.ov=document.getElementById("ov").getElementsByTagName("*").length;o.dom=document.getElementsByTagName("*").length}catch(e){}
- try{o.lay=LAY.k}catch(e){}try{o.taws=TW.on?1:0}catch(e){}o.on=navigator.onLine?1:0;
+ try{o.lay=LAY.k}catch(e){}try{o.taws=TW.on?1:0}catch(e){}o.on=navigator.onLine?1:0;/* v4.9.3 b4 */try{if(M.bri&&M.bri<100)o.bri=M.bri}catch(e){}try{o.ter=TR.t.size;o.tq=TR.qs.size+TR.pend.size}catch(e){}try{var P=window.PERF;if(P&&P.lag&&P.lag.length){var mx=0;P.lag.forEach(function(x){if(x[1]>mx)mx=x[1]});o.lag=Math.round(mx)}}catch(e){}
  try{if(performance.memory)o.mb=Math.round(performance.memory.usedJSHeapSize/1048576)}catch(e){}return o};
 setTimeout(function(){try{var c=window.CRASH&&CRASH.prev;if(c)toast("⚠ แอปปิดผิดปกติครั้งก่อน (เปิดอยู่ "+Math.max(1,Math.round((c.last-c.start)/60000))+" นาที) — ดูรายละเอียดใน Menu › 🩺")}catch(e){}},3000);
 /* v4.8.1 b13: จับเวลาการเปิดแอปบนเครื่องจริง — ไฟล์มาถึง (จากเครื่อง/เน็ต) · หน้าพร้อม · วาดแผนที่ครั้งแรก · ภาพแผนที่ในจอครบ → localStorage heliBoot แสดงท้าย Menu */
