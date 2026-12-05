@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.3-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.3-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -1819,7 +1819,7 @@ for(let tx=Math.floor((ox-RMX)/TS);tx<=Math.floor((ox+W+RMX)/TS);tx++){
 const wx=((tx%n)+n)%n;
 layU().forEach((u,ui)=>{const en=u===ENR.u;if(en&&!enrIn(z,wx,ty))return;const k=LAY.k+ui+"/"+z+"/"+wx+"/"+ty+"/"+tx;want.add(k);
 let im=M.cache.get(k);
-if(!im){im=new Image();im.decoding="async";im.alt="";im.draggable=false;im.className="tile";{const L=LAY;im.onerror=()=>tileOz(im,L)}im.style.zIndex=ui;im._u=u;im._z=z;im._x=wx;im._y=ty;im._d=0;im._sx=0;im._sy=0;if(en)enrTile(im);else{im.src=tileSrc(u,z,wx,ty);tileWatch(im)}tl.appendChild(im);M.cache.set(k,im)}
+if(!im){im=new Image();im.alt="";im.draggable=false;im.className="tile";{const L=LAY;im.onerror=()=>tileOz(im,L)}im.style.zIndex=ui;im._u=u;im._z=z;im._x=wx;im._y=ty;im._d=0;im._sx=0;im._sy=0;if(en)enrTile(im);else{im.src=tileSrc(u,z,wx,ty);tileWatch(im)}tl.appendChild(im);M.cache.set(k,im)}
 im.style.left=(tx*TS-ox-im._sx)+"px";im.style.top=(ty*TS-oy-im._sy)+"px"})}}
 for(const[k,im]of M.cache)if(!want.has(k)){tileDrop(im);M.cache.delete(k)}
 {const wb=$("wx");if(RMX||RMY){wb.style.inset="auto";wb.style.left=-RMX+"px";wb.style.top=-RMY+"px";wb.style.width=(W+2*RMX)+"px";wb.style.height=(H+2*RMY)+"px"}else{wb.style.inset="";wb.style.left=wb.style.top=wb.style.width=wb.style.height=""}}
@@ -2214,7 +2214,7 @@ const zr=Math.min(z,7),ts=256*2**(z-zr),n=2**zr,want=new Set(),times=new Set(WX.
 for(let ty=Math.floor(oy/ts);ty<=Math.floor((oy+H)/ts);ty++){if(ty<0||ty>=n)continue;
 for(let tx=Math.floor(ox/ts);tx<=Math.floor((ox+W)/ts);tx++){const w=((tx%n)+n)%n,p=zr+"/"+w+"/"+ty+"/"+tx;want.add(p);
 WX.frames.forEach((fr,fi)=>{if(fi!==WX.idx&&!WX.pre)return;const k=fr.time+"|"+p;let im=WX.img.get(k);
-if(!im){im=new Image();im.decoding="async";im.className="wt";im.alt="";im.draggable=false;im.dataset.p=p;im.dataset.t=fr.time;
+if(!im){im=new Image();im.className="wt";im.alt="";im.draggable=false;im.dataset.p=p;im.dataset.t=fr.time;
 im.src=WX.host+fr.path+"/256/"+zr+"/"+w+"/"+ty+"/2/1_0.png";tb.appendChild(im);WX.img.set(k,im)}
 im.style.left=(tx*ts-ox)+"px";im.style.top=(ty*ts-oy)+"px";im.style.width=im.style.height=ts+"px";im.style.display=fi===WX.idx?"":"none"})}}
 for(const[k,im]of WX.img)if(!want.has(im.dataset.p)||!times.has(im.dataset.t)){im.remove();WX.img.delete(k)}
@@ -4512,25 +4512,15 @@ TR.qs.add(k);if(TR.qs.size>300)TR.qs.delete(TR.qs.values().next().value);trPump(
 function trDecode(k,bm){if(!TR.cv){TR.cv=document.createElement("canvas");TR.cv.width=TR.cv.height=256}const g=TR.cv.getContext("2d",{willReadFrequently:true});g.clearRect(0,0,256,256);g.drawImage(bm,0,0,256,256);
 const d=g.getImageData(0,0,256,256).data,a=new Int16Array(65536);for(let i=0,j=0;i<65536;i++,j+=4){const v=d[j]*256+d[j+1]+d[j+2]/256-32768;a[i]=v<-1000?-1000:Math.round(v)}
 TR.t.set(k,a);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);TR.err=""}
-/* v4.9.3: ถอดข้อมูลความสูงในเธรดเบื้องหลัง (Web Worker จาก Blob — แอปยังเป็นไฟล์เดียว) ไม่ให้หน้าจอสะดุดตอนซูม/เลื่อนแผนที่ขณะเปิด TAWS
- ต้องมี OffscreenCanvas + createImageBitmap ในเวิร์กเกอร์ (Safari 16.4+) ไม่มี/ผิดพลาด = TRW.ok=false แล้วถอดในเธรดหลักแบบเดิม (trDecode) */
-const TRW={w:null,ok:null,cb:new Map(),id:0,n:0,nm:0};window.TRW=TRW;
-function trwGet(){if(TRW.ok===false)return null;if(TRW.w)return TRW.w;try{if(typeof OffscreenCanvas==="undefined"||!window.Worker||!window.createImageBitmap||!window.Blob||!window.URL)throw new Error("unsupported");
- const src='let cv,g;onmessage=async e=>{const m=e.data;try{const bm=await createImageBitmap(m.b);if(!cv){cv=new OffscreenCanvas(256,256);g=cv.getContext("2d",{willReadFrequently:true})}g.clearRect(0,0,256,256);g.drawImage(bm,0,0,256,256);if(bm.close)bm.close();const d=g.getImageData(0,0,256,256).data,a=new Int16Array(65536);for(let i=0,j=0;i<65536;i++,j+=4){const v=d[j]*256+d[j+1]+d[j+2]/256-32768;a[i]=v<-1000?-1000:Math.round(v)}postMessage({id:m.id,a:a},[a.buffer])}catch(x){postMessage({id:m.id,err:String(x&&x.message||x)})}}';
- const u=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));const w=new Worker(u);
- w.onmessage=e=>{const c=TRW.cb.get(e.data.id);if(c){TRW.cb.delete(e.data.id);c(e.data)}};
- w.onerror=e=>{try{e.preventDefault&&e.preventDefault()}catch(x){}TRW.ok=false;try{w.terminate()}catch(x){}TRW.w=null;const L=[...TRW.cb.values()];TRW.cb.clear();L.forEach(c=>c({err:"worker"}))};
- TRW.w=w;TRW.ok=true;return w}catch(e){TRW.ok=false;return null}}
-function trwDecode(blob){return new Promise((ok,no)=>{const w=trwGet();if(!w)return no(new Error("noworker"));const id=++TRW.id,t=setTimeout(()=>{TRW.cb.delete(id);no(new Error("timeout"))},10000);
- TRW.cb.set(id,d=>{clearTimeout(t);if(d&&d.a){TRW.n++;ok(d.a)}else no(new Error(d&&d.err||"worker"))});try{w.postMessage({id:id,b:blob})}catch(e){clearTimeout(t);TRW.cb.delete(id);no(e)}})}
-function trStore(k,a){TR.t.set(k,a);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);TR.err=""}
+/* v4.9.3 b2: เอาการถอดในเธรดเบื้องหลัง (Web Worker/OffscreenCanvas) ของ b1 ออก — บน iPad แผนที่/TAWS โหลดช้าลงและแอปปิดเอง 2 ครั้ง (ผู้ใช้แจ้ง 5 ธ.ค. 2569)
+ กลับมาถอดในเธรดหลัก (trDecode) แบบ v4.9.2 · TRW เหลือเป็นตัวนับให้ตัววัดภาระงาน — ห้ามใส่เวิร์กเกอร์กลับโดยไม่ทดสอบบน iPad จริง */
+const TRW={ok:false,n:0,nm:0};window.TRW=TRW;
 function trImg(b){if(window.createImageBitmap)return createImageBitmap(b);return new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=e=>{URL.revokeObjectURL(u);no(e)};im.src=u})}
 function trPump(){if(TOWN.st==="loading")return;while(TR.pend.size<6&&TR.qs.size){const k=TR.qs.values().next().value;TR.qs.delete(k);if(TR.t.has(k))continue;
 const p=k.split("/").map(Number),src=trSrc(p[0],p[1],p[2]);if(!src){TR.bad.set(k,Date.now());continue}TR.pend.add(k);
 /* v4.8.1 b8: จำกัดเวลา 15 วินาที — เดิมคำขอค้าง (สัญญาณแย่) ยึดช่องโหลด 6 ช่องจน TAWS/FLTA ไม่ได้ข้อมูลใหม่ */const ac=new AbortController(),tmo=setTimeout(()=>ac.abort(),15000);
 fetch(src.u,{mode:"cors",credentials:"omit",signal:ac.signal}).then(async r=>{if(r.status===404&&src.own){TR.t.set(k,TR0);if(TR.t.size>TR.max)TR.t.delete(TR.t.keys().next().value);return}
 if(!r.ok)throw new Error("http "+r.status);const bl=await r.blob();
-if(trwGet()){try{trStore(k,await trwDecode(bl));return}catch(e){/* เวิร์กเกอร์ถอดไม่ได้ — ถอดในเธรดหลักแทน */}}
 TRW.nm++;const bm=await trImg(bl);try{trDecode(k,bm)}catch(e){TR.err="cors";throw e}finally{/* v4.8.1 b6: คืนหน่วยความจำภาพทันที (iOS เก็บไว้นาน) */try{if(bm&&bm.close)bm.close()}catch(x){}}})
 .catch(()=>{TR.bad.set(k,Date.now())}).finally(()=>{clearTimeout(tmo);TR.pend.delete(k);trChanged();trPump()})}}
 /* หาแผ่นข้อมูลของช่อง (tx,ty) ที่ซูม ez ถ้ายังไม่มี ใช้แผ่นแม่ที่ซูมต่ำกว่า (สูงสุด 6 ระดับ) ที่โหลดไว้แล้ว */
@@ -7111,8 +7101,8 @@ addEventListener("resize",()=>setTimeout(fit,60))}catch(e){}})();</script>
  function st(){var n=Date.now();["gps","tile","draw","tws","lag"].forEach(function(k){P.cut(P[k],n)});
   var span=Math.min(60000,n-P.t0)||1,sum=function(a){return a.reduce(function(s,x){return s+x[1]},0)},per=function(a){return Math.round(a.length*60000/span)};
   var dS=sum(P.draw),tO=P.tws.filter(function(x){return!x[2]}),busy=(dS+sum(tO))/span*100,lagA=P.lag.length?sum(P.lag)/P.lag.length:0,lagM=P.lag.reduce(function(m,x){return Math.max(m,x[1])},0);
-  return{why:why(),spk:P.spk.length,wkr:(window.TRW?(TRW.ok===false?"ไม่ได้":TRW.n):"-"),draw:per(P.draw),drawMs:P.draw.length?dS/P.draw.length:0,tws:per(P.tws),twsMs:P.tws.length?sum(P.tws)/P.tws.length:0,busy:busy,lagA:lagA,lagM:lagM,gps:per(P.gps),tile:per(P.tile),tileN:P.tileN,tileE:P.tileE,drawN:P.drawN,span:span}}
- function txt(){var o=st(),r=function(x){return Math.round(x)};return"⚙ ภาระงาน (1 นาทีล่าสุด): วาดแผนที่ "+o.draw+" ครั้ง/นาที · เฉลี่ย "+r(o.drawMs)+" ms · TAWS "+o.tws+" ครั้ง · "+r(o.twsMs)+" ms · ใช้เวลาวาด "+o.busy.toFixed(1)+"% · หน้าจอหน่วงเฉลี่ย "+r(o.lagA)+" ms สูงสุด "+r(o.lagM)+" ms · GPS "+o.gps+" ครั้ง/นาที · ภาพแผนที่ "+o.tile+" ภาพ/นาที (รวม "+o.tileN+(o.tileE?", โหลดไม่ได้ "+o.tileE:"")+") · หน่วงเกิน 100 ms "+o.spk+" ครั้ง"+(o.spk?" ("+Object.keys(o.why).map(function(k){return k+" "+o.why[k]}).join(", ")+")":"")+" · ถอดความสูงเบื้องหลัง "+o.wkr}
+  return{why:why(),spk:P.spk.length,draw:per(P.draw),drawMs:P.draw.length?dS/P.draw.length:0,tws:per(P.tws),twsMs:P.tws.length?sum(P.tws)/P.tws.length:0,busy:busy,lagA:lagA,lagM:lagM,gps:per(P.gps),tile:per(P.tile),tileN:P.tileN,tileE:P.tileE,drawN:P.drawN,span:span}}
+ function txt(){var o=st(),r=function(x){return Math.round(x)};return"⚙ ภาระงาน (1 นาทีล่าสุด): วาดแผนที่ "+o.draw+" ครั้ง/นาที · เฉลี่ย "+r(o.drawMs)+" ms · TAWS "+o.tws+" ครั้ง · "+r(o.twsMs)+" ms · ใช้เวลาวาด "+o.busy.toFixed(1)+"% · หน้าจอหน่วงเฉลี่ย "+r(o.lagA)+" ms สูงสุด "+r(o.lagM)+" ms · GPS "+o.gps+" ครั้ง/นาที · ภาพแผนที่ "+o.tile+" ภาพ/นาที (รวม "+o.tileN+(o.tileE?", โหลดไม่ได้ "+o.tileE:"")+") · หน่วงเกิน 100 ms "+o.spk+" ครั้ง"+(o.spk?" ("+Object.keys(o.why).map(function(k){return k+" "+o.why[k]}).join(", ")+")":"")}
  window.PERFM={st:st,txt:txt};
  setInterval(function(){try{var e=document.querySelector("#flyM:not([hidden]) .fpm");if(e)e.textContent=txt()}catch(x){}},2000);
 }catch(e){}})();</script>
