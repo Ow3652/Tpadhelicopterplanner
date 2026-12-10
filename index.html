@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.3-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.4-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -44,7 +44,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 }catch(e){}})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.3</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.4</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -542,7 +542,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.3</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.4</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -1907,7 +1907,7 @@ P.forEach((a,i)=>{const e=i===0||i===P.length-1;rv+=`<circle cx="${a[0].toFixed(
  const D=18,cx=(A[0]+B[0])/2+nx*D,cy=(A[1]+B[1])/2+ny*D,an=nx>.35?"start":nx<-.35?"end":"middle";
  rv+=`<text class="sal" style="fill:${r.col}" text-anchor="${an}" x="${cx.toFixed(1)}" y="${(cy+(ny>-.35?4:0)).toFixed(1)}">${esc(r.name)}</text></g>`}});
 if(ACT.hid){s="";lh=""}
-$("ov").innerHTML=rtx(pvLayer(z,ox,oy,W,H)+bdLayer(z,ox,oy,W,H)+tdLayer(z,ox,oy,W,H)+rzs+(typeof ntLayer==="function"?(()=>{try{return ntLayer(z,ox,oy,W,H)}catch(e){return""}})():"")+rv+gx+lh+m+ar+s+dg+npin+edHandles(z,ox,oy)+acLayer(z,ox,oy,W,H)+myLeg(z,ox,oy)+(typeof courseLayer==="function"?courseLayer(z,ox,oy):"")+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"g"):"")+gpsLayer(z,ox,oy)+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"p"):""));if($("qv").checked){clearTimeout(M.qt);M.qt=setTimeout(qrender,250)}}
+$("ov").innerHTML=rtx(pvLayer(z,ox,oy,W,H)+bdLayer(z,ox,oy,W,H)+tdLayer(z,ox,oy,W,H)+rzs+(typeof ntLayer==="function"?(()=>{try{return ntLayer(z,ox,oy,W,H)}catch(e){return""}})():"")+(typeof uwLayer==="function"?(()=>{try{return uwLayer(z,ox,oy,W,H)}catch(e){return""}})():"")+rv+gx+lh+m+ar+s+dg+npin+edHandles(z,ox,oy)+acLayer(z,ox,oy,W,H)+myLeg(z,ox,oy)+(typeof courseLayer==="function"?courseLayer(z,ox,oy):"")+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"g"):"")+gpsLayer(z,ox,oy)+(typeof simLayer==="function"?simLayer(z,ox,oy,W,H,"p"):""));if($("qv").checked){clearTimeout(M.qt);M.qt=setTimeout(qrender,250)}}
 var OVB=null;
 /* v4.7.9: ระยะวาดเกินขอบจอของจุด/พื้นที่ห้ามบิน — จอสัมผัส 256 px เพื่อให้ขอบที่เลื่อนเข้ามาระหว่างลาก (ไม่สร้าง SVG ใหม่) ยังมีจุดให้เห็น · เมาส์ 40 px เท่าเดิม */
 var CULL=40;try{if(matchMedia("(pointer:coarse)").matches)CULL=256}catch(e){}
@@ -2805,7 +2805,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.3 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.4 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4743,7 +4743,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.9.3; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.9.4; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5239,6 +5239,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyCv .lgf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 14px}
 #flyCv .lgf label{display:flex;flex-direction:column;gap:4px;font:600 14px system-ui,sans-serif;color:#ccc;min-width:0}
 #flyCv .lgf label.w{grid-column:1/-1}
+#flyCv .lgf select{height:50px;box-sizing:border-box;width:100%;min-width:0;padding:4px 10px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font:600 17px system-ui,sans-serif;color-scheme:dark}
 #flyCv .lgf input{height:50px;box-sizing:border-box;width:100%;min-width:0;padding:4px 12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font:600 20px system-ui,sans-serif;color-scheme:dark}
 #flyCv .lgf input:focus,#flyCv .wps input:focus{outline:2px solid #64b5f6;border-color:#64b5f6}
 #flyCv .lgb{padding:8px 14px 6px}
@@ -5892,7 +5893,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.3" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.4" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -6342,7 +6343,11 @@ WP.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){WP.hidden=true
  if((b=e.target.closest("[data-wr]"))){const [k,i]=wpKey(b.dataset.wr);try{addPoi(k,i)}catch(x){}}});
 
 /* v4.8.4 b8: แท็บ Fuel บนสุด = Fuel Desire − Fuel Remain = Fuel Add (ส่งค่าเข้าช่อง kg แปลงหน่วย) · v4.8.4 b7 (ผู้ใช้สั่ง): Menu › ⇄ Converter — Fuel (Jet A-1: kg / lb / L / US gal, ความหนาแน่นแก้ได้ จำค่า heliCvRho) และ Lat/Lon (อ่านด้วย srLL → 4 รูปแบบ + คัดลอก + แสดงบนแผนที่) */
-const CVS={rho:0.80,src:"kg",v:"",q:"",fd:"",fr:""};/* b8: Fuel Desire − Fuel Remain = Fuel Add (kg) */try{const r=parseFloat(localStorage.getItem("heliCvRho"));if(r>0.6&&r<1)CVS.rho=r}catch(e){}
+const CVS={rho:0.80,src:"kg",v:"",q:"",fd:"",fr:"",t:""};/* b8: Fuel Desire − Fuel Remain = Fuel Add (kg) · v4.9.4 (ผู้ใช้สั่ง): ป้าย Total fuel required − Fuel remaining = Uplift */try{const r=parseFloat(localStorage.getItem("heliCvRho"));if(r>0.6&&r<1)CVS.rho=r;const t=localStorage.getItem("heliCvT");if(t!==null&&t!==""&&isFinite(+t))CVS.t=String(+t)}catch(e){}
+/* v4.9.4 (ผู้ใช้สั่ง): เลือกอุณหภูมิน้ำมัน → ความหนาแน่น Jet A-1 ตาม ASTM D1250 Table 54B (กลุ่ม Jet fuel, K0=594.5418) อิงความหนาแน่น 0.800 kg/L ที่ 15 °C — ตรวจกับตาราง VCF ของ Measurement Canada (40 °C = 0.9766) */
+const CVD15=0.800,CVT=[];for(let t=0;t<=50;t++)CVT.push(t);
+function cvRhoT(t,d15){d15=d15||CVD15;const r=d15*1000,a=594.5418/(r*r),dt=t-15;return d15*Math.exp(-a*dt*(1+0.8*a*dt))}
+function cvRhoR(t){return Math.round(cvRhoT(t)*1000)/1000}
 const CVU=[["kg","kg",1],["lb","lb",0.45359237],["l","ลิตร (L)",0],["g","US gal",0]];
 function cvKg(u,v){v=parseFloat(v);if(!isFinite(v))return NaN;return u==="kg"?v:u==="lb"?v*0.45359237:u==="l"?v*CVS.rho:v*3.785411784*CVS.rho}
 function cvFrom(u,kg){return u==="kg"?kg:u==="lb"?kg/0.45359237:u==="l"?kg/CVS.rho:kg/CVS.rho/3.785411784}
@@ -6351,26 +6356,27 @@ function cvDm(v,lat){const h=lat?(v<0?"S":"N"):(v<0?"W":"E"),a=Math.abs(v),w=lat
  const t1=Math.round(a*60000)/1000,d1=Math.floor(t1/60),m1=t1-d1*60,t2=Math.round(a*36000)/10,d2=Math.floor(t2/3600),r2=t2-d2*3600,m2=Math.floor(r2/60),s2=r2-m2*60;
  return{dd:h+" "+a.toFixed(6)+"°",dm:h+" "+pd(d1,w)+"°"+m1.toFixed(3).padStart(6,"0")+"'",dms:h+" "+pd(d2,w)+"°"+pd(m2,2)+"'"+s2.toFixed(1).padStart(4,"0")+'"',app:fc(v,lat,"ddmm")}}
 function cvAdd(){const d=parseFloat(CVS.fd),r=parseFloat(CVS.fr);return isFinite(d)&&isFinite(r)?d-r:NaN}
-function cvAddTxt(){const a=cvAdd();if(!isFinite(a))return`<span>Fuel Add (kg)</span><b>-</b>`;if(a<0)return`<span>Fuel Add (kg)</span><b class="neg">0</b><em>ไม่ต้องเติม — Remain เกิน Desire ${cvNum(-a)} kg</em>`;return`<span>Fuel Add (kg)</span><b>${cvNum(a)}</b><em>= ${cvNum(cvFrom("l",a))} L · ${cvNum(cvFrom("g",a))} US gal · ${cvNum(cvFrom("lb",a))} lb</em>`}
+function cvAddTxt(){const a=cvAdd();if(!isFinite(a))return`<span>Uplift (kg)</span><b>-</b>`;if(a<0)return`<span>Uplift (kg)</span><b class="neg">0</b><em>ไม่ต้องเติม — Fuel remaining เกิน Total fuel required ${cvNum(-a)} kg</em>`;return`<span>Uplift (kg)</span><b>${cvNum(a)}</b><em>= ${cvNum(cvFrom("l",a))} L · ${cvNum(cvFrom("g",a))} US gal · ${cvNum(cvFrom("lb",a))} lb</em>`}
 function cvLL(q){if(!String(q||"").trim())return null;try{return srLL(q)}catch(e){return null}}
 function cvRender(){const k=CV.k,X=`<button type="button" data-fx="1" aria-label="Close">✕</button>`;
  let h=`<div class="foh"><b>⇄ Converter</b>${X}</div><div class="cvt"><button type="button" data-cv="f" class="${k==="f"?"on":""}">⛽ Fuel (Jet A-1)</button><button type="button" data-cv="p" class="${k==="p"?"on":""}">🌐 Lat / Lon</button></div>`;
  if(k==="f"){const kg=cvKg(CVS.src,CVS.v);
-  h+=`<div class="lgf cva"><label><span>Fuel Desire (kg)</span><input data-cfa="fd" type="number" inputmode="decimal" step="any" min="0" value="${esc(CVS.fd)}" autocomplete="off"></label><label><span>Fuel Remain (kg)</span><input data-cfa="fr" type="number" inputmode="decimal" step="any" min="0" value="${esc(CVS.fr)}" autocomplete="off"></label><div class="w cvadd" id="cvAdd">${cvAddTxt()}</div></div><div class="cvh">แปลงหน่วย</div>`;
+  h+=`<div class="lgf cva"><label><span>Total fuel required (kg)</span><input data-cfa="fd" type="number" inputmode="decimal" step="any" min="0" value="${esc(CVS.fd)}" autocomplete="off"></label><label><span>Fuel remaining (kg)</span><input data-cfa="fr" type="number" inputmode="decimal" step="any" min="0" value="${esc(CVS.fr)}" autocomplete="off"></label><div class="w cvadd" id="cvAdd">${cvAddTxt()}</div></div><div class="cvh">แปลงหน่วย</div>`;
   h+=`<div class="lgf">`+CVU.map(u=>`<label><span>${u[1]}</span><input data-cu="${u[0]}" type="number" inputmode="decimal" step="any" min="0" value="${u[0]===CVS.src?esc(CVS.v):cvNum(cvFrom(u[0],kg))}" autocomplete="off"></label>`).join("")+
-  `<label class="w"><span>ความหนาแน่น Jet A-1 (kg/L)</span><input data-crho="1" type="number" inputmode="decimal" step="0.001" min="0.7" max="0.9" value="${CVS.rho}"></label></div>`+
-  `<div class="fom">≈ ${(CVS.rho*3.785411784/0.45359237).toFixed(2)} lb/US gal · ${(CVS.rho/0.45359237).toFixed(3)} lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี</div>`}
+  `<label class="w"><span>อุณหภูมิน้ำมัน → ความหนาแน่น</span><select data-ctmp="1"><option value=""${CVS.t===""?" selected":""}>กำหนดเอง (พิมพ์ช่องล่าง)</option>${CVT.map(t=>`<option value="${t}"${CVS.t===String(t)?" selected":""}>${t} °C → ${cvRhoR(t).toFixed(3)} kg/L</option>`).join("")}</select></label><label class="w"><span>ความหนาแน่น Jet A-1 (kg/L)</span><input data-crho="1" type="number" inputmode="decimal" step="0.001" min="0.7" max="0.9" value="${CVS.rho}"></label></div>`+
+  `<div class="fom">≈ ${(CVS.rho*3.785411784/0.45359237).toFixed(2)} lb/US gal · ${(CVS.rho/0.45359237).toFixed(3)} lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี · ตารางอุณหภูมิอิง 0.800 kg/L ที่ 15 °C (ASTM D1250 Table 54B)</div>`}
  else{const P=cvLL(CVS.q),F=P?[cvDm(P.la,true),cvDm(P.lo,false)]:null,row=(lab,a,b)=>`<div class="cvr"><span>${lab}</span><b>${esc(a)}<br>${esc(b)}</b><button type="button" data-cc="${esc(a+" "+b)}" aria-label="คัดลอก ${lab}">📋</button></div>`;
   h+=`<div class="wps"><input data-cq="1" value="${esc(CVS.q)}" placeholder="วางหรือพิมพ์พิกัด เช่น 1330.55N 10030.22E / 13.5092, 100.5037" autocomplete="off" spellcheck="false"><button type="button" data-cpaste="1" aria-label="วางพิกัด">📋</button></div>`+
   (P?row("DD.dddddd",F[0].dd,F[1].dd)+row("DD MM.mmm",F[0].dm,F[1].dm)+row("DD MM SS.s",F[0].dms,F[1].dms)+row("DDMM.mm (แอป)",F[0].app,F[1].app)+`<div class="lgb"><button type="button" data-cshow="1">📍 แสดงบนแผนที่</button></div>`
    :`<div class="fom">${CVS.q.trim()?"อ่านพิกัดไม่ได้ — ตัวอย่าง: 1330.55N 10030.22E · 13.5092, 100.5037 · 133033N1003013E · (18.04, 103.96)":"รองรับ DD.dddd · DDMM.mm · DDMMSS · N/S E/W · วงเล็บจาก Google Maps"}</div>`)}
  CV.innerHTML=h}
 function cvSync(){/* อัปเดตเฉพาะช่องอื่น (ไม่วาดทั้งหน้าต่าง เพื่อไม่ให้คีย์บอร์ด iPad หลุด) */
- if(CV.k==="f"){const kg=cvKg(CVS.src,CVS.v);CV.querySelectorAll("[data-cu]").forEach(i=>{if(i.dataset.cu!==CVS.src)i.value=cvNum(cvFrom(i.dataset.cu,kg))});const m=CV.querySelector(".fom");if(m)m.firstChild&&(m.textContent="≈ "+(CVS.rho*3.785411784/0.45359237).toFixed(2)+" lb/US gal · "+(CVS.rho/0.45359237).toFixed(3)+" lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี")}
+ if(CV.k==="f"){const kg=cvKg(CVS.src,CVS.v);CV.querySelectorAll("[data-cu]").forEach(i=>{if(i.dataset.cu!==CVS.src)i.value=cvNum(cvFrom(i.dataset.cu,kg))});const m=CV.querySelector(".fom");if(m)m.firstChild&&(m.textContent="≈ "+(CVS.rho*3.785411784/0.45359237).toFixed(2)+" lb/US gal · "+(CVS.rho/0.45359237).toFixed(3)+" lb/L · Jet A-1 ปกติ 0.775–0.840 kg/L (ตามอุณหภูมิ) ใช้ค่าจากใบเติมน้ำมันถ้ามี · ตารางอุณหภูมิอิง 0.800 kg/L ที่ 15 °C (ASTM D1250 Table 54B)")}
  else{const a=document.activeElement,foc=a&&a.dataset&&a.dataset.cq,pos=foc?a.selectionStart:0;cvRender();if(foc){const i=CV.querySelector("[data-cq]");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}}
 function cvOpen(k){if(k)CV.k=k;cvRender();CV.hidden=false}
-window.cvOpen=cvOpen;window.CVCALC={kg:cvKg,from:cvFrom,dm:cvDm,ll:cvLL,add:cvAdd,state:()=>CVS};
-CV.addEventListener("input",e=>{const t=e.target;if(t.dataset.cfa){CVS[t.dataset.cfa]=t.value;const a=cvAdd();if(isFinite(a)&&a>=0){CVS.src="kg";CVS.v=cvNum(a);const k=CV.querySelector('[data-cu="kg"]');if(k)k.value=CVS.v}cvSync();const ad=CV.querySelector("#cvAdd");if(ad)ad.innerHTML=cvAddTxt();return}if(t.dataset.cu){CVS.src=t.dataset.cu;CVS.v=t.value;cvSync()}else if(t.dataset.crho){const r=parseFloat(t.value);if(r>0.6&&r<1){CVS.rho=r;try{localStorage.setItem("heliCvRho",String(r))}catch(x){}const p=CVS.src;cvSync();CVS.src=p;const ad=CV.querySelector("#cvAdd");if(ad)ad.innerHTML=cvAddTxt()}}else if(t.dataset.cq){CVS.q=t.value;cvSync()}});
+window.cvOpen=cvOpen;window.CVCALC={kg:cvKg,from:cvFrom,dm:cvDm,ll:cvLL,add:cvAdd,rhoT:cvRhoT,state:()=>CVS};
+CV.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.ctmp)return;CVS.t=t.value;if(t.value!==""){const r=cvRhoR(+t.value);CVS.rho=r;const ri=CV.querySelector("[data-crho]");if(ri)ri.value=r.toFixed(3);try{localStorage.setItem("heliCvRho",String(r))}catch(x){}}try{localStorage.setItem("heliCvT",CVS.t)}catch(x){}const p=CVS.src;cvSync();CVS.src=p;const ad=CV.querySelector("#cvAdd");if(ad)ad.innerHTML=cvAddTxt()});
+CV.addEventListener("input",e=>{const t=e.target;if(t.dataset.cfa){CVS[t.dataset.cfa]=t.value;const a=cvAdd();if(isFinite(a)&&a>=0){CVS.src="kg";CVS.v=cvNum(a);const k=CV.querySelector('[data-cu="kg"]');if(k)k.value=CVS.v}cvSync();const ad=CV.querySelector("#cvAdd");if(ad)ad.innerHTML=cvAddTxt();return}if(t.dataset.cu){CVS.src=t.dataset.cu;CVS.v=t.value;cvSync()}else if(t.dataset.crho){const r=parseFloat(t.value);if(r>0.6&&r<1){CVS.rho=r;if(CVS.t!==""){CVS.t="";const sl=CV.querySelector("[data-ctmp]");if(sl)sl.value=""}try{localStorage.setItem("heliCvRho",String(r));localStorage.setItem("heliCvT","")}catch(x){}const p=CVS.src;cvSync();CVS.src=p;const ad=CV.querySelector("#cvAdd");if(ad)ad.innerHTML=cvAddTxt()}}else if(t.dataset.cq){CVS.q=t.value;cvSync()}});
 CV.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-fx]")){CV.hidden=true;return}const tb=t.closest("[data-cv]");if(tb){CV.k=tb.dataset.cv;cvRender();return}
  const cc=t.closest("[data-cc]");if(cc){const v=cc.dataset.cc;try{navigator.clipboard.writeText(v).then(()=>toast("คัดลอกแล้ว: "+v),()=>toast(v))}catch(x){toast(v)}return}
  if(t.closest("[data-cpaste]")){try{navigator.clipboard.readText().then(x=>{CVS.q=String(x||"").trim();cvRender()},()=>toast("อ่านคลิปบอร์ดไม่ได้ — กดค้างในช่องแล้วเลือกวาง"))}catch(x){toast("อ่านคลิปบอร์ดไม่ได้")}return}
@@ -7087,6 +7093,158 @@ window.addEventListener("pointerup",end,true);window.addEventListener("pointerca
 /* หน้าต่างที่ลากไว้ต้องยังอยู่ในจอ (หมุนจอ/เปลี่ยนขนาด/เปิดใหม่) */setInterval(()=>{mp.querySelectorAll(WS).forEach(w=>{if(w.dataset.wd!=="1"||w.hidden)return;const m=mp.getBoundingClientRect(),r=w.getBoundingClientRect();if(r.left-m.left<-r.width+90||r.left-m.left>m.width-90||r.top-m.top<0||r.top-m.top>m.height-48)put(w,r.left-m.left,r.top-m.top)})},700);
 }catch(e){console.error("wdrag",e)}})();
 </script>
+<style id="uwcss">
+#ov .uwly{pointer-events:none}
+#ov .uwly .uwh{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+#ov .uwly .uw0{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+#ov .uwly .uw1{fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ov .uwly .uwp0{fill:#fff;stroke:#fff;stroke-width:3.5;stroke-linejoin:round}
+#ov .uwly .uwp1{fill:#111;stroke:none}
+#ov .uwly .uwd{fill:#111;stroke:#fff;stroke-width:1.2}
+#ov .uwly .uwc0{fill:none;stroke:#fff;stroke-width:4.5}#ov .uwly .uwc1{fill:none;stroke:#111;stroke-width:1.8}
+#ov .uwly .uwsel .uw1,#ov .uwly .uwsel .uwc1{stroke:#1565c0}#ov .uwly .uwsel .uwp1,#ov .uwly .uwsel .uwd{fill:#1565c0}
+#uwl{position:absolute;left:8px;bottom:calc(var(--flyb,0px) + var(--ath,0px) + 8px);z-index:29;pointer-events:none;background:rgba(17,17,17,.88);color:#fff;font:700 12.5px/1.25 system-ui,sans-serif;border-radius:6px;padding:4px 8px;white-space:nowrap;letter-spacing:.2px}
+#uwl[hidden],#uwp[hidden]{display:none}
+#uwp{position:absolute;z-index:41;background:#111;color:#fff;border-radius:8px;padding:6px 10px;font:13px/1.35 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
+#uwp b{font-size:15px}#uwp small{display:block;color:#bbb;font-size:11.5px}
+.uwbox{grid-column:1/-1;display:block;margin:4px 0 2px}
+.uwc2{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:wrap;margin:0}
+.uwc2 input[type=checkbox]{width:22px;height:22px;margin:0}
+.uwc2 .uwref{margin-left:auto;min-height:34px;padding:0 10px;border-radius:6px;border:1px solid #90a4ae;background:var(--field,#fff);color:inherit;font:600 13px system-ui,sans-serif;white-space:nowrap}
+.uwsel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:6px 0 2px}
+.uwsel select{width:100%!important;min-width:0;min-height:34px;background:var(--field,#fff)!important;color:inherit!important;font-size:13px}
+.uwsel[hidden],.uwbox small[hidden]{display:none}
+.uwbox small{display:block;font-size:11.5px;color:#666;margin-top:2px}.uwbox small.uwold{color:#b3261e}
+#map.fly #fp .uwbox small{color:var(--mute,#aaa)}#map.fly #fp .uwbox small.uwold{color:#ff8a80}
+#map.fly #fp .uwc2 .uwref,#map.fly #fp .uwsel select{min-height:44px}
+</style>
+<script id="uwind">
+/* v4.9.4 (ผู้ใช้สั่ง): ชั้นลมชั้นบน (Upper wind) — พยากรณ์ลมจาก Open-Meteo (CC BY 4.0, ฟรีแบบไม่ใช่เชิงพาณิชย์ ไม่ใช้คีย์) วาดเป็น wind barb (kt) ห่างกันราว 130 px
+   ระดับ: ตาม FLT ALT / SFC (10 m) / 1000–700 hPa · เวลา: ตอนนี้ + ทุกชั่วโมงถึง UWD=16 วัน (ตรวจกับ API จริง 10 ธ.ค. 2569: 384 ชั่วโมงทุกระดับ, CORS ผ่านจาก github.io) · ป้ายสั้น "WIND 2,500 ft 17:00–18:00 LT" · แตะ barb = ทิศ/ความเร็ว
+   ข้อมูลชุดล่าสุดเก็บใน localStorage heliUwData (ใช้ตอนออฟไลน์) · ไม่แคชผ่าน service worker · ทุก fetch หมดเวลา 15 วินาที · ใช้ประกอบเท่านั้น */
+(function(){
+const $=id=>document.getElementById(id),mp=$("map");if(!mp)return;
+const API="https://api.open-meteo.com/v1/forecast",UWD=16,TTL=60*60e3,STALE=6*3600e3,MAXP=60,GAP=130,STEPS=[0.05,0.0625,0.075,0.1,0.125,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.75,1,1.25,1.5,2,2.5,3,4],HR=3600e3,TH=7*HR;
+/* ระดับ: [คีย์ Open-Meteo, ป้าย hPa, ft ตามบรรยากาศมาตรฐาน (ISA)] */
+const LV=[["10m","SFC",0],["1000hPa","1000 hPa",400],["975hPa","975 hPa",1100],["950hPa","950 hPa",1800],["925hPa","925 hPa",2500],["900hPa","900 hPa",3200],["850hPa","850 hPa",4800],["800hPa","800 hPa",6400],["700hPa","700 hPa",9900]];
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},LSS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+const UW={on:false,lv:"auto",tm:"now",P:new Map(),want:new Map(),busy:false,err:"",at:0,fail:0,vis:[],sel:-1,last:null,req:[]};window.UW=UW;
+{const s=LS("heliUwSet",null);if(s){UW.on=!!s.on;if(s.lv)UW.lv=s.lv;if(s.tm)UW.tm=s.tm}}
+{const d=LS("heliUwData",null);if(d&&Array.isArray(d.p)){d.p.forEach(r=>{if(Array.isArray(r)&&r.length===5)UW.P.set(r[0],{t0:r[1],at:r[2],d:r[3],s:r[4]})});UW.at=+d.at||0}}
+function save(){LSS("heliUwSet",{on:UW.on,lv:UW.lv,tm:UW.tm})}
+let svT=0;function saveData(){clearTimeout(svT);svT=setTimeout(()=>{const a=[...UW.P.entries()].sort((x,y)=>y[1].at-x[1].at).slice(0,160).map(([k,r])=>[k,r.t0,r.at,r.d,r.s]);if(!LSS("heliUwData",{at:UW.at,p:a}))LSS("heliUwData",{at:UW.at,p:a.slice(0,60)})},800)}
+function fltAlt(){try{return+TW.alt||1500}catch(e){return 1500}}
+function lvOf(k){return LV.find(l=>l[0]===k)||LV[4]}
+function lvAuto(){const a=fltAlt();let b=LV[1];LV.slice(1).forEach(l=>{if(Math.abs(l[2]-a)<Math.abs(b[2]-a))b=l});return b}
+function lvCur(){return UW.lv==="auto"?lvAuto():lvOf(UW.lv)}
+function ftTxt(l){return l[0]==="10m"?"SFC":nf(l[2])+" ft"}
+function hourNow(){return Math.floor(Date.now()/HR)*HR}
+function tCur(){if(UW.tm==="now")return hourNow();const t=+UW.tm;return isFinite(t)&&t>=hourNow()?t:hourNow()}
+const z2=n=>String(n).padStart(2,"0"),TD=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."],TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+/* เวลาท้องถิ่นไทย (UTC+7) คำนวณเอง ไม่ใช้เขตเวลาของเครื่อง */
+function th(t){const d=new Date(t+TH);return{h:d.getUTCHours(),dd:d.getUTCDate(),mo:d.getUTCMonth(),wd:d.getUTCDay(),key:d.getUTCFullYear()*400+d.getUTCMonth()*32+d.getUTCDate()}}
+function slot(t){const a=th(t).h;return z2(a)+":00–"+z2((a+1)%24)+":00"}
+function dayTxt(t){const x=th(t);return TD[x.wd]+" "+x.dd+" "+TM[x.mo]}
+/* พิกัดจอ ↔ ละติจูด/ลองจิจูด (ขนาดแผ่น 256 เท่ากับ TS ของแผนที่) — ll ของแอปอยู่ในโมดูลอื่น จึงประกาศเองที่นี่ */
+const llU=(x,y,z)=>{const s=256*2**z;return[Math.atan(Math.sinh(Math.PI*(1-2*y/s)))*180/Math.PI,x/s*360-180]};
+/* ---------- จุดตาราง (ห่าง ≈ GAP px, ชิดค่าลงตัวขององศาเพื่อใช้ข้อมูลซ้ำตอนเลื่อน) ---------- */
+function gridPts(z,ox,oy,W,H){const ppd=256*2**z/360,st=STEPS.find(v=>v*ppd>=GAP)||4,rot=typeof RZ==="number"&&Math.abs(RZ)>0.5;
+ const cx=ox+W/2,cy=oy+H/2,R=rot?Math.hypot(W,H)/2+20:0,hx=rot?R:W/2+20,hy=rot?R:H/2+20;
+ const a=llU(cx-hx,cy-hy,z),b=llU(cx+hx,cy+hy,z),out=[];
+ for(let la=Math.ceil(b[0]/st)*st;la<=a[0]+1e-9;la+=st)for(let lo=Math.ceil(a[1]/st)*st;lo<=b[1]+1e-9;lo+=st){
+  const q=wp(la,lo,z),x=q[0]-ox,y=q[1]-oy;if(rot?Math.hypot(x-W/2,y-H/2)>R:(x<-20||y<-20||x>W+20||y>H+20))continue;
+  out.push({la:+la.toFixed(4),lo:+lo.toFixed(4),x,y});if(out.length>400)return out}
+ return out}
+const keyOf=(lk,la,lo)=>lk+"|"+la+"|"+lo;
+/* ---------- วาด ---------- */
+function barb(x,y,dir,kt,i,sel){let v=Math.round(kt/5)*5;const tr=`translate(${x.toFixed(1)},${y.toFixed(1)})`,h=`<circle r="18" class="uwh" data-uw="${i}"/>`,cs=sel?" uwsel":"";
+ if(v<5)return`<g class="uwb${cs}" transform="${tr}">${h}<circle r="5" class="uwc0"/><circle r="5" class="uwc1"/></g>`;
+ let d="M0 0L0 -30",p="",yy=-30;
+ while(v>=50){p+=`M0 ${yy}L12 ${yy+3.5}L0 ${yy+8}Z`;yy+=10;v-=50}
+ while(v>=10){d+=`M0 ${yy}L13 ${yy-5}`;yy+=5;v-=10}
+ if(v>=5){if(yy===-30)yy+=5;d+=`M0 ${yy}L7 ${yy-2.6}`}
+ return`<g class="uwb${cs}" transform="${tr} rotate(${Math.round(dir)})">${h}<path class="uw0" d="${d}"/>${p?`<path class="uwp0" d="${p}"/>`:""}<path class="uw1" d="${d}"/>${p?`<path class="uwp1" d="${p}"/>`:""}<circle r="2.4" class="uwd"/></g>`}
+function valAt(r,T){if(!r)return null;const i=Math.round((T-r.t0)/HR);if(i<0||i>=r.s.length)return null;const s=r.s[i],d=r.d[i];return s==null||d==null?null:{s,d}}
+window.uwLayer=function(z,ox,oy,W,H){UW.vis=[];if(!UW.on){UW.last=null;return""}
+ const L=lvCur(),T=tCur(),now=Date.now(),pts=gridPts(z,ox,oy,W,H);let s="",miss=0;
+ pts.forEach(p=>{const k=keyOf(L[0],p.la,p.lo),r=UW.P.get(k),v=valAt(r,T);
+  if(!r||now-r.at>TTL||!v&&r&&T>=r.t0+r.s.length*HR-HR)UW.want.set(k,[L[0],p.la,p.lo]);
+  if(!v){miss++;return}const i=UW.vis.length;UW.vis.push({la:p.la,lo:p.lo,d:v.d,s:v.s,L,T});s+=barb(p.x,p.y,v.d,v.s,i,UW.sel>=0&&UW.selK===k)});
+ UW.last={L,T,n:UW.vis.length,miss,tot:pts.length};if(UW.want.size)pumpSoon();labUpd();
+ return s?`<g class="uwly">${s}</g>`:""};
+/* ---------- ดึงข้อมูล ---------- */
+let pT=0;function pumpSoon(ms){clearTimeout(pT);pT=setTimeout(pump,ms==null?700:ms)}
+function okRate(){const t=Date.now();UW.req=UW.req.filter(x=>t-x<HR);return UW.req.length<120}
+async function pump(){if(!UW.on||UW.busy||!UW.want.size)return;if(navigator.onLine===false){UW.err="ออฟไลน์";uiSync();return}
+ if(Date.now()-UW.fail<30e3){pumpSoon(30e3-(Date.now()-UW.fail)+50);return}if(!okRate()){UW.err="ดึงถี่เกินไป รอสักครู่";uiSync();return}
+ const L=lvCur()[0],batch=[];for(const [k,v] of UW.want){if(v[0]===L){batch.push([k,v]);if(batch.length>=MAXP)break}}
+ [...UW.want.keys()].forEach(k=>{if(!k.startsWith(L+"|"))UW.want.delete(k)});if(!batch.length)return;
+ batch.forEach(b=>UW.want.delete(b[0]));UW.busy=true;uiSync();
+ const vs=`wind_speed_${L},wind_direction_${L}`,url=`${API}?latitude=${batch.map(b=>b[1][1]).join(",")}&longitude=${batch.map(b=>b[1][2]).join(",")}&hourly=${vs}&wind_speed_unit=kn&timezone=GMT&timeformat=unixtime&forecast_days=${UWD}`;
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15e3);UW.req.push(Date.now());
+ try{const r=await fetch(url,{signal:ac.signal,cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);let j=await r.json();if(!Array.isArray(j))j=[j];
+  if(j.length!==batch.length)throw new Error("ข้อมูลไม่ครบ");const at=Date.now();
+  j.forEach((o,i)=>{const h=o&&o.hourly;if(!h||!Array.isArray(h.time)||!h.time.length)return;const sp=h["wind_speed_"+L]||[],dr=h["wind_direction_"+L]||[];
+   UW.P.set(batch[i][0],{t0:h.time[0]*1000,at,s:sp.map(v=>v==null?null:Math.round(v)),d:dr.map(v=>v==null?null:Math.round(v))})});
+  if(UW.P.size>900){[...UW.P.entries()].sort((a,b)=>a[1].at-b[1].at).slice(0,UW.P.size-700).forEach(e=>UW.P.delete(e[0]))}
+  UW.at=at;UW.err="";saveData();tmOpts(true)}
+ catch(e){UW.fail=Date.now();UW.err=e&&e.name==="AbortError"?"หมดเวลา (15 วินาที)":"ดึงไม่สำเร็จ"+(e&&e.message?" ("+e.message+")":"");batch.forEach(b=>UW.want.set(b[0],b[1]))}
+ finally{clearTimeout(to);UW.busy=false;uiSync();try{drawMap(false)}catch(x){}if(UW.want.size&&!UW.err)pumpSoon(250)}}
+/* ---------- ป้ายมุมล่างซ้าย + กล่องแตะ ---------- */
+const LB=document.createElement("div");LB.id="uwl";LB.hidden=true;mp.appendChild(LB);
+const PP=document.createElement("div");PP.id="uwp";PP.hidden=true;mp.appendChild(PP);
+function labUpd(){if(!UW.on||!UW.last){LB.hidden=true;return}const x=UW.last;let t=`WIND ${ftTxt(x.L)} ${slot(x.T)} LT`;
+ if(!x.n)t+=UW.busy?" · กำลังดึง…":" · ไม่มีข้อมูล";else if(UW.err||Date.now()-UW.at>STALE)t+=" ⚠";if(LB.textContent!==t)LB.textContent=t;LB.hidden=false}
+function labPos(){if(LB.hidden||document.hidden)return;try{const mr=mp.getBoundingClientRect();let b=0;["flyZl","twl"].forEach(id=>{const e=$(id);if(!e||e.hidden)return;const r=e.getBoundingClientRect();if(r.height&&r.right>mr.left&&r.left<mr.left+mr.width/2&&r.bottom<=mr.bottom+1)b=Math.max(b,mr.bottom-r.top+6)});
+ const v=b?b+"px":"";if(LB.style.bottom!==v)LB.style.bottom=v}catch(e){}}
+setInterval(labPos,500);
+function popShow(i,cx,cy){const v=UW.vis[i];if(!v)return;UW.sel=i;UW.selK=keyOf(v.L[0],v.la,v.lo);
+ PP.innerHTML=`<b>${z2(Math.round(v.d)%360||360).padStart(3,"0")}° / ${v.s} kt</b><small>${esc(v.L[0]==="10m"?"ลมผิวพื้น (10 ม.)":v.L[1]+" ≈ "+nf(v.L[2])+" ft")} · ${slot(v.T)} LT</small><small>Open-Meteo · ใช้ประกอบเท่านั้น</small>`;
+ PP.hidden=false;const mr=mp.getBoundingClientRect(),w=PP.offsetWidth,h=PP.offsetHeight;let x=cx-mr.left-w/2,y=cy-mr.top-h-26;if(y<8)y=cy-mr.top+26;x=Math.max(6,Math.min(mr.width-w-6,x));PP.style.left=x+"px";PP.style.top=y+"px";
+ clearTimeout(popShow.t);popShow.t=setTimeout(popHide,6000);try{drawMap(false)}catch(e){}}
+function popHide(){if(PP.hidden)return;PP.hidden=true;UW.sel=-1;UW.selK="";try{drawMap(false)}catch(e){}}
+const busy=()=>(typeof M!=="undefined"&&(M.mpt||(M.rul&&M.rul.on)))||mp.classList.contains("picking");
+let UD=null,UUP=0;
+mp.addEventListener("pointerdown",e=>{const g=e.target.closest&&e.target.closest("[data-uw]");UD=g&&mp.contains(g)&&!busy()&&e.button===0?{i:+g.dataset.uw,x:e.clientX,y:e.clientY,id:e.pointerId}:null;if(!UD&&!PP.hidden&&!(e.target.closest&&e.target.closest("#uwp")))popHide()},true);
+mp.addEventListener("pointerup",e=>{const d=UD;UD=null;if(!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>8||busy())return;UUP=Date.now();popShow(d.i,e.clientX,e.clientY)},true);
+mp.addEventListener("pointercancel",()=>{UD=null},true);
+mp.addEventListener("click",e=>{if(Date.now()-UUP<600){e.stopPropagation();e.preventDefault()}},true);
+/* ---------- แถวในกล่อง LAYER ---------- */
+function lvOpts(){const a=lvAuto();return`<option value="auto">ตาม FLT ALT (${nf(fltAlt())} ft → ${a[1]})</option><option value="10m">ลมผิวพื้น (10 ม.)</option>`+LV.slice(1).map(l=>`<option value="${l[0]}">≈${nf(l[2])} ft · ${l[1]}</option>`).join("")}
+let TMK="";
+function tmOpts(force){const sels=document.querySelectorAll(".uwtm");if(!sels.length)return;const h0=hourNow();let end=h0+UWD*24*HR;
+ const L=lvCur()[0];let mx=0;UW.P.forEach((r,k)=>{if(k.startsWith(L+"|"))mx=Math.max(mx,r.t0+(r.s.length-1)*HR)});if(mx>h0)end=Math.min(end,mx);
+ const k=h0+"|"+end;if(!force&&k===TMK)return;TMK=k;
+ let o=`<option value="now">ตอนนี้ (${slot(h0)})</option>`,dk=-1;for(let t=h0+HR;t<=end;t+=HR){const d=th(t);if(d.key!==dk){if(dk!==-1)o+="</optgroup>";o+=`<optgroup label="${dayTxt(t)}">`;dk=d.key}o+=`<option value="${t}">${dayTxt(t)} ${slot(t)}</option>`}if(dk!==-1)o+="</optgroup>";
+ if(UW.tm!=="now"&&(+UW.tm<h0||+UW.tm>end)){UW.tm="now";save()}
+ sels.forEach(s=>{if(s===document.activeElement)return;s.innerHTML=o;s.value=UW.tm;if(s.value!==UW.tm)s.value="now"})}
+function rowHtml(){return`<label class="uwc2"><input type="checkbox" class="uwon" aria-label="แสดงลมชั้นบนบนแผนที่"> Upper wind <button type="button" class="uwref" title="ดึงข้อมูลลมใหม่">⟳ ดึงใหม่</button></label><div class="uwsel"><select class="uwlv" aria-label="ระดับลม"></select><select class="uwtm" aria-label="เวลาพยากรณ์"></select></div><small class="uwage"></small><small class="uwsrc">ข้อมูลพยากรณ์ Open-Meteo (CC BY 4.0) · ค่าจากแบบจำลอง ใช้ประกอบเท่านั้น</small>`}
+function place(){if($("uwbox"))return true;const b=$("lay2")&&$("lay2").closest("label");if(!b)return false;
+ const x=document.createElement("div");x.id="uwbox";x.className="uwbox";x.innerHTML=rowHtml();const fp=b.closest(".pb")||b.closest("#fp"),nb=$("ntbox"),acs=fp&&fp.querySelector(".acs");
+ if(nb&&fp&&fp.contains(nb))nb.before(x);else if(acs)acs.before(x);else(fp||b.parentElement).append(x);TMK="";return true}
+function ageTxt(){if(!UW.at)return"ยังไม่มีข้อมูล";const m=Math.round((Date.now()-UW.at)/60e3),d=new Date(UW.at+TH);return"ดึง "+z2(d.getUTCHours())+":"+z2(d.getUTCMinutes())+" น. ("+(m<1?"เมื่อครู่":m<60?m+" นาทีที่แล้ว":Math.floor(m/60)+" ชม. ที่แล้ว")+")"}
+function uiSync(){if(!place())return;const L=lvCur(),stale=UW.at&&Date.now()-UW.at>STALE;
+ document.querySelectorAll(".uwon").forEach(c=>c.checked=UW.on);
+ document.querySelectorAll(".uwlv").forEach(s=>{if(s===document.activeElement)return;const h=lvOpts();if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=UW.lv;if(s.value!==UW.lv)s.value="auto"});
+ tmOpts(false);
+ document.querySelectorAll(".uwsel").forEach(s=>s.hidden=!UW.on);
+ document.querySelectorAll(".uwage").forEach(s=>{s.hidden=!UW.on;s.textContent=(UW.lv==="auto"?`FLT ALT ${nf(fltAlt())} ft → ${L[1]}`:L[0]==="10m"?"ลมผิวพื้น (10 ม.)":`${L[1]} ≈ ${nf(L[2])} ft`)+" · "+(UW.busy?"กำลังดึง…":UW.err&&!UW.at?"⚠ "+UW.err:ageTxt()+(UW.err?" · ⚠ "+UW.err:stale?" · ⚠ เก่า":""));s.classList.toggle("uwold",!!(UW.err||stale))});
+ labUpd()}
+document.addEventListener("change",e=>{const t=e.target;if(!t.classList)return;
+ if(t.classList.contains("uwon")){UW.on=t.checked;save();if(!UW.on){popHide();UW.want.clear()}uiSync();drawMap(false)}
+ else if(t.classList.contains("uwlv")){UW.lv=t.value;save();popHide();TMK="";uiSync();drawMap(false)}
+ else if(t.classList.contains("uwtm")){UW.tm=t.value;save();popHide();uiSync();drawMap(false)}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".uwref");if(!b)return;e.preventDefault();e.stopPropagation();UW.P.forEach(r=>r.at=0);UW.fail=0;UW.err="";if(!UW.on){UW.on=true;save()}uiSync();drawMap(false);pumpSoon(0)},true);
+/* ระดับ "ตาม FLT ALT" เปลี่ยนตามค่า FLT ALT ของ TAWS · รายการเวลาเลื่อนทุกชั่วโมง · ข้อมูลเก่ากว่า 1 ชม. ดึงใหม่ตอนวาดครั้งถัดไป */
+let lastLv=lvCur()[0],lastH=hourNow();
+setInterval(()=>{if(document.hidden)return;const lv=lvCur()[0],h=hourNow(),ch=lv!==lastLv||h!==lastH;lastLv=lv;lastH=h;uiSync();if(UW.on&&ch){popHide();drawMap(false)}},2000);
+setTimeout(uiSync,800);
+window.UWT={LV,lvAuto,lvCur,tCur,slot,gridPts,barb,valAt,th,pump,keyOf,popShow,API};
+})();
+</script>
+
 <script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */
 (function(){try{const mp=document.getElementById("map");if(!mp)return;/* v4.8.8 b6: + LAYER, Saved routes, Aircraft, Summary, จุดพิกัดในเส้นทาง */const IDS=["msar","msel","lbs","lba","fp","lbr","mac","msum","mpt"];
 function fit(){try{if(document.hidden)return;const fly=mp.classList.contains("fly");const R=mp.getBoundingClientRect();let lim=R.bottom-6;if(fly){const B=document.getElementById("flyB");if(B&&!B.hidden&&B.offsetParent){const t=B.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-8)}const sb=document.getElementById("flySb");if(sb&&!sb.hidden&&sb.offsetParent){const t=sb.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-6)}}

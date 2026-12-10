@@ -6,9 +6,9 @@
  * แคชแผนที่แยกจากแคชของแอป (ชื่อไม่ขึ้นต้นด้วย tpad-) เพื่อไม่ถูกลบเมื่ออัปเดตเวอร์ชัน
  * เวอร์ชันใหม่จะรอ (ไม่สลับเอง) จนกว่าผู้ใช้กด "อัปเดตตอนนี้" ในแอป
  */
-const VERSION = '4.9.3';
+const VERSION = '4.9.4';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b4';
+const BUILD = 'b1';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
 const MYB = VERSION + '-' + BUILD;   // ต้องตรงกับ <meta name="tpad-build"> ในไฟล์แอป (t4300 P0)
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';
