@@ -34,7 +34,7 @@ const L=await p.evaluate(()=>{const r=e=>{const q=e.getBoundingClientRect();retu
  const bt=[...document.querySelectorAll('#flyT button')].map(r),zb=[...document.querySelectorAll('#flyZ > button')].map(r);
  return{fly:mp.classList.contains('fly'),mcHidden:getComputedStyle(document.querySelector('.mc')).display==='none',mc2Hidden:getComputedStyle(document.querySelector('.mc2')).display==='none',map:mr,T:r($('flyT')),B:r($('flyB')),bt,zb,at:r(document.querySelector('#map .at'))}});
 t('T2 เข้าโหมดบิน: แถบปุ่มปกติซ่อน แถบบน/ล่างโหมดบินแสดง',L.fly&&L.mcHidden&&L.mc2Hidden&&L.T.h>0&&L.B.h>0,{fly:L.fly,mc:L.mcHidden,mc2:L.mc2Hidden});
-t('T2 แถบบนมี 12 ปุ่ม แต่ละปุ่มสูง ≥ 60 px กว้าง ≥ 120 px (iPad แนวตั้ง)',L.bt.length===12&&L.bt.every(x=>x.h>=60&&x.w>=120),L.bt.map(x=>x.w+'x'+x.h).join(' '));
+t('T2 แถบบนมี 14 ปุ่ม (v4.9.5 + WX/NOTAM, 7 ต่อแถว) แต่ละปุ่มสูง ≥ 60 px กว้าง ≥ 110 px (iPad แนวตั้ง)',L.bt.length===14&&L.bt.every(x=>x.h>=60&&x.w>=110),L.bt.map(x=>x.w+'x'+x.h).join(' '));
 t('T2 ปุ่ม North up / ซูม +/− ใหญ่ ≥ 64×64 px อยู่ขวา เหนือแถบตัวเลข',L.zb.length===3&&L.zb.every(x=>x.w>=64&&x.h>=64&&x.b<=L.B.t-8&&L.map.r-x.r<=20),L.zb);
 t('T2 แถบบนชิดขอบบน แถบตัวเลขชิดขอบล่างของแผนที่',Math.abs(L.T.t-L.map.t)<=1&&Math.abs(L.B.b-L.map.b)<=1,{T:L.T,B:L.B,map:L.map});
 t('T2 ข้อความลิขสิทธิ์แผนที่อยู่เหนือแถบตัวเลข (ไม่ถูกบัง)',L.at.b<=L.B.t+1,{at:L.at,B:L.B});
@@ -167,7 +167,7 @@ t('T18 ออกจากโหมดบิน: กลับหน้าจอ�
 // iPad แนวนอนก็ใช้ได้ (ปุ่มไม่ล้น)
 await p.setViewportSize({width:1080,height:810});await p.evaluate(()=>flyOn());await W(400);
 const ls=await p.evaluate(()=>{const bt=[...document.querySelectorAll('#flyT button')].map(e=>e.getBoundingClientRect());return{n:bt.length,ok:bt.every(r=>r.height>=60&&r.right<=innerWidth+1)}});
-t('T19 iPad แนวนอน: ปุ่มโหมดบินครบ ไม่ล้นจอ',ls.n===12&&ls.ok,ls);
+t('T19 iPad แนวนอน: ปุ่มโหมดบินครบ ไม่ล้นจอ',ls.n===14&&ls.ok,ls);
 // v4.7.4: หน้าแรก (ใช้ ?start=auto เพราะเครื่องทดสอบอัตโนมัติปิดพฤติกรรมนี้ไว้)
 const sc=async(opt)=>{const c=await b.newContext(opt);await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);const o=await q.evaluate(()=>({full:mp.classList.contains('full'),fly:mp.classList.contains('fly'),ky:!$('kyd').hidden,ub:$('ubadge').getClientRects().length>0?$('ubadge').textContent:''}));await c.close();return o};
 const sPC=await sc({viewport:{width:1366,height:800}}),sPad=await sc({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'}),sPh=await sc({viewport:{width:440,height:956},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});
@@ -661,7 +661,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}await w(300);const o={},g=id=>document.getElementById(id);
    o.auto=window.PCFLY===true&&mp.classList.contains('full')&&mp.classList.contains('fly')&&mp.classList.contains('flypc');
    const T=g('flyT'),bs=[...T.querySelectorAll('button')].filter(x=>x.offsetParent);const tops=new Set(bs.map(x=>Math.round(x.getBoundingClientRect().top)));
-   o.top=bs.length===12&&tops.size===1&&T.offsetHeight<=46&&bs.every(x=>x.title);
+   o.top=bs.length===14&&tops.size===1&&T.offsetHeight<=46&&bs.every(x=>x.title);
    o.strip=g('flyB').offsetHeight<=40;o.col=parseFloat(g('flyZ').style.getPropertyValue('--zb'))<=54;
    o.panel=getComputedStyle(g('mac')).resize==='horizontal'&&getComputedStyle(g('mac')).overflow==='hidden'&&(g('mac').offsetWidth>=320||g('mac').hidden);
    o.svg=['prev','next','srch','lay','menu','coord','rul','sar','rrt','taws','hide'].every(k=>T.querySelector(`[data-fk="${k}"] .i svg`));
@@ -678,7 +678,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   const c3=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c3.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q3=await c3.newPage();await q3.goto('http://localhost:8773/?pcfly=1&start=auto');await q3.waitForTimeout(1300);
   r.ipad=await q3.evaluate(()=>mp.classList.contains('fly')&&!mp.classList.contains('flypc')&&document.getElementById('flyT').offsetHeight>100);await c3.close();
   const od=r.od;delete r.od;
-  t('T76 v4.8.5 PC เต็มจอ = โหมดบินกะทัดรัด (b2: ไอคอน SVG คม · คอลัมน์ขวา 46–54 px ป้าย ≥ 10 px · กล่อง Aircraft กว้าง 330 ลากปรับขนาดได้ จำขนาด/รีเซ็ต · b3: ปรับเฉพาะความกว้าง แถบเลื่อนเดียว): เปิดเอง · 12 ปุ่มแถวเดียว ≤ 46 px มี title · แถบ NAV ≤ 40 px ย่อ/กลับได้ · Menu 4 คอลัมน์ Fit route/Exit full screen · Exit = ออกเต็มจอ · ⛶ = กลับโหมดบิน · เครื่องทดสอบไม่มี ?pcfly = เต็มจอแบบเดิม · iPad ไม่กระทบ',Object.values(r).every(v=>v===true)&&er.length===0,{r,od,er})}
+  t('T76 v4.8.5 PC เต็มจอ = โหมดบินกะทัดรัด (b2: ไอคอน SVG คม · คอลัมน์ขวา 46–54 px ป้าย ≥ 10 px · กล่อง Aircraft กว้าง 330 ลากปรับขนาดได้ จำขนาด/รีเซ็ต · b3: ปรับเฉพาะความกว้าง แถบเลื่อนเดียว): เปิดเอง · 14 ปุ่มแถวเดียว (v4.9.5) ≤ 46 px มี title · แถบ NAV ≤ 40 px ย่อ/กลับได้ · Menu 4 คอลัมน์ Fit route/Exit full screen · Exit = ออกเต็มจอ · ⛶ = กลับโหมดบิน · เครื่องทดสอบไม่มี ?pcfly = เต็มจอแบบเดิม · iPad ไม่กระทบ',Object.values(r).every(v=>v===true)&&er.length===0,{r,od,er})}
 // v4.8.8: ไม้บรรทัด PC ไม่ยืด · MARK กดไม่ได้เมื่อไม่มีตำแหน่ง · Menu Clear screen · ลากจุดไม้บรรทัดวาดรวมต่อเฟรม (กันจอกระพริบบนมือถือ)
  {const c=await b.newContext({viewport:{width:1920,height:1080}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8773/?pcfly=1&start=auto');await q.waitForTimeout(1500);
@@ -1061,7 +1061,7 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
 // v4.7.7 b3: My position ย้ายไปคอลัมน์ขวาเหนือ MARK · ปุ่ม SAR (รูปแบบ / เส้นทาง / พื้นที่ SAR เหมือนเมนูแผนที่เต็มจอ)
 {const W=n=>p.waitForTimeout(n);
  const a=await p.evaluate(()=>{const g=e=>e.getBoundingClientRect(),me=document.querySelector('#flyZ [data-fk="me"]'),mk=document.querySelector('#flyZ [data-fk="mark"]'),tb=[...document.querySelectorAll('#flyT [data-fk]')].map(b=>b.dataset.fk);
-  return{me:!!me&&g(me).bottom<=g(mk).top&&g(me).width>=56,inT:tb.includes('me'),sar:tb[8]==='sar',lab:document.querySelector('#flyT [data-fk="sar"]').textContent.trim()}});
+  return{me:!!me&&g(me).bottom<=g(mk).top&&g(me).width>=56,inT:tb.includes('me'),sar:tb[9]==='sar',lab:document.querySelector('#flyT [data-fk="sar"]').textContent.trim()}});
  t('T29 v4.7.7 b3 My position อยู่คอลัมน์ขวาเหนือ MARK (≥ 56 px) · ช่องเดิมเป็นปุ่ม SAR',a.me&&!a.inT&&a.sar&&/SAR$/.test(a.lab),a);
  await p.tap('#flyT [data-fk="sar"]');await W(300);
  const w=await p.evaluate(()=>{const S=$('flySar'),h=[...S.querySelectorAll('.sarh')].map(e=>e.textContent),sg=[...S.querySelectorAll('[data-sg]')].map(b=>b.dataset.sg+':'+b.textContent),full=[...document.querySelectorAll('.mc2 .dd')].filter(d=>/เส้นทางค้นหา|พื้นที่ SAR/.test(d.querySelector('.ddb').textContent)).flatMap(d=>[...d.querySelectorAll('[data-g]')].map(b=>b.dataset.g+':'+b.textContent.trim()));return{vis:!S.hidden,h,sg,full,sp:!!S.querySelector('[data-sp]')}});
@@ -1182,6 +1182,32 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
  const r3=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n));try{$('kyd').hidden=true}catch(e){}if(!$('map').classList.contains('fly'))flyOn();TW.alt=2500;drawMap(false);await w(400);return{on:UW.on,n:document.querySelectorAll('#ov .uwly .uwb').length}});
  t('T94 v4.9.4 ชั้นลมชั้นบน: แถว Upper wind ใน LAYER (ก่อน NOTAM) · ตาม FLT ALT 2,500→925 / 500→1000 / 4,500→850 hPa · barb 16 kt (ปัดเป็น 15) = 1 ขีดยาว+1 ขีดสั้น, 55 kt มีธง, ลมสงบ = วงกลม · ห่าง ≥ 120 px · ป้าย "WIND 2,500 ft HH:00–HH:00 LT" · เวลาทุกชั่วโมง 16 วันแยกวัน · เปลี่ยนเวลา/ระดับ 850 hPa (4,800 ft) ดึงใหม่ · แตะ barb = ทิศ/ความเร็ว · คำขอ kt + 16 วัน · ออฟไลน์ใช้ข้อมูลที่เก็บ',
   r.row&&r.lv&&r.barb&&r.n>=10&&r.gap>=120&&r.labOk&&r.nopt>=380&&r.og>=16&&r.tm&&r.l850&&r.age&&r2.pop&&r2.sel&&!r2.mpt&&r2.ls>0&&req&&r3.on&&r3.n>=10&&!er.length,{r,r2,r3,req,REQ:REQ.slice(0,2),er});
+ await c.close()}
+// v4.9.5: ปุ่ม WX (ปิด ↔ เรดาร์ฝนจริง) + ปุ่ม NOTAM (หน้าต่างแบบ TAWS ใช้ค่าร่วมกับแถว NOTAM ในกล่อง LAYER)
+{const er=[];const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+ const c=await b.newContext({viewport:{width:820,height:1148},isMobile:true,hasTouch:true,userAgent:UA});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ await q.evaluate(async()=>{try{$('kyd').hidden=true}catch(e){}localStorage.removeItem('heliNotamSet');if(!$('map').classList.contains('fly'))flyOn();await new Promise(z=>setTimeout(z,300))});
+ const ord=await q.evaluate(()=>[...document.querySelectorAll('#flyT [data-fk]')].map(b=>b.dataset.fk).join(','));
+ await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);
+ const w1=await q.evaluate(()=>({m:WX.mode,on:document.querySelector('#flyT [data-fk="wx"]').classList.contains('on'),sel:$('wxm').value}));
+ await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);
+ const w2=await q.evaluate(()=>({m:WX.mode,on:document.querySelector('#flyT [data-fk="wx"]').classList.contains('on')}));
+ await q.evaluate(()=>{$('wxm').value='fc';$('wxm').dispatchEvent(new Event('change',{bubbles:true}))});await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);const w3=await q.evaluate(()=>WX.mode);
+ await q.evaluate(()=>{$('wxm').value='off';$('wxm').dispatchEvent(new Event('change',{bubbles:true}))});
+ await q.tap('#flyT [data-fk="notam"]');await q.waitForTimeout(250);
+ const n1=await q.evaluate(()=>{const P=$('flyPk');return{vis:!P.hidden,k:P.querySelector('.foh b').textContent,on:NT.on,modes:[...P.querySelectorAll('[data-pm]')].map(b=>b.textContent).join('|'),cur:P.querySelector('[data-pm].on')&&P.querySelector('[data-pm].on').dataset.pm,src:/ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการ/.test(P.textContent)}});
+ await q.tap('#flyPk [data-pn="on"]');await q.waitForTimeout(250);
+ const n2=await q.evaluate(()=>({on:NT.on,lay:document.querySelector('#ntbox .nton').checked,btn:document.querySelector('#flyPk [data-pn="on"]').classList.contains('on'),top:document.querySelector('#flyT [data-fk="notam"]').classList.contains('on')}));
+ await q.tap('#flyPk [data-pm="all"]');await q.waitForTimeout(200);const n3=await q.evaluate(()=>({m:NT.mode,lay:document.querySelector('#ntbox .ntmode').value,cur:document.querySelector('#flyPk [data-pm].on').dataset.pm}));
+ await q.tap('#flyPk [data-pm="cus"]');await q.waitForTimeout(200);
+ const n4=await q.evaluate(async()=>{const P=$('flyPk'),a=P.querySelector('.ntcua'),b2=P.querySelector('.ntcub');if(!a||!b2)return{noin:true};a.value='2026-12-04T13:00';a.dispatchEvent(new Event('change',{bubbles:true}));b2.value='2026-12-04T18:00';b2.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(z=>setTimeout(z,100));
+  const r=P.querySelector('#pkNo');r.value=70;r.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(z=>setTimeout(z,100));
+  return{m:NT.mode,cus:NT.cus&&NT.cus.a+'/'+NT.cus.b,op:NT.op,ntf:getComputedStyle($('map')).getPropertyValue('--ntf').trim(),ref:!!P.querySelector('.ntref'),age:!!P.querySelector('#pkNa').textContent}});
+ await q.tap('#flyPk [data-pn="rt"]');await q.waitForTimeout(300);const n5=await q.evaluate(()=>({pk:$('flyPk').hidden,ntw:!!$('ntw')&&!$('ntw').hidden}));
+ const okOrd=ord==='prev,dto,next,srch,wx,lay,menu,coord,rul,sar,rrt,taws,notam,hide';
+ t('T95 v4.9.5 แถบบน 7×2 (WX ถัดจาก Search, NOTAM ถัดจาก TAWS) · WX แตะ = เรดาร์ฝนจริง/แตะอีก = ปิด (จากฝนพยากรณ์ → เรดาร์) ปุ่มติดสีตามสถานะ · NOTAM เปิดหน้าต่าง: เปิด/ปิด ตรงกับแถวใน LAYER, 4 ช่วงเวลา, กำหนดเอง (ช่องวันที่), ความเข้ม, ดึงใหม่, NOTAM ON ROUTE',
+  okOrd&&w1.m==='radar'&&w1.on&&w1.sel==='radar'&&w2.m==='off'&&!w2.on&&w3==='radar'&&n1.vis&&n1.k==='NOTAM'&&n1.modes==='มีผลตอนนี้|ช่วงเวลาบิน|ทั้งหมด|กำหนดเอง'&&n1.src&&n2.on&&n2.lay&&n2.btn&&n2.top&&n3.m==='all'&&n3.lay==='all'&&n3.cur==='all'&&n4.m==='cus'&&n4.cus==='2026-12-04T13:00/2026-12-04T18:00'&&n4.op===70&&n4.ref&&n4.age&&n5.pk&&n5.ntw&&!er.length,{ord,w1,w2,w3,n1,n2,n3,n4,n5,er});
  await c.close()}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
