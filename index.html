@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.5-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.6-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -44,7 +44,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 }catch(e){}})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.5</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.6</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -542,7 +542,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.5</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.6</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -2805,7 +2805,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.5 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.6 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4743,7 +4743,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.9.5; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.9.6; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -5902,7 +5902,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.5" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.6" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -5963,11 +5963,11 @@ function zFit(){if(!isFly()||Z.hidden)return;const bs=[...Z.querySelectorAll("bu
  const mx=mp.classList.contains("flypc")?54:matchMedia("(max-width:600px)").matches?60:70;let g=avail<n*58?4:avail<n*66?6:8,s=Math.floor((avail-(n-1)*g)/n);s=Math.max(34,Math.min(mx,s));
  const v=s+"px",gv=g+"px";if(Z.style.getPropertyValue("--zb")!==v)Z.style.setProperty("--zb",v);if(Z.style.getPropertyValue("--zg")!==gv)Z.style.setProperty("--zg",gv)}
 function setVars(){try{zFit()}catch(e){}const t=T.hidden?0:T.offsetHeight,b=B.hidden?0:B.offsetHeight;mp.style.setProperty("--flyt",t+"px");mp.style.setProperty("--flyb",b+"px");mp.style.setProperty("--flyzw",(Z.hidden?0:Z.offsetWidth)+"px")}
-function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER,RD].forEach(o=>{if(o!==except)o.hidden=true})}
+function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER,RD,$f("flyFr")].forEach(o=>{if(o&&o!==except)o.hidden=true})}/* v4.9.6: + #flyFr (FRAT) */
 function flyOn(){if(!mp.classList.contains("full"))fsToggle();if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}
  mp.classList.add("fly");document.body.classList.add("flying");mp.classList.remove("flyh");/* v4.8.5 */if(PCFLY){mp.classList.add("flypc");document.body.classList.add("flypc")}T.hidden=B.hidden=Z.hidden=false;R.hidden=true;lsSet("heliFly",1);setVars();flyUi();
  setTimeout(()=>{if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}setVars();try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
-function flyOff(){mp.classList.remove("fly","flyh","flypc");document.body.classList.remove("flying","flypc");[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK].forEach(e=>e.hidden=true);lsSet("heliFly",0);setVars();/* v4.8.5: PC — ออกจากโหมดบิน = ออกจากเต็มจอ (ไม่มีแถบเครื่องมือเต็มจอแบบเดิมแล้ว) */if(PCFLY&&mp.classList.contains("full")){fsToggle();setTimeout(()=>{try{dock()}catch(e){}drawMap(false)},0);return}/* กลับสู่หน้าจอเต็มจอตามปกติ (ซ่อนเมนู เหลือแถบ ☰ เมนู) */if(mp.classList.contains("full")&&!mp.classList.contains("uih"))try{$f("hui").click()}catch(e){}setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
+function flyOff(){mp.classList.remove("fly","flyh","flypc");document.body.classList.remove("flying","flypc");[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,$f("flyFr")].forEach(e=>{if(e)e.hidden=true});lsSet("heliFly",0);setVars();/* v4.8.5: PC — ออกจากโหมดบิน = ออกจากเต็มจอ (ไม่มีแถบเครื่องมือเต็มจอแบบเดิมแล้ว) */if(PCFLY&&mp.classList.contains("full")){fsToggle();setTimeout(()=>{try{dock()}catch(e){}drawMap(false)},0);return}/* กลับสู่หน้าจอเต็มจอตามปกติ (ซ่อนเมนู เหลือแถบ ☰ เมนู) */if(mp.classList.contains("full")&&!mp.classList.contains("uih"))try{$f("hui").click()}catch(e){}setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
 function flyHide(h){mp.classList.toggle("flyh",h);T.hidden=Z.hidden=h;R.hidden=!h;closeO();setVars();setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}},0)}
 window.flyOn=flyOn;window.flyOff=flyOff;
 window.clearScreen=function(){let n=0;try{if(ACT.src||pts.some(p=>p.name||p.lat||p.lon)){actUnload();n++}}catch(x){}try{navEnsure()}catch(x){}
@@ -6029,10 +6029,10 @@ function tkRender(){const idx=tkIdx();let h=`<div class="foh"><b>Tracks</b><span
 function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 6 แถว × 3 */const t=[["gps","📍 GPS / Position",MLP.on?"on":""],["ac","✈ Aircraft",M.mac?"on":""],["sum","📋 Summary",M.sum?"on":""],
  ["rec",TK.on?"■ Stop track":"● Record track",TK.on?"rec":""],["trk","🗂 Tracks / GPX",""],["show",TK.cfg.show?"〰 Track line: On":"〰 Track line: Off",TK.cfg.show?"on":""],
  ["hsi","HSI",HSIc()],["fms","FMS",$f("nlbtn").getAttribute("aria-pressed")==="true"?"on":""],["rmi","RMI",$f("navbtn").getAttribute("aria-pressed")==="true"?"on":""],
- ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
+ ["sim","SIM",$f("simbox")&&!$f("simbox").hidden?"on":""],["log","📝 Flight log",""],["frat","🛡 FRAT",""],["mk","🚩 Marks ("+DB.MK.length+")",""],
  ["ref","🔄 Refresh map",""],["fit","📐 Screen fit: "+FIT.k+"%",FIT.k<100?"on":""],["dl","📥 Download map/TAWS",""],
  ["wk",WK.on?"☀ Screen awake: On":"☀ Screen awake: Off",WK.on?"on":""],["man","📖 Manual",""],["wpt","📌 Waypoint",""],["conv","⇄ Converter",""],["clr","🧹 Clear screen",""],["exit","✕ Exit flight mode","x"]];
- /* v4.8.5: PC 4 คอลัมน์ — Fit route แทน Screen fit / Screen awake · Exit = ออกจากเต็มจอ */if(PCFLY){const g=k=>t.find(a=>a[0]===k);const o=["gps","ac","sum","rec","trk","show","hsi","fms","rmi","sim","log","mk","ref","fit","dl","wk","man","wpt","conv","clr","fitr","afs","exit"];/* v4.8.7 (ผู้ใช้สั่ง): ลำดับเดียวกับ iPad + Fit route / Auto full screen ก่อน Exit */const fr=["fitr","📐 Fit route",""],ex=["exit","✕ Exit full screen","x"],af=["afs",(window.AFS&&AFS.on)?"⛶ Auto full screen: On":"⛶ Auto full screen: Off",(window.AFS&&AFS.on)?"on":""];t.splice(0,t.length,...o.map(k=>k==="fitr"?fr:k==="exit"?ex:k==="afs"?af:g(k)))}
+ /* v4.8.5: PC 4 คอลัมน์ — Fit route แทน Screen fit / Screen awake · Exit = ออกจากเต็มจอ */if(PCFLY){const g=k=>t.find(a=>a[0]===k);const o=["gps","ac","sum","rec","trk","show","hsi","fms","rmi","sim","log","frat","mk","ref","fit","dl","wk","man","wpt","conv","clr","fitr","afs","exit"];/* v4.8.7 (ผู้ใช้สั่ง): ลำดับเดียวกับ iPad + Fit route / Auto full screen ก่อน Exit */const fr=["fitr","📐 Fit route",""],ex=["exit","✕ Exit full screen","x"],af=["afs",(window.AFS&&AFS.on)?"⛶ Auto full screen: On":"⛶ Auto full screen: Off",(window.AFS&&AFS.on)?"on":""];t.splice(0,t.length,...o.map(k=>k==="fitr"?fr:k==="exit"?ex:k==="afs"?af:g(k)))}
  const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div><div class="fom fpm">${esc(window.PERFM?PERFM.txt():"")}</div><button type="button" class="fom fer${erSum().bad?" bad":""}" data-fe="1">${esc(erSum().t)}</button>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
 /* v4.8.1 b17: บันทึกปัญหา (ข้อผิดพลาด + การปิดผิดปกติ) จาก window.CRASH (สคริปต์ crashlog ต้นไฟล์) */
@@ -6120,6 +6120,7 @@ MN.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){MN.hidden=true
  else if(k==="fit"){const L=[100,96,92,88,84];FIT.k=L[(L.indexOf(FIT.k)+1)%L.length];try{localStorage.setItem("heliFit",String(FIT.k))}catch(e){}fitApply()}
  else if(k==="mk"){MN.hidden=true;mkRender();MKW.hidden=false;return}
  else if(k==="log"){MN.hidden=true;lgRender();LG.hidden=false;return}
+ else if(k==="frat"){MN.hidden=true;/* v4.9.6 FRAT */try{if(window.fratOpen)fratOpen()}catch(x){}return}
  else if(k==="wpt"){MN.hidden=true;wpRender("m");WP.hidden=false;return}
  else if(k==="conv"){MN.hidden=true;cvOpen();return}
  else if(k==="ref"){MN.hidden=true;try{mapRefresh()}catch(x){}/* v4.7.9 b11: ข้อมูลความสูงที่เคยโหลดไม่สำเร็จ ให้ลองใหม่ด้วย */try{TR.bad.clear();trPump();trChanged()}catch(x){}return}
@@ -7267,6 +7268,202 @@ window.UWT={LV,lvAuto,lvCur,tCur,slot,gridPts,barb,valAt,th,pump,keyOf,popShow,A
 })();
 </script>
 
+<style id="fratcss">/* v4.9.6: FRAT ประเมินความเสี่ยงก่อนบิน (หน้าต่าง #flyFr ในโหมดบิน · Menu › 🛡 FRAT) */
+#flyFr.flyw{width:min(720px,96%);max-height:calc(100% - var(--flyt,66px) - max(var(--flyb,72px),30px) - var(--ath,18px) - 26px)}
+#flyFr:not([hidden]){display:flex;flex-direction:column;overflow:hidden;background:#111}
+#flyFr .frb>*{flex:none}
+#flyFr .foh{flex:none}
+#flyFr .frb{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:10px 12px 14px;display:flex;flex-direction:column;gap:12px;-webkit-user-select:none;user-select:none}
+#flyFr .frf{flex:none;background:#1d1d1d;border-top:1px solid #555;padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;border-radius:0 0 14px 14px}
+#flyFr .fra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#flyFr .fra div{background:#1d1d1d;border:1px solid #444;border-radius:8px;padding:6px 8px;min-width:0;font:600 15px system-ui,sans-serif;color:#fff;overflow-wrap:anywhere}
+#flyFr .fra small,#flyFr .frau{display:block;color:#999;font:400 12px system-ui,sans-serif}
+#flyFr .frau{margin-top:-6px}
+#flyFr .frh{color:#bbb;font:600 14px system-ui,sans-serif;margin-bottom:5px}
+#flyFr .frh i{font-style:normal;color:#4dd0e1;font-weight:400;font-size:12px}
+#flyFr .frc{display:flex;flex-wrap:wrap;gap:6px}
+#flyFr .frc button{min-height:48px;padding:6px 14px;border-radius:24px;border:1px solid #555;background:#2a2a2a;color:#fff;font:500 15px system-ui,sans-serif;cursor:pointer;max-width:100%}
+#flyFr .frc button.on{background:#0f6c78;border-color:#4dd0e1}
+#flyFr .frcs{color:#ccc;font:400 13px system-ui,sans-serif;margin-top:6px;overflow-wrap:anywhere}
+#flyFr .frk{background:#1d1d1d;border:1px solid #444;border-radius:12px;overflow:hidden}
+#flyFr .frk>b{display:block;background:#262626;padding:9px 12px;font:600 15px system-ui,sans-serif;color:#fff}
+#flyFr .frq{padding:9px 12px;border-top:1px solid #333}
+#flyFr .frk>b+.frq{border-top:0}
+#flyFr .frq .qt{font:500 15px system-ui,sans-serif;color:#fff;margin-bottom:6px}
+#flyFr .frq .qt .st{background:#7f1d1d;color:#ffcdd2;border-radius:4px;padding:1px 6px;font-size:11px;margin-left:6px;vertical-align:middle}
+#flyFr .frq.un .qt::after{content:" · ยังไม่ตอบ";color:#888;font-size:12px}
+#flyFr .frq.flash{animation:frfl 1.2s 2}
+@keyframes frfl{50%{background:#3a3a00}}
+#flyFr .frg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#flyFr .frg button{min-height:48px;padding:6px 6px;border-radius:8px;border:1px solid #555;background:#2a2a2a;color:#fff;font:400 15px/1.25 system-ui,sans-serif;cursor:pointer;min-width:0;overflow-wrap:anywhere;white-space:normal}
+#flyFr .frg button.l0{background:#1b5e20;border:2px solid #66bb6a;color:#fff}
+#flyFr .frg button.l1{background:#6d4c00;border:2px solid #ffb300;color:#ffe082}
+#flyFr .frg button.l2{background:#7f1d1d;border:2px solid #e53935;color:#ffcdd2}
+#flyFr .frm{margin-top:6px;background:#3a2e00;color:#ffe082;border-radius:6px;padding:6px 8px;font:400 13px system-ui,sans-serif}
+#flyFr .frm.stop{background:#b71c1c;color:#fff;font-weight:700}
+#flyFr .frn{display:flex;flex-direction:column;gap:5px;padding:10px 12px}
+#flyFr .frn input{height:48px;box-sizing:border-box;width:100%;padding:4px 12px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font:600 17px system-ui,sans-serif;color-scheme:dark;-webkit-user-select:text;user-select:text}
+#flyFr .frn small{color:#999;font-size:12px}
+#flyFr .frhi{padding:2px 12px 8px}
+#flyFr .frhi div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 0;border-top:1px solid #333;font:400 13px system-ui,sans-serif;color:#ddd}
+#flyFr .frhi div:first-child{border-top:0}
+#flyFr .frhi .em{color:#888;padding:8px 0;font-size:13px}
+#flyFr .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
+#flyFr .dot.ok{background:#66bb6a}#flyFr .dot.cau{background:#ffb300}#flyFr .dot.high,#flyFr .dot.nogo{background:#e53935}
+#flyFr .frr{display:flex;align-items:center;gap:10px}
+#flyFr .frl{border-radius:6px;padding:4px 10px;font:700 15px system-ui,sans-serif;white-space:nowrap;border:1px solid}
+#flyFr .frl.ok{background:#1b5e20;border-color:#66bb6a;color:#fff}
+#flyFr .frl.cau{background:#6d4c00;border-color:#ffb300;color:#ffe082}
+#flyFr .frl.high,#flyFr .frl.nogo{background:#7f1d1d;border-color:#e53935;color:#ffcdd2}
+#flyFr .frbar{flex:1;height:10px;background:#333;border-radius:5px;position:relative;min-width:40px}
+#flyFr .frbar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+#flyFr .frbar>span.ok{background:#66bb6a}#flyFr .frbar>span.cau{background:#ffb300}#flyFr .frbar>span.high,#flyFr .frbar>span.nogo{background:#e53935}
+#flyFr .frbar>i{position:absolute;top:-3px;width:2px;height:16px;background:#999}
+#flyFr .frp{font:700 26px system-ui,sans-serif;color:#fff;min-width:64px;text-align:right}
+#flyFr .frs{color:#aaa;font:400 12.5px system-ui,sans-serif}
+#flyFr .frw{background:#3a2e00;color:#ffe082;border-radius:6px;padding:5px 8px;font:400 12.5px system-ui,sans-serif}
+#flyFr .frbt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#flyFr .frbt button{min-height:48px;padding:4px;border-radius:8px;border:1px solid #555;background:#2a2a2a;color:#fff;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;min-width:0}
+#flyFr .frbt button.pr{background:#0f6c78;border-color:#4dd0e1}
+#flyFr .frbt button:disabled{opacity:.55}
+@media (max-width:600px){#flyFr .frg button,#flyFr .frc button{font-size:14px}#flyFr .frbt button{font-size:12.5px}#flyFr .fra div{font-size:13px}#flyFr .frp{font-size:22px;min-width:52px}}
+</style>
+<script id="frat">
+/* v4.9.6: FRAT — ประเมินความเสี่ยงก่อนบิน ปรับจาก EHEST Pre-departure checklist Rev.1 (06/12/2016)
+   ปุ่ม Menu › 🛡 FRAT (data-fm="frat") → หน้าต่าง #flyFr · เก็บในเครื่องอย่างเดียว (heliFratDraft / heliFrat / heliFratName) ไม่ซิงก์
+   คะแนน: s = ลูกเรือ (−3…+5) + ระดับคำตอบ · max = 2n+5 · pct = max(0, round(s/max×100)) · STOP ระดับ 2 = NO-GO · ≥40 เสี่ยงสูง · ≥20 ระวัง */
+(function(){try{const mp=document.getElementById("map");if(!mp)return;
+const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const tst=m=>{try{toast(m)}catch(e){}};
+const MIS=[["pat","ลาดตระเวน/ตรวจการณ์"],["vvip","VVIP"],["med","ส่งต่อผู้ป่วย"],["tac","ยุทธวิธี"],["trn","การฝึก"]];
+const TM=[["day","กลางวัน"],["night","กลางคืน"],["nvg","กลางคืน + NVG"]];
+const P1=[["ins","ครูการบิน",-1],["p1","นักบินที่ 1",0],["p2","นักบินที่ 2",1],["new","นักบินใหม่",2]];
+const P2=P1.concat([["none","ไม่มี (บินคนเดียว)",2]]);
+const CR=[["sen","ลูกเรืออาวุโส",-1],["exp","ลูกเรือมีประสบการณ์",0],["new","ลูกเรือใหม่",1]];
+const DEF1="ระมัดระวังเป็นพิเศษ แจ้งหัวหน้าชุดทราบ";
+const nt=s=>s.tm!=="day",nv=s=>s.tm==="nvg",mi=k=>s=>s.mis===k;
+/* [key, คำถาม, [ปกติ, ระวัง, เสี่ยง], มาตรการ, STOP, มาตรการระดับ 1, แสดงเมื่อ] */
+const SEC=[
+ ["สภาพร่างกายและจิตใจ (นักบินคนที่ 1)",null,[
+  ["body","ร่างกาย",["แข็งแรงปกติ","ไม่สบายเล็กน้อย","ปวดหัว ไข้ หวัด ปวดฟัน"],"หยุด! ขอพักปฏิบัติหน้าที่",1],
+  ["med","ยา",["ไม่ได้กินยาใน 24 ชม.","ยาสามัญทั่วไป","ยาตามใบสั่งแพทย์ หรือยาที่ทำให้ง่วง"],"หยุด! ขอพักปฏิบัติหน้าที่",1,"ตรวจผลข้างเคียงของยาก่อนบิน"],
+  ["sleep","การนอน",["นอนหลับเต็มที่","นอนพอประมาณ หรือไม่ได้นอนมา 13 ชม.","นอนไม่พอ"],"พักผ่อนก่อนบินเที่ยวถัดไป"],
+  ["fat","ความเหนื่อยล้า",["ไม่เหนื่อย","เหนื่อยปานกลาง","อ่อนล้าทั้งกายและใจ"],"หยุด! ขอพักปฏิบัติหน้าที่",1],
+  ["food","อาหารและน้ำ",["ทานอาหารและน้ำพอ","ไม่ได้ทาน 4–6 ชม.","เกิน 6 ชม. อากาศร้อนและไม่มีน้ำบนเครื่อง"],"ทานอาหารและดื่มน้ำก่อนบิน"],
+  ["emo","อารมณ์",["ปกติ","มีเรื่องส่วนตัวเล็กน้อย","เครียดเรื่องครอบครัว การเงิน หรือคดีความ"],"แจ้งหัวหน้าชุด พิจารณาเปลี่ยนตัว"]]],
+ ["ความชำนาญ",null,[
+  ["hcap","ชั่วโมงบินรวม (กัปตัน)",["มากกว่า 1,200","700–1,200","น้อยกว่า 700"],"ศึกษาเส้นทาง จุดหมาย และสภาพอากาศให้ละเอียดก่อนบิน"],
+  ["hp2","ชั่วโมงบินรวม (นักบินคนที่ 2)",["มากกว่า 700","300–700","น้อยกว่า 300"],"บรีฟนักบินคนที่ 2 เพิ่มก่อนบิน",0,"",s=>s.p2!=="none"],
+  ["htyp","ชั่วโมงบินในแบบ",["มากกว่า 300","100–300","น้อยกว่า 100"],"ศึกษาเส้นทาง จุดหมาย และสภาพอากาศให้ละเอียดก่อนบิน"],
+  ["ltyp","บินแบบนี้ครั้งล่าสุด",["ภายใน 30 วัน","30–60 วัน","มากกว่า 60 วัน"],"หยุด! ฝึกทบทวนก่อนปฏิบัติภารกิจ",1,"ทบทวนขั้นตอนฉุกเฉินและบรีฟเพิ่มก่อนบิน"],
+  ["lnt","บินกลางคืนครั้งล่าสุด",["ภายใน 30 วัน","30–90 วัน","เกิน 90 วัน"],"หยุด! ฝึกบินกลางคืนทบทวนก่อน",1,"ทบทวนขั้นตอนการบินกลางคืนก่อนบิน",nt],
+  ["lnv","บิน NVG ครั้งล่าสุด",["ภายใน 30 วัน","30–60 วัน","เกิน 60 วัน"],"หยุด! ฝึก NVG ทบทวนก่อน",1,"ทบทวนขั้นตอน NVG และ goggle failure ก่อนบิน",nv]]],
+ ["ภารกิจ",null,[
+  ["plan","การวางแผน",["วางแผนครบถ้วน","อาศัยประสบการณ์ คำนวณคร่าว ๆ","เร่งรีบ หรือวางแผนไม่พอ"],"เลื่อนเวลาบินถ้าทำได้ ถ้าไม่ได้ให้ NO GO"],
+  ["ord","การสั่งการ",["สั่งการล่วงหน้า","มีเวลาเตรียมการบ้าง","ต้องบินทันที"],"เลื่อนเวลาบินถ้าทำได้ ถ้าไม่ได้ให้ NO GO"],
+  ["lz","ลานจอด",["สำรวจแล้ว หรือใช้ประจำ","เคยลง แต่ยังไม่ได้สำรวจล่าสุด","ไม่เคยลง มีสายไฟหรือสิ่งกีดขวาง"],"บินวนตรวจสอบ (recce) ก่อนลง"],
+  ["low","บินต่ำต่อเนื่องเหนือชุมชน",["ไม่มี","บางช่วง","ตลอดภารกิจ"],"ทบทวนเส้นทางสายไฟและเสาสูง",0,"",mi("pat")],
+  ["notam","NOTAM และเขตห้ามบิน",["ตรวจสอบและประสานแล้ว","ตรวจสอบแล้ว รอยืนยัน","ยังไม่ได้ตรวจสอบ"],"ตรวจ NOTAM และประสาน ATC ก่อนบิน",0,"",mi("vvip")],
+  ["pat","ข้อมูลผู้ป่วยและจุดรับส่ง",["ครบถ้วน","ไม่ครบบางส่วน","ไม่ทราบ"],"ประสานโรงพยาบาลและหน่วยภาคพื้นก่อน",0,"",mi("med")],
+  ["thr","ภัยคุกคามจากภาคพื้น",["ไม่มี","อาจมี","มีรายงานชัดเจน"],"ปรับเส้นทาง ความสูง และจุดลง",0,"",mi("tac")],
+  ["rap","Rappel / hoist / sling",["ไม่มี","มี ทีมฝึกประจำ","มี ทีมไม่คุ้นเคย"],"บรีฟร่วมกับทีมภาคพื้นก่อน",0,"",mi("tac")],
+  ["emg","แบบฝึกฉุกเฉิน",["ไม่มี","จำลองบางส่วน","autorotation หรือดับเครื่องจริง"],"บรีฟขอบเขตและเงื่อนไขยุติการฝึก",0,"",mi("trn")]]],
+ ["อากาศยาน",null,[
+  ["eq","อุปกรณ์สำหรับภารกิจ",["ครบ","บางส่วน","ไม่ครบ"],"ยกเลิกภารกิจ",1],
+  ["def","ข้อบกพร่องที่ทราบ",["ไม่มี","น้อยกว่า 2 รายการ","มากกว่า 2 รายการ"],"หารือมาตรการทดแทน"],
+  ["wb","ใบคำนวณน้ำหนัก",["ทำแล้ว","ไม่ได้ทำ แต่น่าจะอยู่ในเกณฑ์","ไม่ได้ทำ และใกล้ขีดจำกัด"],"ต้องคำนวณน้ำหนักก่อนบิน"],
+  ["perf","สมรรถนะ (น้ำหนัก, DA)",["ห่างขีดจำกัด","ใกล้ขีดจำกัดช่วงเดินทาง","ใกล้ขีดจำกัดขณะปฏิบัติงาน"],"หาทางเลือกอื่น ถ้าไม่ได้ให้ NO GO"]]],
+ ["สภาพแวดล้อม",null,[
+  ["wx","สภาพอากาศ",["ดี","VMC ต่ำกว่าเกณฑ์เล็กน้อย","IMC"],"ศึกษาพยากรณ์อากาศอย่างละเอียด"],
+  ["wind","ลม",["อ่อน","ปานกลาง","แรง หรือกระโชก"],"ศึกษาพยากรณ์อากาศอย่างละเอียด"],
+  ["ts","ฝน / พายุฝนฟ้าคะนอง",["ไม่มี","ฝนเล็กน้อย","ฝนหนัก หรือพายุฝนฟ้าคะนอง (CB)"],"หยุด! ยกเลิกเที่ยวบิน",1],
+  ["haze","หมอกควัน / ฝุ่น",["ไม่มี","มีบ้าง ทัศนวิสัยลดลง","หนาแน่น"],"เตรียมเส้นทางและจุดลงสำรอง"],
+  ["cld","เมฆ",["ไม่มีเมฆในระดับปฏิบัติงาน","เพดานเมฆต่ำ","บินระหว่างชั้นเมฆ ภูเขาถูกบัง"],"ศึกษาพยากรณ์อากาศอย่างละเอียด"],
+  ["ter","ภูมิประเทศ",["พื้นราบ ชนบท","เมือง ชานเมือง","ภูเขา ทะเล ป่าทึบ"],"ตรวจสมรรถนะและอุปกรณ์ ถ้าไม่พร้อมให้ NO GO"]]],
+ ["บินกลางคืน / NVG",nt,[
+  ["moon","แสงจันทร์ / illumination",["สว่างพอ","ปานกลาง","มืดมาก"],"ทบทวนความสูงปลอดภัยต่ำสุด",0,"",nv],
+  ["nfam","ความคุ้นเคยพื้นที่ในเวลากลางคืน",["คุ้นเคย","เคยบินไม่กี่ครั้ง","ไม่เคยบิน"],"ศึกษาเส้นทางและสิ่งกีดขวางเพิ่ม"],
+  ["nlz","ไฟส่องลานจอด",["มีไฟลานจอด","ใช้ไฟรถหรือไฟชั่วคราว","ไม่มีไฟ"],"ประสานหน่วยภาคพื้นจัดไฟ"]]],
+ ["แรงกดดันภายนอก",null,[
+  ["imp","ความสำคัญของภารกิจ",["ยกเลิกได้ง่าย","สำคัญ แต่เลื่อนได้","สำคัญมาก ต้องทำทันที"],"ระมัดระวังเป็นพิเศษ เลื่อนได้ให้เลื่อน"],
+  ["prs","แรงกดดันจากผู้บังคับบัญชา / สื่อ / ผู้โดยสาร",["ไม่มี","มีบ้าง","มีมาก"],"นักบินที่ 1 ตัดสินใจตามความปลอดภัยเป็นหลัก"]]]];
+const Q={};SEC.forEach(c=>c[2].forEach(q=>Q[q[0]]=q));
+const RES={ok:"ยอมรับได้",cau:"ระวัง",high:"ความเสี่ยงสูง",nogo:"NO-GO หยุดบิน"};
+const nm=(L,k)=>(L.find(a=>a[0]===k)||["","-"])[1],wt=(L,k)=>(L.find(a=>a[0]===k)||[0,0,0])[2];
+const sg=v=>v>0?"+"+v:v<0?"−"+(-v):"0";
+/* ---- สถานะ ---- */
+function blank(){return{mis:"pat",tm:"day",tmU:false,p1:"ins",p2:"new",cr:"exp",ans:{},ini:null,signed:0}}
+let S=Object.assign(blank(),lsG("heliFratDraft",{}));if(!S.ans||typeof S.ans!=="object")S.ans={};
+const save=()=>lsS("heliFratDraft",S);
+const vis=s=>{const o=[];SEC.forEach(c=>{if(c[1]&&!c[1](s))return;c[2].forEach(q=>{if(!q[6]||q[6](s))o.push(q)})});return o};
+function crew(s){return wt(P1,s.p1)+wt(P2,s.p2)+wt(CR,s.cr)}
+function calc(s){s=s||S;const V=vis(s),n=V.length;let sum=0,an=0;const stp=[],warn=[];
+ V.forEach(q=>{const a=s.ans[q[0]];if(a===0||a===1||a===2){an++;sum+=a;if(a>0)warn.push([q,a]);if(a===2&&q[4])stp.push(q)}});
+ const c=crew(s),sc=c+sum,mx=2*n+5,pct=Math.max(0,Math.round(sc/mx*100));
+ const res=stp.length?"nogo":pct>=40?"high":pct>=20?"cau":"ok";return{n,an,sum,crew:c,s:sc,max:mx,pct,res,stop:stp.map(q=>q[1]),warn}}
+/* ---- ดวงอาทิตย์ (แนะนำกลางคืน) ---- */
+function sunAlt(dt,la,lo){const r=Math.PI/180,d=dt.getTime()/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*r,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-36e-8*d)*r;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dc=Math.asin(Math.sin(e)*Math.sin(L)),gm=((18.697374558+24.06570982441908*d)%24+24)%24,ha=(gm*15+lo)*r-ra;
+ return Math.asin(Math.sin(la*r)*Math.sin(dc)+Math.cos(la*r)*Math.cos(dc)*Math.cos(ha))/r}
+function depDate(){const v=($("dep")||{}).value||"";const d=new Date();if(/^\d{1,2}:\d{2}/.test(v)){const a=v.split(":").map(Number);d.setHours(a[0],a[1],0,0)}return{d,set:/^\d{1,2}:\d{2}/.test(v),txt:/^\d{1,2}:\d{2}/.test(v)?v.slice(0,5):String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}}
+function posLL(){try{const v=calcData.valid;if(v&&v.length)return[v[0].la,v[0].lo]}catch(e){}try{if(MLP.on&&MLP.la!=null)return[MLP.la,MLP.lo]}catch(e){}try{return ctrLL()}catch(e){}return[13.75,100.5]}
+function isNight(){const p=posLL();return sunAlt(depDate().d,p[0],p[1])<-0.833}
+function autoTm(){if(S.tmU)return;const n=isNight();const t=n?(S.tm==="nvg"?"nvg":"night"):"day";if(S.tm!==t){S.tm=t;save()}}
+/* ---- ข้อมูลอัตโนมัติ ---- */
+function rtName(){try{if(ACT.name)return ACT.name}catch(e){}try{const v=calcData.valid;if(v&&v.length>1)return v[0].name+" - "+v[v.length-1].name}catch(e){}return"-"}
+function heliName(){try{const v=$("heli").value;return v==="c"?"Custom":HELIS[+v].n}catch(e){return"-"}}
+/* ---- หน้าต่าง ---- */
+const FR=document.createElement("div");FR.id="flyFr";FR.className="fly-ui flyo flyw";FR.hidden=true;mp.appendChild(FR);
+["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>FR.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false));
+const chips=(k,L,w)=>`<div class="frc">`+L.map(a=>`<button type="button" data-fk="${k}" data-fv="${a[0]}" class="${S[k]===a[0]?"on":""}">${esc(a[1])}${w?" ("+sg(a[2])+")":""}</button>`).join("")+`</div>`;
+function qHtml(q){const a=S.ans[q[0]],has=a===0||a===1||a===2;let m="";
+ if(a===1||a===2){const st=q[4]&&a===2,tx=q[4]&&a===1?(q[5]||DEF1):q[3];m=`<div class="frm${st?" stop":""}">${st?"":"มาตรการ: "}${esc(tx)}</div>`}
+ return`<div class="frq${has?"":" un"}" data-fq="${q[0]}"><div class="qt">${esc(q[1])}${q[4]?'<span class="st">STOP</span>':""}</div><div class="frg">`+q[2].map((t,i)=>`<button type="button" data-fa="${i}" class="${a===i?"l"+i:""}">${esc(t)}</button>`).join("")+`</div>${m}</div>`}
+function hist(){const H=lsG("heliFrat",[]);if(!Array.isArray(H)||!H.length)return`<div class="em">ยังไม่มีประวัติ</div>`;
+ return H.slice(0,20).map(r=>`<div><span>${esc(r.ds||"")}</span><span>· ${esc(nm(MIS,r.mis))} / ${esc(nm(TM,r.tm))}</span><span class="dot ${esc(r.ir||r.res)}"></span>${r.ip}%<span>→</span><span class="dot ${esc(r.res)}"></span><b>${r.fp}%</b><span>${esc(RES[r.res]||"")}</span><span>· ${esc(r.who||"")}</span></div>`).join("")}
+function bodyHtml(){const dd=depDate();let h=`<div><div class="fra"><div><small>เส้นทาง Active</small>${esc(rtName())}</div><div><small>แบบเฮลิคอปเตอร์</small>${esc(heliName())}</div><div><small>เวลาออกบิน</small>${esc(dd.txt)}${dd.set?"":" (ตอนนี้)"}</div></div><small class="frau">อัตโนมัติ</small></div>`;
+ h+=`<div><div class="frh">ภารกิจ</div>${chips("mis",MIS)}</div>`;
+ h+=`<div><div class="frh">เวลาบิน${S.tmU?"":" <i>· แนะนำจากเวลาออกบิน</i>"}</div>${chips("tm",TM)}</div>`;
+ h+=`<div><div class="frh">นักบินคนที่ 1</div>${chips("p1",P1,1)}</div><div><div class="frh">นักบินคนที่ 2</div>${chips("p2",P2,1)}</div><div><div class="frh">ลูกเรือ</div>${chips("cr",CR,1)}`;
+ h+=`<div class="frcs">คะแนนลูกเรือ: ${esc(nm(P1,S.p1))} (${sg(wt(P1,S.p1))}) + ${esc(nm(P2,S.p2))} (${sg(wt(P2,S.p2))}) + ${esc(nm(CR,S.cr))} (${sg(wt(CR,S.cr))}) = ${sg(crew(S))}</div></div>`;
+ SEC.forEach(c=>{if(c[1]&&!c[1](S))return;const qs=c[2].filter(q=>!q[6]||q[6](S));if(!qs.length)return;h+=`<div class="frk"><b>${esc(c[0])}</b>${qs.map(qHtml).join("")}</div>`});
+ h+=`<div class="frk"><b>ผู้ประเมิน (นักบินคนที่ 1)</b><div class="frn"><input type="text" id="frName" placeholder="ชื่อผู้ประเมิน" autocomplete="off" value="${esc(lsG("heliFratName",""))}"><small>บันทึกและประวัติเก็บในเครื่องนี้เท่านั้น · ใช้ประกอบการตัดสินใจของนักบิน</small></div></div>`;
+ h+=`<div class="frk"><b>ประวัติการประเมิน</b><div class="frhi">${hist()}</div></div>`;return h}
+function footHtml(){const c=calc();let s=`<div class="frr"><span class="frl ${c.res}">${RES[c.res]}</span><div class="frbar"><span class="${c.res}" style="width:${Math.min(100,c.pct)}%"></span><i style="left:20%"></i><i style="left:40%"></i></div><span class="frp">${c.pct}%</span></div>`;
+ s+=`<div class="frs">คะแนน ${c.s} / ${c.max} · ตอบแล้ว ${c.an}/${c.n} ข้อ${S.ini?" · เริ่มต้น "+S.ini.pct+"% → สุดท้าย "+c.pct+"%":""}${c.stop.length?" · STOP: "+esc(c.stop.join(", ")):""}</div>`;
+ if(c.res!=="ok")s+=`<div class="frw">🔔 แจ้ง หน.ฝูงบิน / ผู้บังคับบัญชา เพื่อหาแนวทางป้องกันแก้ไข · ทำตามมาตรการแล้วตอบใหม่เพื่อดูคะแนนสุดท้าย</div>`;
+ s+=`<div class="frbt"><button type="button" data-fb="ini">บันทึกคะแนนเริ่มต้น</button><button type="button" data-fb="sign" class="pr"${S.signed?" disabled":""}>${S.signed?"บันทึกแล้ว ✓":"ลงชื่อและบันทึก"}</button><button type="button" data-fb="share">📤 แชร์ผล</button><button type="button" data-fb="reset">เริ่มใหม่</button></div>`;return s}
+function render(keep){const ob=FR.querySelector(".frb"),st=ob?ob.scrollTop:0;
+ FR.innerHTML=`<div class="foh"><b>🛡 FRAT ประเมินความเสี่ยงก่อนบิน</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="frb">${bodyHtml()}</div><div class="frf">${footHtml()}</div>`;
+ if(keep){const nb=FR.querySelector(".frb");nb.scrollTop=st}}
+function foot(){const f=FR.querySelector(".frf");if(f)f.innerHTML=footHtml()}
+function setQ(k,a){S.ans[k]=a;S.signed=0;save();const el=FR.querySelector(`[data-fq="${k}"]`);if(el)el.outerHTML=qHtml(Q[k]);foot()}
+function shareTxt(){const c=calc(),dd=depDate();let ds="";try{ds=dd.d.toLocaleDateString("th-TH",{day:"2-digit",month:"2-digit",year:"numeric"})}catch(e){}
+ const L=[`FRAT ${ds} ${dd.txt} · ${nm(MIS,S.mis)} · ${nm(TM,S.tm)} · ${heliName()} · ${rtName()}`,`ลูกเรือ: ${nm(P1,S.p1)} + ${nm(P2,S.p2)} + ${nm(CR,S.cr)} (${sg(c.crew)})`,
+  `ผล: ${RES[c.res]} ${c.pct}%${S.ini?" (เริ่มต้น "+S.ini.pct+"%)":""}${c.stop.length?" · STOP: "+c.stop.join(", "):""}`];
+ if(c.warn.length)L.push("ข้อที่ต้องระวัง: "+c.warn.map(w=>w[0][1]+" ("+w[1]+")").join(", "));
+ if(c.an<c.n)L.push(`ตอบแล้ว ${c.an}/${c.n} ข้อ`);L.push("ผู้ประเมิน: "+(lsG("heliFratName","")||"-"));return L.join("\n")}
+function act(k,b){const c=calc();
+ if(k==="ini"){S.ini={pct:c.pct,res:c.res};S.signed=0;save();foot();tst("บันทึกคะแนนเริ่มต้น "+c.pct+"% ("+RES[c.res]+")");return}
+ if(k==="reset"){if(!sure2(b,"ยืนยันเริ่มใหม่?"))return;S.ans={};S.ini=null;S.signed=0;save();render(false);tst("ล้างคำตอบแล้ว (คงตัวเลือกส่วนหัว)");return}
+ if(k==="share"){const t=shareTxt();if(navigator.share){navigator.share({text:t}).catch(()=>{})}else{try{navigator.clipboard.writeText(t).then(()=>tst("คัดลอกผล FRAT แล้ว"),()=>tst("คัดลอกไม่ได้"))}catch(e){tst("คัดลอกไม่ได้")}}return}
+ if(k==="sign"){if(c.an<c.n){tst("ยังไม่ได้ตอบ "+(c.n-c.an)+" ข้อ");const u=FR.querySelector(".frq.un");if(u){u.scrollIntoView({block:"center"});u.classList.remove("flash");void u.offsetWidth;u.classList.add("flash")}return}
+  const inp=$("frName"),who=(inp&&inp.value.trim())||"";if(!who){tst("ใส่ชื่อผู้ประเมินก่อน");if(inp){inp.scrollIntoView({block:"center"});try{inp.focus()}catch(e){}}return}
+  lsS("heliFratName",who);const dd=depDate(),now=new Date();let ds="";try{ds=now.toLocaleDateString("th-TH",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+now.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})}catch(e){}
+  const ip=S.ini?S.ini.pct:c.pct,ir=S.ini?S.ini.res:c.res;
+  const r={t:now.getTime(),ds,dep:dd.txt,mis:S.mis,tm:S.tm,heli:heliName(),rt:rtName(),p1:S.p1,p2:S.p2,cr:S.cr,crew:c.crew,ans:Object.assign({},S.ans),ip,ir,fp:c.pct,res:c.res,stop:c.stop,s:c.s,max:c.max,n:c.n,who};
+  let H=lsG("heliFrat",[]);if(!Array.isArray(H))H=[];H.unshift(r);if(H.length>100)H.length=100;
+  if(!lsS("heliFrat",H)){tst("บันทึกไม่ได้ (พื้นที่เก็บข้อมูลเต็ม?)");return}S.signed=r.t;save();render(true);tst("บันทึกผล FRAT แล้ว: "+RES[c.res]+" "+c.pct+"%");return}}
+FR.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-fx]")){FR.hidden=true;return}
+ const ch=t.closest("[data-fk]");if(ch){const k=ch.dataset.fk,v=ch.dataset.fv;if(S[k]===v&&k!=="tm")return;S[k]=v;if(k==="tm")S.tmU=true;S.signed=0;save();render(true);return}
+ const ab=t.closest("[data-fa]");if(ab){const q=ab.closest("[data-fq]");if(q)setQ(q.dataset.fq,+ab.dataset.fa);return}
+ const bb=t.closest("[data-fb]");if(bb)act(bb.dataset.fb,bb)});
+FR.addEventListener("input",e=>{if(e.target.id==="frName")lsS("heliFratName",e.target.value)});
+window.fratOpen=function(){mp.querySelectorAll(".flyo").forEach(o=>{if(o!==FR)o.hidden=true});autoTm();render(false);FR.hidden=false};
+window.FRATT={calc:s=>calc(s),vis:s=>vis(s).map(q=>q[0]),state:()=>S,set:o=>{Object.assign(S,o);save();if(!FR.hidden)render(true)},sunAlt,isNight,shareTxt,SEC};
+}catch(e){console.error("frat",e)}})();
+</script>
 <script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */
 (function(){try{const mp=document.getElementById("map");if(!mp)return;/* v4.8.8 b6: + LAYER, Saved routes, Aircraft, Summary, จุดพิกัดในเส้นทาง */const IDS=["msar","msel","lbs","lba","fp","lbr","mac","msum","mpt"];
 function fit(){try{if(document.hidden)return;const fly=mp.classList.contains("fly");const R=mp.getBoundingClientRect();let lim=R.bottom-6;if(fly){const B=document.getElementById("flyB");if(B&&!B.hidden&&B.offsetParent){const t=B.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-8)}const sb=document.getElementById("flySb");if(sb&&!sb.hidden&&sb.offsetParent){const t=sb.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-6)}}

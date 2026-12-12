@@ -371,7 +371,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   const lg=await p.evaluate(()=>{const g=e=>e.getBoundingClientRect(),w=$('flyLg'),inp=[...w.querySelectorAll('[data-lg]')];return{vis:!w.hidden,flyw:w.classList.contains('flyw'),keys:inp.map(x=>x.dataset.lg).join(','),minH:Math.min(...inp.map(x=>Math.round(g(x).height))),fs:Math.min(...inp.map(x=>parseFloat(getComputedStyle(x).fontSize))),btn:Math.round(g(w.querySelector('[data-lgp]')).height),pic:$('lpic').value,reg:$('lreg').value,date:$('ldate').value,note:$('lnote').value,ls:JSON.parse(localStorage.getItem('heliLogInfo')||'{}'),w:Math.round(g(w).width),mw:Math.round(g(mp).width),lay:(()=>{const r=k=>g(w.querySelector('[data-lg="'+k+'"]'));const a=r('lpic'),b=r('lreg'),c=r('ldate'),d=r('lfob'),e=r('ltx'),n=r('lnote');return a.width>b.width*1.7&&Math.abs(b.top-c.top)<2&&Math.abs(d.top-e.top)<2&&d.top>b.top&&n.top>d.top&&n.width>b.width*1.7})()}});
   await p.tap('#flyLg [data-lgp]');await W(600);const pr=await p.evaluate(()=>({mc:!/>MC</.test($('plog').innerHTML)&&!/MAG VAR/.test($('plog').innerHTML)&&!/MC = TC/.test($('plog').textContent),sig:(()=>{const P=document.querySelector('#plog .pg').getBoundingClientRect(),S=document.querySelector('#plog .lsig .sg').getBoundingClientRect();return P.bottom-S.bottom<20&&P.right-S.right<30})(),show:$('plog').classList.contains('show'),hid:$('flyLg').hidden,txt:/T47 PIC/.test($('plog').textContent)&&/RTP9999/.test($('plog').textContent)}));
   await p.evaluate(k=>{try{closeLog()}catch(e){}$('lpic').value=k.pic;$('lreg').value=k.reg;$('lnote').value='';if(k.ls==null)localStorage.removeItem('heliLogInfo');else localStorage.setItem('heliLogInfo',k.ls)},keep);await W(200);
-  t('T47 a v4.7.9 b12 Menu เรียง 6 แถว: GPS/Aircraft/Summary · Record/Tracks/Track line · HSI/FMS/RMI · SIM/Flight log/Marks · Refresh/Screen fit/Download · Screen awake/Manual/Waypoint (b5)/Converter (v4.8.4 b7)/Clear screen (v4.8.8)/Exit',od==='gps,ac,sum,rec,trk,show,hsi,fms,rmi,sim,log,mk,ref,fit,dl,wk,man,wpt,conv,clr,exit',od);
+  t('T47 a v4.7.9 b12 Menu เรียง 6 แถว: GPS/Aircraft/Summary · Record/Tracks/Track line · HSI/FMS/RMI · SIM/Flight log/Marks · Refresh/Screen fit/Download · Screen awake/Manual/Waypoint (b5)/Converter (v4.8.4 b7)/Clear screen (v4.8.8)/Exit',od==='gps,ac,sum,rec,trk,show,hsi,fms,rmi,sim,log,frat,mk,ref,fit,dl,wk,man,wpt,conv,clr,exit',od);
   t('T47 b Flight log (b13: PIC เต็มแถว · ทะเบียน+วันที่ · Fuel+Taxi · Remarks ไม่มีค่าแปรผัน · ใบพิมพ์ไม่มี MC ลายเซ็นล่างขวา): หน้าต่างลอย ช่อง ≥ 48 px ตัวอักษร ≥ 17 px เขียนกลับช่องหน้าแรก + จำ PIC/ทะเบียน · ปุ่ม Create Flight Log เปิดตัวอย่างพิมพ์ที่มีค่าที่กรอก',lg.vis&&lg.flyw&&lg.keys==='lpic,lreg,ldate,lfob,ltx,lnote'&&lg.lay&&lg.minH>=48&&lg.fs>=17&&lg.btn>=52&&lg.pic==='T47 PIC'&&lg.reg==='RTP9999'&&lg.date==='2026-12-01'&&lg.note==='T47 note'&&lg.ls.pic==='T47 PIC'&&lg.ls.reg==='RTP9999'&&lg.w<lg.mw-40&&pr.show&&pr.hid&&pr.txt&&pr.mc&&pr.sig,{lg,pr})}
  // v4.7.9 b14: ลบ ค่ายวชิราลงกรณ์ (OSM Airport) · ชื่อเส้นทางที่แสดงบนแผนที่ไม่ทับเส้น + ขอบขาว
  {const o=await p.evaluate(()=>{const keep=JSON.stringify(RO);RO.length=0;
@@ -668,7 +668,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    o.zbig=parseFloat(g('flyZ').style.getPropertyValue('--zb'))>=46&&parseFloat(getComputedStyle(g('flyZ').querySelector('small')).fontSize)>=10&&getComputedStyle(g('flyZ').querySelector('[data-fk="rot"]')).backgroundColor==='rgb(28, 28, 28)'/* v4.9.1: คอลัมน์ขวาสีเดียวกับแถบเมนูบน (เดิม v4.8.7 พื้นขาว) */;
    if(!g('mac').hidden){g('mac').style.width='400px';await w(600);o.save=(JSON.parse(localStorage.getItem('heliPnlSz')||'{}').mac||[])[0]===400;window.pnlSzReset();await w(100);o.reset=!g('mac').style.width}else{o.save=o.reset=true}
    T.querySelector('[data-fk="menu"]').click();await w(250);const M=g('flyM');const od=[...M.querySelectorAll('[data-fm]')].map(x=>x.dataset.fm).join(',');
-   o.menu=od==='gps,ac,sum,rec,trk,show,hsi,fms,rmi,sim,log,mk,ref,fit,dl,wk,man,wpt,conv,clr,fitr,afs,exit'&&getComputedStyle(M.querySelector('.fog')).gridTemplateColumns.split(' ').length===3&&/Exit full screen/.test(M.querySelector('[data-fm="exit"]').textContent);
+   o.menu=od==='gps,ac,sum,rec,trk,show,hsi,fms,rmi,sim,log,frat,mk,ref,fit,dl,wk,man,wpt,conv,clr,fitr,afs,exit'&&getComputedStyle(M.querySelector('.fog')).gridTemplateColumns.split(' ').length===3&&/Exit full screen/.test(M.querySelector('[data-fm="exit"]').textContent);
    let fit=0;const fb=g('fit'),oc=fb.onclick;fb.addEventListener('click',()=>fit++,{once:true});M.querySelector('[data-fm="fitr"]').click();await w(150);o.fitr=fit===1&&M.hidden;
    g('fbHide').click();await w(200);o.hide=g('flyB').hidden&&!g('flySb').hidden;g('flySb').click();await w(200);o.show=!g('flyB').hidden;T.querySelector('[data-fk="hide"]').click();await w(250);{const rb=g('flyR').getBoundingClientRect();o.thin=!g('flyR').hidden&&rb.height<=24&&rb.top<=1&&rb.right>innerWidth-80;}g('flyR').click();await w(250);
    T.querySelector('[data-fk="menu"]').click();await w(200);M.querySelector('[data-fm="exit"]').click();await w(300);o.exit=!mp.classList.contains('full')&&!mp.classList.contains('fly')&&!mp.classList.contains('flypc');
@@ -1209,5 +1209,68 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
  t('T95 v4.9.5 แถบบน 7×2 (WX ถัดจาก Search, NOTAM ถัดจาก TAWS) · WX แตะ = เรดาร์ฝนจริง/แตะอีก = ปิด (จากฝนพยากรณ์ → เรดาร์) ปุ่มติดสีตามสถานะ · NOTAM เปิดหน้าต่าง: เปิด/ปิด ตรงกับแถวใน LAYER, 4 ช่วงเวลา, กำหนดเอง (ช่องวันที่), ความเข้ม, ดึงใหม่, NOTAM ON ROUTE',
   okOrd&&w1.m==='radar'&&w1.on&&w1.sel==='radar'&&w2.m==='off'&&!w2.on&&w3==='radar'&&n1.vis&&n1.k==='NOTAM'&&n1.modes==='มีผลตอนนี้|ช่วงเวลาบิน|ทั้งหมด|กำหนดเอง'&&n1.src&&n2.on&&n2.lay&&n2.btn&&n2.top&&n3.m==='all'&&n3.lay==='all'&&n3.cur==='all'&&n4.m==='cus'&&n4.cus==='2026-12-04T13:00/2026-12-04T18:00'&&n4.op===70&&n4.ref&&n4.age&&n5.pk&&n5.ntw&&!er.length,{ord,w1,w2,w3,n1,n2,n3,n4,n5,er});
  await c.close()}
+// v4.9.6: FRAT (Menu › 🛡 FRAT → #flyFr) — iPad Pro 11 แนวตั้ง + PC 1536×784
+{const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+ const run=async(pc)=>{const er=[];const c=await b.newContext(pc?{viewport:{width:1536,height:784}}:{viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto'+(pc?'&pcfly=1':''));await q.waitForTimeout(1500);
+  const r=await q.evaluate(async(pc)=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={};try{g('kyd').hidden=true;g('kyno').click()}catch(e){}
+   ['heliFrat','heliFratDraft','heliFratName'].forEach(k=>localStorage.removeItem(k));if(!mp.classList.contains('fly'))flyOn();await w(300);
+   // ปุ่มต่อจาก Flight log
+   g('flyT').querySelector('[data-fk="menu"]').click();await w(200);const od=[...g('flyM').querySelectorAll('[data-fm]')].map(x=>x.dataset.fm);o.pos=od[od.indexOf('log')+1]==='frat';
+   const fb=g('flyM').querySelector('[data-fm="frat"]');o.lab=fb.textContent==='🛡 FRAT'&&fb.className==='';
+   fb.click();await w(250);const F=g('flyFr');o.open=!F.hidden&&g('flyM').hidden;
+   // พอดีระหว่าง #flyT กับ #flyB · ไม่เลื่อนแนวนอน
+   const fr=F.getBoundingClientRect(),tr=g('flyT').getBoundingClientRect(),br=g('flyB').getBoundingClientRect();o.fit=fr.top>=tr.bottom-1&&fr.bottom<=br.top+1;
+   const bt=[...F.querySelectorAll('.frf button')].map(x=>x.getBoundingClientRect());o.btn=bt.length===4&&bt.every(x=>x.bottom<=br.top&&x.height>=48);
+   const bd=F.querySelector('.frb');o.nohs=bd.scrollWidth<=bd.clientWidth+1&&F.scrollWidth<=F.clientWidth+1;o.ah=[...F.querySelectorAll('.frg button,.frc button')].every(x=>x.getBoundingClientRect().height>=47.5);
+   o.cards=[...F.querySelectorAll('.frk')].every(k=>k.offsetHeight>=k.querySelector(':scope>b').offsetHeight+40);o.auto=/อัตโนมัติ/.test(F.textContent)&&F.querySelectorAll('.fra div').length===3;
+   // ค่าเริ่มต้นลูกเรือ = +1
+   const X=FRATT;o.crew0=X.calc().crew===1&&/= \+1/.test(F.querySelector('.frcs').textContent)&&/นักบินใหม่ \(\+2\)/.test(F.textContent);
+   // ตัวอย่างข้อ 6: med + night + ครู/ใหม่/มีประสบการณ์ → n=29, 18/63 = 29% ระวัง
+   const ch=(k,v)=>F.querySelector(`[data-fk="${k}"][data-fv="${v}"]`).click();ch('mis','med');ch('tm','night');ch('p1','ins');ch('p2','new');ch('cr','exp');await w(50);
+   const V=X.vis(X.state());o.n29=V.length===29&&V.includes('pat')&&V.includes('lnt')&&!V.includes('lnv')&&!V.includes('moon')&&V.includes('nlz')&&!V.includes('low');
+   // ตอบ 17 คะแนน (ไม่มี STOP ระดับ 2) ผ่านปุ่มจริง
+   const L={sleep:1,food:1,emo:1,hp2:2,htyp:1,ord:2,lz:1,pat:1,def:1,wb:1,wind:1,haze:1,ter:1,nfam:1,imp:1};
+   let tot=0;V.forEach(k=>{const a=L[k]||0;tot+=a;const el=F.querySelector(`[data-fq="${k}"] [data-fa="${a}"]`);el.click()});await w(50);
+   const c=X.calc();o.ex=tot===17&&c.s===18&&c.max===63&&c.pct===29&&c.res==='cau'&&c.an===29&&/ระวัง/.test(F.querySelector('.frl').textContent)&&F.querySelector('.frp').textContent==='29%'&&!!F.querySelector('.frw');
+   o.mit=/มาตรการ: พักผ่อนก่อนบิน/.test(F.querySelector('[data-fq="sleep"]').textContent)&&F.querySelector('[data-fq="sleep"] [data-fa="1"]').classList.contains('l1');
+   // ซ่อน/แสดง: NVG → +lnv +moon · บินคนเดียว → ไม่มี hp2 · tac → +thr +rap −pat · กลางวัน → ไม่มีหมวดกลางคืน
+   ch('tm','nvg');await w(30);let v2=X.vis(X.state());o.nvg=v2.includes('lnv')&&v2.includes('moon');
+   ch('p2','none');await w(30);v2=X.vis(X.state());o.solo=!v2.includes('hp2')&&!F.querySelector('[data-fq="hp2"]');
+   ch('mis','tac');await w(30);v2=X.vis(X.state());o.tac=v2.includes('thr')&&v2.includes('rap')&&!v2.includes('pat');
+   ch('tm','day');await w(30);v2=X.vis(X.state());o.day=!v2.includes('nlz')&&!v2.includes('lnt');
+   o.keep=X.state().ans.pat===1;// คำตอบที่ถูกซ่อนยังเก็บไว้
+   // ลูกเรือ −3 / +5
+   ch('p1','ins');ch('p2','ins');ch('cr','sen');await w(30);const cm=X.calc().crew;ch('p1','new');ch('p2','none');ch('cr','new');await w(30);const cx=X.calc().crew;o.crew=cm===-3&&cx===5;
+   o.neg=X.calc({mis:'pat',tm:'day',p1:'ins',p2:'ins',cr:'sen',ans:{}}).pct===0;
+   // กลับตัวอย่าง แล้ว STOP ระดับ 2 → NO-GO
+   ch('mis','med');ch('tm','night');ch('p1','ins');ch('p2','new');ch('cr','exp');await w(30);
+   F.querySelector('[data-fb="ini"]').click();await w(30);const ini=X.state().ini;o.ini=ini&&ini.pct===29&&/เริ่มต้น 29% → สุดท้าย 29%/.test(F.querySelector('.frs').textContent);
+   F.querySelector('[data-fq="ts"] [data-fa="2"]').click();await w(30);const cs=X.calc();o.stop=cs.res==='nogo'&&/NO-GO/.test(F.querySelector('.frl').textContent)&&F.querySelector('[data-fq="ts"] .frm.stop')&&/หยุด! ยกเลิกเที่ยวบิน/.test(F.querySelector('[data-fq="ts"] .frm').textContent);
+   F.querySelector('[data-fq="ts"] [data-fa="1"]').click();await w(30);o.stop1=/ระมัดระวังเป็นพิเศษ แจ้งหัวหน้าชุดทราบ/.test(F.querySelector('[data-fq="ts"] .frm').textContent)&&!F.querySelector('[data-fq="ts"] .frm.stop');
+   F.querySelector('[data-fq="ts"] [data-fa="0"]').click();
+   // ลงชื่อไม่ได้ถ้าตอบไม่ครบ (NVG เพิ่ม 2 ข้อที่ยังไม่ตอบ)
+   ch('tm','nvg');await w(30);F.querySelector('[data-fb="sign"]').click();await w(100);o.block=JSON.parse(localStorage.getItem('heliFrat')||'[]').length===0&&/ยังไม่ได้ตอบ 2 ข้อ/.test(g('toast').textContent)&&!!F.querySelector('.frq.flash');
+   ch('tm','night');await w(30);F.querySelector('[data-fb="sign"]').click();await w(100);o.noname=JSON.parse(localStorage.getItem('heliFrat')||'[]').length===0;
+   const ni=g('frName');ni.value='ผู้ทดสอบ';ni.dispatchEvent(new Event('input',{bubbles:true}));F.querySelector('[data-fb="sign"]').click();await w(100);
+   const H=JSON.parse(localStorage.getItem('heliFrat')||'[]');o.save=H.length===1&&H[0].fp===29&&H[0].ip===29&&H[0].who==='ผู้ทดสอบ'&&H[0].mis==='med'&&localStorage.getItem('heliFratName')==='"ผู้ทดสอบ"'&&F.querySelectorAll('.frhi div').length===1&&F.querySelector('[data-fb="sign"]').disabled;
+   o.share=/^FRAT .* · ส่งต่อผู้ป่วย · กลางคืน · /.test(X.shareTxt())&&/ลูกเรือ: ครูการบิน \+ นักบินใหม่ \+ ลูกเรือมีประสบการณ์ \(\+1\)/.test(X.shareTxt())&&/ผล: ระวัง 29% \(เริ่มต้น 29%\)/.test(X.shareTxt())&&/ผู้ประเมิน: ผู้ทดสอบ/.test(X.shareTxt());
+   // ร่างคงอยู่หลังปิด/เปิด · ปิดด้วย ✕ · เปิดหน้าต่างอื่นปิด FRAT · ออกโหมดบินซ่อน
+   F.querySelector('[data-fx]').click();await w(50);o.x=F.hidden;window.fratOpen();await w(50);o.draft=X.state().ans.sleep===1&&F.querySelector('[data-fq="sleep"] .l1');
+   g('flyT').querySelector('[data-fk="taws"]').click();await w(150);o.other=F.hidden;g('flyPk').hidden=true;
+   window.fratOpen();await w(50);flyOff();await w(200);o.off=F.hidden;
+   // เริ่มใหม่ (sure2) — ล้างคำตอบ คงส่วนหัว
+   flyOn();await w(300);window.fratOpen();await w(50);const rb=F.querySelector('[data-fb="reset"]');rb.click();await w(20);const st1=Object.keys(X.state().ans).length;F.querySelector('[data-fb="reset"]').click();await w(50);
+   o.reset=st1>0&&Object.keys(X.state().ans).length===0&&X.state().mis==='med'&&X.state().tm==='night'&&!X.state().ini;
+   F.querySelector('[data-fq="body"] [data-fa="1"]').click();await w(30);
+   // แนะนำกลางคืนจากดวงอาทิตย์ (กรุงเทพฯ 12 ธ.ค.: 12:00 = กลางวัน, 21:00 = กลางคืน)
+   const d1=new Date(2026,11,12,12,0),d2=new Date(2026,11,12,21,0);o.sun=X.sunAlt(new Date(Date.UTC(2026,11,12,5,0)),13.75,100.5)>40&&X.sunAlt(new Date(Date.UTC(2026,11,12,14,0)),13.75,100.5)<-30;
+   return o},pc);
+  await q.reload();await q.waitForTimeout(1500);
+  const r2=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n));try{document.getElementById('kyd').hidden=true}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(300);window.fratOpen();await w(100);
+   const F=document.getElementById('flyFr');return{reload:FRATT.state().ans.body===1&&!!F.querySelector('[data-fq="body"] .l1')&&F.querySelectorAll('.frhi div').length===1&&FRATT.state().mis==='med'}});
+  await c.close();return Object.assign(r,r2,{er})};
+ for(const pc of [false,true]){const r=await run(pc);const bad=Object.keys(r).filter(k=>k!=='er'&&!r[k]);
+  t(`T96 v4.9.6 FRAT (${pc?'PC 1536×784':'iPad Pro 11 แนวตั้ง'}): ปุ่ม 🛡 FRAT ต่อจาก Flight log → #flyFr พอดีระหว่างแถบบน/NAV TO ไม่เลื่อนแนวนอน · ตัวอย่าง 18/63 = 29% ระวัง · STOP → NO-GO · ซ่อน/แสดงตามภารกิจ/เวลา/บินคนเดียว · ลูกเรือ −3/+5 · ลงชื่อต้องตอบครบ · ประวัติ/ร่าง/รีโหลด`,!bad.length&&!r.er.length,{bad,er:r.er})}}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
