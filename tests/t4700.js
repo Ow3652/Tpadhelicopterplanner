@@ -1228,15 +1228,17 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    const X=FRATT;o.crew0=X.calc().crew===1&&/= \+1/.test(F.querySelector('.frcs').textContent)&&/นักบินใหม่ \(\+2\)/.test(F.textContent);
    // ตัวอย่างข้อ 6: med + night + ครู/ใหม่/มีประสบการณ์ → n=29, 18/63 = 29% ระวัง
    const ch=(k,v)=>F.querySelector(`[data-fk="${k}"][data-fv="${v}"]`).click();ch('mis','med');ch('tm','night');ch('p1','ins');ch('p2','new');ch('cr','exp');await w(50);
-   const V=X.vis(X.state());o.n29=V.length===29&&V.includes('pat')&&V.includes('lnt')&&!V.includes('lnv')&&!V.includes('moon')&&V.includes('nlz')&&!V.includes('low');
+   const V=X.vis(X.state());o.n29=V.length===31&&V.includes('pat')&&V.includes('lnt')&&!V.includes('lnv')&&!V.includes('moon')&&V.includes('nlz')&&V.includes('low')&&V.includes('htp2')&&!V.includes('fmn');
+   o.mis=[...F.querySelectorAll('[data-fk="mis"]')].map(x=>x.textContent).join('|')==='VVIP|รับส่งบุคคล|รับส่งผู้ป่วย|ยุทธวิธี|การฝึกบิน|การฝึกร่วมกับหน่วยอื่น|Testflight'&&/ชั่วโมงบินรวม \(นักบินที่ 1\)/.test(F.textContent)&&!/กัปตัน/.test(F.textContent)&&/ใกล้ขีดจำกัดขณะ Take-off, Landing/.test(F.textContent);
+   {const vs=m=>X.vis(Object.assign({},X.state(),{mis:m}));o.misq=vs('vvip').includes('fmn')&&vs('vvip').includes('notam')&&vs('jnt').includes('coord')&&vs('tst').includes('test')&&!vs('pax').some(k=>['fmn','coord','test','notam','pat','thr','emg'].includes(k))&&vs('trn').includes('emg')}
    // ตอบ 17 คะแนน (ไม่มี STOP ระดับ 2) ผ่านปุ่มจริง
    const L={sleep:1,food:1,emo:1,hp2:2,htyp:1,ord:2,lz:1,pat:1,def:1,wb:1,wind:1,haze:1,ter:1,nfam:1,imp:1};
    let tot=0;V.forEach(k=>{const a=L[k]||0;tot+=a;const el=F.querySelector(`[data-fq="${k}"] [data-fa="${a}"]`);el.click()});await w(50);
-   const c=X.calc();o.ex=tot===17&&c.s===18&&c.max===63&&c.pct===29&&c.res==='cau'&&c.an===29&&/ระวัง/.test(F.querySelector('.frl').textContent)&&F.querySelector('.frp').textContent==='29%'&&!!F.querySelector('.frw');
+   const c=X.calc();o.ex=tot===17&&c.s===18&&c.max===67&&c.pct===27&&c.res==='cau'&&c.an===31&&/ระวัง/.test(F.querySelector('.frl').textContent)&&F.querySelector('.frp').textContent==='27%'&&!!F.querySelector('.frw');
    o.mit=/มาตรการ: พักผ่อนก่อนบิน/.test(F.querySelector('[data-fq="sleep"]').textContent)&&F.querySelector('[data-fq="sleep"] [data-fa="1"]').classList.contains('l1');
    // ซ่อน/แสดง: NVG → +lnv +moon · บินคนเดียว → ไม่มี hp2 · tac → +thr +rap −pat · กลางวัน → ไม่มีหมวดกลางคืน
    ch('tm','nvg');await w(30);let v2=X.vis(X.state());o.nvg=v2.includes('lnv')&&v2.includes('moon');
-   ch('p2','none');await w(30);v2=X.vis(X.state());o.solo=!v2.includes('hp2')&&!F.querySelector('[data-fq="hp2"]');
+   ch('p2','none');await w(30);v2=X.vis(X.state());o.solo=!v2.includes('hp2')&&!v2.includes('htp2')&&!F.querySelector('[data-fq="hp2"]')&&!F.querySelector('[data-fq="htp2"]');
    ch('mis','tac');await w(30);v2=X.vis(X.state());o.tac=v2.includes('thr')&&v2.includes('rap')&&!v2.includes('pat');
    ch('tm','day');await w(30);v2=X.vis(X.state());o.day=!v2.includes('nlz')&&!v2.includes('lnt');
    o.keep=X.state().ans.pat===1;// คำตอบที่ถูกซ่อนยังเก็บไว้
@@ -1245,7 +1247,7 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    o.neg=X.calc({mis:'pat',tm:'day',p1:'ins',p2:'ins',cr:'sen',ans:{}}).pct===0;
    // กลับตัวอย่าง แล้ว STOP ระดับ 2 → NO-GO
    ch('mis','med');ch('tm','night');ch('p1','ins');ch('p2','new');ch('cr','exp');await w(30);
-   F.querySelector('[data-fb="ini"]').click();await w(30);const ini=X.state().ini;o.ini=ini&&ini.pct===29&&/เริ่มต้น 29% → สุดท้าย 29%/.test(F.querySelector('.frs').textContent);
+   F.querySelector('[data-fb="ini"]').click();await w(30);const ini=X.state().ini;o.ini=ini&&ini.pct===27&&/เริ่มต้น 27% → สุดท้าย 27%/.test(F.querySelector('.frs').textContent);
    F.querySelector('[data-fq="ts"] [data-fa="2"]').click();await w(30);const cs=X.calc();o.stop=cs.res==='nogo'&&/NO-GO/.test(F.querySelector('.frl').textContent)&&F.querySelector('[data-fq="ts"] .frm.stop')&&/หยุด! ยกเลิกเที่ยวบิน/.test(F.querySelector('[data-fq="ts"] .frm').textContent);
    F.querySelector('[data-fq="ts"] [data-fa="1"]').click();await w(30);o.stop1=/ระมัดระวังเป็นพิเศษ แจ้งหัวหน้าชุดทราบ/.test(F.querySelector('[data-fq="ts"] .frm').textContent)&&!F.querySelector('[data-fq="ts"] .frm.stop');
    F.querySelector('[data-fq="ts"] [data-fa="0"]').click();
@@ -1253,8 +1255,8 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    ch('tm','nvg');await w(30);F.querySelector('[data-fb="sign"]').click();await w(100);o.block=JSON.parse(localStorage.getItem('heliFrat')||'[]').length===0&&/ยังไม่ได้ตอบ 2 ข้อ/.test(g('toast').textContent)&&!!F.querySelector('.frq.flash');
    ch('tm','night');await w(30);F.querySelector('[data-fb="sign"]').click();await w(100);o.noname=JSON.parse(localStorage.getItem('heliFrat')||'[]').length===0;
    const ni=g('frName');ni.value='ผู้ทดสอบ';ni.dispatchEvent(new Event('input',{bubbles:true}));F.querySelector('[data-fb="sign"]').click();await w(100);
-   const H=JSON.parse(localStorage.getItem('heliFrat')||'[]');o.save=H.length===1&&H[0].fp===29&&H[0].ip===29&&H[0].who==='ผู้ทดสอบ'&&H[0].mis==='med'&&localStorage.getItem('heliFratName')==='"ผู้ทดสอบ"'&&F.querySelectorAll('.frhi div').length===1&&F.querySelector('[data-fb="sign"]').disabled;
-   o.share=/^FRAT .* · ส่งต่อผู้ป่วย · กลางคืน · /.test(X.shareTxt())&&/ลูกเรือ: ครูการบิน \+ นักบินใหม่ \+ ลูกเรือมีประสบการณ์ \(\+1\)/.test(X.shareTxt())&&/ผล: ระวัง 29% \(เริ่มต้น 29%\)/.test(X.shareTxt())&&/ผู้ประเมิน: ผู้ทดสอบ/.test(X.shareTxt());
+   const H=JSON.parse(localStorage.getItem('heliFrat')||'[]');o.save=H.length===1&&H[0].fp===27&&H[0].ip===27&&H[0].who==='ผู้ทดสอบ'&&H[0].mis==='med'&&localStorage.getItem('heliFratName')==='"ผู้ทดสอบ"'&&F.querySelectorAll('.frhi div').length===1&&F.querySelector('[data-fb="sign"]').disabled;
+   o.share=/^FRAT .* · รับส่งผู้ป่วย · กลางคืน · /.test(X.shareTxt())&&/ลูกเรือ: ครูการบิน \+ นักบินใหม่ \+ ลูกเรือมีประสบการณ์ \(\+1\)/.test(X.shareTxt())&&/ผล: ระวัง 27% \(เริ่มต้น 27%\)/.test(X.shareTxt())&&/ผู้ประเมิน: ผู้ทดสอบ/.test(X.shareTxt());
    // ร่างคงอยู่หลังปิด/เปิด · ปิดด้วย ✕ · เปิดหน้าต่างอื่นปิด FRAT · ออกโหมดบินซ่อน
    F.querySelector('[data-fx]').click();await w(50);o.x=F.hidden;window.fratOpen();await w(50);o.draft=X.state().ans.sleep===1&&F.querySelector('[data-fq="sleep"] .l1');
    g('flyT').querySelector('[data-fk="taws"]').click();await w(150);o.other=F.hidden;g('flyPk').hidden=true;
@@ -1271,6 +1273,6 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    const F=document.getElementById('flyFr');return{reload:FRATT.state().ans.body===1&&!!F.querySelector('[data-fq="body"] .l1')&&F.querySelectorAll('.frhi div').length===1&&FRATT.state().mis==='med'}});
   await c.close();return Object.assign(r,r2,{er})};
  for(const pc of [false,true]){const r=await run(pc);const bad=Object.keys(r).filter(k=>k!=='er'&&!r[k]);
-  t(`T96 v4.9.6 FRAT (${pc?'PC 1536×784':'iPad Pro 11 แนวตั้ง'}): ปุ่ม 🛡 FRAT ต่อจาก Flight log → #flyFr พอดีระหว่างแถบบน/NAV TO ไม่เลื่อนแนวนอน · ตัวอย่าง 18/63 = 29% ระวัง · STOP → NO-GO · ซ่อน/แสดงตามภารกิจ/เวลา/บินคนเดียว · ลูกเรือ −3/+5 · ลงชื่อต้องตอบครบ · ประวัติ/ร่าง/รีโหลด`,!bad.length&&!r.er.length,{bad,er:r.er})}}
+  t(`T96 v4.9.6 FRAT (${pc?'PC 1536×784':'iPad Pro 11 แนวตั้ง'}): ปุ่ม 🛡 FRAT ต่อจาก Flight log → #flyFr พอดีระหว่างแถบบน/NAV TO ไม่เลื่อนแนวนอน · ตัวอย่าง (b3: 31 ข้อ) 18/67 = 27% ระวัง · ภารกิจ 7 แบบ + คำถามเฉพาะ · STOP → NO-GO · ซ่อน/แสดงตามภารกิจ/เวลา/บินคนเดียว · ลูกเรือ −3/+5 · ลงชื่อต้องตอบครบ · ประวัติ/ร่าง/รีโหลด`,!bad.length&&!r.er.length,{bad,er:r.er})}}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
