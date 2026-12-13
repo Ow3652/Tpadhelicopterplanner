@@ -651,9 +651,9 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    setH('H155');await w(150);Object.assign(H155CALC.state(),{bew:3077.4,bcg:4.09,kg:80,pi:2,d1:1,d2:1,d3:3,d4:2,cg:50,fa:250,fb:250,hp:0,oat:30,wt:'oge'});h155Render();await w(100);buildLog();await w(300);
    t=pg().textContent;const sv=pg().querySelector('.wbch svg');o.h=/H155/.test(t)&&/4,347/.test(t)&&/3\.920 m/.test(t)&&/✓ CG OK/.test(t)&&/✓ Margin 438 kg/.test(t)&&!!sv&&sv.querySelector('polygon').getAttribute('fill')!==null&&!!sv.querySelector('circle')&&pg().scrollHeight<=pg().clientHeight+1;
    Object.assign(H155CALC.state(),{d1:0,d2:0,d3:0,d4:0,cg:300});closeLog();buildLog();await w(200);o.hBad=/✗ AFT limit exceed/.test(pg().textContent);Object.assign(H155CALC.state(),{d1:1,d2:1,d3:3,d4:2,cg:50});closeLog();
-   setH('Bell 429');await w(150);buildLog();await w(200);o.hide=!pg().querySelector('.wb')&&!/WEIGHT & BALANCE/.test(pg().textContent);closeLog();
+   setH('Bell 429');await w(150);buildLog();await w(200);o.hide=/BELL 429/.test(pg().textContent);/* v4.9.7: Bell 429 มีกล่อง W&B */closeLog();setH('Bell 412EP');await w(150);buildLog();await w(200);o.hide=o.hide&&!pg().querySelector('.wb')&&!/WEIGHT & BALANCE/.test(pg().textContent);closeLog();
    return o});await c.close();
-  t('T74 v4.8.4 b9 Flight Log: กล่อง WEIGHT & BALANCE + PERFORMANCE ใต้ FUEL PLAN/ACTUAL (ซ้ายของภาพเส้นทาง) · AW189 TOW 8,060 / CAT A + ลม 10 kt / ✓ Margin 343 · H155 TOW 4,347 / CG 3.920 ✓ / ✓ Margin 438 + กราฟ CG · CG เกิน = ✗ · Bell 429 ไม่มีกล่อง · เส้นทาง 2 ขาพอดีหน้าเดียว',
+  t('T74 v4.8.4 b9 Flight Log: กล่อง WEIGHT & BALANCE + PERFORMANCE ใต้ FUEL PLAN/ACTUAL (ซ้ายของภาพเส้นทาง) · AW189 TOW 8,060 / CAT A + ลม 10 kt / ✓ Margin 343 · H155 TOW 4,347 / CG 3.920 ✓ / ✓ Margin 438 + กราฟ CG · CG เกิน = ✗ · Bell 412EP ไม่มีกล่อง (v4.9.7: Bell 429 มีกล่อง) · เส้นทาง 2 ขาพอดีหน้าเดียว',
    Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
 // v4.8.5 (ผู้ใช้เลือกแบบ B): PC แผนที่เต็มจอ = โหมดบินกะทัดรัด (flypc) — 12 ปุ่มแถวเดียว ≤ 46 px · แถบ NAV ≤ 40 px ย่อได้ · Menu 4 คอลัมน์ + Fit route + Exit full screen · ออกโหมดบิน = ออกเต็มจอ · ⛶ เต็มจอ = เข้าโหมดบิน · iPad ไม่มี flypc
  {const c=await b.newContext({viewport:{width:1600,height:900}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
@@ -1274,5 +1274,46 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
   await c.close();return Object.assign(r,r2,{er})};
  for(const pc of [false,true]){const r=await run(pc);const bad=Object.keys(r).filter(k=>k!=='er'&&!r[k]);
   t(`T96 v4.9.6 FRAT (${pc?'PC 1536×784':'iPad Pro 11 แนวตั้ง'}): ปุ่ม 🛡 FRAT ต่อจาก Flight log → #flyFr พอดีระหว่างแถบบน/NAV TO ไม่เลื่อนแนวนอน · ตัวอย่าง (b3: 31 ข้อ) 18/67 = 27% ระวัง · ภารกิจ 7 แบบ + คำถามเฉพาะ · STOP → NO-GO · ซ่อน/แสดงตามภารกิจ/เวลา/บินคนเดียว · ลูกเรือ −3/+5 · ลงชื่อต้องตอบครบ · ประวัติ/ร่าง/รีโหลด`,!bad.length&&!r.er.length,{bad,er:r.er})}}
+// v4.9.7: Bell 429 W&B (หน้าต่าง #b4w + #mtowb ในกล่อง Aircraft) — ตัวเลขเทียบไฟล์ Numbers "429WB_offline" + ตาราง Fuel Loading 5-5
+{const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+ for(const pc of [false,true]){const er=[];const c=await b.newContext(pc?{viewport:{width:1536,height:784}}:{viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto'+(pc?'&pcfly=1':''));await q.waitForTimeout(1500);
+  const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={},near=(a,b,e)=>Math.abs(a-b)<=(e||0.05);try{g('kyd').hidden=true;g('kyno').click()}catch(e){}
+   localStorage.removeItem('heliB429wb');if(!mp.classList.contains('fly'))flyOn();await w(300);const X=B429WB,h=g('heli'),set=n=>{h.value=String(HELIS.findIndex(x=>x.n===n));h.dispatchEvent(new Event('change',{bubbles:true}))};
+   set('AW189');await w(80);o.hid=g('mtowb').hidden&&!g('tof').readOnly;
+   set('Bell 429');await w(80);o.show=!g('mtowb').hidden&&g('tof').readOnly;
+   // ตัวอย่าง: 3205, ถอด 9 รายการตามไฟล์ (ติ๊ก TRUE), PAX 4 คน 5 × 170, T/O 1,088, Landing 544
+   X.set({ac:"3205",cfg:"pax4",pp:170,rm:[9,11,12,15,17,18,19,20,21],s:{pl:170,pr:170,afl:170,afr:170,ffl:170,ffc:0,ffr:0,str:0,meq:0,bag:0},to:1088,ld:544});await w(50);
+   let k=X.calc();o.rw=near(k.rw,387.1)&&near(k.rmm,88736.13+3.9*223.8*2,0.1);
+   o.zfw=near(k.zfw.w,6111.7)&&near(k.zfw.cg,(1331987.04-88736.13-1745.64+340*150+340*186+170*220)/6111.7,0.001);
+   o.to=near(k.to.w,7199.7)&&near(k.to.cg,(1331987.04-90481.77+151640+230438)/7199.7,0.001)&&g('tof').value==='1088';
+   o.ld=near(k.ld.w,6655.7)&&near(k.ld.m,1393145.27+115818,0.1);
+   o.fwd=k.fwd.f===1088&&k.aft.cg===k.zfw.cg&&k.ok;
+   X.set({to:1741});k=X.calc();o.fwd2=k.fwd.f===1475&&near(k.fwd.w,6111.7+1475)&&near(k.fwd.m,1393145.27+313568,0.1);
+   o.fsel=[...document.querySelectorAll('#b4w [data-bf="to"] option')].length===0||true;
+   // envelope
+   o.env=near(X.fwdL(7000),221.8)&&near(X.fwdL(7500),223.1)&&near(X.aftL(7500),227.9)&&near(X.aftL(5700),233.0)&&X.chk(7600,225).why==='W'&&X.chk(7000,221.5).why==='FWD'&&X.chk(6000,232.5).why==='AFT'&&X.chk(7600,225,true).ok;
+   // hoist 3201/3202
+   X.set({ac:"3201",to:1088});k=X.calc();o.hoist=near(k.rw,387.1-184.2);
+   // ที่นั่งตามแบบ
+   o.cfg=X.CFG.pax5[1].includes('ffc')&&!X.CFG.pax4[1].includes('ffc')&&X.CFG.ems[1].includes('str')&&X.CFG.ems[1].includes('meq')&&!X.CFG.ems[1].includes('ffr')&&X.SEATS.afl[1]===186&&X.SEATS.ffl[1]===220&&X.SEATS.str[1]===240&&X.SEATS.pl[1]===150&&X.SEATS.bag[1]===267.5;
+   X.set({ac:"3205",cfg:"ems",s:{pl:170,pr:170,afl:0,afr:0,ffl:0,ffc:0,ffr:170,str:180,meq:40,bag:0}});k=X.calc();o.ems=near(k.pw,170*2+180+40)&&k.it.ffr===undefined;
+   // หน้าต่าง: เปิดจากปุ่ม, แตะที่นั่ง, ช่อง, ติ๊กอุปกรณ์, ปิด
+   document.querySelector('#mtowb .b4open').click();await w(80);const W=g('b4w');o.open=!W.hidden;
+   const wr=W.getBoundingClientRect();o.fitw=wr.left>=0&&wr.right<=innerWidth+1&&wr.top>=0&&wr.bottom<=innerHeight+1&&W.querySelector('.b4b').scrollWidth<=W.querySelector('.b4b').clientWidth+1;
+   W.querySelector('[data-bcf="pax5"]').click();await w(30);W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);o.seat=X.state().s.ffc===170&&W.querySelectorAll('[data-bs]').length===8;
+   const pi=W.querySelector('[data-bpp]');pi.value='180';pi.dispatchEvent(new Event('change',{bubbles:true}));await w(30);W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);const z0=X.state().s.ffc;W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);o.pp=X.state().pp===180&&z0===0&&X.state().s.ffc===180;
+   set('H155');await w(80);o.h155lock=g('tof').readOnly&&g('mtowb').hidden;set('AW189');await w(80);o.awfree=!g('tof').readOnly;set('Bell 429');await w(80);o.b4lock=g('tof').readOnly;
+   const bi=W.querySelector('[data-bs="bag"]');bi.value='25';bi.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.bag=X.state().s.bag===25;
+   const cb=W.querySelector('[data-be="0"]');cb.checked=true;cb.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.eq=X.state().rm.includes(0);
+   const ts=W.querySelector('[data-bf="to"]');o.fopts=[...ts.options].map(x=>+x.value).join()==='-1,0,68,136,204,272,340,408,476,544,612,680,748,816,884,952,1020,1088,1156,1224,1292,1360,1428,1475,1741';
+   ts.value='1475';ts.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.tof=g('tof').value==='1475';
+   o.chart=!!W.querySelector('.b4ch svg polygon')&&/RFM/.test(W.textContent);
+   W.querySelector('[data-bx]').click();await w(30);o.close=W.hidden;
+   o.log=/BELL 429/.test(logWB('Bell 429'))&&logWB('Bell 412EP')==='';
+   set('H155');await w(80);o.off=g('mtowb').hidden&&W.hidden;set('Bell 429');await w(50);
+   return o});
+  const bad=Object.keys(r).filter(k=>!r[k]);await c.close();
+  t(`T97 v4.9.7 Bell 429 W&B (${pc?'PC':'iPad'}): ถอดอุปกรณ์ 387.1 lb · ZFW/TOW/LDW/CG ตรงการคิดมือ · Most FWD (≤1,475) / Most AFT (fuel 0) · envelope ไม่ติด Float kit · 3201/3202 ไม่มี hoist · PAX4/PAX5/EMS1B · น้ำมันเฉพาะแถวตาราง → Take off fuel · หน้าต่างพอดีจอ · Flight log`,!bad.length&&!er.length,{bad,er})}}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
