@@ -25,9 +25,9 @@ t('T1 b v4.7.1 เต็มจอแบบแสดงเมนูทั้ง�
 const u2=await p.evaluate(()=>{const b=$('flyon2');return b&&b.getClientRects().length?Math.round(b.getBoundingClientRect().height):0});
 t('T1 เต็มจอที่ซ่อนเมนูอยู่: มีปุ่ม "✈ โหมดบิน" ในแถบเล็ก ☰ เมนู',u2>0,u2);
 await p.tap('#flyon2');await W(600);
-const EN=await p.evaluate(()=>[...document.querySelectorAll('#flyT button,#flyZ button,#flyR')].map(e=>e.textContent.trim()));
+const EN=await p.evaluate(()=>[...document.querySelectorAll('#flyT button,#flyZ button,#flyNv button,#flyR')].map(e=>e.textContent.trim()));
 t('T2 b ชื่อปุ่มโหมดบินเป็นภาษาอังกฤษ: Prev WP, Next WP, NAV, Coords, Rec Route (ไม่มี Edit route/Prev NAV ในแถบบน)',EN.every(x=>!/[\u0E00-\u0E7F]/.test(x))&&['Prev WP','Next WP','Lat/Lon','Route','SAR','MY POS'].every(k=>EN.some(x=>x.includes(k)))&&!EN.some(x=>/REC Track|Rec Route|Prev NAV|Next NAV/.test(x)),EN.join(' | '));
-const ic=await p.evaluate(()=>{const g=k=>document.querySelector(`#flyT [data-fk="${k}"],#flyZ [data-fk="${k}"]`);return{nav:!g('nav').querySelector('.l'),navT:g('nav').querySelector('.i').textContent,dto:!g('dto').querySelector('.l')&&g('dto').getAttribute('aria-label')==='Direct to'&&g('dto').textContent.trim()==='-D→',me:g('me').querySelector('.i').textContent.charCodeAt(0)===0x2708&&getComputedStyle(g('me').querySelector('.i')).color==='rgb(255, 255, 255)'}});
+const ic=await p.evaluate(()=>{const g=k=>document.querySelector(`#flyT [data-fk="${k}"],#flyZ [data-fk="${k}"],#flyNv [data-fk="${k}"]`);return{nav:!g('nav').querySelector('.l'),navT:g('nav').querySelector('.i').textContent,dto:g('dto').getAttribute('aria-label')==='Direct to'&&g('dto').querySelector('.i').textContent.trim()==='-D→'&&!!g('ac')&&!!g('sum')&&!!g('wpt'),me:g('me').querySelector('.i').textContent.charCodeAt(0)===0x2708&&getComputedStyle(g('me').querySelector('.i')).color==='rgb(255, 255, 255)'}});
 t('T2 d v4.7.3 NAV แสดงแค่สถานะ · D→ เฉพาะสัญลักษณ์ (v4.7.9 b13: -D→) · My position ไอคอนเครื่องบินสีขาว',ic.nav&&/^(NAV|STBY)$/.test(ic.navT)&&ic.dto&&ic.me,ic);
 t('T2 c v4.7.2 แถบบนไม่มี Edit route และ North up (North up อยู่เหนือปุ่มซูม)',await p.evaluate(()=>!document.querySelector('#flyT [data-fk="edit"]')&&!document.querySelector('#flyT [data-fk="rot"]')&&(()=>{const r=document.querySelector('#flyZ [data-fk="rot"]').getBoundingClientRect(),z=document.querySelector('#flyZ [data-fk="zi"]').getBoundingClientRect();return r.bottom<=z.top&&Math.abs(r.left-z.left)<2&&r.height>=64})()));
 const L=await p.evaluate(()=>{const r=e=>{const q=e.getBoundingClientRect();return{t:Math.round(q.top),b:Math.round(q.bottom),l:Math.round(q.left),r:Math.round(q.right),w:Math.round(q.width),h:Math.round(q.height)}};const mr=r(mp);
@@ -55,7 +55,7 @@ t('T4 b v4.7.2 Coords เปิด/ปิดกล่องพิกัด ไ�
 const z0=await p.evaluate(()=>M.z);await p.tap('#flyZ [data-fk="zi"]');await W(200);const z1=await p.evaluate(()=>M.z);await p.tap('#flyZ [data-fk="zo"]');await W(200);const z2=await p.evaluate(()=>M.z);
 t('T5 ปุ่มซูม + / − ทำงาน',z1>z0&&z2<z1,{z0,z1,z2});
 // Direct to
-await p.tap('#flyT [data-fk="dto"]');await W(200);
+await p.evaluate(()=>document.querySelector('#flyNv [data-fk="dto"]').click());await W(200);
 const d1=await p.evaluate(()=>({open:!$('flyD').hidden,rows:[...document.querySelectorAll('#flyD .for')].map(e=>({t:e.querySelector('.fn').textContent,h:Math.round(e.getBoundingClientRect().height)}))}));
 t('T6 D→ เปิดรายการจุดในเส้นทาง แถวสูง ≥ 60 px',d1.open&&d1.rows.length===3&&d1.rows.every(r=>r.h>=60),d1);
 const dw=await p.evaluate(()=>{const r=$('flyD').getBoundingClientRect(),m=mp.getBoundingClientRect(),T=$('flyT').getBoundingClientRect(),B=$('flyB').getBoundingClientRect();return{w:Math.round(r.width),mw:Math.round(m.width),cx:Math.round(r.left+r.width/2),mcx:Math.round(m.left+m.width/2),top:Math.round(r.top),tb:Math.round(T.bottom),bot:Math.round(r.bottom),bt:Math.round(B.top)}});
@@ -63,14 +63,15 @@ t('T6 d v4.7.3 D→ เป็นหน้าต่างกลางจอ (ไ�
 await p.tap('#flyD .for:nth-of-type(2)');await W(300);
 const d2=await p.evaluate(()=>({n:DT&&DT.t&&DT.t.n,closed:$('flyD').hidden,strip:$('fbN').textContent,dis:$('fbD').textContent,brg:$('fbB').textContent}));
 t('T6 แตะจุด BBB: Direct to BBB และแถบตัวเลขแสดงจุด/ระยะ/ทิศ',d2.n==='BBB'&&d2.closed&&d2.strip==='BBB'&&/^\d/.test(d2.dis)&&/°$/.test(d2.brg),d2);
-t('T6 b v4.7.2 ปุ่ม Direct to ไม่ค้างไฟติดระหว่าง NAV',await p.evaluate(()=>!document.querySelector('#flyT [data-fk="dto"]').classList.contains('on')));
+t('T6 c v4.9.8 b2 กล่อง Prev/D→/Next ล่างซ้ายแสดงเมื่อ NAV (ป้าย Zoom อยู่เหนือกล่อง)',await p.evaluate(async()=>{flyUi();await new Promise(r=>setTimeout(r,50));const nv=$('flyNv'),zl=$('flyZl');if(!DT)return 'noDT';const a=nv.getBoundingClientRect(),z=zl.getBoundingClientRect();return !nv.hidden&&a.left<innerWidth/2&&a.bottom>innerHeight*0.7&&z.bottom<=a.top+1}));
+t('T6 b v4.7.2 ปุ่ม Direct to ไม่ค้างไฟติดระหว่าง NAV',await p.evaluate(()=>!document.querySelector('#flyNv [data-fk="dto"]').classList.contains('on')));
 const nv=await p.evaluate(()=>{const b=document.querySelector('#flyZ [data-fk="nav"]');return{t:b.querySelector('.i').textContent,go:b.classList.contains('go')}});
 t('T6 c v4.7.2 ปุ่ม NAV แสดง NAV ไฟเขียวเมื่อกำลัง NAV',nv.t==='NAV'&&nv.go,nv);
-await p.tap('#flyT [data-fk="dto"]');await W(200);const d3=await p.evaluate(()=>[...document.querySelectorAll('#flyD .for')].map(e=>e.querySelector('.fn').textContent));await p.tap('#flyD [data-fx]');
+await p.evaluate(()=>document.querySelector('#flyNv [data-fk="dto"]').click());await W(200);const d3=await p.evaluate(()=>[...document.querySelectorAll('#flyD .for')].map(e=>e.querySelector('.fn').textContent));await p.tap('#flyD [data-fx]');
 t('T6 ระหว่าง NAV รายการ D→ ยังมีจุดเดิมครบ (AAA BBB CCC)',d3.length===3&&/AAA/.test(d3[0])&&/CCC/.test(d3[2]),d3);
 // NAV ถัดไป / ก่อนหน้า
-await p.tap('#flyT [data-fk="next"]');await W(200);const n1=await p.evaluate(()=>DT&&DT.t.n);
-await p.tap('#flyT [data-fk="prev"]');await W(200);const n2=await p.evaluate(()=>DT&&DT.t.n);
+await p.evaluate(()=>document.querySelector('#flyNv [data-fk="next"]').click());await W(200);const n1=await p.evaluate(()=>DT&&DT.t.n);
+await p.evaluate(()=>document.querySelector('#flyNv [data-fk="prev"]').click());await W(200);const n2=await p.evaluate(()=>DT&&DT.t.n);
 t('T7 Next WP → CCC · Prev WP → BBB',n1==='CCC'&&n2==='BBB',{n1,n2});
 await p.tap('#flyZ [data-fk="nav"]');await W(300);const s1=await p.evaluate(()=>({dt:!!DT,t:document.querySelector('#flyZ [data-fk="nav"] .i').textContent}));
 await p.tap('#flyZ [data-fk="nav"]');await W(300);const s2=await p.evaluate(()=>({dt:!!DT,n:DT&&DT.t.n,t:document.querySelector('#flyZ [data-fk="nav"] .i').textContent}));
@@ -664,7 +665,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    o.top=bs.length===14&&tops.size===1&&T.offsetHeight<=46&&bs.every(x=>x.title);
    o.strip=g('flyB').offsetHeight<=40;o.col=parseFloat(g('flyZ').style.getPropertyValue('--zb'))<=54;
    o.panel=getComputedStyle(g('mac')).resize==='horizontal'&&getComputedStyle(g('mac')).overflow==='hidden'&&(g('mac').offsetWidth>=320||g('mac').hidden);
-   o.svg=['prev','next','srch','lay','menu','coord','rul','sar','rrt','taws','hide'].every(k=>T.querySelector(`[data-fk="${k}"] .i svg`));
+   o.svg=['ac','sum','wpt','srch','lay','menu','coord','rul','sar','rrt','taws','hide'].every(k=>T.querySelector(`[data-fk="${k}"] .i svg`));
    o.zbig=parseFloat(g('flyZ').style.getPropertyValue('--zb'))>=46&&parseFloat(getComputedStyle(g('flyZ').querySelector('small')).fontSize)>=10&&getComputedStyle(g('flyZ').querySelector('[data-fk="rot"]')).backgroundColor==='rgb(28, 28, 28)'/* v4.9.1: คอลัมน์ขวาสีเดียวกับแถบเมนูบน (เดิม v4.8.7 พื้นขาว) */;
    if(!g('mac').hidden){g('mac').style.width='400px';await w(600);o.save=(JSON.parse(localStorage.getItem('heliPnlSz')||'{}').mac||[])[0]===400;window.pnlSzReset();await w(100);o.reset=!g('mac').style.width}else{o.save=o.reset=true}
    T.querySelector('[data-fk="menu"]').click();await w(250);const M=g('flyM');const od=[...M.querySelectorAll('[data-fm]')].map(x=>x.dataset.fm).join(',');
@@ -700,7 +701,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  await c.close();t('T78 v4.8.8 กล่อง SAR PATTERN บน iPad (820×1180) จบเหนือแถบล่าง เลื่อนในกล่องถึงปุ่ม SAR ROUTE/SAR AREA ได้',Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
 // v4.8.8 b2: STBY/NAV, D→ กดไม่ได้เมื่อไม่มีตำแหน่ง · ปุ่มย่อ/ขยายแถบ INFO มุมล่างขวา · LAYER · ENR · Zoom n
 {const c=await b.newContext({viewport:{width:820,height:1180},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
- const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),nb=document.querySelector('#flyZ [data-fk="nav"]'),db=document.querySelector('#flyT [data-fk="dto"]'),o={};MLP.on=false;flyUi();o.off=nb.disabled&&db.disabled;
+ const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),nb=document.querySelector('#flyZ [data-fk="nav"]'),db=document.querySelector('#flyNv [data-fk="dto"]'),o={};MLP.on=false;flyUi();o.off=nb.disabled&&db.disabled;
   MLP.on=true;MLP.la=13.7;MLP.lo=100.5;flyUi();o.on=!nb.disabled&&!db.disabled;MLP.on=false;flyUi();
   const H=$('fbHide').getBoundingClientRect(),B=$('flyB').getBoundingClientRect();o.hide=innerWidth-H.right<=16&&B.bottom-H.bottom<=10&&H.top>=B.top;const zq=k=>document.querySelector('#flyZ [data-fk="'+k+'"]').getBoundingClientRect(),w0=zq('zo').width;$('fbHide').click();await w(700);{const zi=zq('zi'),zo=zq('zo'),S2=$('flySb').getBoundingClientRect();o.same=Math.abs(zo.width-w0)<=0.5;o.gap=Math.abs((S2.top-zo.bottom)-(zo.top-zi.bottom))<=1}const S=$('flySb').getBoundingClientRect();const Zi=document.querySelector('#flyZ [data-fk="zi"]').getBoundingClientRect();o.sb=$('flySb').textContent==='▴'&&Math.abs(Zi.right-S.right)<=1&&Math.abs(Zi.width-S.width)<=1&&innerHeight-S.bottom<=1;o.hw=Math.abs(Zi.left-H.left)<=2&&innerWidth-H.right<=1;$('flySb').click();await w(200);
   o.layer=$('fp').querySelector('.ph b').textContent==='LAYER';o.enr=[...document.querySelectorAll('.enron')].every(x=>/^\s*ENR\s*$/.test(x.nextSibling.textContent));await w(500);o.zoom=/^Zoom \d+$/.test($('flyZl').textContent);return o});
@@ -708,7 +709,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
 // v4.8.8 b6: Prev/Next จาง · ไอคอน Airport ใหญ่กว่า OSM Airport 10% · กล่อง Saved routes ลากซ้าย-ขวาได้ · กล่อง LAYER หดไม่เลยแถบล่าง
 {const c=await b.newContext({viewport:{width:820,height:1180},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
  const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={};try{$('kyd').hidden=true}catch(e){}
-  const pv=document.querySelector('#flyT [data-fk="prev"]'),nx=document.querySelector('#flyT [data-fk="next"]'),dt=document.querySelector('#flyT [data-fk="dto"]');o.dim=pv.disabled&&nx.disabled&&getComputedStyle(pv).opacity===getComputedStyle(dt).opacity&&getComputedStyle(nx).opacity===getComputedStyle(dt).opacity;
+  const pv=document.querySelector('#flyNv [data-fk="prev"]'),nx=document.querySelector('#flyNv [data-fk="next"]'),dt=document.querySelector('#flyNv [data-fk="dto"]');o.dim=pv.disabled&&nx.disabled&&getComputedStyle(pv).opacity===getComputedStyle(dt).opacity&&getComputedStyle(nx).opacity===getComputedStyle(dt).opacity;
   const a=DB.AP[0];M.cx=undefined;const sc=k=>{const g=[...document.querySelectorAll('#ov g.hit')].find(e=>e.dataset.poi.startsWith(k+':'));const m=g&&/scale\(([\d.]+)\)/.exec(g.getAttribute('transform'));return m?+m[1]:null};
   const ap=sc('AP'),tp=sc('TP');o.ap=ap!=null&&tp!=null?Math.abs(ap/tp-1.1)<0.01:true;
   const fp=$('fp');fp.hidden=false;await w(100);fp.style.top=(innerHeight-420)+'px';await w(900);o.fp=fp.getBoundingClientRect().bottom<=$('flyB').getBoundingClientRect().top+1&&!!fp.querySelector('.pb').dataset.pf;fp.hidden=true;
@@ -1205,7 +1206,7 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
   const r=P.querySelector('#pkNo');r.value=70;r.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(z=>setTimeout(z,100));
   return{m:NT.mode,cus:NT.cus&&NT.cus.a+'/'+NT.cus.b,op:NT.op,ntf:getComputedStyle($('map')).getPropertyValue('--ntf').trim(),ref:!!P.querySelector('.ntref'),age:!!P.querySelector('#pkNa').textContent}});
  await q.tap('#flyPk [data-pn="rt"]');await q.waitForTimeout(300);const n5=await q.evaluate(()=>({pk:$('flyPk').hidden,ntw:!!$('ntw')&&!$('ntw').hidden}));
- const okOrd=ord==='prev,dto,next,srch,wx,lay,menu,coord,rul,sar,rrt,taws,notam,hide';
+ const okOrd=ord==='ac,sum,wpt,srch,wx,lay,menu,coord,rul,sar,rrt,taws,notam,hide';/* v4.9.8 b2 */
  t('T95 v4.9.5 แถบบน 7×2 (WX ถัดจาก Search, NOTAM ถัดจาก TAWS) · WX แตะ = เรดาร์ฝนจริง/แตะอีก = ปิด (จากฝนพยากรณ์ → เรดาร์) ปุ่มติดสีตามสถานะ · NOTAM เปิดหน้าต่าง: เปิด/ปิด ตรงกับแถวใน LAYER, 4 ช่วงเวลา, กำหนดเอง (ช่องวันที่), ความเข้ม, ดึงใหม่, NOTAM ON ROUTE',
   okOrd&&w1.m==='radar'&&w1.on&&w1.sel==='radar'&&w2.m==='off'&&!w2.on&&w3==='radar'&&n1.vis&&n1.k==='NOTAM'&&n1.modes==='มีผลตอนนี้|ช่วงเวลาบิน|ทั้งหมด|กำหนดเอง'&&n1.src&&n2.on&&n2.lay&&n2.btn&&n2.top&&n3.m==='all'&&n3.lay==='all'&&n3.cur==='all'&&n4.m==='cus'&&n4.cus==='2026-12-04T13:00/2026-12-04T18:00'&&n4.op===70&&n4.ref&&n4.age&&n5.pk&&n5.ntw&&!er.length,{ord,w1,w2,w3,n1,n2,n3,n4,n5,er});
  await c.close()}
@@ -1323,7 +1324,7 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    const mk=to=>({to:{w:to}});let pr=X.perf(mk(6800),{k:'cata',hp:1000,oat:35,w:10});o.pcat=pr.lim===Math.min(7000,Math.round(PT.cata[2][15]*(1+X.fw(X.PK.cata[3],10))))&&pr.m===pr.lim-6800;
    pr=X.perf(mk(7000),{k:'cata',hp:0,oat:50,w:30});o.pwcap=pr.weff===14;
    pr=X.perf(mk(7600),{k:'top',hp:0,oat:30,w:0});o.ptop=pr.lim===7500&&pr.m===-100&&/^Exceed 100 lb \(45 kg\)$/.test(X.perfTxt(pr)[1]);
-   pr=X.perf(mk(5000),{k:'o2',hp:2000,oat:10,w:0});o.pmar=/^เหลือ Margin /.test(X.perfTxt(pr)[1])&&!pr.wind===false;
+   pr=X.perf(mk(5000),{k:'o2',hp:2000,oat:10,w:0});o.pmar=/^Margin available /.test(X.perfTxt(pr)[1])&&!pr.wind===false;
    o.pout=X.perf(mk(6000),{k:'top',hp:10000,oat:45,w:0}).st==='out';
    X.open();await w(50);o.pui=!!W.querySelector('.b4pf [data-bp="k"]')&&!!W.querySelector('.b4pf [data-bp="w"]')===X.PK[X.state().pf.k][3]!=null;W.querySelector('[data-bx]').click();await w(20);
    set('H155');await w(80);o.off=g('mtowb').hidden&&W.hidden;set('Bell 429');await w(50);
