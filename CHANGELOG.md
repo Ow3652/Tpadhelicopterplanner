@@ -6,6 +6,15 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.8 (13 ธ.ค. 2569)
+- Bell 429 W&B (ผู้ใช้สั่ง):
+  - หัวข้อ "อุปกรณ์ที่ถอดออก …/22" ตัวขาว ใหญ่ขึ้น · "ที่นั่ง" → **Configuration** ชื่อ 4 PAX / 5 PAX / EMS
+  - แถว "คนละ" มีช่อง lb + kg (แก้ช่องใดก็ได้)
+  - เปลี่ยน config = ติ๊กถอดอุปกรณ์อัตโนมัติ (แก้เองต่อได้): 4 PAX = med seat Aft C5, Stretcher, AccuVac, Zoll X, Oxylog, center cabinet, sx16, hoist, protect tail rotor, PA L+R · 5 PAX = เหมือน 4 PAX แต่คง Aft C5 · EMS = sx16, hoist, protect tail rotor, PA L+R, Aft C5, Aft R/H4 · ทุก config ถอด med seat Fwd C2 (ผู้ใช้เลือก)
+  - ผังที่นั่งตาม med seat ที่ยังติดอยู่ (H1=AF RH, C2=AF C ใหม่ FS186, H3=AF LH, H4=FF RH, C5=FF C, H6=FF LH) · เปล EMS ยาวเกือบเต็มห้องโดยสารด้านขวา มีหมอน/สายรัด
+  - **Performance** ท้ายหน้าต่าง: HOGE Take off power / HOGE Max cont. power (FMS-11, Hd จากสูตร ISA) / CAT A Helipad (FMS-1) / OEI OGE 30 sec / 2 min (FM-1) · เลือก Hp ทีละ 500 ft, OAT ทีละ 5 °C, ลมหน้า 0–30 kt (OEI/CAT A; CAT A จำกัดลมตาม OAT) · เทียบ Take off weight → "Exceed … lb (… kg)" / "เหลือ Margin … lb (… kg)" · ใบ Flight Log มีแถว Performance
+  - ตารางอ่านจากภาพกราฟที่ผู้ใช้ส่ง (ค่าประมาณ ±50 lb) — ตรวจตัวอย่างในกราฟ: OEI 2 min 1,750 ft 10 °C ≈ 6,150 lb, CAT A 8,000 ft 0 °C ≈ 5,977 lb
+
 ## v4.9.7 b3 (13 ธ.ค. 2569)
 - Bell 429 W&B (ผู้ใช้สั่งจากการทดสอบบนมือถือ):
   - ผลเป็นกล่อง TAKE OFF / LANDING (Weight lb · CG in · limit ✓/✗) ก่อนแถบ WITHIN LIMITS · ตัดแถว Most FWD / Most AFT (แสดงเฉพาะในกราฟ ยังใช้ตัดสินผล) — ใบ Flight Log ตัดเช่นกัน · แก้ตารางผลเรียงเพี้ยนบนจอแคบ

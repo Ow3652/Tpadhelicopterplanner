@@ -1296,12 +1296,18 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    // hoist 3201/3202
    X.set({ac:"3201",to:1088});k=X.calc();o.hoist=near(k.rw,387.1-184.2);
    // ที่นั่งตามแบบ
-   o.cfg=X.CFG.pax5[1].includes('ffc')&&!X.CFG.pax4[1].includes('ffc')&&X.CFG.ems[1].includes('str')&&X.CFG.ems[1].includes('meq')&&!X.CFG.ems[1].includes('ffr')&&X.SEATS.afl[1]===186&&X.SEATS.ffl[1]===220&&X.SEATS.str[1]===240&&X.SEATS.pl[1]===150&&X.SEATS.bag[1]===267.5;
+   /* v4.9.8: ที่นั่งตาม med seat ที่ติดอยู่ + ถอดอัตโนมัติตาม config */
+   const sq=(r)=>X.seatsOf(Object.assign({},X.state(),r)).join();
+   o.cfg=sq({cfg:'pax4',rm:X.AUTORM.pax4})==='pl,pr,afl,afr,ffl,ffr,bag'&&sq({cfg:'pax5',rm:X.AUTORM.pax5})==='pl,pr,afl,afr,ffl,ffc,ffr,bag'&&sq({cfg:'ems',rm:X.AUTORM.ems})==='pl,pr,afl,afr,ffl,str,meq,bag'&&sq({cfg:'pax4',rm:X.AUTORM.pax4.filter(i=>i!==9)}).includes('afc')&&X.CFG.pax4[0]==='4 PAX'&&X.CFG.ems[0]==='EMS'
+    &&X.AUTORM.pax4.join()==='2,3,5,9,12,14,15,17,18,19,20,21'&&X.AUTORM.pax5.join()==='2,3,5,9,14,15,17,18,19,20,21'&&X.AUTORM.ems.join()==='9,11,12,17,18,19,20,21'&&X.SEATS.afc[1]===186&&X.SEATS.afl[1]===186&&X.SEATS.ffl[1]===220&&X.SEATS.str[1]===240&&X.SEATS.pl[1]===150&&X.SEATS.bag[1]===267.5;
    X.set({ac:"3205",cfg:"ems",s:{pl:170,pr:170,afl:0,afr:0,ffl:0,ffc:0,ffr:170,str:180,meq:40,bag:0}});k=X.calc();o.ems=near(k.pw,170*2+180+40)&&k.it.ffr===undefined;
    // หน้าต่าง: เปิดจากปุ่ม, แตะที่นั่ง, ช่อง, ติ๊กอุปกรณ์, ปิด
    document.querySelector('#mtowb .b4open').click();await w(80);const W=g('b4w');o.open=!W.hidden;
    const wr=W.getBoundingClientRect();o.fitw=wr.left>=0&&wr.right<=innerWidth+1&&wr.top>=0&&wr.bottom<=innerHeight+1&&W.querySelector('.b4b').scrollWidth<=W.querySelector('.b4b').clientWidth+1;
-   W.querySelector('[data-bcf="pax5"]').click();await w(30);W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);o.seat=X.state().s.ffc===170&&W.querySelectorAll('[data-bs]').length===8;
+   W.querySelector('[data-bcf="pax4"]').click();await w(30);o.auto4=X.state().rm.join()===X.AUTORM.pax4.join();W.querySelector('[data-bcf="ems"]').click();await w(30);o.auto=X.state().rm.join()===X.AUTORM.ems.join()&&!!W.querySelector('[data-seat="str"]')&&!W.querySelector('[data-seat="ffr"]')&&W.querySelector('#b4w .b4l')&&[...W.querySelectorAll('.b4l')].some(e=>e.textContent==='Configuration');
+   o.sumw=getComputedStyle(W.querySelector('summary')).color==='rgb(255, 255, 255)';
+   const kk=W.querySelector('[data-bppk]');kk.value='80';kk.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.kg=Math.abs(X.state().pp-176.4)<0.06&&Math.abs(+W.querySelector('[data-bppk]').value-80)<0.06;
+   W.querySelector('[data-bcf="pax5"]').click();await w(30);W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);o.seat=X.state().s.ffc===X.state().pp&&W.querySelectorAll('[data-bs]').length===8;
    const pi=W.querySelector('[data-bpp]');pi.value='180';pi.dispatchEvent(new Event('change',{bubbles:true}));await w(30);W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);const z0=X.state().s.ffc;W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);o.pp=X.state().pp===180&&z0===0&&X.state().s.ffc===180;
    set('H155');await w(80);o.h155lock=g('tof').readOnly&&g('mtowb').hidden;set('AW189');await w(80);o.awfree=!g('tof').readOnly;set('Bell 429');await w(80);o.b4lock=g('tof').readOnly;X.open();await w(50);
    const bi=W.querySelector('[data-bs="bag"]');bi.value='25';bi.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.bag=X.state().s.bag===25;
@@ -1310,10 +1316,19 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    ts.value='1475';ts.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.tof=g('tof').value==='1475';
    o.chart=!!W.querySelector('.b4ch svg polygon')&&/RFM/.test(W.textContent);
    W.querySelector('[data-bx]').click();await w(30);o.close=W.hidden;
-   o.log=/BELL 429/.test(logWB('Bell 429'))&&logWB('Bell 412EP')==='';
+   o.log=/BELL 429/.test(logWB('Bell 429'))&&/Performance/.test(logWB('Bell 429'))&&logWB('Bell 412EP')==='';
+   /* v4.9.8 Performance: ตารางจากกราฟ RFM · ตัวอย่างในกราฟ OEI 2 min (1,750 ft ≈ 6,150 lb ที่ 10 °C) / CAT A (8,000 ft 0 °C ≈ 5,977 lb) */
+   const PT=X.PT,ix=h=>h/500,io=t=>(t+40)/5;
+   o.ptab=['top','mcp','cata','o30','o2'].every(k=>PT[k].length===21&&PT[k].every(r=>r.length===19))&&Math.abs(PT.o2[ix(1500)][io(10)]-6207)<=60&&Math.abs(PT.o2[ix(2000)][io(10)]-6096)<=60&&Math.abs(PT.cata[ix(8000)][io(0)]-5977)<=40&&PT.top[ix(10000)][io(45)]===null;
+   const mk=to=>({to:{w:to}});let pr=X.perf(mk(6800),{k:'cata',hp:1000,oat:35,w:10});o.pcat=pr.lim===Math.min(7000,Math.round(PT.cata[2][15]*(1+X.fw(X.PK.cata[3],10))))&&pr.m===pr.lim-6800;
+   pr=X.perf(mk(7000),{k:'cata',hp:0,oat:50,w:30});o.pwcap=pr.weff===14;
+   pr=X.perf(mk(7600),{k:'top',hp:0,oat:30,w:0});o.ptop=pr.lim===7500&&pr.m===-100&&/^Exceed 100 lb \(45 kg\)$/.test(X.perfTxt(pr)[1]);
+   pr=X.perf(mk(5000),{k:'o2',hp:2000,oat:10,w:0});o.pmar=/^เหลือ Margin /.test(X.perfTxt(pr)[1])&&!pr.wind===false;
+   o.pout=X.perf(mk(6000),{k:'top',hp:10000,oat:45,w:0}).st==='out';
+   X.open();await w(50);o.pui=!!W.querySelector('.b4pf [data-bp="k"]')&&!!W.querySelector('.b4pf [data-bp="w"]')===X.PK[X.state().pf.k][3]!=null;W.querySelector('[data-bx]').click();await w(20);
    set('H155');await w(80);o.off=g('mtowb').hidden&&W.hidden;set('Bell 429');await w(50);
    return o});
   const bad=Object.keys(r).filter(k=>!r[k]).concat(r.kd?[r.kd]:[]);await c.close();
-  t(`T97 v4.9.7 Bell 429 W&B (${pc?'PC':'iPad'}): ถอดอุปกรณ์ 387.1 lb · ZFW/TOW/LDW/CG ตรงการคิดมือ · Most FWD (≤1,475) / Most AFT (fuel 0) · envelope ไม่ติด Float kit · 3201/3202 ไม่มี hoist · PAX4/PAX5/EMS1B · น้ำมันเฉพาะแถวตาราง → Take off fuel · หน้าต่างพอดีจอ · b2: ติ๊กอุปกรณ์ไม่เลื่อนขึ้นบนสุด + กราฟแบบ Figure 1-1 (FMS-11) · Flight log`,!bad.length&&!er.length,{bad,er})}}
+  t(`T97 v4.9.7 Bell 429 W&B (${pc?'PC':'iPad'}): v4.9.8 Configuration 4 PAX/5 PAX/EMS ถอดอัตโนมัติ + ที่นั่งตาม med seat + คนละ lb/kg + Performance 5 กราฟ (Exceed/Margin lb+kg, ลมหน้า, CAT A จำกัดลมตาม OAT) · ถอดอุปกรณ์ 387.1 lb · ZFW/TOW/LDW/CG ตรงการคิดมือ · Most FWD (≤1,475) / Most AFT (fuel 0) · envelope ไม่ติด Float kit · 3201/3202 ไม่มี hoist · PAX4/PAX5/EMS1B · น้ำมันเฉพาะแถวตาราง → Take off fuel · หน้าต่างพอดีจอ · b2: ติ๊กอุปกรณ์ไม่เลื่อนขึ้นบนสุด + กราฟแบบ Figure 1-1 (FMS-11) · Flight log`,!bad.length&&!er.length,{bad,er})}}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
