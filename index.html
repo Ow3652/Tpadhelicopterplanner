@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.9-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.9-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -5545,6 +5545,7 @@ window.hwSeatRows=function(o){const on=o.seats.filter(x=>+o.ss[x[0]]>0);return(o
 .hww .hwemp{color:#999;font-size:13px;padding:8px 0}.hww .hwsum2{color:#4dd0e1;font-weight:600;padding-top:6px}
 .hww .hwlb{color:#999;font-size:12px;margin-left:6px}
 @media (max-width:600px){.hww .hwseat{grid-template-columns:1fr}.hww .hwseat svg{max-width:280px;margin:0 auto}}
+#mac .hwsm[hidden]{display:none!important}/* b2: [hidden] ต้องชนะ display:flex (เดิมแสดงทุกแบบ) */
 #mac .hwsm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 2px;font-size:13px;border-top:1px solid var(--line);margin-top:6px}
 #mac .hwsm .b4open{min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid #4dd0e1;background:#0f6c78;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
 #mac .hwsm .hwst{flex:1;min-width:120px}#mac .hwsm .hwst.ok{color:#2e7d32;font-weight:700}#mac .hwsm .hwst.bad{color:#c62828;font-weight:700}#mac .hwsm .hwst.na{color:var(--mute)}
