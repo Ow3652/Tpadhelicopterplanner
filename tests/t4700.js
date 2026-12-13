@@ -1303,9 +1303,9 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    const wr=W.getBoundingClientRect();o.fitw=wr.left>=0&&wr.right<=innerWidth+1&&wr.top>=0&&wr.bottom<=innerHeight+1&&W.querySelector('.b4b').scrollWidth<=W.querySelector('.b4b').clientWidth+1;
    W.querySelector('[data-bcf="pax5"]').click();await w(30);W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);o.seat=X.state().s.ffc===170&&W.querySelectorAll('[data-bs]').length===8;
    const pi=W.querySelector('[data-bpp]');pi.value='180';pi.dispatchEvent(new Event('change',{bubbles:true}));await w(30);W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);const z0=X.state().s.ffc;W.querySelector('[data-seat="ffc"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(30);o.pp=X.state().pp===180&&z0===0&&X.state().s.ffc===180;
-   set('H155');await w(80);o.h155lock=g('tof').readOnly&&g('mtowb').hidden;set('AW189');await w(80);o.awfree=!g('tof').readOnly;set('Bell 429');await w(80);o.b4lock=g('tof').readOnly;
+   set('H155');await w(80);o.h155lock=g('tof').readOnly&&g('mtowb').hidden;set('AW189');await w(80);o.awfree=!g('tof').readOnly;set('Bell 429');await w(80);o.b4lock=g('tof').readOnly;X.open();await w(50);
    const bi=W.querySelector('[data-bs="bag"]');bi.value='25';bi.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.bag=X.state().s.bag===25;
-   const cb=W.querySelector('[data-be="0"]');cb.checked=true;cb.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.eq=X.state().rm.includes(0);
+   W.querySelector('summary').click();await w(200);const bb=W.querySelector('.b4b');bb.scrollTop=Math.min(400,bb.scrollHeight-bb.clientHeight);const sy=bb.scrollTop;const cb=W.querySelector('[data-be="0"]');cb.checked=true;cb.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.eq=X.state().rm.includes(0);o.keep=sy>50&&Math.abs(W.querySelector('.b4b').scrollTop-sy)<=2;if(!o.keep)o.kd=[sy,W.querySelector('.b4b').scrollTop,bb.scrollHeight,bb.clientHeight,W.querySelector('details').open].join();/* b2: ไม่กระโดดขึ้นบนสุด */o.fig=/EXTERNAL LOAD ONLY/.test(W.querySelector('.b4ch').textContent)&&!!W.querySelector('.b4ch pattern#b4h');
    const ts=W.querySelector('[data-bf="to"]');o.fopts=[...ts.options].map(x=>+x.value).join()==='-1,0,68,136,204,272,340,408,476,544,612,680,748,816,884,952,1020,1088,1156,1224,1292,1360,1428,1475,1741';
    ts.value='1475';ts.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.tof=g('tof').value==='1475';
    o.chart=!!W.querySelector('.b4ch svg polygon')&&/RFM/.test(W.textContent);
@@ -1313,7 +1313,7 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    o.log=/BELL 429/.test(logWB('Bell 429'))&&logWB('Bell 412EP')==='';
    set('H155');await w(80);o.off=g('mtowb').hidden&&W.hidden;set('Bell 429');await w(50);
    return o});
-  const bad=Object.keys(r).filter(k=>!r[k]);await c.close();
-  t(`T97 v4.9.7 Bell 429 W&B (${pc?'PC':'iPad'}): ถอดอุปกรณ์ 387.1 lb · ZFW/TOW/LDW/CG ตรงการคิดมือ · Most FWD (≤1,475) / Most AFT (fuel 0) · envelope ไม่ติด Float kit · 3201/3202 ไม่มี hoist · PAX4/PAX5/EMS1B · น้ำมันเฉพาะแถวตาราง → Take off fuel · หน้าต่างพอดีจอ · Flight log`,!bad.length&&!er.length,{bad,er})}}
+  const bad=Object.keys(r).filter(k=>!r[k]).concat(r.kd?[r.kd]:[]);await c.close();
+  t(`T97 v4.9.7 Bell 429 W&B (${pc?'PC':'iPad'}): ถอดอุปกรณ์ 387.1 lb · ZFW/TOW/LDW/CG ตรงการคิดมือ · Most FWD (≤1,475) / Most AFT (fuel 0) · envelope ไม่ติด Float kit · 3201/3202 ไม่มี hoist · PAX4/PAX5/EMS1B · น้ำมันเฉพาะแถวตาราง → Take off fuel · หน้าต่างพอดีจอ · b2: ติ๊กอุปกรณ์ไม่เลื่อนขึ้นบนสุด + กราฟแบบ Figure 1-1 (FMS-11) · Flight log`,!bad.length&&!er.length,{bad,er})}}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
