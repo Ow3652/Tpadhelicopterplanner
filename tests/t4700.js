@@ -1322,11 +1322,17 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    const PT=X.PT,ix=h=>h/500,io=t=>(t+40)/5;const mk0=to=>({to:{w:to}});
    o.ptab=['top','mcp','cata'].every(k=>PT[k].length===21&&PT[k].every(r=>r.length===19))&&Object.keys(X.PK).join()==='top,mcp,cata'&&!PT.o30&&!PT.o2&&Math.abs(PT.cata[ix(8000)][io(0)]-5990)<=40&&PT.top[ix(10000)][io(45)]===null&&X.PK.cata[2]===7500&&/FMS-15/.test(X.PK.cata[1])&&PT.cata[0][0]===7500&&PT.cata[ix(1000)][io(50)]===null&&PT.cata[ix(500)][io(50)]>6000;/* v4.9.10: CAT A = FMS-15 Fig 1A-1 (ตัวอย่าง Ⓐ 8,000 ft 0 °C ≈ 5,990 lb) · ไม่มี OEI OGE 30 s / 2 min */
    {const a=X.perf(mk0(9999),{k:'cata',hp:8000,oat:0,w:10});o.pexA=Math.abs(a.lim-6200)<=40;const b=X.perf(mk0(9999),{k:'cata',hp:8000,oat:0,w:23.6});o.pexB=Math.abs(b.lim-7030)<=60;o.pold=X.perf(mk0(6000),{k:'o2',hp:0,oat:0,w:0}).k==='top'}
+   /* v4.9.10 b2: TDP/LDP Figure 4A-2 (ฉบับ GW ถึง 7,500 lb) ตัวอย่างในกราฟ 8,000 ft 0 °C 5,400 lb 10 kt ≈ 96 ft */
+   {const T=X.tdpCalc;o.tdpEx=Math.abs(T(8000,0,5400,10).v-96)<=6;o.tdpGw=T(4000,20,7600,0).v===null&&/7,500/.test(T(4000,20,7600,0).why)&&T(2000,20,7500,0).v>0;
+    o.tdpCold=T(2000,-30,6000,0).v===null;o.tdpMin=T(0,20,4600,30).v===35;o.tdpMono=T(5000,25,6000,0).v>=T(5000,25,5500,0).v&&T(5000,25,6000,0).v>=T(5000,25,6000,10).v;
+    o.tdpTxt=/^\d+ ft <small>\(\d+ m\)<\/small>$/.test(X.tdpTxt(T(8000,0,5400,10)));}
    const mk=to=>({to:{w:to}});let pr=X.perf(mk(6800),{k:'cata',hp:1000,oat:35,w:10});o.pcat=pr.lim===Math.min(7500,Math.round(PT.cata[2][15]*(1+X.fw(X.PK.cata[3],10))))&&pr.m===pr.lim-6800;
    pr=X.perf(mk(7000),{k:'cata',hp:0,oat:50,w:30});o.pwcap=pr.weff===14;
    pr=X.perf(mk(7600),{k:'top',hp:0,oat:30,w:0});o.ptop=pr.lim===7500&&pr.m===-100&&/^Exceed 100 lb \(45 kg\)$/.test(X.perfTxt(pr)[1]);
    pr=X.perf(mk(5000),{k:'cata',hp:2000,oat:10,w:0});o.pmar=/^Margin available /.test(X.perfTxt(pr)[1])&&!pr.wind===false;
    o.pout=X.perf(mk(6000),{k:'top',hp:10000,oat:45,w:0}).st==='out';
+   {const p0=JSON.parse(JSON.stringify(X.state().pf));X.set({pf:{k:'cata',hp:5000,oat:30,w:10}});X.open();await w(40);const r1=W.querySelector('.b4pf .b4tdp');const ok1=!!r1&&/TDP \/ LDP/.test(r1.previousElementSibling.textContent)&&/Take off weight/.test(r1.previousElementSibling.previousElementSibling.previousElementSibling.textContent);
+    X.set({pf:{k:'top',hp:5000,oat:30,w:0}});await w(30);o.tdpUi=ok1&&!W.querySelector('.b4pf .b4tdp');X.set({pf:{k:'cata',hp:5000,oat:30,w:10}});o.tdpLog=/TDP\/LDP/.test(X.logHtml());X.set({pf:p0});W.querySelector('[data-bx]').click();await w(20);}
    X.open();await w(50);o.pui=!!W.querySelector('.b4pf [data-bp="k"]')&&!!W.querySelector('.b4pf [data-bp="w"]')===X.PK[X.state().pf.k][3]!=null;W.querySelector('[data-bx]').click();await w(20);
    set('H155');await w(80);o.off=g('mtowb').hidden&&W.hidden;set('Bell 429');await w(50);
    return o});

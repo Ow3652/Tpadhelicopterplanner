@@ -6,6 +6,10 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.10 b2 (15 ธ.ค. 2569)
+- Bell 429 Performance (CAT A Helipad): เพิ่มแถว **TDP / LDP** ต่อจาก Take off weight ก่อนกล่อง Margin (ผู้ใช้สั่ง) จาก Figure 4A-2 Sheet 1 Single Engine TDP/LDP Height Determination, Helipad ฉบับ GW ถึง 7,500 lb (ผู้ใช้ส่งแทนฉบับ 7,000) · ใช้ Hp, OAT, Take off weight, ลมปะทะ (unfactored) ของหน้าต่าง Performance · ผลเป็น ft (m) ต่ำสุด 35 ft · ground clearance 15 ft · นอกกราฟแสดง "-" พร้อมเหตุผล (OAT < −20 °C, เกิน Hd 13,000 ft, เกิน Max OAT, GW > 7,500 lb, สูงเกิน 280 ft) · ใบ Flight Log แถว Performance ต่อท้าย TDP/LDP
+- อ่านค่าจากภาพกราฟ (ค่าประมาณ ±5 ft) ตัวอย่างในกราฟ 8,000 ft 0 °C 5,400 lb 10 kt ≈ 96 ft → แอป 95 ft — ไฟล์ให้ตรวจ "Bell 429 TDP-LDP table v4.9.10 b2.html"
+
 ## v4.9.10 (15 ธ.ค. 2569)
 - Bell 429 W&B: Configuration 4 PAX / 5 PAX ถอด injectomatic ให้อัตโนมัติด้วย (EMS คงเดิม)
 - Bell 429 Performance: เอา OEI OGE 30 sec และ OEI OGE 2 min ออก (เหลือ HOGE Take off power / HOGE Max cont. power / CAT A Helipad · ค่าที่เคยเลือกไว้ → HOGE Take off power)
