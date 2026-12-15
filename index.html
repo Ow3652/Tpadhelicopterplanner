@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.11-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.11-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -674,7 +674,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 <div class="mr"><span>Ground speed (kt)</span><span class="st"><button data-t="gs" data-d="-5" aria-label="ลด">−</button><input id="mgs" type="number" min="1" step="any"><button data-t="gs" data-d="5" aria-label="เพิ่ม">+</button></span></div>
 <div class="mr"><span>Reserved fuel (นาที)</span><span class="st"><button data-t="res" data-d="-5" aria-label="ลด">−</button><input id="mres" type="number" min="0" step="1"><button data-t="res" data-d="5" aria-label="เพิ่ม">+</button></span></div>
 <div class="mr"><span>Take off fuel (<span class="lu">lbs</span>)</span><span class="st"><button data-t="tof" data-d="-10" aria-label="ลด">−</button><input id="mtof" type="number" min="0" step="any" placeholder="-"><button data-t="tof" data-d="10" aria-label="เพิ่ม">+</button></span></div><div class="mr"><span>Take off time</span><span class="st"><input id="mdep" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" pattern="[0-2][0-9]:[0-5][0-9]" style="width:96px;text-align:center" aria-label="เวลาออกบิน 24 ชั่วโมง"></span></div></div></div>
-<div id="wxb" hidden><div class="wh"><b id="wxh">ชั้นฝน</b><span id="wxt3"></span><button class="pc" id="wxmin" type="button" aria-label="ย่อ/ขยายกล่องชั้นฝน" title="ย่อ/ขยาย">▾</button></div><div class="r" id="wxtr" hidden><select id="wxtp" aria-label="ชนิดภาพเรดาร์กรมอุตุฯ"><option value="dbz">dBZ</option><option value="rr">Rain rate (อัตราฝน)</option><option value="lt">Lightning (เตือนฟ้าผ่า)</option></select><select id="wxtt" aria-label="ช่วงเวลา"><option value="now">ล่าสุด (ย้อนหลัง 2 ชม.)</option><option value="nc">Nowcast (พยากรณ์ 3 ชม.)</option></select></div><div class="r"><button class="b s" id="wxp" aria-label="เล่น/หยุด">▶</button><input type="range" id="wxs" min="0" max="0" value="0" aria-label="เลื่อนเวลา"><b id="wxt2"></b></div><div class="r">ความโปร่งใสชั้นฝน <input type="range" id="wxo" min="20" max="100" value="75" aria-label="ความเข้มชั้นฝน"></div><div class="lg" id="wxl"></div><div class="nt" id="wxn"></div></div>
+<div id="wxb" hidden><div class="wh"><b id="wxh">ชั้นฝน</b><span id="wxt3"></span><button class="pc" id="wxmin" type="button" aria-label="ย่อ/ขยายกล่องชั้นฝน" title="ย่อ/ขยาย">▾</button></div><div class="r" id="wxtr" hidden><select id="wxtp" aria-label="ชนิดภาพเรดาร์กรมอุตุฯ"><option value="dbz">dBZ</option><option value="rr">Rain rate (อัตราฝน)</option><option value="lt">Lightning (เตือนฟ้าผ่า)</option></select><select id="wxtt" aria-label="ช่วงเวลา"><option value="now">ล่าสุด (ย้อนหลัง 2 ชม.)</option><option value="nc">Nowcast (พยากรณ์ 3 ชม.)</option></select></div><div class="r"><button class="b s" id="wxp" aria-label="เล่น/หยุด">▶</button><button class="b s" id="wxr" aria-label="ดึงข้อมูลเรดาร์ใหม่" title="ดึงข้อมูลใหม่">⟳</button><input type="range" id="wxs" min="0" max="0" value="0" aria-label="เลื่อนเวลา"><b id="wxt2"></b></div><div class="r">ความโปร่งใสชั้นฝน <input type="range" id="wxo" min="20" max="100" value="75" aria-label="ความเข้มชั้นฝน"></div><div class="lg" id="wxl"></div><div class="nt" id="wxn"></div></div>
 <div class="at" id="at"></div><div id="acst" hidden></div><div id="acd" hidden></div></div>
 <div class="chips" id="mopts"><div class="chip grp"><b>Double click สร้าง</b><label><input type="checkbox" id="clk" checked>จุดในเส้นทาง</label><label><input type="checkbox" id="clk2">จุดร่วม</label><label><input type="checkbox" id="clk3">จุดของฉัน</label></div><label class="chip">ขนาดแผนที่ <select id="msz"><option value="m">ปกติ</option><option value="l">ใหญ่ (เต็มความกว้าง)</option><option value="xl">ใหญ่มาก</option></select></label><label class="chip">ชนิดแผนที่ <select id="lay"></select><input type="color" class="blkc" hidden value="#000000" aria-label="สีพื้นหลังแผนที่ว่าง" title="สีพื้นหลังแผนที่ว่าง" style="width:34px;height:26px;padding:0;margin:0 0 0 6px;border:1px solid var(--line);background:none;vertical-align:middle"></label><label class="chip" title="แสดง/ซ่อนทิศทาง / ระยะทาง (Range Bearing) บนเส้นทาง Active"><input type="checkbox" id="rb" checked>R/B</label><label class="chip">ขนาดไอคอน <select id="isz"><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></label><label class="chip">☀ ความสว่างแผนที่ <input type="range" id="bri" min="20" max="100" value="100" style="width:110px" aria-label="ความสว่างแผนที่"></label><label class="chip">🌧 ชั้นฝน <select id="wxm"><option value="off">ปิด</option><option value="radar">ฝนจริง (RainViewer)</option><option value="tmd">ฝนจริง (กรมอุตุฯ)</option><option value="fc">ฝนพยากรณ์</option></select></label><label class="chip" title="ระบายสีภูมิประเทศเทียบกับความสูงบิน (TAWS)"><input type="checkbox" id="twon">⛰ TAWS</label><label class="chip" title="เตือนภูมิประเทศข้างหน้า (FLTA) ตามทิศ/ความเร็วจาก GPS หรือ SIM"><input type="checkbox" id="flon">⚠ FLTA</label><label class="chip">ความสูงบิน <input type="number" id="twalt" min="0" max="25000" step="100" inputmode="numeric" style="width:86px;margin:0 4px"> ft</label><div class="chip" style="flex-wrap:wrap;cursor:default">สีเส้นทาง Active <input type="color" class="rcol" aria-label="เลือกสีเส้นทาง"><span class="sws"></span></div></div>
 <div class="hint">ลากจากเส้นทางบนแผนที่ไปยังตำแหน่งที่ต้องการ เพื่อเพิ่มจุดแทรกระหว่างจุดเดิม ถ้าลากไปใกล้จุดข้อมูลที่แสดงอยู่ (สนามบิน VOR TPAD BPP RP) จะดูดติดและเพิ่มจุดนั้นให้ · คลิกที่จุดของเส้นทางแล้วกด “ลบจุดนี้” เพื่อลบจุด</div>
@@ -2157,14 +2157,19 @@ $("wxm").onchange=()=>wxSet($("wxm").value);
 $("wxs").oninput=()=>{WX.idx=+$("wxs").value;wxLabel();drawMap(false)};
 $("wxo").oninput=()=>{$("wx").style.opacity=$("wxo").value/100};
 $("wxp").onclick=()=>wxPlay(!WX.play);
+$("wxr").onclick=()=>{wxRefresh();const b=$("wxr");b.classList.remove("wxspin");void b.offsetWidth;b.classList.add("wxspin")};
 $("wxmin").onclick=e=>{e.stopPropagation();wxMinSet(!$("wxb").classList.contains("min"))};
 try{if(localStorage.getItem("heliWxMin")==="1")wxMinSet(true)}catch(e){}
 $("wxb").addEventListener("wheel",e=>e.stopPropagation())}
 function wxClear(){for(const[,im]of WX.img)im.remove();WX.img.clear();const c=$("wxc");if(c)c.getContext("2d").clearRect(0,0,c.width,c.height);const k=$("wxk");if(k)k.getContext("2d").clearRect(0,0,k.width,k.height)}
-function wxPlay(on){clearInterval(WX.play);WX.play=null;$("wxp").textContent="▶";if(!on){try{window.wxPkSync&&wxPkSync()}catch(e){}return}
-const fr=WX.mode==="radar"||WX.mode==="tmd",n=fr?WX.frames.length:25;if(n<2)return;if(fr)WX.pre=true;
-$("wxp").textContent="⏸";if(WX.idx>=n-1)WX.idx=0;
-WX.play=setInterval(()=>{WX.idx=(WX.idx+1)%n;$("wxs").value=WX.idx;wxLabel();drawMap(false);if(WX.idx>=n-1)wxPlay(false)},fr?700:500);drawMap(false);try{window.wxPkSync&&wxPkSync()}catch(e){}}
+/* v4.9.11 b2 (ผู้ใช้สั่ง): เล่นวนซ้ำ (Loop) ไม่หยุดเองจนกว่าจะกด ⏸ · ค้างภาพสุดท้าย WXHOLD รอบก่อนเริ่มใหม่ · จำนวนภาพอ่านใหม่ทุกรอบ (รีเฟรชระหว่างเล่นได้) */
+const WXHOLD=2;
+function wxPlay(on){clearInterval(WX.play);WX.play=null;WX.hold=0;$("wxp").textContent="▶";if(!on){try{window.wxPkSync&&wxPkSync()}catch(e){}return}
+const fr=WX.mode==="radar"||WX.mode==="tmd",nf=()=>fr?WX.frames.length:25;if(nf()<2)return;if(fr)WX.pre=true;
+$("wxp").textContent="⏸";if(WX.idx>=nf()-1)WX.idx=0;
+WX.play=setInterval(()=>{const n=nf();if(n<2){wxPlay(false);return}if(WX.idx>=n-1&&WX.hold<WXHOLD){WX.hold++;return}WX.hold=0;WX.idx=(WX.idx+1)%n;$("wxs").value=WX.idx;wxLabel();drawMap(false)},fr?700:500);drawMap(false);try{window.wxPkSync&&wxPkSync()}catch(e){}}
+/* v4.9.11 b2 (ผู้ใช้สั่ง): ⟳ ดึงข้อมูลเรดาร์ใหม่ทันที (ไม่รอรอบอัตโนมัติ) — เล่นอยู่ก็เล่นต่อ */
+function wxRefresh(){if(WX.mode==="radar")wxLoadRadar(true);else if(WX.mode==="tmd"){WX.err="";wxLoadTmd(true)}else return;WX.rfAt=Date.now()}window.wxRefresh=wxRefresh;
 function wxSet(m){wxPlay(false);clearInterval(WX.rt);WX.rt=null;WX.mode=m;WX.pre=false;WX.err="";WX.msg="";wxClear();
 $("wxm").value=m;$("wxm2").value=m;$("wxb").hidden=m==="off";$("wxtr").hidden=m!=="tmd";WX.tok++;if(m!=="tmd")WX.ti.clear();
 if(m==="radar"){WX.frames=[];WX.idx=0;wxSlider(0,0);wxLegend();wxLabel();wxLoadRadar();WX.rt=setInterval(()=>wxLoadRadar(true),300000)}
@@ -2201,7 +2206,7 @@ async function wxLoadTmd(keep){const tok=++WX.tok,P=TMDP[WX.tp]||TMDP.dbz,nc=WX.
  const fr=[];if(nc)for(let k=1;k<=12;k++)fr.push({t:base+k*900e3,k,b:base,u:tmdUrl(P,1,base,k)});else for(let k=7;k>=0;k--){const t=base-k*900e3;fr.push({t,k:0,b:t,u:tmdUrl(P,0,t)})}
  const last=WX.frames[WX.frames.length-1];
  if(!(keep&&last&&last.u===fr[fr.length-1].u)){const was=WX.frames[WX.idx],atEnd=!WX.frames.length||WX.idx>=WX.frames.length-1;WX.frames=fr;
-  if(WX.play)wxPlay(false);WX.idx=nc?(keep&&was?Math.max(0,fr.findIndex(f=>f.t>=was.t)):0):(keep&&was&&!atEnd?Math.max(0,fr.findIndex(f=>f.t>=was.t)):fr.length-1);wxSlider(WX.idx,fr.length-1)}
+  const pl=!!WX.play;if(pl)wxPlay(false);WX.idx=nc?(keep&&was?Math.max(0,fr.findIndex(f=>f.t>=was.t)):0):(keep&&was&&!atEnd?Math.max(0,fr.findIndex(f=>f.t>=was.t)):fr.length-1);wxSlider(WX.idx,fr.length-1);if(pl)wxPlay(true)}
  WX.err="";wxLabel();drawMap(false)}
 function wxTmdSet(o){if(o.tp&&TMDP[o.tp])WX.tp=o.tp;if(o.tt==="nc"||o.tt==="now")WX.tt=o.tt;try{localStorage.setItem("heliWxTmd",JSON.stringify({tp:WX.tp,tt:WX.tt}))}catch(e){}
  $("wxtp").value=WX.tp;$("wxtt").value=WX.tt;if(WX.mode!=="tmd"){wxSet("tmd");return}
@@ -6348,6 +6353,8 @@ const DL=document.createElement("div");DL.id="flyD";DL.className="fly-ui flyo";D
 const KL=document.createElement("div");KL.id="flyK";KL.className="fly-ui flyo";KL.hidden=true;
 const GP=document.createElement("div");GP.id="flyG";GP.className="fly-ui flyo flyw";GP.hidden=true;DL.classList.add("flyw");
 const PK=document.createElement("div");PK.id="flyPk";PK.className="fly-ui flyo flyw";PK.hidden=true;PK.k="";
+/* v4.9.11 b2 (ผู้ใช้สั่ง): หน้าต่าง WX ย่อ = แถบเล็ก #flyWm (▶/❚❚ · ⟳ · ⤢ ขยาย; ไม่มีเวลา — ผู้ใช้สั่ง เพราะป้ายเรดาร์มีเวลาแล้ว) แยกจาก #flyPk จึงไม่ถูกปิดเมื่อเปิดหน้าต่างอื่น · จำสถานะ localStorage heliWxMini */
+const WM=document.createElement("div");WM.id="flyWm";WM.className="fly-ui";WM.hidden=true;
 const SW=document.createElement("div");SW.id="flySar";SW.className="fly-ui flyo flyw";SW.hidden=true;
 const MKW=document.createElement("div");MKW.id="flyMk";MKW.className="fly-ui flyo flyw";MKW.hidden=true;
 const LG=document.createElement("div");LG.id="flyLg";LG.className="fly-ui flyo flyw";LG.hidden=true;
@@ -6356,7 +6363,7 @@ const CV=document.createElement("div");CV.id="flyCv";CV.className="fly-ui flyo f
 const RD=document.createElement("div");RD.id="flyRd";RD.className="fly-ui flyo flyw";RD.hidden=true;/* v4.8.1 b18 ตรวจความพร้อมออฟไลน์ */
 const ER=document.createElement("div");ER.id="flyEr";ER.className="fly-ui flyo flyw";ER.hidden=true;/* v4.8.1 b17 บันทึกปัญหา */
 const RB=document.createElement("button");RB.id="flyRec";RB.type="button";RB.className="fly-ui";RB.hidden=true;RB.setAttribute("aria-label","Track recording — open Tracks");RB.textContent="● REC";
-[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,CV,ER,RD,ZL,NV].forEach(e=>host.appendChild(e));ZL.hidden=false;
+[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,WP,CV,ER,RD,ZL,NV,WM].forEach(e=>host.appendChild(e));ZL.hidden=false;
 /* v4.8.3 b6 (ผู้ใช้สั่ง): โหมดบิน — สลับแถว: แถบ FLT ALT (#twl) ลงไปแถวของแถบ © (ถ้าไม่ทับแถบ ©) และป้าย Z อยู่เหนือแถบ FLT ALT · ไม่มีแถบ TAWS = ตำแหน่งเดิม */
 function zlPos(){const tw=document.getElementById("twl"),at=document.getElementById("at");const on=isFly()&&tw&&!tw.hidden&&tw.offsetParent;
  if(!on){if(tw&&tw.classList.contains("twlo"))tw.classList.remove("twlo");if(ZL.style.bottom)ZL.style.bottom="";return}
@@ -6364,7 +6371,7 @@ function zlPos(){const tw=document.getElementById("twl"),at=document.getElementB
  if(at&&at.offsetParent){const a=at.getBoundingClientRect();if(r.right+6>a.left&&r.bottom>a.top){tw.classList.remove("twlo");r=tw.getBoundingClientRect()}}
  const b=Math.round(mr.bottom-r.top+4)+"px";if(ZL.style.bottom!==b)ZL.style.bottom=b}
 setInterval(()=>{if(document.hidden||!(isFly()||mp.classList.contains("full")))return;const t="Zoom "+M.z;if(ZL.textContent!==t)ZL.textContent=t;try{zlPos()}catch(e){}},400);window.zlPos=()=>{try{zlPos()}catch(e){}};
-["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER,RD,NV].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
+["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,LG,ER,RD,NV,WM].forEach(e=>e.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"?{passive:true}:false)));
 /* v4.8.3: ขนาดปุ่มคอลัมน์ขวาตามความสูงจอจริง — ทุกปุ่ม (รวม NAV/STBY) อยู่ระหว่างแถวบนกับแถบล่างเสมอ */
 function zFit(){if(!isFly()||Z.hidden)return;const bs=[...Z.querySelectorAll("button")].filter(b=>getComputedStyle(b).display!=="none"),n=bs.length;if(!n)return;
  /* v4.8.8 b5: ขนาดปุ่มคอลัมน์ขวาคงที่ ไม่ว่าแถบ INFO จะย่อหรือขยาย (ใช้ความสูงแถบล่าสุดที่เห็น) */if(!B.hidden&&B.offsetHeight)zFit.fbh=B.offsetHeight;const cs=getComputedStyle(mp),ath=parseFloat(cs.getPropertyValue("--ath"))||18,fb=B.hidden?(zFit.fbh||0):B.offsetHeight,top=(T.hidden?0:T.offsetHeight)+8,bot=fb+ath+6,avail=mp.clientHeight-top-bot;
@@ -6375,7 +6382,7 @@ function closeO(except){[MN,DL,KL,GP,MKW,SW,PK,ER,RD,$f("flyFr")].forEach(o=>{if
 function flyOn(){if(!mp.classList.contains("full"))fsToggle();if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}
  mp.classList.add("fly");document.body.classList.add("flying");mp.classList.remove("flyh");/* v4.8.5 */if(PCFLY){mp.classList.add("flypc");document.body.classList.add("flypc")}T.hidden=B.hidden=Z.hidden=false;R.hidden=true;lsSet("heliFly",1);setVars();flyUi();
  setTimeout(()=>{if(mp.classList.contains("uih"))try{$f("uis").click()}catch(e){}setVars();try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
-function flyOff(){mp.classList.remove("fly","flyh","flypc");document.body.classList.remove("flying","flypc");[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,$f("flyFr")].forEach(e=>{if(e)e.hidden=true});lsSet("heliFly",0);setVars();/* v4.8.5: PC — ออกจากโหมดบิน = ออกจากเต็มจอ (ไม่มีแถบเครื่องมือเต็มจอแบบเดิมแล้ว) */if(PCFLY&&mp.classList.contains("full")){fsToggle();setTimeout(()=>{try{dock()}catch(e){}drawMap(false)},0);return}/* กลับสู่หน้าจอเต็มจอตามปกติ (ซ่อนเมนู เหลือแถบ ☰ เมนู) */if(mp.classList.contains("full")&&!mp.classList.contains("uih"))try{$f("hui").click()}catch(e){}setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
+function flyOff(){mp.classList.remove("fly","flyh","flypc");document.body.classList.remove("flying","flypc");[T,B,Z,R,MN,DL,KL,RB,GP,MKW,SW,PK,WM,$f("flyFr")].forEach(e=>{if(e)e.hidden=true});lsSet("heliFly",0);setVars();/* v4.8.5: PC — ออกจากโหมดบิน = ออกจากเต็มจอ (ไม่มีแถบเครื่องมือเต็มจอแบบเดิมแล้ว) */if(PCFLY&&mp.classList.contains("full")){fsToggle();setTimeout(()=>{try{dock()}catch(e){}drawMap(false)},0);return}/* กลับสู่หน้าจอเต็มจอตามปกติ (ซ่อนเมนู เหลือแถบ ☰ เมนู) */if(mp.classList.contains("full")&&!mp.classList.contains("uih"))try{$f("hui").click()}catch(e){}setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}drawMap(false)},0)}
 function flyHide(h){mp.classList.toggle("flyh",h);T.hidden=Z.hidden=h;R.hidden=!h;closeO();setVars();setTimeout(()=>{try{dock();lbTop()}catch(e){}try{flUi()}catch(e){}},0)}
 window.flyOn=flyOn;window.flyOff=flyOff;
 window.clearScreen=function(){let n=0;try{if(ACT.src||pts.some(p=>p.name||p.lat||p.lon)){actUnload();n++}}catch(x){}try{navEnsure()}catch(x){}
@@ -6500,7 +6507,7 @@ function act(k){switch(k){
  case"taws":if(PK.k==="tw"&&!PK.hidden){PK.hidden=true;break}closeO(PK);pkRender("tw");PK.hidden=false;break;
   /* v4.9.5: WX = สลับ ปิด ↔ เรดาร์ฝนจริง (ตัวเลือกเดิม #wxm → wxSet; ฝนพยากรณ์ยังเลือกได้ในกล่อง LAYER) · NOTAM = หน้าต่าง #flyPk แบบ TAWS */
   /* v4.9.11 (ผู้ใช้สั่ง): WX = หน้าต่าง #flyPk เลือกแหล่ง (Off / RainViewer / TMD) · ชนิดภาพ TMD · ล่าสุด/Nowcast · เวลา · ความเข้ม */
-  case"wx":if(PK.k==="wx"&&!PK.hidden){PK.hidden=true;break}closeO(PK);pkRender("wx");PK.hidden=false;break;
+  case"wx":if(!WM.hidden){wmSet(false);break}if(PK.k==="wx"&&!PK.hidden){PK.hidden=true;break}closeO(PK);pkRender("wx");PK.hidden=false;break;
   case"notam":if(PK.k==="nt"&&!PK.hidden){PK.hidden=true;break}closeO(PK);pkRender("nt");PK.hidden=false;break;
  case"hide":flyHide(true);break;
  case"mark":mkAdd();break;case"un":$f("hun").click();break;case"re":$f("hre").click();break;case"zi":$f("zi").click();break;case"zo":$f("zo").click();break}
@@ -6858,10 +6865,10 @@ function pkRender(k){PK.k=k;const bt=(a,t,cls)=>`<button type="button" ${a} clas
  else if(k==="nt"){/* v4.9.5: หน้าต่าง NOTAM — ใช้ตัวควบคุมชุดเดียวกับแถว NOTAM ในกล่อง LAYER (#ntbox) จึงค่าตรงกันเสมอ */const N=window.NT||{},on=!!N.on,md=N.mode||"now",ag=(document.querySelector("#ntbox .ntage")||{}).textContent||"",c=N.cus||{};
   h=`<div class="foh"><b>NOTAM</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+bt('data-pn="on"',"⚠ NOTAM: "+(on?"On":"Off"),on?"on":"")+bt('data-pn="rt"',"📋 NOTAM ON ROUTE")+`</div><div class="pkn pkh">ช่วงเวลา</div><div class="fog pkm">`+[["now","มีผลตอนนี้"],["flt","ช่วงเวลาบิน"],["all","ทั้งหมด"],["cus","กำหนดเอง"]].map(x=>bt(`data-pm="${x[0]}"`,x[1],md===x[0]?"on":"")).join("")+`</div>`+(md==="cus"?`<div class="ntcusw pkcus"><label>ตั้งแต่<input type="datetime-local" class="ntcua" value="${c.a||""}" aria-label="เริ่ม (เวลาไทย)"></label><label>ถึง<input type="datetime-local" class="ntcub" value="${c.b||""}" aria-label="สิ้นสุด (เวลาไทย)"></label><small>เวลาไทย · ไม่เกิน 31 วัน</small></div>`:"")+`<div class="pkop"><span>NOTAM intensity</span><input type="range" id="pkNo" min="0" max="100" step="5" value="${Math.round(N.op==null?40:+N.op)}" aria-label="NOTAM intensity"><b id="pkNoV">${Math.round(N.op==null?40:+N.op)}%</b></div><div class="pkage"><span id="pkNa">${ag.trim()||"ยังไม่มีข้อมูล"}</span><button type="button" class="ntref" title="ดึง NOTAM ใหม่">⟳ ดึงใหม่</button></div><div class="fom pkn">ช่วงเวลาบิน = เวลาออกบิน (Take off time) + เวลาตามแผน · ข้อมูล AEROTHAI ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการ</div>`}
  else if(k==="wx"){/* v4.9.11: หน้าต่าง WX — ใช้ wxSet/wxTmdSet/wxPlay และช่อง #wxs/#wxo ของกล่องชั้นฝนเดิม จึงค่าตรงกันเสมอ */const md=WX.mode,tm=md==="tmd",mx=md==="fc"?24:Math.max(0,WX.frames.length-1),wo=+($f("wxo")||{}).value||75;
-  h=`<div class="foh"><b>WX · RAIN RADAR</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="pkn pkh">แหล่งข้อมูล</div><div class="fog pkw3">`+[["off","Off",""],["radar","RainViewer","ทั่วโลก"],["tmd","TMD","กรมอุตุฯ"]].map(x=>bt(`data-pw="${x[0]}"`,x[1]+(x[2]?`<small>${x[2]}</small>`:""),md===x[0]?"on":"")).join("")+`</div>`
+  h=`<div class="foh"><b>WX · RAIN RADAR</b><span class="pkhb">${md!=="off"?'<button type="button" data-pwm="1" aria-label="ย่อเหลือ Play / Refresh" title="ย่อ">▁</button>':""}<button type="button" data-fx="1" aria-label="Close">✕</button></span></div><div class="pkn pkh">แหล่งข้อมูล</div><div class="fog pkw3">`+[["off","Off",""],["radar","RainViewer","ทั่วโลก"],["tmd","TMD","กรมอุตุฯ"]].map(x=>bt(`data-pw="${x[0]}"`,x[1]+(x[2]?`<small>${x[2]}</small>`:""),md===x[0]?"on":"")).join("")+`</div>`
   +`<div class="pkn pkh">ชนิดภาพ (TMD)</div><div class="fog pkw3${tm?"":" pkdim"}">`+[["dbz","dBZ"],["rr","Rain rate"],["lt","⚡ Lightning"]].map(x=>bt(`data-pwp="${x[0]}"`,x[1],tm&&WX.tp===x[0]?"on":"")).join("")+`</div>`
   +`<div class="pkn pkh">เวลา (TMD)</div><div class="fog pkw2${tm?"":" pkdim"}">`+bt('data-pwt="now"',"ล่าสุด<small>ย้อนหลัง 2 ชม.</small>",tm&&WX.tt!=="nc"?"on":"")+bt('data-pwt="nc"',"Nowcast<small>ฝนพยากรณ์ระยะสั้น 3 ชม.</small>",tm&&WX.tt==="nc"?"on":"")+`</div>`
-  +(md!=="off"?`<div class="pkop pkwt"><button type="button" data-pwy="1" aria-label="Play / Pause"${mx<1?" disabled":""}>${WX.play?"⏸":"▶"}</button><input type="range" id="pkWs" min="0" max="${mx}" value="${Math.min(WX.idx,mx)}" aria-label="เวลา"${mx<1?" disabled":""}><b id="pkWt">${esc(($f("wxt2")||{}).textContent||"")}</b></div>`:"")
+  +(md!=="off"?`<div class="pkop pkwt"><button type="button" data-pwy="1" aria-label="Play / Pause"${mx<1?" disabled":""}>${WX.play?"❚❚":"▶"}</button><button type="button" data-pwr="1" aria-label="Refresh" title="ดึงข้อมูลใหม่">⟳</button><input type="range" id="pkWs" min="0" max="${mx}" value="${Math.min(WX.idx,mx)}" aria-label="เวลา"${mx<1?" disabled":""}><b id="pkWt">${esc(($f("wxt2")||{}).textContent||"")}</b></div>`:"")
   +`<div class="pkop"><span>ความเข้มชั้นฝน</span><input type="range" id="pkWo" min="20" max="100" step="5" value="${wo}" aria-label="ความเข้มชั้นฝน"><b id="pkWoV">${wo}%</b></div>`
   +(WX.err?`<div class="fom pkn" style="color:#ff8a80">${esc(WX.err)}</div>`:"")
   +`<div class="fom pkn">${tm||md==="off"?"TMD = กรมอุตุนิยมวิทยา (TMD RadarGis) ภาพใหม่ทุก 15 นาที เฉพาะไทยและประเทศใกล้เคียง · ":""}${md==="tmd"?"":"RainViewer = เรดาร์ทั่วโลก ทุก 10 นาที · "}ต้องออนไลน์ · ใช้ประกอบการตัดสินใจเท่านั้น ไม่ใช่ข้อมูลอากาศทางการ</div>`}
@@ -6872,10 +6879,23 @@ window.pkRender=pkRender;
 /* v4.9.11: หน้าต่าง WX — แถบเวลา (#wxs) / ความเข้ม (#wxo) */
 PK.addEventListener("input",e=>{const id=e.target.id;if(id==="pkWs"){if(WX.play)wxPlay(false);WX.idx=+e.target.value;const s=$f("wxs");if(s)s.value=WX.idx;wxLabel();drawMap(false)}
  else if(id==="pkWo"){const v=+e.target.value,o=$f("pkWoV"),r=$f("wxo");if(o)o.textContent=v+"%";if(r){r.value=v;r.dispatchEvent(new Event("input",{bubbles:true}))}}});
-window.wxPkSync=()=>{if(PK.hidden||PK.k!=="wx")return;const mx=WX.mode==="fc"?24:Math.max(0,WX.frames.length-1),s=$f("pkWs"),t=$f("pkWt"),p=PK.querySelector("[data-pwy]");
+window.wxPkSync=()=>{try{wmSync()}catch(e){}if(PK.hidden||PK.k!=="wx")return;const mx=WX.mode==="fc"?24:Math.max(0,WX.frames.length-1),s=$f("pkWs"),t=$f("pkWt"),p=PK.querySelector("[data-pwy]");
  const want=WX.mode==="off"?"":"y";if(!!s!==!!want||(s&&+s.max!==mx)||PK.dataset.wm!==WX.mode+WX.tp+WX.tt+(WX.err?1:0)){PK.dataset.wm=WX.mode+WX.tp+WX.tt+(WX.err?1:0);pkRender("wx");return}
- if(s&&document.activeElement!==s)s.value=Math.min(WX.idx,mx);if(t)t.textContent=($f("wxt2")||{}).textContent||"";if(p)p.textContent=WX.play?"⏸":"▶"};
-window.wxPick=()=>{if(!isFly())return;closeO(PK);pkRender("wx");PK.hidden=false};
+ if(s&&document.activeElement!==s)s.value=Math.min(WX.idx,mx);if(t)t.textContent=($f("wxt2")||{}).textContent||"";if(p)p.textContent=WX.play?"❚❚":"▶"};
+window.wxPick=()=>{if(!isFly())return;if(!WM.hidden){wmSet(false);return}closeO(PK);pkRender("wx");PK.hidden=false};
+let WMINI=false;try{WMINI=localStorage.getItem("heliWxMini")==="1"}catch(e){}
+function wmShow(){const on=WMINI&&isFly()&&WX.mode!=="off";if(WM.hidden===on)WM.hidden=!on;return on}
+function wmSync(){if(!wmShow())return;const mx=WX.mode==="fc"?24:Math.max(0,WX.frames.length-1);
+ if(!WM.firstChild)WM.innerHTML='<button type="button" data-wmy="1" aria-label="Play / Pause"></button><button type="button" data-wmr="1" aria-label="Refresh" title="ดึงข้อมูลใหม่">⟳</button><button type="button" data-wmx="1" aria-label="ขยายหน้าต่าง WX" title="ขยาย">⤢</button>';
+ const p=WM.querySelector("[data-wmy]"),pt=WX.play?"❚❚":"▶";if(p.textContent!==pt)p.textContent=pt;p.disabled=mx<1;
+ /* วางชิดซ้ายเหนือป้ายเรดาร์ #wxfb (ถ้าไม่เห็นป้าย = กลางบนใต้แถวปุ่ม) */
+ const fb=$f("wxfb"),r=fb&&!fb.hidden&&fb.getClientRects().length?fb.getBoundingClientRect():null,m=mp.getBoundingClientRect();
+ if(r){const l=Math.round(r.left-m.left)+"px",bt=Math.round(m.bottom-r.top+6)+"px";WM.classList.add("wmb");if(WM.style.left!==l)WM.style.left=l;if(WM.style.bottom!==bt)WM.style.bottom=bt}else{WM.classList.remove("wmb");WM.style.left="";WM.style.bottom=""}}
+function wmSet(on){WMINI=!!on;try{localStorage.setItem("heliWxMini",on?"1":"0")}catch(e){}if(on){PK.hidden=true;wmSync()}else{WM.hidden=true;closeO(PK);pkRender("wx");PK.hidden=false}}
+function wmRefresh(b){try{wxRefresh();toast("กำลังดึงภาพเรดาร์ใหม่…")}catch(e){}if(b){b.classList.remove("wxspin");void b.offsetWidth;b.classList.add("wxspin")}}
+WM.addEventListener("click",e=>{let b;if((b=e.target.closest("[data-wmy]"))){wxPlay(!WX.play);wmSync();return}if((b=e.target.closest("[data-wmr]"))){wmRefresh(b);return}if(e.target.closest("[data-wmx]"))wmSet(false)});
+setInterval(()=>{if(!document.hidden)try{wmSync()}catch(e){}},1000);
+window.WXMINI={set:wmSet,get:()=>WMINI};
 /* v4.8.0: หน้าต่าง TAWS — ความเข้มสี (twSet op, หน่วง 150 ms ขณะลาก) · GPS ALT (twSet gps) · 🔊 เสียง FLTA (flSet snd) */
 PK.addEventListener("input",e=>{if(e.target.id!=="pkNo")return;const v=+e.target.value,o=$f("pkNoV");if(o)o.textContent=v+"%";const r=document.querySelector("#ntop input");if(r){r.value=v;r.dispatchEvent(new Event("input",{bubbles:true}))}});
 /* v4.9.5: หน้าต่าง NOTAM — อัปเดตบรรทัดสถานะ (จำนวน/เวลาที่ดึง) ขณะเปิด โดยไม่วาดทั้งหน้าต่างใหม่ (ไม่ให้ช่องวันที่/คีย์บอร์ดหลุด) */
@@ -6889,6 +6909,8 @@ PK.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){PK.hidden=true
  if((b=e.target.closest("[data-pwp]"))){wxTmdSet({tp:b.dataset.pwp});setTimeout(()=>{pkRender("wx");flyUi()},0);return}
  if((b=e.target.closest("[data-pwt]"))){wxTmdSet({tt:b.dataset.pwt});setTimeout(()=>{pkRender("wx");flyUi()},0);return}
  if((b=e.target.closest("[data-pwy]"))){wxPlay(!WX.play);pkRender("wx");return}
+ if((b=e.target.closest("[data-pwr]"))){wmRefresh(b);return}
+ if((b=e.target.closest("[data-pwm]"))){wmSet(true);return}
  /* v4.9.5: NOTAM — เปิด/ปิดผ่าน .nton และช่วงเวลาผ่าน .ntmode ของแถวในกล่อง LAYER (ตัวจัดการเดิมของโมดูล NOTAM บันทึก/ดึง/วาดให้) */
  if((b=e.target.closest("[data-pn]"))){const g=b.dataset.pn;if(g==="rt"){PK.hidden=true;try{window.ntOpen()}catch(x){}return}
   const c=document.querySelector("#ntbox .nton");if(c){c.checked=!c.checked;c.dispatchEvent(new Event("change",{bubbles:true}))}setTimeout(()=>{pkRender("nt");flyUi()},60);return}
@@ -7930,6 +7952,19 @@ window.FRATT={calc:s=>calc(s),vis:s=>vis(s).map(q=>q[0]),state:()=>S,set:o=>{Obj
 #flyPk .pkwt button:disabled{opacity:.4}
 #flyPk .pkwt b{min-width:120px;font-size:13px;color:#ddd;text-align:right}
 body.flypc #flyPk .fog:is(.pkw3,.pkw2) button{min-height:48px;font-size:15px}
+</style>
+<style id="wxmcss">
+/* v4.9.11 b2: ปุ่ม ⟳ หมุนเมื่อกด · หน้าต่าง WX ปุ่ม ▁ ย่อ · แถบย่อ #flyWm กลางบนใต้แถวปุ่ม */
+@keyframes wxspin{to{transform:rotate(360deg)}}.wxspin{animation:wxspin .8s linear}
+#flyPk .foh .pkhb{display:flex;gap:8px}
+#flyPk .pkwt button[data-pwr]{font-size:22px}
+#flyWm{position:absolute;z-index:32;left:50%;transform:translateX(-50%);top:calc(var(--flyt,66px) + 10px);display:flex;align-items:center;gap:8px;padding:6px;border-radius:14px;border:1px solid #666;background:rgba(10,10,10,.92);box-shadow:0 4px 16px rgba(0,0,0,.45);color:#fff;font:700 14px system-ui,sans-serif}
+#flyWm[hidden]{display:none}
+#flyWm button{width:56px;height:48px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:700 22px system-ui,sans-serif;cursor:pointer}
+#flyWm button:disabled{opacity:.4}
+#flyWm button[data-wmx]{width:44px;font-size:18px;background:#1c1c1c}
+#flyWm.wmb{top:auto;transform:none}
+body.flypc #flyWm button{width:44px;height:38px;font-size:18px}
 </style>
 <script id="tmdwx">
 /* v4.9.11 (ผู้ใช้สั่ง): ป้ายเรดาร์ฝนมุมล่างซ้ายในโหมดบิน #wxfb = แถบสี + "🌧 แหล่ง เวลา LT [n min ago]" (เขียว ≤ 20 นาที · ส้ม ≤ 60 · แดง > 60 — Nowcast นับจากภาพสังเกตที่ใช้เป็นฐาน) · แตะ = window.wxPick() · วางเหนือ #flyZl/#twl/#uwl/#flyNv ที่อยู่ซีกซ้าย */

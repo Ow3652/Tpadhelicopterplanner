@@ -64,7 +64,7 @@ const w5=await p.evaluate(async()=>{const s=$('pkWs');s.value=2;s.dispatchEvent(
 t('T5 แถบเวลาในหน้าต่าง WX: เลื่อนไปภาพที่ 3 → WX.idx=2 ป้าย "นาทีที่แล้ว" · ความเข้ม 60% → #wx opacity 0.6',w5.idx===2&&w5.max===7&&w5.ws==='2'&&/นาทีที่แล้ว/.test(w5.lab)&&Math.abs(+w5.op-.6)<.01&&w5.ov==='60%',w5);
 await p.tap('#flyPk [data-pwy]');await W(1600);
 const w5b=await p.evaluate(()=>({play:!!WX.play,btn:$('flyPk').querySelector('[data-pwy]').textContent,idx:WX.idx}));
-t('T5 b ▶ เล่นภาพเคลื่อนไหว (ปุ่มเป็น ⏸ ภาพเลื่อนไป)',w5b.play&&w5b.btn==='⏸'&&w5b.idx>2,w5b);
+t('T5 b ▶ เล่นภาพเคลื่อนไหว (ปุ่มเป็น ❚❚ ภาพเลื่อนไป — v4.9.11 b2 เปลี่ยนจาก ⏸ ที่ iPad แสดงเป็นสี่เหลี่ยม)',w5b.play&&w5b.btn==='❚❚'&&w5b.idx>2,w5b);
 await p.tap('#flyPk [data-pwy]');await W(200);
 /* T6 Rain rate + Nowcast */
 await p.tap('#flyPk [data-pwp="rr"]');await W(1200);
@@ -99,6 +99,23 @@ t('T10 RainViewer ยังใช้ได้ (canvas TMD ซ่อน, แถ�
  const r=await q.evaluate(()=>{const P=$('flyPk').getBoundingClientRect(),f=$('wxfb').getBoundingClientRect();return{pc:document.body.classList.contains('flypc'),ph:Math.round(P.height),inView:P.bottom<=innerHeight+1&&P.top>=0,fb:f.height>0&&f.bottom<=innerHeight,n:WX.frames.length}});
  if(process.env.SHOT)await q.screenshot({path:'/tmp/t4911_pc.png'});
  t('T12 PC เต็มจอ: หน้าต่าง WX อยู่ในจอ · ป้ายแสดง · โหลด 8 ภาพ · ไม่มี JS error',r.inView&&r.fb&&r.n===8&&!e3.length,{r,e3});await c3.close()}
+/* v4.9.11 b2 T14 เล่นวนซ้ำ · T15 ⟳ Refresh · T16 ย่อหน้าต่าง WX */
+{await p.evaluate(()=>{if(!mp.classList.contains('fly'))flyOn();try{localStorage.setItem('heliWxMini','0');WXMINI.set(false)}catch(e){}window.wxPick();$('flyPk').querySelector('[data-pw="tmd"]').click()});await W(2500);
+ await p.evaluate(()=>{WX.idx=0;$('flyPk').querySelector('[data-pwy]').click()});const seq=[];for(let k=0;k<16;k++){seq.push(await p.evaluate(()=>WX.idx));await W(700)}
+ const st=await p.evaluate(()=>({play:!!WX.play,n:WX.frames.length}));const wrap=seq.some((v,i)=>i&&v<seq[i-1]),last=seq.filter(v=>v===st.n-1).length;
+ t('T14 เล่นวนซ้ำ (Loop): ถึงภาพล่าสุดค้างไว้ แล้วเริ่มภาพแรกใหม่ ยังเล่นอยู่จนกว่าจะกดหยุด',st.play&&wrap&&last>=2,{seq,st});
+ const n0=req.length;const r15=await p.evaluate(async()=>{const b=$('flyPk').querySelector('[data-pwr]');b.click();const spin=b.classList.contains('wxspin')||($('flyPk').querySelector('[data-pwr]')||{}).classList.contains('wxspin');await new Promise(r=>setTimeout(r,1500));return{spin,play:!!WX.play,n:WX.frames.length,err:WX.err}});
+ const r15b=await p.evaluate(async()=>{WX.play&&wxPlay(false);const b=$('wxr');b.click();await new Promise(r=>setTimeout(r,800));return{has:!!b,spin:b.classList.contains('wxspin')}});
+ t('T15 ⟳ Refresh: ดึงภาพใหม่ทันที (มีคำขอ radargis) · ปุ่มหมุน · กำลังเล่นอยู่ก็เล่นต่อ · ปุ่ม #wxr ในกล่องชั้นฝนหน้าจอปกติใช้ได้',req.length>n0&&r15.spin&&r15.play&&r15.n===8&&!r15.err&&r15b.has,{reqs:req.length-n0,r15,r15b});
+ const r16=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));window.wxPick();await w(100);const hdr=!!$('flyPk').querySelector('.foh [data-pwm]');$('flyPk').querySelector('[data-pwm]').click();await w(1300);
+  const M=$('flyWm'),r=M.getBoundingClientRect(),f=$('wxfb').getBoundingClientRect(),a={hdr,pk:$('flyPk').hidden,vis:!M.hidden&&r.height>0,btn:[...M.querySelectorAll('button')].map(b=>b.textContent),txt:M.textContent.replace(/[▶❚⟳⤢\s]/g,''),above:r.bottom<=f.top+1&&Math.abs(r.left-f.left)<=2,ls:localStorage.getItem('heliWxMini'),h:Math.min(...[...M.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height))};
+  M.querySelector('[data-wmy]').click();await w(200);a.play1=!!WX.play;a.b1=M.querySelector('[data-wmy]').textContent;M.querySelector('[data-wmy]').click();await w(200);a.play2=!!WX.play;
+  document.querySelector('#flyT [data-fk="menu"]').click();await w(200);a.withMenu=!M.hidden;document.querySelector('#flyT [data-fk="menu"]').click();await w(100);
+  document.querySelector('#flyT [data-fk="wx"]').click();await w(200);a.wxBtn=M.hidden&&!$('flyPk').hidden&&$('flyPk').querySelector('.foh b').textContent.includes('WX');a.ls2=localStorage.getItem('heliWxMini');
+  $('flyPk').querySelector('[data-pwm]').click();await w(300);M.querySelector('[data-wmx]').click();await w(200);a.exp=M.hidden&&!$('flyPk').hidden;
+  $('flyPk').querySelector('[data-pwm]').click();await w(300);$('flyPk').hidden||0;$('wxm').value='off';$('wxm').dispatchEvent(new Event('change'));await w(1200);a.off=M.hidden;$('wxm').value='tmd';$('wxm').dispatchEvent(new Event('change'));await w(2000);a.back=!M.hidden;WXMINI.set(false);$('flyPk').hidden=true;return a});
+ t('T16 ย่อหน้าต่าง WX (▁): เหลือแถบ ▶/❚❚ · ⟳ · ⤢ (ไม่มีเวลา) อยู่ชิดซ้ายเหนือป้ายเรดาร์ · ปุ่มสูง ≥ 44 px · เล่น/หยุดได้ · เปิด Menu แถบยังอยู่ · ปุ่ม WX/⤢ = ขยายกลับ · จำสถานะ · ปิดเรดาร์ = แถบหาย',
+  r16.hdr&&r16.pk&&r16.vis&&r16.btn.length===3&&r16.txt===''&&r16.above&&r16.ls==='1'&&r16.h>=44&&r16.play1&&r16.b1==='❚❚'&&!r16.play2&&r16.withMenu&&r16.wxBtn&&r16.ls2==='0'&&r16.exp&&r16.off&&r16.back,r16)}
 if(process.env.SHOT){await p.evaluate(()=>{window.wxPick()});await W(200);await p.screenshot({path:'/tmp/t4911_pad.png'})}
 t('T13 ไม่มี JS error (iPad)',!errs.length,errs);
 console.log(`\n${pass} PASS / ${fail} FAIL`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.error(e);srv.close();process.exit(2)});
