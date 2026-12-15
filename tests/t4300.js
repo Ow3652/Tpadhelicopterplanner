@@ -2,7 +2,7 @@
 // รัน: node tests/t4300.js  (ต้องมีไฟล์แอป pwa/ และ index จากโฟลเดอร์โปรเจกต์)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const http=require('http');const os=require('os');
 const ROOT=path.resolve(__dirname,'..');
-const APP=fs.readdirSync(ROOT).filter(f=>/^Tpad helicopter planner v\d+\.\d+\.\d+\.html$/.test(f)).sort().pop();
+const APP=fs.readdirSync(ROOT).filter(f=>/^Tpad helicopter planner v\d+\.\d+\.\d+\.html$/.test(f)).sort((a,b)=>{const v=s=>s.match(/v(\d+)\.(\d+)\.(\d+)/).slice(1).map(Number);const x=v(a),y=v(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]}).pop();
 const SITE=fs.mkdtempSync(path.join(os.tmpdir(),'pwa-'));
 function put(n,d){fs.writeFileSync(path.join(SITE,n),d)}
 fs.copyFileSync(path.join(ROOT,APP),path.join(SITE,'index.html'));

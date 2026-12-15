@@ -611,7 +611,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    sel('hwWt','m1');sel('hwHp',4000);sel('hwOat',10);await w(50);o.m1=T('hwLim')==='4,630 kg'&&/Margin available 283 kg/.test(T('hwRes'));sel('hwHp',1000);sel('hwOat',50);await w(50);o.out=/นอกตาราง/.test(T('hwRes'));
    sel('hwWt','oge');sel('hwHp',5000);sel('hwOat',30);await w(50);o.exc=T('hwLim')==='4,225 kg'&&/Exceed 122 kg/.test(T('hwRes'))&&/Exceed 122/.test(g('mtowh').querySelector('.twm').textContent);sel('hwHp',0);
    o.tofSplit=g('tof').readOnly&&g('mtof').readOnly&&[...g('mtof').closest('.st').querySelectorAll('button')].every(b=>b.disabled)&&/Fuel A \+ B/.test(g('mtof').closest('.mr').textContent);inp('mtof',800);await w(80);o.tofBack=g('tof').value==='500'&&H155CALC.state().fa+H155CALC.state().fb===500;
-   H155CALC.state().ss={pl:80,pr:80};inp('hwCg',300);await w(50);{const k=H155CALC.calc(H155CALC.state());o.aft=k.aftM<0&&/CG AFT limit exceed/.test(T('hwCgr'))&&g('hwCh').querySelector('circle.pt').getAttribute('fill')==='#c62828'}
+   H155CALC.state().ss={pl:80,pr:80};inp('hwCg',300);await w(50);{const k=H155CALC.calc(H155CALC.state());o.aft=k.aftM<0&&/CG AFT limit exceed/.test(T('hwCgr'))&&g('hwCgr').getClientRects().length===0/* v4.9.10: ไม่แสดงกล่อง CG */&&g('hwCh').querySelector('circle.pt').getAttribute('fill')==='#c62828'}
    H155CALC.state().ss={pl:80,pr:80,d1:80,d2:80,d3a:80,d3b:80,d3c:80,d4a:80,d4b:80};inp('hwCg',50);
    {const tap=k=>g('mtowh').querySelector('[data-seat="'+k+'"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));o.d3max=g('mtowh').querySelectorAll('[data-seat^="d3"]').length===4&&g('mtowh').querySelectorAll('[data-seat]').length===12;tap('d3d');await w(30);o.d3tap=H155CALC.state().d3===4&&Math.abs(H155CALC.calc(H155CALC.state()).it.d3[0]-320)<1e-9;tap('d3d');await w(30)}
    const mr=mp.getBoundingClientRect(),ac=g('mac').getBoundingClientRect();o.fit=ac.bottom<=mr.bottom+1;
@@ -1300,7 +1300,7 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    /* v4.9.8: ที่นั่งตาม med seat ที่ติดอยู่ + ถอดอัตโนมัติตาม config */
    const sq=(r)=>X.seatsOf(Object.assign({},X.state(),r)).join();
    o.cfg=sq({cfg:'pax4',rm:X.AUTORM.pax4})==='pl,pr,afl,afr,ffl,ffr,bag'&&sq({cfg:'pax5',rm:X.AUTORM.pax5})==='pl,pr,afl,afr,ffl,ffc,ffr,bag'&&sq({cfg:'ems',rm:X.AUTORM.ems})==='pl,pr,afl,afr,ffl,str,meq,bag'&&sq({cfg:'pax4',rm:X.AUTORM.pax4.filter(i=>i!==9)}).includes('afc')&&X.CFG.pax4[0]==='4 PAX'&&X.CFG.ems[0]==='EMS'
-    &&X.AUTORM.pax4.join()==='2,3,5,9,12,14,15,17,18,19,20,21'&&X.AUTORM.pax5.join()==='2,3,5,9,14,15,17,18,19,20,21'&&X.AUTORM.ems.join()==='9,11,12,17,18,19,20,21'&&X.SEATS.afc[1]===186&&X.SEATS.afl[1]===186&&X.SEATS.ffl[1]===220&&X.SEATS.str[1]===240&&X.SEATS.pl[1]===150&&X.SEATS.bag[1]===267.5;
+    &&X.AUTORM.pax4.join()==='2,3,4,5,9,12,14,15,17,18,19,20,21'&&X.AUTORM.pax5.join()==='2,3,4,5,9,14,15,17,18,19,20,21'&&X.EQ[4][0]==='injectomatic'&&X.AUTORM.ems.join()==='9,11,12,17,18,19,20,21'&&X.SEATS.afc[1]===186&&X.SEATS.afl[1]===186&&X.SEATS.ffl[1]===220&&X.SEATS.str[1]===240&&X.SEATS.pl[1]===150&&X.SEATS.bag[1]===267.5;
    X.set({ac:"3205",cfg:"ems",s:{pl:170,pr:170,afl:0,afr:0,ffl:0,ffc:0,ffr:170,str:180,meq:40,bag:0}});k=X.calc();o.ems=near(k.pw,170*2+180+40)&&k.it.ffr===undefined;
    // หน้าต่าง: เปิดจากปุ่ม, แตะที่นั่ง, ช่อง, ติ๊กอุปกรณ์, ปิด
    document.querySelector('#mtowb .b4open').click();await w(80);const W=g('b4w');o.open=!W.hidden;
@@ -1319,17 +1319,38 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
    W.querySelector('[data-bx]').click();await w(30);o.close=W.hidden;
    o.log=/BELL 429/.test(logWB('Bell 429'))&&/Performance/.test(logWB('Bell 429'))&&logWB('Bell 412EP')==='';
    /* v4.9.8 Performance: ตารางจากกราฟ RFM · ตัวอย่างในกราฟ OEI 2 min (1,750 ft ≈ 6,150 lb ที่ 10 °C) / CAT A (8,000 ft 0 °C ≈ 5,977 lb) */
-   const PT=X.PT,ix=h=>h/500,io=t=>(t+40)/5;
-   o.ptab=['top','mcp','cata','o30','o2'].every(k=>PT[k].length===21&&PT[k].every(r=>r.length===19))&&Math.abs(PT.o2[ix(1500)][io(10)]-6207)<=60&&Math.abs(PT.o2[ix(2000)][io(10)]-6096)<=60&&Math.abs(PT.cata[ix(8000)][io(0)]-5977)<=40&&PT.top[ix(10000)][io(45)]===null;
-   const mk=to=>({to:{w:to}});let pr=X.perf(mk(6800),{k:'cata',hp:1000,oat:35,w:10});o.pcat=pr.lim===Math.min(7000,Math.round(PT.cata[2][15]*(1+X.fw(X.PK.cata[3],10))))&&pr.m===pr.lim-6800;
+   const PT=X.PT,ix=h=>h/500,io=t=>(t+40)/5;const mk0=to=>({to:{w:to}});
+   o.ptab=['top','mcp','cata'].every(k=>PT[k].length===21&&PT[k].every(r=>r.length===19))&&Object.keys(X.PK).join()==='top,mcp,cata'&&!PT.o30&&!PT.o2&&Math.abs(PT.cata[ix(8000)][io(0)]-5990)<=40&&PT.top[ix(10000)][io(45)]===null&&X.PK.cata[2]===7500&&/FMS-15/.test(X.PK.cata[1])&&PT.cata[0][0]===7500&&PT.cata[ix(1000)][io(50)]===null&&PT.cata[ix(500)][io(50)]>6000;/* v4.9.10: CAT A = FMS-15 Fig 1A-1 (ตัวอย่าง Ⓐ 8,000 ft 0 °C ≈ 5,990 lb) · ไม่มี OEI OGE 30 s / 2 min */
+   {const a=X.perf(mk0(9999),{k:'cata',hp:8000,oat:0,w:10});o.pexA=Math.abs(a.lim-6200)<=40;const b=X.perf(mk0(9999),{k:'cata',hp:8000,oat:0,w:23.6});o.pexB=Math.abs(b.lim-7030)<=60;o.pold=X.perf(mk0(6000),{k:'o2',hp:0,oat:0,w:0}).k==='top'}
+   const mk=to=>({to:{w:to}});let pr=X.perf(mk(6800),{k:'cata',hp:1000,oat:35,w:10});o.pcat=pr.lim===Math.min(7500,Math.round(PT.cata[2][15]*(1+X.fw(X.PK.cata[3],10))))&&pr.m===pr.lim-6800;
    pr=X.perf(mk(7000),{k:'cata',hp:0,oat:50,w:30});o.pwcap=pr.weff===14;
    pr=X.perf(mk(7600),{k:'top',hp:0,oat:30,w:0});o.ptop=pr.lim===7500&&pr.m===-100&&/^Exceed 100 lb \(45 kg\)$/.test(X.perfTxt(pr)[1]);
-   pr=X.perf(mk(5000),{k:'o2',hp:2000,oat:10,w:0});o.pmar=/^Margin available /.test(X.perfTxt(pr)[1])&&!pr.wind===false;
+   pr=X.perf(mk(5000),{k:'cata',hp:2000,oat:10,w:0});o.pmar=/^Margin available /.test(X.perfTxt(pr)[1])&&!pr.wind===false;
    o.pout=X.perf(mk(6000),{k:'top',hp:10000,oat:45,w:0}).st==='out';
    X.open();await w(50);o.pui=!!W.querySelector('.b4pf [data-bp="k"]')&&!!W.querySelector('.b4pf [data-bp="w"]')===X.PK[X.state().pf.k][3]!=null;W.querySelector('[data-bx]').click();await w(20);
    set('H155');await w(80);o.off=g('mtowb').hidden&&W.hidden;set('Bell 429');await w(50);
    return o});
   const bad=Object.keys(r).filter(k=>!r[k]).concat(r.kd?[r.kd]:[]);await c.close();
   t(`T97 v4.9.7 Bell 429 W&B (${pc?'PC':'iPad'}): v4.9.8 Configuration 4 PAX/5 PAX/EMS ถอดอัตโนมัติ + ที่นั่งตาม med seat + คนละ lb/kg + Performance 5 กราฟ (Exceed/Margin lb+kg, ลมหน้า, CAT A จำกัดลมตาม OAT) · ถอดอุปกรณ์ 387.1 lb · ZFW/TOW/LDW/CG ตรงการคิดมือ · Most FWD (≤1,475) / Most AFT (fuel 0) · envelope ไม่ติด Float kit · 3201/3202 ไม่มี hoist · PAX4/PAX5/EMS1B · น้ำมันเฉพาะแถวตาราง → Take off fuel · หน้าต่างพอดีจอ · b2: ติ๊กอุปกรณ์ไม่เลื่อนขึ้นบนสุด + กราฟแบบ Figure 1-1 (FMS-11) · Flight log`,!bad.length&&!er.length,{bad,er})}}
+// v4.9.10: กล่อง Aircraft/Summary/WX ธีมดำในโหมดบิน + PC ติดตั้งเป็นเว็บแอป (standalone) เปิดแล้วเข้าโหมดบินทันที
+{const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+ const c=await b.newContext({viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ const q=await c.newPage();await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={};try{g('kyd').hidden=true}catch(e){}
+  if(!mp.classList.contains('fly'))flyOn();await w(300);macShow(true);sumShow(true);const m=g('wxm');m.value='radar';m.dispatchEvent(new Event('change',{bubbles:true}));await w(300);
+  const bg=id=>getComputedStyle(g(id)).backgroundColor,dark=v=>/rgba?\((\d+), (\d+), (\d+)/.test(v)&&RegExp.$1<40&&RegExp.$2<40&&RegExp.$3<40;
+  o.mac=dark(bg('mac'));o.sum=dark(bg('msum'));o.wx=!g('wxb').hidden&&dark(bg('wxb'));o.ink=getComputedStyle(g('mac')).color==='rgb(255, 255, 255)';
+  const i=g('mac').querySelector('input:not([type=checkbox])');o.field=!i||dark(getComputedStyle(i).backgroundColor);
+  flyOff();await w(300);o.home=!dark(bg('mac'))||!mp.classList.contains('fly');return o});
+ await c.close();
+ const c2=await b.newContext({viewport:{width:1366,height:768}});await c2.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ await c2.addInitScript(()=>{const mm=window.matchMedia.bind(window);window.matchMedia=q=>/display-mode: standalone/.test(q)?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:mm(q)});
+ const q2=await c2.newPage();await q2.goto('http://localhost:8773/?pwastd=1&pcfly=1');await q2.waitForTimeout(2600);
+ const r2=await q2.evaluate(()=>({std:window.PWASTD===true,fly:mp.classList.contains('fly')&&mp.classList.contains('flypc')}));await c2.close();
+ const c3=await b.newContext({viewport:{width:1366,height:768}});await c3.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ const q3=await c3.newPage();await q3.goto('http://localhost:8773/?pwastd=1&pcfly=1');await q3.waitForTimeout(2600);
+ const r3=await q3.evaluate(()=>({nstd:window.PWASTD===false,nfly:!mp.classList.contains('fly')}));await c3.close();
+ const R=Object.assign(r,r2,r3),bad=Object.keys(R).filter(k=>!R[k]);
+ t('T98 v4.9.10: โหมดบิน กล่อง Aircraft / Summary / WX พื้นดำ ตัวขาว ช่องกรอกเข้ม (ธีมเดียวกับ Menu/LAYER) · PC ที่ติดตั้งเป็นเว็บแอป (display-mode standalone) เปิดแล้วเข้าแผนที่เต็มจอ/โหมดบินกะทัดรัดเอง · เปิดในเบราว์เซอร์ทดสอบปกติไม่เข้าเอง',bad.length===0,JSON.stringify(R)+' bad:'+bad.join())}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
