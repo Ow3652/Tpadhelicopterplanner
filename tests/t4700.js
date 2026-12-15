@@ -331,9 +331,9 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   await p.tap('#fpx');await W(200);const closed=await p.evaluate(()=>$('fp').hidden);
   await p.evaluate(()=>{wxSet("radar")});await W(300);
   const l=await p.evaluate(()=>({lg:$('wxl').innerHTML,head:$('wxh').textContent}));
-  await p.tap('#wxmin');await W(200);const m1=await p.evaluate(()=>({min:$('wxb').classList.contains('min'),ls:localStorage.getItem('heliWxMin'),rowHidden:getComputedStyle(document.querySelector('#wxb .r')).display==='none'}));
-  await p.tap('#wxmin');await W(200);const m2=await p.evaluate(()=>({min:$('wxb').classList.contains('min'),ls:localStorage.getItem('heliWxMin')}));await p.evaluate(()=>{wxSet("off")});
-  t('T44 v4.7.9 b3 Layers (โหมดบิน): ปุ่ม ✕/▾ ≥ 44 px, ช่องเลือก ≥ 44 px, ✕ ปิดได้ · เรดาร์ฝน: คำอธิบายมีเหลือง/ส้ม/แดง · ปุ่มย่อ/ขยายกล่องชั้นฝน (จำค่า)',a.open&&a.x>=44&&a.c>=44&&a.chip>=44&&closed&&/#ffee00/.test(l.lg)&&/#ff4400/.test(l.lg)&&/#c10000/.test(l.lg)&&l.head==='เรดาร์ฝน'&&m1.min&&m1.ls==='1'&&m1.rowHidden&&!m2.min&&m2.ls==='0',{a,closed,head:l.head,m1,m2})}
+  /* v4.9.11: โหมดบินไม่แสดง #wxb (ตัวควบคุมอยู่ในหน้าต่าง WX) → กดปุ่มย่อผ่าน click() */await p.evaluate(()=>$('wxmin').click());await W(200);const m1=await p.evaluate(()=>({min:$('wxb').classList.contains('min'),ls:localStorage.getItem('heliWxMin'),rowHidden:getComputedStyle(document.querySelector('#wxb .r:not(#wxtr)')).display==='none',flyHide:getComputedStyle($('wxb')).display==='none'}));
+  await p.evaluate(()=>$('wxmin').click());await W(200);const m2=await p.evaluate(()=>({min:$('wxb').classList.contains('min'),ls:localStorage.getItem('heliWxMin')}));await p.evaluate(()=>{wxSet("off")});
+  t('T44 v4.7.9 b3 Layers (โหมดบิน): ปุ่ม ✕/▾ ≥ 44 px, ช่องเลือก ≥ 44 px, ✕ ปิดได้ · เรดาร์ฝน: คำอธิบายมีเหลือง/ส้ม/แดง · ปุ่มย่อ/ขยายกล่องชั้นฝน (จำค่า)',a.open&&a.x>=44&&a.c>=44&&a.chip>=44&&closed&&/#ffee00/.test(l.lg)&&/#ff4400/.test(l.lg)&&/#c10000/.test(l.lg)&&l.head==='เรดาร์ฝน'&&m1.min&&m1.ls==='1'&&m1.rowHidden&&m1.flyHide&&!m2.min&&m2.ls==='0',{a,closed,head:l.head,m1,m2})}
  // v4.7.9 b4–b5: หมวด OSM Airport (OH, เฉพาะ aerodrome/airstrip ไอคอนเครื่องบินสีดำ) + OSM Peak (OP, ไม่มีชื่อ = x,xxx ft) — ปุ่มเปิด/ปิด (ค่าเริ่มต้นปิด) · แสดงเมื่อซูม ≥ 7/10 · popup ความสูงและที่มา OSM · ค้นหาได้
  {const r=await p.evaluate(()=>{const o={oh:DB.OH.length,dupAP:DB.OH.filter(x=>DB.AP.some(p=>(x.c&&p.c===x.c)||Math.hypot((p.la-x.la)*111.2,(p.lo-x.lo)*111.2*Math.cos(x.la*Math.PI/180))<=3)).length,op:DB.OP.length,def:[$('c_OH').checked,$('c_OP').checked],fp:!!$('f_OH')&&!!$('f_OP'),types:[...new Set(DB.OH.map(x=>x.t))].sort().join(''),icon:SHAPE.OH===SHAPE.AP,col:CATS.find(t=>t.k==='OH').c,name:CATS.find(t=>t.k==='OH').n};
   o.unnamed=OP0.map((r,k)=>r[0]?null:DB.OP[k].n).filter(x=>x!==null);o.nUn=o.unnamed.length;o.numM=DB.OP.filter(x=>/^\d+(\.\d+)?\s*m?$/i.test(x.n)).length;{const k=OP0.findIndex(r=>r[0]==='1770');o.n1770=k>=0?DB.OP[k].n:'';const k2=OP0.findIndex(r=>r[0]==='1335m');o.n1335=k2>=0?DB.OP[k2].n:''}o.badUn=o.unnamed.filter(n=>!/^\d{1,3}(,\d{3})* ft$/.test(n)).length;o.un0=o.unnamed[0];
@@ -1190,11 +1190,12 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
  const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
  await q.evaluate(async()=>{try{$('kyd').hidden=true}catch(e){}localStorage.removeItem('heliNotamSet');if(!$('map').classList.contains('fly'))flyOn();await new Promise(z=>setTimeout(z,300))});
  const ord=await q.evaluate(()=>[...document.querySelectorAll('#flyT [data-fk]')].map(b=>b.dataset.fk).join(','));
- await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);
- const w1=await q.evaluate(()=>({m:WX.mode,on:document.querySelector('#flyT [data-fk="wx"]').classList.contains('on'),sel:$('wxm').value}));
- await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);
- const w2=await q.evaluate(()=>({m:WX.mode,on:document.querySelector('#flyT [data-fk="wx"]').classList.contains('on')}));
- await q.evaluate(()=>{$('wxm').value='fc';$('wxm').dispatchEvent(new Event('change',{bubbles:true}))});await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);const w3=await q.evaluate(()=>WX.mode);
+ /* v4.9.11: WX แตะ = หน้าต่าง WX (แหล่ง Off/RainViewer/TMD) แตะอีก = ปิดหน้าต่าง · ฝนพยากรณ์ → เลือก RainViewer = เรดาร์ */
+ await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);await q.tap('#flyPk [data-pw="radar"]');await q.waitForTimeout(250);
+ const w1=await q.evaluate(()=>({m:WX.mode,on:document.querySelector('#flyT [data-fk="wx"]').classList.contains('on'),sel:$('wxm').value,pk:!$('flyPk').hidden&&$('flyPk').k==='wx'}));
+ await q.tap('#flyPk [data-pw="off"]');await q.waitForTimeout(250);await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);
+ const w2=await q.evaluate(()=>({m:WX.mode,on:document.querySelector('#flyT [data-fk="wx"]').classList.contains('on'),pk:$('flyPk').hidden}));
+ await q.evaluate(()=>{$('wxm').value='fc';$('wxm').dispatchEvent(new Event('change',{bubbles:true}))});await q.tap('#flyT [data-fk="wx"]');await q.waitForTimeout(250);await q.tap('#flyPk [data-pw="radar"]');await q.waitForTimeout(250);const w3=await q.evaluate(()=>WX.mode);await q.tap('#flyPk [data-fx]');await q.waitForTimeout(150);
  await q.evaluate(()=>{$('wxm').value='off';$('wxm').dispatchEvent(new Event('change',{bubbles:true}))});
  await q.tap('#flyT [data-fk="notam"]');await q.waitForTimeout(250);
  const n1=await q.evaluate(()=>{const P=$('flyPk');return{vis:!P.hidden,k:P.querySelector('.foh b').textContent,on:NT.on,modes:[...P.querySelectorAll('[data-pm]')].map(b=>b.textContent).join('|'),cur:P.querySelector('[data-pm].on')&&P.querySelector('[data-pm].on').dataset.pm,src:/ใช้ประกอบเท่านั้น ตรวจกับ NOTAM ทางการ/.test(P.textContent)}});
@@ -1207,8 +1208,8 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
   return{m:NT.mode,cus:NT.cus&&NT.cus.a+'/'+NT.cus.b,op:NT.op,ntf:getComputedStyle($('map')).getPropertyValue('--ntf').trim(),ref:!!P.querySelector('.ntref'),age:!!P.querySelector('#pkNa').textContent}});
  await q.tap('#flyPk [data-pn="rt"]');await q.waitForTimeout(300);const n5=await q.evaluate(()=>({pk:$('flyPk').hidden,ntw:!!$('ntw')&&!$('ntw').hidden}));
  const okOrd=ord==='ac,sum,wpt,srch,wx,lay,menu,coord,rul,sar,rrt,taws,notam,hide';/* v4.9.8 b2 */
- t('T95 v4.9.5 แถบบน 7×2 (WX ถัดจาก Search, NOTAM ถัดจาก TAWS) · WX แตะ = เรดาร์ฝนจริง/แตะอีก = ปิด (จากฝนพยากรณ์ → เรดาร์) ปุ่มติดสีตามสถานะ · NOTAM เปิดหน้าต่าง: เปิด/ปิด ตรงกับแถวใน LAYER, 4 ช่วงเวลา, กำหนดเอง (ช่องวันที่), ความเข้ม, ดึงใหม่, NOTAM ON ROUTE',
-  okOrd&&w1.m==='radar'&&w1.on&&w1.sel==='radar'&&w2.m==='off'&&!w2.on&&w3==='radar'&&n1.vis&&n1.k==='NOTAM'&&n1.modes==='มีผลตอนนี้|ช่วงเวลาบิน|ทั้งหมด|กำหนดเอง'&&n1.src&&n2.on&&n2.lay&&n2.btn&&n2.top&&n3.m==='all'&&n3.lay==='all'&&n3.cur==='all'&&n4.m==='cus'&&n4.cus==='2026-12-04T13:00/2026-12-04T18:00'&&n4.op===70&&n4.ref&&n4.age&&n5.pk&&n5.ntw&&!er.length,{ord,w1,w2,w3,n1,n2,n3,n4,n5,er});
+ t('T95 v4.9.5 แถบบน 7×2 (WX ถัดจาก Search, NOTAM ถัดจาก TAWS) · WX แตะ = หน้าต่าง WX (v4.9.11) เลือก RainViewer = เรดาร์ / Off = ปิด / แตะ WX อีก = ปิดหน้าต่าง (จากฝนพยากรณ์ → เรดาร์) ปุ่มติดสีตามสถานะ · NOTAM เปิดหน้าต่าง: เปิด/ปิด ตรงกับแถวใน LAYER, 4 ช่วงเวลา, กำหนดเอง (ช่องวันที่), ความเข้ม, ดึงใหม่, NOTAM ON ROUTE',
+  okOrd&&w1.m==='radar'&&w1.on&&w1.sel==='radar'&&w1.pk&&w2.m==='off'&&!w2.on&&w2.pk&&w3==='radar'&&n1.vis&&n1.k==='NOTAM'&&n1.modes==='มีผลตอนนี้|ช่วงเวลาบิน|ทั้งหมด|กำหนดเอง'&&n1.src&&n2.on&&n2.lay&&n2.btn&&n2.top&&n3.m==='all'&&n3.lay==='all'&&n3.cur==='all'&&n4.m==='cus'&&n4.cus==='2026-12-04T13:00/2026-12-04T18:00'&&n4.op===70&&n4.ref&&n4.age&&n5.pk&&n5.ntw&&!er.length,{ord,w1,w2,w3,n1,n2,n3,n4,n5,er});
  await c.close()}
 // v4.9.6: FRAT (Menu › 🛡 FRAT → #flyFr) — iPad Pro 11 แนวตั้ง + PC 1536×784
 {const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
