@@ -52,7 +52,7 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  const q1=reqs[0]||{};const hk=Object.keys(q1.h||{}).filter(h=>/^x-|content-type|authorization/i.test(h));
  t('T1 ดึงตอนเปิดแอป GET ?api=fuel ไม่มี custom header + เก็บ heliPjw · URL = PJW Fuel API (ไม่ใช่ LINE webhook)',reqs.length===1&&q1.m==='GET'&&/\?api=fuel$/.test(q1.u)&&!hk.length&&r1.ls&&r1.n===1&&/AKfycbybyiMuwC/.test(r1.url),{n:reqs.length,m:q1.m,u:q1.u,hk,r1});
  const src=fs.readFileSync(path.join(ROOT,APP),'utf8');
- const EX=[...new Set(src.match(/script\.google\.com\/macros\/s\/[\w-]+\/exec/g)||[])];t('T1 b URL Apps Script ในแอปมีแค่ METAR proxy + PJW Fuel API (ไม่มี URL LINE webhook ของ ปจว)',EX.length===2&&EX.some(u=>/AKfycbybyiMuwC/.test(u))&&EX.some(u=>/AKfycbzJD05/.test(u)),EX);
+ const EX=[...new Set(src.match(/script\.google\.com\/macros\/s\/[\w-]+\/exec/g)||[])];t('T1 b URL Apps Script ในแอปมีแค่ 3 ตัวที่รู้จัก (METAR proxy, ตัวกลางเดิม, PJW Fuel API) (ไม่มี URL LINE webhook ของ ปจว)',EX.length===3&&EX.some(u=>/AKfycbybyiMuwC/.test(u))&&EX.every(u=>/AKfycbybyiMuwC|AKfycbzJD05|AKfycbxraYPm/.test(u)),EX);
  /* T2 Tpadแม่แตง → เชียงใหม่ */
  await open(p,'TP','Tpadแม่แตง');await W(500);const b2=await box(p);
  t('T2 Tpadแม่แตง = เชียงใหม่: ข้อมูล ณ วันนี้, T/F 17,440 (T/F 1/2), สนามบิน 70,612 VTCC, ถังที่หน่วย 96/90, ดีเซล/เบนซิน, ฮ. 1 ได้/1 ไม่ได้, กรอบก่อนแถบปุ่ม, ไม่สีเทา',
