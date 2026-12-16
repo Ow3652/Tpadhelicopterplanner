@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.12-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.12-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -1132,7 +1132,8 @@ BP:`ตชด ภ1;;1404.72;10042.20
 กฝ4อุดร;;1723.07;10250.90
 กฝ5แม่แตง;;1910.84;9858.16
 กฝ6สุโขทัย;;1701.78;9940.28
-กฝ9สะเดา;;645.90;10030.54`,
+กฝ9สะเดา;;645.90;10030.54
+117ตราด;;1215.46;10232.23`,
 VOR:`Bangkok;BKK;1353.62;10035.77;117.70
 Suvarnabhumi;SVB;1341.15;10044.93;111.40
 Kamphaeng Saen;KPS;1409.93;09957.25;114.50
@@ -5853,15 +5854,19 @@ const FB=[[0,0],[50,247],[75,386],[100,490],[125,590],[150,707],[175,821],[200,9
 const FAMAX=456,FBMAX=556,LA=FA.slice(1).map(r=>r[0]),LB=FB.slice(1).map(r=>r[0]);/* b5: น้ำมันเลือกได้เฉพาะแถวในตาราง (เริ่ม 50) */
 const snapL=(L,v)=>L.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,L[0]);
 const HP=[0,1000,2000,3000,4000,5000],OA=[10,20,30,40,50];
-const TABS={oge:{n:"Hover OGE (AEO, Take-off power)",v:[[4920,4825,4785,4750,4485],[4820,4785,4745,4660,null],[4780,4745,4700,4480,null],[4760,4720,4600,4290,null],[4740,4685,4410,4110,null],[4705,4495,4225,3925,null]]},
+/* v4.9.12 b2 (ผู้ใช้สั่ง 16 ธ.ค. 2569): Hover OGE แกนแยกจาก M1 — Hp 0–10,000/1,000 × OAT 0–50/5 · อ่านจาก RFM EC155 B1 5.1 p10 Fig 5 (ทุก 10 °C, ปัด 5 kg) · ช่อง 5 °C = ค่าเฉลี่ยเส้นข้างเคียง (ผู้ใช้สั่ง) · สูงสุด 4,850 kg = MAXIMUM GROSS WEIGHT ของกราฟ (ผู้ใช้สั่ง) · null = นอกกราฟ (ISA+35 / Hσ 13,000 ft) */
+const HPO=[0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000],OAO=[0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+const TABS={oge:{n:"Hover OGE (AEO, Take-off power)",hp:HPO,oa:OAO,v:[[4850,4850,4850,4840,4825,4810,4790,4775,4755,4620,4485],[4850,4840,4825,4805,4785,4770,4750,4710,4665,null,null],[4825,4805,4785,4770,4750,4730,4705,4595,4480,null,null],[4805,4785,4765,4745,4725,4665,4605,4455,4300,null,null],[4785,4765,4740,4710,4680,4550,4415,4265,4115,null,null],[4750,4730,4705,4600,4495,4365,4230,4080,3930,null,null],[4705,4635,4560,4440,4315,4185,4050,null,null,null,null],[4580,4475,4370,4250,4130,4005,3875,null,null,null,null],[4395,4295,4190,4075,3960,3830,3700,null,null,null,null],[4215,4115,4015,3900,3785,3660,3535,null,null,null,null],[4040,3945,3845,3735,3620,null,null,null,null,null,null]]},
  m1:{n:"M1 (OEI climb 150 ft/min to 1,000 ft AGL)",v:[[4920,4920,4845,4520,4150],[4920,4920,4660,4340,null],[4920,4755,4475,4165,null],[4820,4565,4295,3995,null],[4630,4385,4125,3830,null],[4445,4205,3950,3660,null]]}},TK=["oge","m1"];
 function fmom(T,w){w=+w||0;if(w<=0)return 0;for(let i=1;i<T.length;i++){if(w<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0])}}return NaN}
 function fwdL(w){return w<=3800?3.80:3.80+(w-3800)/(MTOW-3800)*0.078}
 function aftL(w){return 3.985+(MTOW-w)/(MTOW-WMIN)*0.065}
-function watAt(hp,oat,t){const T=TABS[t||"oge"];if(!T)return NaN;const i=HP.indexOf(+hp),j=OA.indexOf(+oat);const v=i<0||j<0?null:T.v[i][j];return v==null?NaN:v}
+function axOf(t){const T=TABS[t]||TABS.oge;return{hp:T.hp||HP,oa:T.oa||OA}}
+function axSnap(a,v){v=+v;return a.includes(v)?v:a.reduce((b,x)=>Math.abs(x-v)<Math.abs(b-v)?x:b,a[0])}
+function watAt(hp,oat,t){const T=TABS[t||"oge"];if(!T)return NaN;const X=axOf(t||"oge"),i=X.hp.indexOf(+hp),j=X.oa.indexOf(+oat);const v=i<0||j<0?null:T.v[i][j];return v==null?NaN:v}
 const KEY="heliTow155",D={bew:3077.4,bcg:4.09,kg:80,pi:2,d1:0,d2:0,d3:0,d4:0,cg:0,fa:0,fb:0,hp:0,oat:30,wt:"oge",ss:null};let OPEN=false;
 let S=Object.assign({},D);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
-for(const k in LIM)S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(+S[k]||0)));if(!TABS[S.wt])S.wt="oge";if(!HP.includes(+S.hp))S.hp=0;if(!OA.includes(+S.oat))S.oat=30;S.fa=+S.fa>0?snapL(LA,+S.fa):0;S.fb=+S.fb>0?snapL(LB,+S.fb):0;/* b6: 0 = ยังไม่เลือก (แสดง -) */
+for(const k in LIM)S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(+S[k]||0)));if(!TABS[S.wt])S.wt="oge";{const X=axOf(S.wt);if(!X.hp.includes(+S.hp))S.hp=axSnap(X.hp,+S.hp||0);if(!X.oa.includes(+S.oat))S.oat=X.oa.includes(30)?30:axSnap(X.oa,30)}S.fa=+S.fa>0?snapL(LA,+S.fa):0;S.fb=+S.fb>0?snapL(LB,+S.fb):0;/* b6: 0 = ยังไม่เลือก (แสดง -) */
 /* v4.9.9 (ผู้ใช้สั่ง): ผังที่นั่งตามแบบ MV.EC155.0408 (หัวขึ้น ตัดช่วงห้องนักบิน–Cargo) แตะเลือก · น้ำหนักรายคน → moment ตามสถานี */
 const HS=[["pl",44.5,117,19,31,"PLT","Pilot L","pi"],["pr",96,117,19,31,"PLT","Pilot R","pi"],["d2",39.4,157.7,29,31,"D2","Pax D2 (2.60 m)","d2"],["d1",91,167.5,29,31.3,"D1","Pax D1 (2.78 m)","d1"]];
 [["d3",211.9],["d4",244.4]].forEach(([r,y])=>[[33,20.3],[57.7,20],[83.8,20],[109.9,19.7]].forEach(([x,w],k)=>HS.push([r+"abcd"[k],x,y,w,29,r.toUpperCase(),"Pax "+r.toUpperCase()+" "+"ABCD"[k]+" ("+(r==="d3"?"3.69":"4.30")+" m)",r])));
@@ -5877,7 +5882,7 @@ function calc(s){const it={bew:[s.bew,s.bew*s.bcg]},so=s.ss&&typeof s.ss==="obje
  const fok=s.fa>0&&s.fb>0,fuel=fok?s.fa+s.fb:NaN,tow=fok?zw+fuel:NaN,mom=zm+ma+mb,cg=tow>0?mom/tow:NaN,w=watAt(s.hp,s.oat,s.wt),lim=Math.min(w,MTOW);
  const fl=fwdL(tow),al=aftL(tow),inW=tow>=WMIN&&tow<=MTOW,cgOk=inW&&cg>=fl&&cg<=al;
  return{fok,it,pc,zfw:zw,zcg:zw>0?zm/zw:NaN,fuel,tow,mom,cg,w,lim,d:tow-lim,fl,al,inW,cgOk,fwdM:cg-fl,aftM:al-cg}}
-window.H155CALC={TABS,HP,OA,FA,FB,LA,LB,fmom,fwdL,aftL,watAt,calc,state:()=>S,open:v=>{if(v!=null){OPEN=!!v;render()}return OPEN}};
+window.H155CALC={TABS,HP,OA,HPO,OAO,axOf,FA,FB,LA,LB,fmom,fwdL,aftL,watAt,calc,state:()=>S,open:v=>{if(v!=null){OPEN=!!v;render()}return OPEN}};
 const n0=v=>Math.round(v).toLocaleString("en-US"),n3=v=>(+v).toFixed(3);
 const opt=(a,v,f)=>a.map(x=>`<option value="${x}"${+x===+v?" selected":""}>${f?f(x):x}</option>`).join("");
 const st=(k,d,id,c,step)=>`<span class="st${c?" "+c:""}"><button type="button" data-hw="${k}" data-d="${-d}" aria-label="ลด">−</button><input id="${id}" type="number" min="0" step="${step||"any"}" data-hk="${k}"><button type="button" data-hw="${k}" data-d="${d}" aria-label="เพิ่ม">+</button></span>`;
@@ -5901,8 +5906,8 @@ box.innerHTML=`<button type="button" class="twh" aria-expanded="false" aria-labe
 <div class="hwch" id="hwCh" aria-label="กราฟ CG envelope"></div>
 <div class="twc">PERFORMANCE <small>MTOW ${n0(MTOW)} kg</small></div>
 <div class="mr twsel"><select id="hwWt" data-hk="wt" aria-label="ประเภทตาราง">${TK.map((k,i)=>`<option value="${k}"${k===S.wt?" selected":""}>${i+1}. ${TABS[k].n}</option>`).join("")}</select></div>
-<div class="mr"><span>Hp (ft)</span><select id="hwHp" data-hk="hp" aria-label="Hp ฟุต">${opt(HP,S.hp,v=>(+v).toLocaleString("en-US"))}</select></div>
-<div class="mr"><span>OAT (°C)</span><select id="hwOat" data-hk="oat" aria-label="OAT องศาเซลเซียส">${opt(OA,S.oat)}</select></div>
+<div class="mr"><span>Hp (ft)</span><select id="hwHp" data-hk="hp" aria-label="Hp ฟุต">${opt(axOf(S.wt).hp,S.hp,v=>(+v).toLocaleString("en-US"))}</select></div>
+<div class="mr"><span>OAT (°C)</span><select id="hwOat" data-hk="oat" aria-label="OAT องศาเซลเซียส">${opt(axOf(S.wt).oa,S.oat)}</select></div>
 <div class="mr"><span>Limit</span><b id="hwLim"></b></div>
 <div id="hwRes" class="twres"></div><div id="hwMx" class="twres bad" hidden></div>
 <div class="twn">ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</div></div>`;
@@ -5937,6 +5942,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!(t.id==="tof"||t.
 function render(){const on=isOn();if(!on)lock(false);if(box.hidden===on){box.hidden=!on;setTimeout(()=>{try{window.towFit&&towFit();dock()}catch(e){}},0)}SM.hidden=!on;if(!on){W.hidden=true;return}W.hidden=!OPEN;ssFix();
  lock(on);{const want=S.fa>0&&S.fb>0?String(S.fa+S.fb):"";if(g("tof").value!==want)tofSet(want===""?NaN:+want)}box.classList.toggle("open",OPEN);box.querySelector(".twh").setAttribute("aria-expanded",String(OPEN));
  const c=calc(S),ae=document.activeElement;
+ {const h=g("hwHp"),o=g("hwOat");if(h&&o&&h.dataset.t!==S.wt){const X=axOf(S.wt);h.innerHTML=opt(X.hp,S.hp,v=>(+v).toLocaleString("en-US"));o.innerHTML=opt(X.oa,S.oat);h.dataset.t=S.wt}}/* v4.9.12 b2: ตัวเลือก Hp/OAT ตามแกนของตาราง */
  [["hwBew","bew"],["hwBcg","bcg"],["hwKg","kg"],["hwCg","cg"],["hwFa","fa"],["hwFb","fb"],["hwHp","hp"],["hwOat","oat"],["hwWt","wt"]].forEach(([id,k])=>{const i=g(id);if(i&&ae!==i)i.value=S[k]});
  {const o={vb:"12 100 136 230",body:HBODY,seats:HSEAT,ss:S.ss,unit:"kg"};g("hwSv").innerHTML=hwSeatSvg(o);const R=g("hwRows");if(!R.contains(ae))R.innerHTML=hwSeatRows(o);g("hwKgLb").textContent="≈ "+n0(S.kg*2.20462)+" lb"}
  g("hwPc").textContent=n0(c.pc);g("hwZfw").textContent=n0(c.zfw)+" kg";g("hwFuel").textContent=c.fok?n0(c.fuel)+" kg":"-";g("hwTow").textContent=c.fok?n0(c.tow)+" kg":"-";g("hwCgv").textContent=isFinite(c.cg)?n3(c.cg)+" m":"-";
@@ -5964,9 +5970,9 @@ function logHtml(){const c=calc(S),T=TABS[S.wt],f=v=>isFinite(v)?n0(v):"-",ip=(k
 <table class="it"><tr><th colspan="2">PERFORMANCE — ${esc(T.n)}</th></tr>${ip("Hp / OAT",(+S.hp).toLocaleString("en-US")+" ft · "+S.oat+" °C")}${ip("Limit",isFinite(c.w)?n0(c.lim)+" kg":"-")}${ip("Result",res)}<tr><td colspan="2" class="fine">ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</td></tr></table>
 <div class="wbch">${chart(c)}<div class="fine">CG envelope (OAT ≥ −30 °C)</div></div></div>`}
 window.H155CALC.logHtml=logHtml;
-function setK(k,v){if(k==="kg"){const o=+S.kg,nv=Math.max(0,+v);if(isFinite(nv))for(const x in S.ss)if(+S.ss[x]===o)S.ss[x]=nv}if(k==="wt"){if(!TABS[v])return;S.wt=v;save();render();return}v=+v;if(!isFinite(v))return;
+function setK(k,v){if(k==="kg"){const o=+S.kg,nv=Math.max(0,+v);if(isFinite(nv))for(const x in S.ss)if(+S.ss[x]===o)S.ss[x]=nv}if(k==="wt"){if(!TABS[v])return;S.wt=v;{const X=axOf(v);S.hp=axSnap(X.hp,S.hp);S.oat=axSnap(X.oa,S.oat)}save();render();return}v=+v;if(!isFinite(v))return;
  if(["bew","kg","cg","bcg"].includes(k))v=Math.max(0,v);if(k==="bcg")v=Math.round(v*1000)/1000;if(LIM[k])v=Math.min(LIM[k][1],Math.max(LIM[k][0],Math.round(v)));
- if(k==="fa")v=v>0?snapL(LA,v):0;if(k==="fb")v=v>0?snapL(LB,v):0;
+ if(k==="fa")v=v>0?snapL(LA,v):0;if(k==="fb")v=v>0?snapL(LB,v):0;if(k==="hp")v=axSnap(axOf(S.wt).hp,v);if(k==="oat")v=axSnap(axOf(S.wt).oa,v);
  S[k]=v;save();if(k==="fa"||k==="fb")tofSet(S.fa>0&&S.fb>0?S.fa+S.fb:NaN);render()}
 box.addEventListener("input",e=>{const ts=e.target.dataset&&e.target.dataset.ts;if(ts){const v=+e.target.value;if(e.target.value!==""&&isFinite(v)&&v>0){S.ss[ts]=v;save();render()}return}const k=e.target.dataset&&e.target.dataset.hk;if(k&&e.target.tagName==="INPUT"&&e.target.value!=="")setK(k,e.target.value)});
 box.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.hk;if(!k)return;if(e.target.tagName==="INPUT"&&e.target.value==="")e.target.value=S[k];else setK(k,e.target.value)});
@@ -8095,6 +8101,13 @@ addEventListener("online",()=>{if(PJ.err)pull(true)});
 window.PJWT={PJ,pull,unitOf,bppNo,TPU,EVERY,URL:PJURL};
 })();
 </script>
+<style id="v4912css">
+/* v4.9.12 b2 (ผู้ใช้อนุมัติหน้าตา 16 ธ.ค. 2569): PC กล่อง "จุดพิกัดในเส้นทาง" (#mpt) — แถวบน = ชื่อ WP | ↑ ↓ ✕ · แถวล่าง = LAT | LON (แบบเดียวกับ iPad, ขนาดเดิมของ PC) */
+#map.fly.flypc #mpt .pt .nm{grid-column:2;grid-row:1}
+#map.fly.flypc #mpt .pt .acts{grid-column:3;grid-row:1;justify-content:flex-end;gap:4px}
+#map.fly.flypc #mpt .pt [data-k=lat]{grid-column:2;grid-row:2}#map.fly.flypc #mpt .pt [data-k=lon]{grid-column:3;grid-row:2}
+#map.fly.flypc #mpt .pt .err{grid-column:2/-1}
+</style>
 <script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */
 (function(){try{const mp=document.getElementById("map");if(!mp)return;/* v4.8.8 b6: + LAYER, Saved routes, Aircraft, Summary, จุดพิกัดในเส้นทาง */const IDS=["msar","msel","lbs","lba","fp","lbr","mac","msum","mpt"];
 function fit(){try{if(document.hidden)return;const fly=mp.classList.contains("fly");const R=mp.getBoundingClientRect();let lim=R.bottom-6;if(fly){const B=document.getElementById("flyB");if(B&&!B.hidden&&B.offsetParent){const t=B.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-8)}const sb=document.getElementById("flySb");if(sb&&!sb.hidden&&sb.offsetParent){const t=sb.getBoundingClientRect().top;if(t>R.top+100)lim=Math.min(lim,t-6)}}

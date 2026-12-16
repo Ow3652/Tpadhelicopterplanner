@@ -31,6 +31,7 @@ const FIX={ok:true,version:1,asOf:TODAY,generatedAt:new Date().toISOString(),not
   VTSB:{icao:'VTSB',liters:57508,sources:[{unit:'สุราษฎร์ธานี',name:'สนามบินสุราษฯ',liters:57508,reportDate:YDAY}]}},
  bpp:{'334':{bpp:'334',full:15,empty:20,sources:[{unit:'เชียงใหม่',location:'ตชด.334 แม่อาย',full:15,empty:20,reportDate:TODAY}]},
   '14':{bpp:'14',full:20,empty:3,sources:[{unit:'หัวหิน',location:'กก.ตชด.14',full:20,empty:3,reportDate:TODAY}]},
+  '117':{bpp:'117',full:9,empty:4,sources:[{unit:'จันทบุรี',location:'ตชด.117',full:9,empty:4,reportDate:TODAY}]},
   '144':{bpp:'144',full:14,empty:2,sources:[{unit:'หัวหิน',location:'ร้อย ตชด.144',full:14,empty:2,reportDate:TODAY}]}},
  points:{'สภ.อมก๋อย':{point:'สภ.อมก๋อย',full:14,empty:20,sources:[{unit:'เชียงใหม่',location:'สภ.อมก๋อย',full:14,empty:20,reportDate:TODAY}]}}};
 const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
@@ -74,10 +75,10 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  await open(p,'AP','VTCC');await W(400);const b5=await box(p);await open(p,'AP','VTBD');await W(400);const b5b=await box(p);
  t('T5 สนามบิน VTCC = JET A-1 70,612 ล. รายงานโดย หน่วยบินฯ เชียงใหม่ · VTBD ไม่มีใน airports = ไม่แสดง',!b5.none&&/JET A-1 ที่สนามบิน/.test(b5.txt)&&/70,612/.test(b5.txt)&&/รายงานโดย หน่วยบินฯ เชียงใหม่/.test(b5.txt)&&b5.beforeBar&&b5b.none,{b5,b5b});
  /* T6 ตชด. */
- const o6={};for(const n of['334แม่อาย','144หนองหญ้าปล้อง','144โป่งลึก','14ประจวบ','13 พนมทวน']){await open(p,'BP',n);await W(300);o6[n]=await box(p)}
+ const o6={};for(const n of['334แม่อาย','144หนองหญ้าปล้อง','144โป่งลึก','14ประจวบ','13 พนมทวน','117ตราด']){await open(p,'BP',n);await W(300);o6[n]=await box(p)}
  const k6=await p.evaluate(()=>['334แม่อาย','144หนองหญ้าปล้อง','144โป่งลึก','14ประจวบ','13 พนมทวน','กฝ5แม่แตง'].map(PJWT.bppNo));
- t('T6 ตชด.: 334แม่อาย 15/20 ฝากโดย เชียงใหม่ · 144หนองหญ้าปล้อง = bpp 144 · 144โป่งลึก ไม่แสดง · 14ประจวบ = bpp 14 (ไม่ใช่ 144) · 13 พนมทวน ไม่มีข้อมูล ไม่แสดง',
-  /เต็ม 15 · เปล่า 20 ถัง/.test(o6['334แม่อาย'].txt)&&/ฝากโดย หน่วยบินฯ เชียงใหม่/.test(o6['334แม่อาย'].txt)&&/เต็ม 14 · เปล่า 2/.test(o6['144หนองหญ้าปล้อง'].txt)&&o6['144โป่งลึก'].none&&/เต็ม 20 · เปล่า 3/.test(o6['14ประจวบ'].txt)&&o6['13 พนมทวน'].none&&JSON.stringify(k6)==='["334","144","","14","13",""]',{o6,k6});
+ t('T6 ตชด.: 334แม่อาย 15/20 ฝากโดย เชียงใหม่ · 144หนองหญ้าปล้อง = bpp 144 · 144โป่งลึก ไม่แสดง · 14ประจวบ = bpp 14 (ไม่ใช่ 144) · 13 พนมทวน ไม่มีข้อมูล ไม่แสดง · 117ตราด (v4.9.12 b2) = bpp 117',
+  /เต็ม 15 · เปล่า 20 ถัง/.test(o6['334แม่อาย'].txt)&&/ฝากโดย หน่วยบินฯ เชียงใหม่/.test(o6['334แม่อาย'].txt)&&/เต็ม 14 · เปล่า 2/.test(o6['144หนองหญ้าปล้อง'].txt)&&o6['144โป่งลึก'].none&&/เต็ม 20 · เปล่า 3/.test(o6['14ประจวบ'].txt)&&o6['13 พนมทวน'].none&&/เต็ม 9 · เปล่า 4/.test(o6['117ตราด'].txt)&&JSON.stringify(k6)==='["334","144","","14","13",""]',{o6,k6});
  /* T7 จุดอื่น (points) */
  await open(p,'PT','สภ.อมก๋อย');await W(300);const b7=await box(p);await open(p,'PT','ฐานป่าเด็ง');await W(300);const b7b=await box(p);
  t('T7 จุด Point "สภ.อมก๋อย" = points ถัง 14/20 · ฐานป่าเด็ง ไม่มีใน points = ไม่แสดง',!b7.none&&/เต็ม 14 · เปล่า 20 ถัง/.test(b7.txt)&&b7b.none,{b7,b7b});
