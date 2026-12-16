@@ -629,15 +629,15 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    const C=H155CALC,o={};g('mtowh').querySelector('.twh').click();await w(80);
    o.ax=JSON.stringify(C.axOf('oge').hp)===JSON.stringify([0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000])&&JSON.stringify(C.axOf('oge').oa)===JSON.stringify([0,5,10,15,20,25,30,35,40,45,50])&&JSON.stringify(C.axOf('m1').hp)===JSON.stringify([0,1000,2000,3000,4000,5000])&&JSON.stringify(C.axOf('m1').oa)===JSON.stringify([10,20,30,40,50]);
    const v=C.TABS.oge.v;o.max=Math.max(...v.flat().filter(x=>x!=null))===4850&&C.watAt(0,0,'oge')===4850&&C.watAt(0,10,'oge')===4850;
-   o.vals=C.watAt(5000,20,'oge')===4495&&C.watAt(10000,0,'oge')===4040&&C.watAt(0,50,'oge')===4485&&isNaN(C.watAt(1000,50,'oge'))&&isNaN(C.watAt(10000,30,'oge'))&&C.watAt(0,30,'oge')===4790&&C.watAt(4000,10,'m1')===4630;
-   o.avg=v.every((row,i)=>row.every((x,j)=>j%2===0||(row[j-1]==null||row[j+1]==null?x==null:x===5*Math.round((row[j-1]+row[j+1])/10))));
+   o.vals=C.watAt(5000,20,'oge')===4495&&C.watAt(10000,0,'oge')===4040&&C.watAt(0,50,'oge')===4485&&isNaN(C.watAt(1000,50,'oge'))&&C.watAt(1000,45,'oge')===4490&&C.watAt(2000,45,'oge')===4310&&C.watAt(6000,35,'oge')===3905&&C.watAt(7000,35,'oge')===3735&&isNaN(C.watAt(3000,45,'oge'))&&isNaN(C.watAt(8000,35,'oge'))&&isNaN(C.watAt(10000,30,'oge'))&&C.watAt(0,30,'oge')===4790&&C.watAt(4000,10,'m1')===4630;
+   o.avg=v.every((row,i)=>row.every((x,j)=>j%2===0||(row[j-1]==null||row[j+1]==null?(x==null||[[1,9],[2,9],[6,7],[7,7]].some(q=>q[0]===i&&q[1]===j)):x===5*Math.round((row[j-1]+row[j+1])/10))));
    o.mono=v.every((row,i)=>row.every((x,j)=>x==null||((j===0||row[j-1]==null||row[j-1]>=x)&&(i===0||v[i-1][j]==null||v[i-1][j]>=x))));
    sel('hwWt','oge');await w(60);o.optO=opts('hwHp').length===11&&opts('hwOat').length===11&&opts('hwOat')[1]===5;
    sel('hwHp',8000);sel('hwOat',15);await w(60);o.sel=C.state().hp===8000&&C.state().oat===15&&g('hwLim').textContent==='4,075 kg';
    sel('hwWt','m1');await w(60);o.optM=opts('hwHp').length===6&&opts('hwOat').length===5&&C.state().hp===5000&&C.state().oat===10&&g('hwHp').value==='5000'&&g('hwOat').value==='10';
    sel('hwWt','oge');sel('hwHp',10000);sel('hwOat',45);await w(60);o.out=g('hwLim').textContent==='-'&&isNaN(C.watAt(10000,45,'oge'));
    return o});
-  t('T99 v4.9.12 b2 H155 Hover OGE: Hp 0–10,000/1,000 × OAT 0–50/5 (11×11) แยกจาก M1 (6×5 เดิม) · สูงสุด 4,850 (0/0, 0/10) · 5,000/20 = 4,495 · 10,000/0 = 4,040 · 0/50 = 4,485 · นอกกราฟ = – · ช่อง 5 °C = ค่าเฉลี่ยปัด 5 kg · ค่าลดลงตาม Hp/OAT · ตัวเลือก Hp/OAT เปลี่ยนตามตาราง (ปรับค่าใกล้สุด) · 8,000/15 = 4,075',
+  t('T99 v4.9.12 b2 H155 Hover OGE: Hp 0–10,000/1,000 × OAT 0–50/5 (11×11) แยกจาก M1 (6×5 เดิม) · สูงสุด 4,850 (0/0, 0/10) · 5,000/20 = 4,495 · 10,000/0 = 4,040 · 0/50 = 4,485 · b3 ขอบ ISA+35: 45 °C @1,000 = 4,490 / @2,000 = 4,310 · 35 °C @6,000 = 3,905 / @7,000 = 3,735 · 50 °C @1,000 = – · นอกกราฟ = – · ช่อง 5 °C = ค่าเฉลี่ยปัด 5 kg · ค่าลดลงตาม Hp/OAT · ตัวเลือก Hp/OAT เปลี่ยนตามตาราง (ปรับค่าใกล้สุด) · 8,000/15 = 4,075',
    Object.values(r).every(v=>v===true)&&er.length===0,{r,er});await c.close()}
 // v4.8.4 b7: Menu › ⇄ Converter — Fuel Jet A-1 (kg/lb/L/US gal, ความหนาแน่นแก้ได้ + จำค่า) · Lat/Lon (อ่านได้หลายรูปแบบ → 4 รูปแบบ, แสดงบนแผนที่)
  {const c=await b.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
