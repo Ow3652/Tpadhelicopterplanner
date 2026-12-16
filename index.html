@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.11-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.12-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -44,7 +44,7 @@ C.clear=function(){C.err=[];C.crash=[];C.prev=null;S("heliErr",[]);S("heliCrash"
 }catch(e){}})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.11</title>
+<title>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.12</title>
 <meta name="theme-color" content="#0f6c78">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -542,7 +542,7 @@ input.scol{width:34px;height:30px;padding:0;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.11</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
+<div class="hd"><h1>วางแผนเส้นทางบินเฮลิคอปเตอร์ v 4.9.12</h1><div class="hr"><span class="hlk"><a id="mnl" href="https://ow3652.github.io/Tpadhelicopterplanner/docs/manual.pdf" target="_blank" rel="noopener">📖 คู่มือการใช้งาน</a><button type="button" class="b s" id="offb">📥 แผนที่ออฟไลน์</button></span><label class="tkey"><span class="myuser" id="myuser" hidden></span>กรอกรหัส<input id="mykey2" type="password" autocomplete="off" aria-label="กรอกรหัสซิงก์ชีต" placeholder="รหัสซิงก์"></label></div></div>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true">วางแผนเส้นทาง</button>
 <button class="tab" role="tab" id="t2" aria-selected="false">เส้นทางที่เก็บไว้</button>
@@ -1653,6 +1653,7 @@ h+=fqHtml(c,p)+(c==="AP"?wxBox(p):"");
 if(c==="OH"||c==="OP")h+=osmPop(c,p);
 if(c==="RS"){h+=`<div class="pm">รัศมี ${p.r} NM${p.poly?" (ขอบเขตตามชีต VTR62 Boundary)":""}</div>`;if(p.desc)h+=`<div class="pm" style="white-space:pre-wrap;max-height:200px;overflow:auto;font-size:12px;line-height:1.35">${esc(p.desc)}</div>`}
 h+=cl(p);if(p.note)h+=`<div class="pm">หมายเหตุ: ${esc(p.note)}</div>`;
+/* v4.9.12: เชื้อเพลิงจาก ปจว (โมดูล pjwfuel) ก่อนแถบปุ่ม — ไม่มีข้อมูล = "" */try{if(window.pjwPop)h+=window.pjwPop(c,p)}catch(e){}
 return h+`<div class="bar"><button class="b s p" data-add="${c}:${i}">+ เพิ่มเข้าเส้นทาง</button><button class="b s" data-insb="${c}:${i}">แทรกจุดก่อนหน้า</button><button class="b s" data-rul="${c}:${i}">📏 วัดระยะจากจุดนี้</button>${dtAvail()?`<button class="b s p" data-dt="P:${c}:${i}">Direct to</button>`:""}${c==="MK"?`<button class="b s" data-mkmy="${i}">⭐ บันทึกเป็นจุดของฉัน</button><button class="b s d" data-mkdel="${i}">ลบ Mark</button>`:""}${c==="CU"||c==="MY"?`<button class="b s" data-movu="${p.id}">✥ ย้าย</button>`:""}${c==="CU"||(c==="MY"&&myOn())?`<button class="b s" data-editu="${p.id}">แก้ไข</button><button class="b s d" data-delu="${p.id}">ลบจุดนี้</button>`:""}<button class="b s" data-x="1">ปิด</button></div>`}
 function addPoi(c,i){const p=DB[c][i],f=$("fmt").value,r={name:p.c||p.n,lat:fc(p.la,true,f),lon:fc(p.lo,false,f)};
 const e=pts.findIndex(q=>!q.name&&!q.lat&&!q.lon);if(e>=0)pts[e]=r;else pts.push(r);
@@ -2860,7 +2861,7 @@ const g=q(".grid");if(g)g.removeAttribute("data-s");q("#fs").textContent="⛶ �
 const pl=userPayload();q("#udb").textContent="\n[\n"+pl.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n".replace(/<\//g,"<\\/");
 q("#udb").textContent=q("#udb").textContent.replace(/<\//g,"<\\/");
 return"<!DOCTYPE html>\n"+c.outerHTML}
-$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.11 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
+$("uhtml").onclick=async()=>{const ok=await saveFile("Tpad Helicopter Planner V4.9.12 (my points).html",embeddedHtml(),"text/html;charset=utf-8");toast(ok?"สร้างไฟล์ HTML ที่ฝังจุดร่วม "+DB.CU.length+" จุดแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)":"สร้างไฟล์ไม่สำเร็จ")};
 $("ujs").onclick=async()=>{const ok=await saveFile("my-points.json",JSON.stringify({type:"heli-user-points",points:userPayload()},null,1),"application/json");toast(ok?"ส่งออกจุดร่วมแล้ว":"ส่งออกไม่สำเร็จ")};
 $("mbk").onclick=async()=>{const L=myOn()?MYP:MYL;if(!L.length){toast("ยังไม่มีจุดของฉันให้สำรอง");return}const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const ok=await saveFile("my-points-"+ds+".json",JSON.stringify({type:"heli-my-points",v:1,at:d.toISOString(),points:L.map(p=>({n:p.n,la:p.la,lo:p.lo,note:p.note||""}))},null,1),"application/json");
@@ -4798,7 +4799,7 @@ flSync();FL.tm=setInterval(()=>{try{flTick()}catch(e){}},1000);
 try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}})();
 </script>
 <script id="pwa">
-/* PWA (v4.9.11; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
+/* PWA (v4.9.12; เริ่มมีตั้งแต่ v4.3.0 และเพิ่มแผนที่ออฟไลน์ใน v4.4.0): ติดตั้งลงหน้าจอโฮม/ใช้ออฟไลน์ ทำงานเฉพาะเมื่อเปิดผ่านเว็บ (http/https) ไฟล์ที่เปิดจากเครื่อง (file://) ไม่ใช้ส่วนนี้
    อัปเดต: เวอร์ชันใหม่จะถูกโหลดเก็บไว้เงียบๆ แล้วถามผู้ใช้ ไม่สลับเวอร์ชันเอง (ผู้ใช้กด "อัปเดตตอนนี้" หน้าจะโหลดใหม่) */
 (function(){
 var bar=null,offEl=null,accepted=false;
@@ -6319,7 +6320,7 @@ addEventListener("pagehide",()=>tkSave(true));document.addEventListener("visibil
 function tkLoad(id){if(TK.cur&&TK.cur.id===id)return TK.cur.pts;const d=lsGet("heliTrk_"+id,null);return d&&d.pts||[]}
 function tkGpx(id){const x=tkIdx().find(q=>q.id===id)||(TK.cur&&TK.cur.id===id?{id,name:TK.cur.name}:null);if(!x)return null;const P=tkLoad(id);
  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.11" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Tpad Helicopter Planner v4.9.12" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>'+e(x.name)+'</name><trkseg>\n';
  P.forEach(p=>{g+='<trkpt lat="'+p[1]+'" lon="'+p[2]+'">'+(p[3]!=null?"<ele>"+p[3]+"</ele>":"")+"<time>"+new Date(id+p[0]*1000).toISOString()+"</time></trkpt>\n"});
  return g+"</trkseg></trk>\n</gpx>\n"}
 window.tkGpx=tkGpx;
@@ -7993,6 +7994,105 @@ function pos(){try{const mr=mp.getBoundingClientRect();let b=0;["flyZl","twl","u
  const v=b?b+"px":"";if(B.style.bottom!==v)B.style.bottom=v}catch(e){}}
 window.wxFbSync=sync;setInterval(()=>{if(!document.hidden)sync()},1000);
 B.addEventListener("pointerdown",e=>e.stopPropagation());B.addEventListener("click",e=>{e.stopPropagation();try{window.wxPick&&wxPick()}catch(x){}});
+})();
+</script>
+<style id="pjwcss">
+/* v4.9.12 (ผู้ใช้อนุมัติหน้าตา 16 ธ.ค. 2569): กรอบ "⛽ เชื้อเพลิง (ปจว)" ในกล่องข้อมูลจุด #pop */
+#pop .pjf{margin:8px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px;line-height:1.35}
+#pop .pjf .pjh{display:flex;align-items:center;gap:6px;padding:6px 9px;background:#14324d;color:#fff;font-weight:700}
+#pop .pjf .pjh .d{margin-left:auto;font-weight:600;font-size:12px;color:#cfe3ff;text-align:right}
+#pop .pjf .pjh .old{background:#7a5a00;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;margin-left:6px;white-space:nowrap}
+#pop .pjf .pjr{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;padding:6px 9px}
+#pop .pjf .pjr>span{color:var(--mute)}
+#pop .pjf .pjr>b{text-align:right;color:var(--ink);font-size:14.5px}
+#pop .pjf .pjr small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
+#pop .pjf.stale .pjr>b{color:#8a949e}
+#pop .pjf .pjac{padding:4px 9px 6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink);max-height:132px;overflow:auto}
+#pop .pjf .pjac .s{color:var(--mute);margin-bottom:2px}
+#pop .pjf .pjac i{font-style:normal;display:inline-block;padding:0 5px;border-radius:5px;margin:1px 2px;white-space:nowrap}
+#pop .pjf .pjac i.ok{background:#1d6b35;color:#fff}#pop .pjf .pjac i.ng{background:#a32020;color:#fff}#pop .pjf .pjac i.ms{background:#7a5a00;color:#fff}
+#pop .pjf .pjt{display:flex;align-items:center;gap:6px;padding:4px 9px 6px;font-size:11.5px;color:var(--mute);border-top:1px solid var(--line)}
+#pop .pjf .pjt.off{color:#b25e00;font-weight:600}
+#pop .pjf .pjt button{margin-left:auto;font-size:14px;min-width:40px;min-height:30px;padding:2px 9px;border-radius:7px;border:1px solid #9aa8b6;background:#fff;color:#14324d}
+#pop .pjf .pjt button:disabled{opacity:.5}
+</style>
+<script id="pjwfuel">
+/* v4.9.12 (ผู้ใช้สั่ง 16 ธ.ค. 2569): ยอดเชื้อเพลิงจาก ปจว (ระบบรายงานประจำวัน V1.1) ตามสเปก "PJW fuel API spec v1.md"
+   แหล่ง = โปรเจกต์ Apps Script "PJW Fuel API" (อ่านอย่างเดียว ไม่มีหน้าแอป/ฟังก์ชันบันทึก, ข้อมูลไม่ลับ — ห้อง ปจว อนุญาตให้ใส่ URL ในโค้ด)
+   GET ธรรมดาเท่านั้น ห้ามใส่ custom headers (CORS preflight) · หมดเวลา 15 วินาที · ดึงตอนเปิดแอป / ⟳ / ทุก 30 นาที · เก็บ localStorage heliPjw
+   แสดง: หน่วยบิน (TP → units[].short) · สนามบิน (airports[ICAO]) · ตชด. (bpp[เลขนำหน้าชื่อ]) · จุดอื่น (points[ชื่อ]) · ไม่มีข้อมูล = ไม่แสดงกรอบ
+   ห้ามรวมยอด T/F + สนามบิน + ถัง 200 · ถังนับเป็น "ถัง" · รายงานเก่ากว่าวันนี้ (เวลาไทย) = สีเทา + "ข้อมูลล่าสุด" */
+(function(){
+const PJURL="https://script.google.com/macros/s/AKfycbybyiMuwC-d9oO3W5bTx6XMfaFw7TDLQYH0wAdDTqs0ThO0_zvWK6qV6TTR_KIYnPU/exec";
+const LS="heliPjw",EVERY=30*60e3,TO=15000;
+const PJ={j:null,at:0,err:false,busy:false,n:0};
+try{const o=JSON.parse(localStorage.getItem(LS)||"null");if(o&&o.j&&o.j.ok&&Array.isArray(o.j.units)){PJ.j=o.j;PJ.at=+o.at||0}}catch(e){}
+/* ชื่อ TPAD → units[].short (ผู้ใช้ยืนยัน 16 ธ.ค. 2569) · null = ไม่แสดง · ชื่ออื่นตัด "Tpad" แล้วเทียบ short */
+const TPU={"Tpad":"ส่วนกลาง","Tpadแม่แตง":"เชียงใหม่","Tpadแม่ริม":null,"Tpadอรัญ":"อรัญประเทศ","Tpadอุดร":"อุดรธานี","Tpadอุบล":"อุบลราชธานี","Tpadโคราช":"นครราชสีมา","Tpadสุราษฏร์":"สุราษฎร์ธานี"};
+/* จุด BPP ที่เลขซ้ำแต่ไม่ใช่ที่วางน้ำมัน: 144โป่งลึก = ฐานปฏิบัติการย่อย (ผู้ใช้แจ้ง) */
+const BPX={"144โป่งลึก":1};
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const e_=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const nf=v=>{const x=Math.round(+v||0);return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,",")};
+const thDay=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+const MTH=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const fD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?(+m[3])+" "+MTH[+m[2]-1]+" "+String((+m[1]+543)%100).padStart(2,"0"):""};
+const hm=ms=>{const d=new Date(ms),z=n=>String(n).padStart(2,"0");return z(d.getHours())+":"+z(d.getMinutes())};
+function unitOf(n){const U=(PJ.j&&PJ.j.units)||[];n=String(n||"").trim();
+ const s=own(TPU,n)?TPU[n]:n.replace(/^tpad\s*/i,"");if(!s)return null;
+ return U.find(u=>u.short===s)||U.find(u=>u.short&&(u.short.indexOf(s)===0||s.indexOf(u.short)===0))||null}
+function bppNo(n){n=String(n||"").trim();if(own(BPX,n))return"";const m=/^(\d{1,3})(?!\d)/.exec(n);return m?m[1]:""}
+const row=(l,v,sm)=>`<span>${l}</span><b>${v}${sm?`<small>${sm}</small>`:""}</b>`;
+function foot(){const t=PJ.at?hm(PJ.at)+" น.":"–";
+ return`<div class="pjt${PJ.err&&!PJ.busy?" off":""}">${PJ.busy?"กำลังดึงข้อมูล…":(PJ.err?"ออฟไลน์ — ดึงล่าสุด ":"ดึงล่าสุด ")+t}<button type="button" data-pjr="1" title="ดึงข้อมูล ปจว ใหม่"${PJ.busy?" disabled":""}>⟳</button></div>`}
+function frame(rd,rows,ac){const st=!!rd&&rd<thDay();
+ return`<div class="pjf${st?" stale":""}"><div class="pjh">⛽ เชื้อเพลิง (ปจว)<span class="d">${rd?"ข้อมูล ณ "+fD(rd):"ไม่มีรายงานเชื้อเพลิง"}${st?'<span class="old">ข้อมูลล่าสุด</span>':""}</span></div>${rows?`<div class="pjr">${rows}</div>`:""}${ac||""}${foot()}</div>`}
+const stc=s=>/ไม่ได้/.test(s)?"ng":/ได้/.test(s)?"ok":"ms";
+function acHtml(u){const H=(u.aircraft||[]).filter(a=>String(a.category||"").indexOf("ฮ")===0);if(!H.length)return"";
+ const ok=H.filter(a=>stc(a.status)==="ok").length;
+ return`<div class="pjac"><div class="s">สถานภาพ ฮ. · ใช้ราชการได้ ${ok}/${H.length} ลำ</div>${H.map(a=>`<span style="white-space:nowrap">ฮ. ${e_(a.tailNo)} ${e_(a.type)}<i class="${stc(a.status)}">${e_(a.status||"-")}</i></span>`).join(" · ")}</div>`}
+function unitHtml(u){const f=u.fuel;let r="";
+ if(f){r+=row("JET A-1 ถังลอย (T/F)",nf(f.tf)+" ล.",(+f.tf2>0||(+f.tf1>0&&+f.tf1!==+f.tf))?`T/F 1: ${nf(f.tf1)} · T/F 2: ${nf(f.tf2)}`:"");
+  const A=(f.airports||[]).filter(a=>a&&(a.name||a.icao));
+  if(A.length)r+=row("JET A-1 สนามบิน",nf(f.airportTotal!=null?f.airportTotal:A.reduce((s,a)=>s+(+a.liters||0),0))+" ล.",A.map(a=>e_(a.name||a.icao)+(a.icao?" ("+e_(a.icao)+")":"")+(A.length>1?" "+nf(a.liters)+" ล.":"")).join(" · "));
+  const D=(u.drums||[]).filter(d=>d.atUnit);
+  if(D.length)r+=row("ถัง 200 ล. ที่หน่วย",`เต็ม ${nf(D.reduce((s,d)=>s+(+d.full||0),0))} · เปล่า ${nf(D.reduce((s,d)=>s+(+d.empty||0),0))} ถัง`);
+  r+=row("ดีเซล / เบนซิน",`${nf(f.diesel)} / ${nf(f.gasoline)} ล.`)}
+ const ac=acHtml(u);if(!f&&!ac)return"";
+ return frame(f?u.reportDate:"",r,ac)}
+const minD=S=>(S||[]).map(s=>s.reportDate).filter(Boolean).sort()[0]||"";
+const by=S=>(S||[]).map(s=>e_(s.unit)).filter((x,i,a)=>x&&a.indexOf(x)===i).map(x=>x==="ส่วนกลาง"?x:"หน่วยบินฯ "+x).join(", ");
+function apHtml(a){const S=a.sources||[];
+ const sm=S.length>1?S.map(s=>"หน่วยบินฯ "+e_(s.unit)+" "+nf(s.liters)+" ล.").join(" · "):(S.length?"รายงานโดย "+by(S):"");
+ return frame(minD(S),row("JET A-1 ที่สนามบิน",nf(a.liters)+" ล.",sm))}
+function drHtml(b){const S=b.sources||[];return frame(minD(S),row("ถัง 200 ล. (JET A-1)",`เต็ม ${nf(b.full)} · เปล่า ${nf(b.empty)} ถัง`,S.length?"ฝากโดย "+by(S):""))}
+window.pjwPop=function(c,p){if(!PJ.j||!p)return"";const J=PJ.j;
+ if(c==="TP"){const u=unitOf(p.n);return u?unitHtml(u):""}
+ if(c==="AP"){const k=String(p.c||"").trim().toUpperCase(),a=J.airports&&own(J.airports,k)?J.airports[k]:null;return a?apHtml(a):""}
+ if(c==="BP"){const k=bppNo(p.n),b=k&&J.bpp&&own(J.bpp,k)?J.bpp[k]:null;return b?drHtml(b):""}
+ const P=J.points||{},k=[p.n,p.c].map(x=>String(x||"").trim()).find(x=>x&&own(P,x));return k?drHtml(P[k]):""};
+function repaint(){try{const pe=$("pop");if(!pe||pe.hidden||!M.pop||!DB[M.pop.c])return;const p=DB[M.pop.c][M.pop.i];if(!p)return;
+ const h=window.pjwPop(M.pop.c,p),old=pe.querySelector(".pjf");
+ if(old){if(h)old.outerHTML=h;else old.remove()}
+ else if(h){const B=pe.querySelectorAll(":scope>.bar"),bar=B[B.length-1];if(bar)bar.insertAdjacentHTML("beforebegin",h);else pe.insertAdjacentHTML("beforeend",h)}
+ if(window.popPlace)window.popPlace()}catch(e){}}
+async function pull(force){if(PJ.busy)return;
+ if(!force&&PJ.at&&!PJ.err&&Date.now()-PJ.at<EVERY)return;
+ if(navigator.onLine===false){PJ.err=true;repaint();return}
+ PJ.busy=true;PJ.n++;repaint();const c=new AbortController(),to=setTimeout(()=>c.abort(),TO);
+ try{const r=await fetch(PJURL+"?api=fuel",{cache:"no-store",signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();if(!j||!j.ok||!Array.isArray(j.units))throw new Error((j&&j.error)||"bad");
+  PJ.j=j;PJ.at=Date.now();PJ.err=false;try{localStorage.setItem(LS,JSON.stringify({at:PJ.at,j}))}catch(e){}}
+ catch(e){PJ.err=true}
+ finally{clearTimeout(to);PJ.busy=false;repaint()}}
+/* ⟳ ใน #pop — ดักที่ capture เพื่อไม่ให้ตัวจัดการคลิกของ #pop ปิดกล่อง */
+$("pop").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pjr]");if(!b)return;e.stopPropagation();e.preventDefault();pull(true)},true);
+const go=()=>setTimeout(()=>pull(true),2500);
+if(document.readyState==="complete")go();else addEventListener("load",go);
+setInterval(()=>{if(!document.hidden)pull(false)},60e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull(false)});
+addEventListener("online",()=>{if(PJ.err)pull(true)});
+window.PJWT={PJ,pull,unitOf,bppNo,TPU,EVERY,URL:PJURL};
 })();
 </script>
 <script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */

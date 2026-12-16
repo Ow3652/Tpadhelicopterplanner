@@ -1,0 +1,126 @@
+// ทดสอบเชื้อเพลิงจาก ปจว ในกล่องข้อมูลจุด (v4.9.12)
+// Playwright/Chromium จำลอง iPad แนวตั้ง (ไม่ใช่ iPad จริง) · ข้อมูล JSON จำลองผ่าน context.route (ไม่ต่อ script.google.com จริง)
+// ข้อมูลจำลองมีโครงสร้างเดียวกับ JSON จริงของ PJW Fuel API (ตรวจด้วย Chrome 16 ธ.ค. 2569)
+// รัน: node tests/t4912.js (เปิดเซิร์ฟเวอร์ชั่วคราวพอร์ต 8792 เอง) · ตั้ง SHOT=1 เพื่อบันทึกภาพไว้ใน /tmp
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const http=require('http');const os=require('os');
+const ROOT=path.resolve(__dirname,'..');
+const APP=fs.readdirSync(ROOT).filter(f=>/^Tpad helicopter planner v\d+\.\d+\.\d+\.html$/.test(f)).sort((a,b)=>{const v=s=>s.match(/v(\d+)\.(\d+)\.(\d+)/).slice(1).map(Number);const x=v(a),y=v(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]}).pop();
+const SITE=fs.mkdtempSync(path.join(os.tmpdir(),'pjw-'));fs.copyFileSync(path.join(ROOT,APP),path.join(SITE,'index.html'));
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
+ if(!f.startsWith(SITE)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':p.endsWith('.html')?'text/html;charset=utf-8':'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(8792);
+let pass=0,fail=0;const t=(l,ok,x)=>{console.log(ok?'PASS':'FAIL',l,x===undefined?'':typeof x==='string'?x:JSON.stringify(x));ok?pass++:fail++};
+const W=ms=>new Promise(r=>setTimeout(r,ms));
+const TODAY=new Date(Date.now()+7*3600e3).toISOString().slice(0,10),YDAY=new Date(Date.now()+7*3600e3-864e5).toISOString().slice(0,10);
+const ac=(t,ty,st,cat)=>({tailNo:t,category:cat||'ฮ.',type:ty,status:st});
+const FIX={ok:true,version:1,asOf:TODAY,generatedAt:new Date().toISOString(),note:'',
+ units:[
+  {unit:'ส่วนกลาง บ.ตร.',short:'ส่วนกลาง',squadron:'ส่วนกลาง',lat:13.913,lng:100.607,homeIcao:'VTBD',reportDate:'',isToday:false,
+   aircraft:[ac('35184','King Air','ใช้ราชการได้','บ.'),ac('2601','Bell 412HP','ใช้ราชการไม่ได้'),ac('3201','Bell 429','ใช้ราชการได้')],fuel:null,drums:[]},
+  {unit:'หน่วยบินตำรวจเชียงใหม่',short:'เชียงใหม่',squadron:'ฝูง 3',lat:18.767,lng:98.963,homeIcao:'VTCC',reportDate:TODAY,isToday:true,
+   aircraft:[ac('2222','Bell 212','ใช้ราชการไม่ได้'),ac('2307','Bell 429','ใช้ราชการได้')],
+   fuel:{tf:17440,tf1:9070,tf2:8370,airports:[{name:'สนามบินเชียงใหม่',liters:70612,icao:'VTCC'}],airportTotal:70612,drumsFull:165,drumsEmpty:200,diesel:0,gasoline:0},
+   drums:[{location:'หน่วยบินฯ',full:96,empty:90,atUnit:true,bpp:'',point:''},{location:'ตชด.334 แม่อาย',full:15,empty:20,atUnit:false,bpp:'334',point:''},{location:'สภ.อมก๋อย',full:14,empty:20,atUnit:false,bpp:'',point:'สภ.อมก๋อย'}]},
+  {unit:'หน่วยบินตำรวจสุราษฎร์ธานี',short:'สุราษฎร์ธานี',squadron:'ฝูง 4',lat:9.13,lng:99.14,homeIcao:'VTSB',reportDate:YDAY,isToday:false,aircraft:[],
+   fuel:{tf:12000,tf1:12000,tf2:0,airports:[{name:'สนามบินสุราษฯ',liters:57508,icao:'VTSB'},{name:'สนามบินสมุย',liters:9000,icao:'VTSM'}],airportTotal:66508,drumsFull:0,drumsEmpty:0,diesel:0,gasoline:0},drums:[]},
+  {unit:'หน่วยบินตำรวจนครราชสีมา',short:'นครราชสีมา',squadron:'ฝูง 2',lat:14.9,lng:102.1,homeIcao:'VTUQ',reportDate:TODAY,isToday:true,aircraft:[],
+   fuel:{tf:9710,tf1:9710,tf2:0,airports:[],airportTotal:0,drumsFull:18,drumsEmpty:5,diesel:0,gasoline:0},drums:[{location:'หน่วยบินฯ',full:18,empty:5,atUnit:true,bpp:'',point:''}]},
+  {unit:'หน่วยบินตำรวจหัวหิน',short:'หัวหิน',squadron:'ฝูง 1',lat:12.6,lng:99.9,homeIcao:'VTPH',reportDate:TODAY,isToday:true,aircraft:[],
+   fuel:{tf:550,tf1:550,tf2:0,airports:[],airportTotal:0,drumsFull:94,drumsEmpty:10,diesel:340,gasoline:0},
+   drums:[{location:'หน่วยบินฯ',full:60,empty:5,atUnit:true,bpp:'',point:''},{location:'กก.ตชด.14',full:20,empty:3,atUnit:false,bpp:'14',point:''},{location:'ร้อย ตชด.144',full:14,empty:2,atUnit:false,bpp:'144',point:''}]}],
+ airports:{VTCC:{icao:'VTCC',liters:70612,sources:[{unit:'เชียงใหม่',name:'สนามบินเชียงใหม่',liters:70612,reportDate:TODAY}]},
+  VTSB:{icao:'VTSB',liters:57508,sources:[{unit:'สุราษฎร์ธานี',name:'สนามบินสุราษฯ',liters:57508,reportDate:YDAY}]}},
+ bpp:{'334':{bpp:'334',full:15,empty:20,sources:[{unit:'เชียงใหม่',location:'ตชด.334 แม่อาย',full:15,empty:20,reportDate:TODAY}]},
+  '14':{bpp:'14',full:20,empty:3,sources:[{unit:'หัวหิน',location:'กก.ตชด.14',full:20,empty:3,reportDate:TODAY}]},
+  '144':{bpp:'144',full:14,empty:2,sources:[{unit:'หัวหิน',location:'ร้อย ตชด.144',full:14,empty:2,reportDate:TODAY}]}},
+ points:{'สภ.อมก๋อย':{point:'สภ.อมก๋อย',full:14,empty:20,sources:[{unit:'เชียงใหม่',location:'สภ.อมก๋อย',full:14,empty:20,reportDate:TODAY}]}}};
+const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+const reqs=[];
+async function ctxOf(b,mode,init){const c=await b.newContext({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:UA});
+ await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ await c.route(/script\.google\.com\/macros\/s\/AKfycbybyiMuwC/,r=>{const q=r.request();reqs.push({u:q.url(),m:q.method(),h:q.headers()});
+  if(mode.v==='off')return r.abort();return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(FIX)})});
+ if(init)await c.addInitScript(init);return c}
+async function open(p,cat,nm){return p.evaluate(([cat,nm])=>{const i=DB[cat].findIndex(q=>q.n===nm||q.c===nm);if(i<0)return{miss:nm};const q=DB[cat][i];const cb=$("c_"+cat);if(cb)cb.checked=true;
+ M.z=9;M.cx=q.lo;M.cy=q.la;M.pop={c:cat,i};$("pop").dataset.k="";drawMap(true);return{i}},[cat,nm])}
+const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)return{none:true,vis:!pe.hidden};const bars=[...pe.querySelectorAll(':scope>.bar')];
+ return{txt:f.innerText.replace(/\s+/g,' '),stale:f.classList.contains('stale'),beforeBar:!!bars.length&&!!(f.compareDocumentPosition(bars[bars.length-1])&Node.DOCUMENT_POSITION_FOLLOWING),off:!!f.querySelector('.pjt.off'),ok:f.querySelectorAll('.pjac i.ok').length,ng:f.querySelectorAll('.pjac i.ng').length}});
+(async()=>{const b=await chromium.launch();const errs=[];const mode={v:'on'};
+ const c=await ctxOf(b,mode);const p=await c.newPage();p.on('pageerror',e=>errs.push(String(e)));
+ await p.goto('http://localhost:8792/index.html');for(let k=0;k<40;k++){await W(250);if(await p.evaluate(()=>!!(window.PJWT&&PJWT.PJ.j)))break}
+ /* T1 ดึงตอนเปิดแอป: GET ธรรมดา ?api=fuel ไม่มี custom header · เก็บ localStorage */
+ const r1=await p.evaluate(()=>({n:PJWT.PJ.n,ls:!!JSON.parse(localStorage.getItem('heliPjw')||'null'),url:PJWT.URL}));
+ const q1=reqs[0]||{};const hk=Object.keys(q1.h||{}).filter(h=>/^x-|content-type|authorization/i.test(h));
+ t('T1 ดึงตอนเปิดแอป GET ?api=fuel ไม่มี custom header + เก็บ heliPjw · URL = PJW Fuel API (ไม่ใช่ LINE webhook)',reqs.length===1&&q1.m==='GET'&&/\?api=fuel$/.test(q1.u)&&!hk.length&&r1.ls&&r1.n===1&&/AKfycbybyiMuwC/.test(r1.url),{n:reqs.length,m:q1.m,u:q1.u,hk,r1});
+ const src=fs.readFileSync(path.join(ROOT,APP),'utf8');
+ t('T1 b ไม่มี URL LINE webhook เดิมในไฟล์แอป',!/AKfycbw63/.test(src));
+ /* T2 Tpadแม่แตง → เชียงใหม่ */
+ await open(p,'TP','Tpadแม่แตง');await W(500);const b2=await box(p);
+ t('T2 Tpadแม่แตง = เชียงใหม่: ข้อมูล ณ วันนี้, T/F 17,440 (T/F 1/2), สนามบิน 70,612 VTCC, ถังที่หน่วย 96/90, ดีเซล/เบนซิน, ฮ. 1 ได้/1 ไม่ได้, กรอบก่อนแถบปุ่ม, ไม่สีเทา',
+  !b2.none&&!b2.stale&&b2.beforeBar&&/ข้อมูล ณ/.test(b2.txt)&&/17,440 ล\./.test(b2.txt)&&/T\/F 1: 9,070 · T\/F 2: 8,370/.test(b2.txt)&&/70,612 ล\./.test(b2.txt)&&/VTCC/.test(b2.txt)&&/เต็ม 96 · เปล่า 90 ถัง/.test(b2.txt)&&/ดีเซล \/ เบนซิน/.test(b2.txt)&&b2.ok===1&&b2.ng===1&&/ใช้ราชการได้ 1\/2 ลำ/.test(b2.txt)&&!/165/.test(b2.txt),b2);
+ if(process.env.SHOT)await p.screenshot({path:'/tmp/t4912_unit.png'});
+ /* T3 Tpad = ส่วนกลาง (ไม่มีรายงานน้ำมัน → แสดงสถานภาพ ฮ. เท่านั้น ไม่นับ บ.) · แม่ริม ไม่แสดง · โคราช → นครราชสีมา */
+ await open(p,'TP','Tpad');await W(400);const b3=await box(p);
+ await open(p,'TP','Tpadแม่ริม');await W(400);const b3b=await box(p);
+ await open(p,'TP','Tpadโคราช');await W(400);const b3c=await box(p);
+ await open(p,'TP','Tpadเชียงราย');await W(400);const b3d=await box(p);
+ t('T3 Tpad = ส่วนกลาง (ไม่มีรายงาน + ฮ. 2 ลำ ไม่รวม บ.) · Tpadแม่ริม ไม่แสดง · Tpadโคราช = นครราชสีมา 9,710 · Tpadเชียงราย (ไม่มีใน JSON) ไม่แสดง',
+  !b3.none&&/ไม่มีรายงานเชื้อเพลิง/.test(b3.txt)&&/1\/2 ลำ/.test(b3.txt)&&!/King Air/.test(b3.txt)&&!/T\/F/.test(b3.txt)&&b3b.none&&!b3c.none&&/9,710/.test(b3c.txt)&&/เต็ม 18 · เปล่า 5/.test(b3c.txt)&&b3d.none,{b3,b3b,b3c,b3d});
+ /* T4 สุราษฎร์ (รายงานเมื่อวาน) สีเทา + ข้อมูลล่าสุด · 2 สนามบินแยก ไม่มีบรรทัดถังที่หน่วย */
+ await open(p,'TP','Tpadสุราษฏร์');await W(400);const b4=await box(p);
+ const g4=await p.evaluate(()=>getComputedStyle(document.querySelector('#pop .pjf .pjr>b')).color);
+ t('T4 Tpadสุราษฏร์ รายงานเมื่อวาน: สีเทา + "ข้อมูลล่าสุด" · สนามบิน 66,508 (VTSB 57,508 · VTSM 9,000) · ไม่มีถังที่หน่วย',
+  b4.stale&&/ข้อมูลล่าสุด/.test(b4.txt)&&/66,508/.test(b4.txt)&&/VTSB/.test(b4.txt)&&/9,000/.test(b4.txt)&&!/ที่หน่วย/.test(b4.txt)&&g4==='rgb(138, 148, 158)',{b4,g4});
+ /* T5 สนามบิน */
+ await open(p,'AP','VTCC');await W(400);const b5=await box(p);await open(p,'AP','VTBD');await W(400);const b5b=await box(p);
+ t('T5 สนามบิน VTCC = JET A-1 70,612 ล. รายงานโดย หน่วยบินฯ เชียงใหม่ · VTBD ไม่มีใน airports = ไม่แสดง',!b5.none&&/JET A-1 ที่สนามบิน/.test(b5.txt)&&/70,612/.test(b5.txt)&&/รายงานโดย หน่วยบินฯ เชียงใหม่/.test(b5.txt)&&b5.beforeBar&&b5b.none,{b5,b5b});
+ /* T6 ตชด. */
+ const o6={};for(const n of['334แม่อาย','144หนองหญ้าปล้อง','144โป่งลึก','14ประจวบ','13 พนมทวน']){await open(p,'BP',n);await W(300);o6[n]=await box(p)}
+ const k6=await p.evaluate(()=>['334แม่อาย','144หนองหญ้าปล้อง','144โป่งลึก','14ประจวบ','13 พนมทวน','กฝ5แม่แตง'].map(PJWT.bppNo));
+ t('T6 ตชด.: 334แม่อาย 15/20 ฝากโดย เชียงใหม่ · 144หนองหญ้าปล้อง = bpp 144 · 144โป่งลึก ไม่แสดง · 14ประจวบ = bpp 14 (ไม่ใช่ 144) · 13 พนมทวน ไม่มีข้อมูล ไม่แสดง',
+  /เต็ม 15 · เปล่า 20 ถัง/.test(o6['334แม่อาย'].txt)&&/ฝากโดย หน่วยบินฯ เชียงใหม่/.test(o6['334แม่อาย'].txt)&&/เต็ม 14 · เปล่า 2/.test(o6['144หนองหญ้าปล้อง'].txt)&&o6['144โป่งลึก'].none&&/เต็ม 20 · เปล่า 3/.test(o6['14ประจวบ'].txt)&&o6['13 พนมทวน'].none&&JSON.stringify(k6)==='["334","144","","14","13",""]',{o6,k6});
+ /* T7 จุดอื่น (points) */
+ await open(p,'PT','สภ.อมก๋อย');await W(300);const b7=await box(p);await open(p,'PT','ฐานป่าเด็ง');await W(300);const b7b=await box(p);
+ t('T7 จุด Point "สภ.อมก๋อย" = points ถัง 14/20 · ฐานป่าเด็ง ไม่มีใน points = ไม่แสดง',!b7.none&&/เต็ม 14 · เปล่า 20 ถัง/.test(b7.txt)&&b7b.none,{b7,b7b});
+ /* T8 ⟳ ดึงใหม่ กล่องไม่ปิด */
+ await open(p,'TP','Tpadแม่แตง');await W(400);const n0=reqs.length;await p.click('#pop .pjf [data-pjr]');await W(800);
+ const b8=await p.evaluate(()=>({vis:!$("pop").hidden,pop:!!M.pop,f:!!document.querySelector('#pop .pjf'),n:PJWT.PJ.n}));
+ t('T8 กด ⟳ = ดึงใหม่ 1 ครั้ง กล่องจุดยังเปิด กรอบยังอยู่',reqs.length===n0+1&&b8.vis&&b8.pop&&b8.f,{n0,n:reqs.length,b8});
+ /* T9 ทุก 30 นาที: ยังไม่ครบไม่ดึง · ครบแล้วดึง */
+ const r9=await p.evaluate(async()=>{const a=PJWT.PJ.n;await PJWT.pull(false);const b=PJWT.PJ.n;PJWT.PJ.at=Date.now()-PJWT.EVERY-1000;await PJWT.pull(false);return{a,b,c:PJWT.PJ.n,ev:PJWT.EVERY}});
+ t('T9 อัตโนมัติทุก 30 นาที: ยังไม่ครบ = ไม่ดึง · เกิน 30 นาที = ดึง',r9.b===r9.a&&r9.c===r9.a+1&&r9.ev===1800000,r9);
+ /* T10 ดึงไม่ได้ (ออฟไลน์) ใช้ข้อมูลเดิม + ป้ายออฟไลน์ */
+ mode.v='off';await p.evaluate(async()=>{await PJWT.pull(true)});await W(300);const b10=await box(p);
+ t('T10 ดึงไม่สำเร็จ = ใช้ข้อมูลที่เก็บไว้ + "ออฟไลน์ — ดึงล่าสุด hh:mm น."',!b10.none&&b10.off&&/ออฟไลน์ — ดึงล่าสุด \d\d:\d\d น\./.test(b10.txt)&&/17,440/.test(b10.txt),b10);
+ /* T11 โหมดบิน: กรอบอยู่ในกล่องที่มองเห็น */
+ mode.v='on';await p.evaluate(async()=>{await PJWT.pull(true);if(!mp.classList.contains('fly'))flyOn()});await W(600);await open(p,'TP','Tpadแม่แตง');await W(800);
+ const b11=await p.evaluate(()=>{const f=document.querySelector('#pop .pjf');if(!f)return{none:1};const r=f.getBoundingClientRect(),pr=$("pop").getBoundingClientRect();return{fly:mp.classList.contains('fly'),w:r.width,h:r.height,inPop:r.left>=pr.left-1&&r.right<=pr.right+1,top:pr.top}});
+ if(process.env.SHOT)await p.screenshot({path:'/tmp/t4912_fly.png'});
+ t('T11 โหมดบิน (iPad): กรอบเชื้อเพลิงแสดงในกล่องจุด',b11.fly&&b11.w>200&&b11.h>80&&b11.inPop,b11);
+ /* T12 ธีมมืด: ตัวเลขอ่านได้ (ไม่ใช่สีดำบนพื้นมืด) */
+ await p.evaluate(()=>{document.documentElement.setAttribute('data-theme','dark')});await open(p,'AP','VTCC');await W(400);
+ const c12=await p.evaluate(()=>getComputedStyle(document.querySelector('#pop .pjf .pjr>b')).color);
+ t('T12 ธีมมืด: ตัวเลขใช้สี --ink (สว่าง)',c12==='rgb(230, 238, 244)',c12);
+ await p.evaluate(()=>document.documentElement.removeAttribute('data-theme'));
+ await c.close();
+ /* T13 เปิดแอปออฟไลน์ด้วยข้อมูลในเครื่อง */
+ mode.v='off';const AT=Date.now()-3600e3;
+ const c2=await ctxOf(b,mode,`try{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('heliPjw',JSON.stringify({at:${AT},j:${JSON.stringify(FIX)}}))}}catch(e){}`);
+ const p2=await c2.newPage();p2.on('pageerror',e=>errs.push(String(e)));await p2.goto('http://localhost:8792/index.html');
+ for(let k=0;k<40;k++){await W(250);if(await p2.evaluate(()=>!!(window.PJWT&&PJWT.PJ.n&&!PJWT.PJ.busy)))break}
+ await open(p2,'BP','334แม่อาย');await W(500);const b13=await box(p2);
+ const hh=new Date(AT),z=n=>String(n).padStart(2,'0');
+ t('T13 เปิดแอปออฟไลน์: ใช้ข้อมูลในเครื่อง + "ออฟไลน์ — ดึงล่าสุด" เวลาที่เก็บ',!b13.none&&b13.off&&b13.txt.includes('ออฟไลน์ — ดึงล่าสุด '+z(hh.getHours())+':'+z(hh.getMinutes())),b13);
+ await c2.close();
+ /* T14 ไม่มีข้อมูลเลย + ดึงไม่ได้ = ไม่แสดงกรอบ ไม่ error */
+ const c3=await ctxOf(b,mode);const p3=await c3.newPage();p3.on('pageerror',e=>errs.push(String(e)));await p3.goto('http://localhost:8792/index.html');
+ for(let k=0;k<40;k++){await W(250);if(await p3.evaluate(()=>!!(window.PJWT&&PJWT.PJ.n&&!PJWT.PJ.busy)))break}
+ await open(p3,'TP','Tpadแม่แตง');await W(500);const b14=await box(p3);
+ t('T14 ไม่มีข้อมูลในเครื่อง + ดึงไม่ได้ = ไม่แสดงกรอบ (กล่องจุดยังเปิดได้)',b14.none&&b14.vis,b14);
+ await c3.close();
+ /* T15 sw.js ไม่แคช script.google.com · เวอร์ชัน */
+ const sw=fs.readFileSync(path.join(ROOT,'pwa','sw.js'),'utf8');const vm=require('vm');const sb={self:{addEventListener(){},location:{origin:'http://localhost'},registration:{}},caches:{},URL,console,fetch(){},Response:function(){},setTimeout,clearTimeout,AbortController};vm.createContext(sb);vm.runInContext(sw,sb);const isTile=sb.isTile||vm.runInContext('isTile',sb);
+ const meta=(src.match(/name="tpad-build" content="([^"]+)"/)||[])[1],V=(sw.match(/VERSION = '([^']+)'/)||[])[1],BU=(sw.match(/BUILD = '([^']+)'/)||[])[1];
+ let tl;try{tl=isTile(new URL('https://script.google.com/macros/s/x/exec?api=fuel'))}catch(e){tl='err '+e}
+ t('T15 sw ไม่แคช Apps Script · meta tpad-build = VERSION-BUILD ของ sw',tl===false&&meta===V+'-'+BU,{tl,meta,V,BU});
+ t('T16 ไม่มี error ในหน้า',errs.length===0,errs);
+ await b.close();srv.close();console.log(`\n${pass} PASS / ${fail} FAIL`);process.exit(fail?1:0)})().catch(e=>{console.error(e);srv.close();process.exit(1)});
