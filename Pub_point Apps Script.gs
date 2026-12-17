@@ -2,7 +2,7 @@
  * Apps Script ตัวเดียว ใช้กับ Tpad Helicopter Planner (v4.2.3) ทำ 2 หน้าที่:
  *   1) จุดร่วม (Pub_point)  ทุกคนเพิ่ม/ลบ/อ่านได้ ไม่ต้องมีรหัส  -> แท็บ Pubpoint ของชีตที่ผูกกับสคริปต์นี้ (ชีตสาธารณะ)
  *   2) ข้อมูลส่วนตัวรายคน ต้องมีรหัสซิงก์: จุดของฉัน (My_Point), เส้นทางที่บันทึก (My_route),
- *      เส้นทางค้นหา (SAR_route), พื้นที่ค้นหา (SAR_area) -> เก็บในชีตส่วนตัว USER_SHEET_ID แท็บละคน ชื่อ <ประเภท>__<ชื่อผู้ใช้>
+ *      เส้นทางค้นหา (SAR_route), พื้นที่ค้นหา (SAR_area), แผน Multi-Route (My_MultiRoute, v4.9.13 b4) -> เก็บในชีตส่วนตัว USER_SHEET_ID แท็บละคน ชื่อ <ประเภท>__<ชื่อผู้ใช้>
  *
  * ผู้ใช้และรหัส (แบบ A: รหัสต่อคน)
  *  - แท็บ Users ในชีตส่วนตัว: Key = รหัสซิงก์ | Name = ชื่อผู้ใช้ (อังกฤษ/ตัวเลข/_ ไม่เกิน 20 ตัว ไม่ซ้ำ) | Active = Y (รับ Y/YES/TRUE/1)
@@ -36,6 +36,8 @@ const OWNER_KEY = cfg_('OWNER_KEY');
 const MY_ROUTE = 'My_route';
 const SAR_ROUTE = 'SAR_route';
 const SAR_AREA = 'SAR_area';
+const MY_MPLAN = 'My_MultiRoute';   // v4.9.13 b4: แผน Multi-Route (JSON ต่อแถว, ข้อมูลส่วนตัว)
+const MPLAN_MAX = 50000;            // ขีดจำกัดตัวอักษรต่อเซลล์ของ Google Sheets
 const LOG_NAME = 'Log';
 // รหัสซิงก์ -> ชื่อผู้ใช้ สำรองในโค้ด (ปกติปล่อยเป็นตัวอย่างหลอก ใช้ OWNER_KEY และแท็บ Users แทน ห้ามใส่รหัสจริงที่นี่ถ้าจะส่งต่อหรือขึ้น GitHub)
 const USERS = {
@@ -192,18 +194,18 @@ function checkSetup() {
   Logger.log(JSON.stringify({ USER_SHEET_ID: !!USER_SHEET_ID, OWNER_KEY: !!OWNER_KEY, MAIN_ID_for_migration_only: !!MAIN_ID, OWNER_NAME: OWNER_NAME }));
 }
 // เปิดลิงก์ /exec ตรงๆ จะเห็น ping และธงว่าตั้งค่าครบหรือไม่ (true/false เท่านั้น ไม่เปิดเผยค่า)
-function doGet() { return out_({ ok: true, ping: 8, cfg: { users: !!USER_SHEET_ID, owner: !!OWNER_KEY } }); }
+function doGet() { return out_({ ok: true, ping: 9, mplan: true, cfg: { users: !!USER_SHEET_ID, owner: !!OWNER_KEY } }); }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     const q = JSON.parse(e.postData.contents);
-    const priv = q.t === 'my' || q.t === 'route' || q.t === 'sarroute' || q.t === 'sararea';
+    const priv = q.t === 'my' || q.t === 'route' || q.t === 'sarroute' || q.t === 'sararea' || q.t === 'mplan';
     // จุดร่วมเป็นข้อมูลสาธารณะ บันทึกรายละเอียดได้ ส่วนข้อมูลส่วนตัวไม่บันทึกลงชีตสาธารณะ (ดู logPrivate_)
     if (!priv && q.op !== 'list' && q.op !== 'check') log_(q);
     // ---- ส่วนที่ต้องมีรหัส: จุดของฉัน และเส้นทางของฉัน ----
-    if (q.t === 'my' || q.t === 'route' || q.t === 'sarroute' || q.t === 'sararea') {
+    if (priv) {
       const user = userOf_(q.key);
       if (!user) return out_({ ok: false, err: 'รหัสไม่ถูกต้อง' });
       if (q.op === 'check') return out_({ ok: true, user: user });
@@ -235,6 +237,29 @@ function doPost(e) {
           }
           s.getRange(1, 4).setValue('Note');
           upsertRow_(s, key, row);
+          return out_({ ok: true });
+        }
+        return out_({ ok: false, err: 'unknown op' });
+      }
+      // v4.9.13 b4: แผน Multi-Route — แท็บ My_MultiRoute__<user> หัว Name | Saved | Data (JSON ต่อแถว)
+      if (q.t === 'mplan') {
+        const s = userTab_(main, MY_MPLAN + '__' + user, ['Name', 'Saved', 'Data']);
+        if (q.op === 'list') {
+          const last = s.getLastRow();
+          const plans = last < 2 ? [] : s.getRange(2, 3, last - 1, 1).getValues().map(r => String(r[0])).filter(x => x);
+          return out_({ ok: true, plans: plans, user: user });
+        }
+        const name = String(q.name || '').trim();
+        if (!name) return out_({ ok: false, err: 'no name' });
+        if (q.op === 'del') {
+          const r = findRow_(s, name);
+          if (r > 0) s.deleteRow(r);
+          return out_({ ok: true, deleted: r > 0 });
+        }
+        if (q.op === 'save') {
+          const data = String(q.data || '');
+          if (data.length > MPLAN_MAX) return out_({ ok: false, err: 'แผนใหญ่เกิน ' + MPLAN_MAX + ' ตัวอักษร (' + data.length + ') — ลดจำนวนจุด/leg' });
+          upsertRow_(s, name, [safe_(name), String(q.at || ''), data]);
           return out_({ ok: true });
         }
         return out_({ ok: false, err: 'unknown op' });

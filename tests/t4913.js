@@ -232,6 +232,56 @@ const n0=v=>Math.round(v).toLocaleString("en-US");
   await c6.close();
   t('T23 b3 ตัวเลขชิดขวาแนวเดียวกัน (±1 px) tabular-nums: หน้าต่างแก้ leg (ป้าย | ตัวเลข | หน่วย, CG T/O / CG L/D แยกแถว) · หน้าต่าง W&B AW189 / H155 / Bell 429 · ข้อความค่าเดิม ("7,160 kg")',
    e1.length===2&&e1.every(x=>x.n>=3&&x.sp<=1&&x.tn&&x.ra)&&ex1<=1&&cg2.join()==='CG T/O,CG L/D'&&['aw','h5','b4'].every(k=>wb[k].n>=3&&wb[k].sp<=1&&wb[k].tn)&&/^[\d,]+ kg$/.test(wb.awt)&&/^[\d,]+ kg$/.test(wb.h5t),{e1,ex1,cg2,wb})}
+ /* ===== T24 b4: ซิงก์แผนข้ามเครื่อง (จำลอง Pub_point Apps Script t:"mplan") ===== */
+ {const ST={},calls=[];let mode='new';const API='https://script.google.com/macros/s/MOCKMR/exec';
+  const mock=async c=>{await c.route(/script\.google\.com\/macros\/s\/MOCKMR/,r=>{const h={'access-control-allow-origin':'*'};if(mode==='down')return r.abort();let q={};try{q=JSON.parse(r.request().postData()||'{}')}catch(e){}calls.push({t:q.t,op:q.op,name:q.name,mode});
+    const J=o=>r.fulfill({status:200,contentType:'application/json',headers:h,body:JSON.stringify(o)});if(q.key!=='k1')return J({ok:false,err:'รหัสไม่ถูกต้อง'});
+    if(q.t==='my'&&q.op==='list')return J({ok:true,rows:[],user:'u1'});if(q.t==='mplan'&&mode==='new'){
+     if(q.op==='list')return J({ok:true,plans:Object.values(ST).map(x=>x.data),user:'u1'});if(q.op==='save'){if(String(q.data).length>50000)return J({ok:false,err:'แผนใหญ่เกิน'});ST[q.name]={at:q.at,data:q.data};return J({ok:true})}
+     if(q.op==='del'){delete ST[q.name];return J({ok:true})}return J({ok:false,err:'unknown op'})}
+    if(q.op==='list')return J(q.t==='mplan'?{ok:true,rows:[]}:{ok:true,routes:[]});/* สคริปต์เก่า: mplan = จุดร่วม list → rows */return J({ok:true})})};
+  const dev=async(key)=>{const c=await ctxOf(b);await mock(c);await c.addInitScript(([u,k])=>{if(!sessionStorage.getItem('mrInit')){sessionStorage.setItem('mrInit','1');localStorage.setItem('heliPubApi',u);if(k)localStorage.setItem('heliMyKey',k)}},[API,key]);const q=await pageOf(c);await W(3200);return{c,q}};
+  const savePlan=async(q,nm)=>{await q.evaluate(()=>{MRT.MR.leg=-1;MRT.MR.view="";MRT.render()});await clk(q,'#flyMr [data-mrsave]');await setIn(q,'#flyMr [data-mrsn]',nm);await clk(q,'#flyMr [data-mrsok]');await W(800)};
+  const st=q=>q.evaluate(()=>MRT.plans().map(p=>p.name+':'+(p.big?'big':p.pend||!p.sync?'pend':'sync')).sort().join());
+  const rows=async q=>{await q.evaluate(()=>mrPlans());await W(300);return q.evaluate(()=>({r:[...document.querySelectorAll('#flyMr .mrpl')].map(x=>x.querySelector('b').textContent+' '+((x.querySelector('.mrst')||{}).textContent||'')),n:(document.querySelector('#flyMr .mrsy')||{}).textContent||''}))};
+  const A=await dev('k1');await setup(A.q,{heli:"H155",unit:"kg",ff:350,gs:140,rt:RT});await A.q.evaluate(()=>{const S=H155CALC.state();S.fa=300;S.fb=400;h155Render();mrOpen()});await W(300);await clk(A.q,'#flyMr [data-mrp="2"]');
+  await savePlan(A.q,'แผน A1');const a1=await st(A.q),s1=Object.keys(ST).join(),r1=await rows(A.q);
+  const B=await dev('k1');const b1=await st(B.q),pB=await B.q.evaluate(()=>{const p=MRT.plans().find(x=>x.name==='แผน A1');return p&&p.pts.length===5&&p.hn==='H155'&&p.rec.land.length>0});
+  mode='down';await A.q.evaluate(()=>mrOpen());await W(200);await savePlan(A.q,'แผน A2');const a2=await st(A.q),s2=Object.keys(ST).sort().join(),r2=await rows(A.q);
+  mode='new';await A.q.reload();await W(4500);const a3=await st(A.q),s3=Object.keys(ST).sort().join();
+  /* ลบ A1 ที่เครื่อง 1 (ต้องยืนยัน) → ชีตไม่มี · เครื่อง 2 โหลดใหม่ → หายด้วย */
+  await A.q.evaluate(()=>mrPlans());await W(200);const iA1=await A.q.evaluate(()=>MRT.plans().findIndex(p=>p.name==='แผน A1'));await clk(A.q,`#flyMr [data-mrpd="${iA1}"]`);await W(150);const s4a=Object.keys(ST).sort().join();await clk(A.q,`#flyMr [data-mrpd="${iA1}"]`);await W(1200);const s4=Object.keys(ST).sort().join();
+  await B.q.reload();await W(4500);const b2=await st(B.q);
+  /* ลบตอนออฟไลน์ → จำไว้ ลบในชีตตอนซิงก์ครั้งถัดไป */
+  mode='down';await B.q.evaluate(()=>mrPlans());await W(200);await clk(B.q,'#flyMr [data-mrpd="0"]');await W(100);await clk(B.q,'#flyMr [data-mrpd="0"]');await W(800);const dl=await B.q.evaluate(()=>MRT.dels());mode='new';await B.q.evaluate(()=>MRT.mpSync(true));await W(1500);const s5=Object.keys(ST).sort().join(),dl2=await B.q.evaluate(()=>MRT.dels());
+  await A.c.close();await B.c.close();
+  /* สคริปต์เก่า: list mplan ตอบ rows (จุดร่วม) → ข้อความ Deploy ใหม่ · ไม่ส่ง save/del ของ mplan เลย */
+  mode='old';calls.length=0;const C=await dev('k1');await setup(C.q,{heli:"AW189",unit:"kg",ff:500,gs:140,tof:1500,rt:RT});await C.q.evaluate(()=>mrOpen());await W(300);await savePlan(C.q,'แผน C');const r6=await rows(C.q),okC=await C.q.evaluate(()=>MRT.MPS.ok),sent=calls.filter(x=>x.t==='mplan'&&x.op!=='list');await C.c.close();
+  mode='new';const N=await dev('');await setup(N.q,{heli:"AW189",unit:"kg",ff:500,gs:140,tof:1500,rt:RT});const r7=await rows(N.q);await N.c.close();
+  t('T24 b4 ซิงก์แผน (จำลอง Apps Script): บันทึกเครื่อง 1 → ชีต + ☁ · เครื่อง 2 เห็นแผน (ฮ./จุด/Land ครบ) · ออฟไลน์ = ⏳ เก็บในเครื่อง → เปิดหน้าใหม่ส่งขึ้นเอง · ลบ (ยืนยัน) → ชีตลบ → เครื่อง 2 หายด้วย · ลบตอนออฟไลน์ = จำไว้ลบภายหลัง · สคริปต์เก่า = "Deploy ใหม่" ไม่ส่งข้อมูลแผน · ไม่มีรหัส = "ใส่รหัสซิงก์ชีต…"',
+   a1==='แผน A1:sync'&&s1==='แผน A1'&&/แผน A1 ☁/.test(r1.r.join())&&b1==='แผน A1:sync'&&pB&&a2==='แผน A1:sync,แผน A2:pend'&&s2==='แผน A1'&&r2.r.some(x=>/แผน A2 ⏳/.test(x))&&a3==='แผน A1:sync,แผน A2:sync'&&s3==='แผน A1,แผน A2'&&
+   s4a==='แผน A1,แผน A2'&&s4==='แผน A2'&&b2==='แผน A2:sync'&&dl.join()==='แผน A2'&&s5===''&&dl2.length===0&&okC===false&&/Deploy ใหม่/.test(r6.n)&&sent.length===0&&/แผน C/.test(r6.r.join())&&/ใส่รหัสซิงก์ชีต/.test(r7.n),
+   {a1,s1,r1,b1,pB,a2,s2,r2,a3,s3,s4a,s4,b2,dl,s5,dl2,okC,r6,sent,r7})}
+ /* ===== T25 b4: Pub_point Apps Script — จำลอง SpreadsheetApp ใน Node: mplan list/save/del ในชีตส่วนตัว · ไม่ลงชีตสาธารณะ · เกิน 50,000 = err ===== */
+ {const src=fs.readFileSync(path.join(ROOT,'Pub_point Apps Script.gs'),'utf8');
+  const mkSS=(nm)=>{const sh={};const mk=n=>{const R=[];const S={getName:()=>n,getMaxRows:()=>1000,getMaxColumns:()=>26,deleteRows(){},deleteColumns(){},appendRow:r=>R.push(r.slice()),getLastRow:()=>R.length,deleteRow:i=>R.splice(i-1,1),
+     getRange:(r,c,nr,nc)=>({getValues:()=>{const o=[];for(let i=0;i<(nr||1);i++){const row=R[r-1+i]||[];o.push(Array.from({length:nc||1},(_,j)=>row[c-1+j]==null?'':row[c-1+j]))}return o},getDisplayValues(){return this.getValues()},
+      setValues:v=>{v.forEach((row,i)=>{const t=R[r-1+i]||(R[r-1+i]=[]);row.forEach((x,j)=>t[c-1+j]=x)})},setValue:x=>{const t=R[r-1]||(R[r-1]=[]);t[c-1]=x}}),R};return S};
+    return{n:nm,sh,getSheetByName:n=>sh[n]||null,getSheets:()=>Object.values(sh),insertSheet:n=>sh[n]=mk(n),getName:()=>nm}};
+  const PRIV=mkSS('priv'),PUB=mkSS('pub');PUB.insertSheet('Pubpoint').appendRow(['Name','Lat','Lon','Note']);
+  const props={USER_SHEET_ID:'PRIV',OWNER_KEY:'OWNERKEY'};
+  const G={PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null})},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},CacheService:{getScriptCache:()=>({get:()=>null,put(){}})},
+   ContentService:{createTextOutput:x=>({setMimeType:()=>x}),MimeType:{JSON:1}},SpreadsheetApp:{openById:id=>id==='PRIV'?PRIV:null,getActive:()=>PUB},Utilities:{formatDate:()=>''},Session:{getScriptTimeZone:()=>'GMT'}};
+  const fn=new Function(...Object.keys(G),src+';return{doPost,doGet}');const A=fn(...Object.values(G));
+  const P=q=>{try{return JSON.parse(A.doPost({postData:{contents:JSON.stringify(q)}}))}catch(e){return{err:String(e)}}};
+  const d1=JSON.stringify({name:'P1',at:1,pts:[1,2]});
+  const g=JSON.parse(A.doGet()),bad=P({t:'mplan',op:'list',key:'x'}),l0=P({t:'mplan',op:'list',key:'OWNERKEY'}),s1=P({t:'mplan',op:'save',name:'P1',at:'1',data:d1,key:'OWNERKEY'}),
+   s1b=P({t:'mplan',op:'save',name:'P1',at:'2',data:d1,key:'OWNERKEY'}),l1=P({t:'mplan',op:'list',key:'OWNERKEY'}),big=P({t:'mplan',op:'save',name:'BIG',at:'3',data:'x'.repeat(50001),key:'OWNERKEY'}),
+   dl=P({t:'mplan',op:'del',name:'P1',key:'OWNERKEY'}),l2=P({t:'mplan',op:'list',key:'OWNERKEY'}),un=P({t:'mplan',op:'zzz',name:'a',key:'OWNERKEY'});
+  const tab=PRIV.sh['My_MultiRoute__ow52'],pubLog=PUB.sh.Log,privLog=PRIV.sh.Log;
+  t('T25 b4 Pub_point Apps Script (จำลองใน Node): ping 9 + mplan:true · รหัสผิด = "รหัสไม่ถูกต้อง" · list/save (ชื่อเดิม = แทนแถวเดิม)/del ในแท็บ My_MultiRoute__<user> หัว Name|Saved|Data ของชีตส่วนตัว · JSON > 50,000 = err ชัดเจน · op อื่น = unknown op · ไม่มี log ในชีตสาธารณะ (log ส่วนตัวเก็บแค่ t:op)',
+   g.ping===9&&g.mplan===true&&bad.err==='รหัสไม่ถูกต้อง'&&l0.ok&&l0.plans.length===0&&s1.ok&&s1b.ok&&l1.plans.length===1&&l1.plans[0]===d1&&!!tab&&tab.R[0].join()==='Name,Saved,Data'&&tab.R.length===1&&big.ok===false&&/50000/.test(big.err)&&dl.ok&&dl.deleted&&l2.plans.length===0&&un.err==='unknown op'&&!pubLog&&!!privLog&&privLog.R.slice(1).every(r=>r.length===3&&/^mplan:/.test(r[2])),
+   {g,bad,l0,s1,l1:l1.plans&&l1.plans.length,big,dl,l2,un,tabRows:tab&&tab.R.length,pubLog:!!pubLog,privLog:privLog&&privLog.R})}
  /* T18 ไม่มี JS error */
  t('T18 ไม่มี JS error (pageerror) ทุกหน้า',errs.length===0,errs.slice(0,5));
  await b.close();srv.close();console.log(`\nผล: ผ่าน ${pass} / ไม่ผ่าน ${fail}`);process.exit(fail?1:0)})().catch(e=>{console.error(e);srv.close();process.exit(1)});

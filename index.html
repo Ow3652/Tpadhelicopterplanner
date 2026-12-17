@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.13-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.13-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -8146,7 +8146,8 @@ window.PJWT={PJ,pull,unitOf,bppNo,TPU,EVERY,URL:PJURL,jetList,jetSet};
 #map.fly.flyh .flyo{top:var(--flyth,48px)!important}
 #map.fly.flyh .flyw{top:calc(var(--flyth,48px) + 6px)!important;max-height:calc(100% - var(--flyth,48px) - max(var(--flyb,72px),30px) - var(--ath,18px) - 22px)!important}
 </style>
-<style id="mrcss">/* v4.9.13: Multi-Route (หน้าต่าง #flyMr ในโหมดบิน · Route › 🧮 Multi-Route) */
+<style id="mrcss">
+#flyMr .mrsy{margin:10px 0 4px;color:#aaa;font-size:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#flyMr .mrsy.bad{color:#ffb74d}#flyMr .mrsy button{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;font:600 13px system-ui,sans-serif}#flyMr .mrst{font-size:13px}/* v4.9.13: Multi-Route (หน้าต่าง #flyMr ในโหมดบิน · Route › 🧮 Multi-Route) */
 #flyMr.flyw{width:min(760px,96%);max-height:calc(100% - var(--flyt,66px) - max(var(--flyb,72px),30px) - var(--ath,18px) - 26px)}
 #flyMr:not([hidden]){display:flex;flex-direction:column;overflow:hidden;background:#111}
 #flyMr .foh{flex:none}
@@ -8432,7 +8433,34 @@ const FR=document.createElement("div");FR.id="flyMr";FR.className="fly-ui flyo f
 ["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>FR.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"||ev==="touchstart"?{passive:true}:false));
 function sig(R){if(!R)return"";return JSON.stringify([R.k,R.u,R.ff,R.gs,R.rm,rho(),R.legs.map(o=>[o.G.a,o.G.b,o.G.d,o.toA,o.ldA,o.tow,o.ldw,o.cg,o.pm,o.st,o.E&&o.E.hp,o.te])])}
 /* b2: บันทึก/เปิดแผน */
-function saveBox(){const s=MR.sv,dup=plans().some(p=>p.name===s.name.trim());return`<div class="mrsv"><div class="mrh">💾 บันทึกแผน Multi-Route<small>เก็บในเครื่องนี้ (ไม่ซิงก์)</small></div><input type="text" data-mrsn="1" value="${esc(s.name)}" maxlength="80" aria-label="ชื่อแผน"><div class="r"><button type="button" class="${s.dup?"dup":"go"}" data-mrsok="1">${s.dup?"ชื่อซ้ำ — แตะอีกครั้งเพื่อบันทึกทับ":dup?"💾 บันทึก (ทับแผนเดิม?)":"💾 บันทึก"}</button><button type="button" data-mrsx="1">ยกเลิก</button></div></div>`}
+/* v4.9.13 b4: ซิงก์แผนข้ามเครื่อง — Pub_point Apps Script t:"mplan" (แท็บ My_MultiRoute__<user> ในชีตส่วนตัว) แบบ My_route
+   ส่ง save/del เฉพาะเมื่อ list ตอบ plans (MPS.ok) แล้วเท่านั้น — สคริปต์เก่าไม่รู้จัก mplan จะถือเป็นจุดร่วมและบันทึก log ลงชีตสาธารณะ ห้ามส่งข้อมูลแผนให้สคริปต์เก่า */
+const MPD="heliMultiDel",MPMAX=50000,MPS={ok:null,busy:false,warned:false,at:0};
+const sOn=()=>{try{return typeof myOn==="function"&&myOn()}catch(e){return false}},sKey=()=>{try{return myKey()}catch(e){return""}};
+const dels=()=>{try{const a=JSON.parse(localStorage.getItem(MPD)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}},delPut=a=>{try{if(a.length)localStorage.setItem(MPD,JSON.stringify(a));else localStorage.removeItem(MPD)}catch(e){}};
+const clean=p=>{const c=Object.assign({},p);delete c.pend;delete c.sync;delete c.big;return c};
+const plRe=()=>{if(!FR.hidden&&MR.view==="pl"&&!MR.sv)render()};
+function oldScript(){MPS.ok=false;if(!MPS.warned){MPS.warned=true;tst("สคริปต์ซิงก์ยังไม่รองรับแผน Multi-Route — Deploy ใหม่ (แผนเก็บในเครื่องนี้ก่อน)")}plRe()}
+function mark(name,o){const a=plans(),p=a.find(x=>x.name===name);if(!p)return;Object.keys(o).forEach(k=>{if(o[k]==null)delete p[k];else p[k]=o[k]});plPut(a);plRe()}
+async function mpPush(p){if(!p||!sOn()||MPS.ok!==true)return;const data=JSON.stringify(clean(p));
+ if(data.length>MPMAX){mark(p.name,{pend:null,sync:null,big:true});tst("แผน “"+p.name+"” ใหญ่เกินกว่าจะซิงก์ ("+data.length.toLocaleString("en-US")+" ตัวอักษร) — เก็บในเครื่องนี้เท่านั้น");return}
+ try{await pubSend({t:"mplan",op:"save",name:p.name,at:String(p.at||""),data,key:sKey()});mark(p.name,{pend:null,big:null,sync:true})}
+ catch(e){const m=e&&e.message||"";if(/unknown/.test(m)){oldScript();return}if(/ใหญ่เกิน|too large/.test(m)){mark(p.name,{pend:null,sync:null,big:true});tst("ซิงก์แผน “"+p.name+"” ไม่ได้: "+m);return}mark(p.name,{pend:true})}}
+async function mpDel(name){const d=dels().filter(x=>x!==name);d.push(name);delPut(d);if(!sOn()||MPS.ok!==true)return;
+ try{await pubSend({t:"mplan",op:"del",name,key:sKey()});delPut(dels().filter(x=>x!==name))}catch(e){}}
+async function mpSync(manual){if(!sOn()||MPS.busy)return;MPS.busy=true;try{
+ let j;try{j=await pubSend({t:"mplan",op:"list",key:sKey()})}catch(e){const m=e&&e.message||"";if(/unknown/.test(m))oldScript();else if(manual)tst("ซิงก์แผนไม่ได้: "+m);return}
+ if(!j||j.opaque)return;if(!Array.isArray(j.plans)){oldScript();return}
+ MPS.ok=true;MPS.at=Date.now();
+ for(const n of dels()){try{await pubSend({t:"mplan",op:"del",name:n,key:sKey()});delPut(dels().filter(x=>x!==n))}catch(e){}}
+ const D=dels(),sh=[];j.plans.forEach(x=>{try{const o=JSON.parse(x);if(o&&o.name&&Array.isArray(o.pts)&&!D.includes(o.name))sh.push(o)}catch(e){}});
+ const loc=plans(),out=[],up=[];
+ sh.forEach(r=>{const l=loc.find(x=>x.name===r.name);if(l&&(+l.at||0)>(+r.at||0)){out.push(l);if(!l.big){l.pend=true;up.push(l)}}else out.push(Object.assign(r,{sync:true}))});
+ loc.forEach(l=>{if(sh.some(r=>r.name===l.name)||D.includes(l.name))return;if(l.sync&&!l.pend)return;/* เคยซิงก์แล้วไม่อยู่ในชีต = ถูกลบจากเครื่องอื่น */out.push(l);if(!l.big){l.pend=true;up.push(l)}});
+ out.sort((a,b)=>(+b.at||0)-(+a.at||0));plPut(out);plRe();
+ for(const p of up)await mpPush(plans().find(x=>x.name===p.name));
+ plRe();if(manual)tst("ซิงก์แผน Multi-Route แล้ว "+plans().length+" แผน")}finally{MPS.busy=false}}
+function saveBox(){const s=MR.sv,dup=plans().some(p=>p.name===s.name.trim());return`<div class="mrsv"><div class="mrh">💾 บันทึกแผน Multi-Route<small>${sOn()?"เก็บในเครื่อง + ซิงก์ชีตส่วนตัว":"เก็บในเครื่องนี้"}</small></div><input type="text" data-mrsn="1" value="${esc(s.name)}" maxlength="80" aria-label="ชื่อแผน"><div class="r"><button type="button" class="${s.dup?"dup":"go"}" data-mrsok="1">${s.dup?"ชื่อซ้ำ — แตะอีกครั้งเพื่อบันทึกทับ":dup?"💾 บันทึก (ทับแผนเดิม?)":"💾 บันทึก"}</button><button type="button" data-mrsx="1">ยกเลิก</button></div></div>`}
 function defName(){const V=calcData.valid,d=new Date(),p=n=>String(n).padStart(2,"0");return`${V[0].name} → ${V[V.length-1].name} ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`}
 function plSnap(name){const R=compute();if(!R)return null;const n=R.n,r=R.r,L={};
  R.legs.forEach(o=>{const s=JSON.parse(JSON.stringify(r.L[o.G.k]||{})),E=o.E;s.dl=o.dl;if(o.i)s.up=o.up;if(R.k){s.oat=E.oat;if(o.hpSrc!=="user")s.hpT=E.hp;const h=s.h||(s.h={}),H=h[n]||(h[n]={});
@@ -8440,10 +8468,11 @@ function plSnap(name){const R=compute();if(!R)return null;const n=R.n,r=R.r,L={}
  const f0=R.k==="H155"?null:R.legs[0]&&isFinite(R.legs[0].toA)?R.legs[0].toA:null;
  return{name,at:Date.now(),heli:g("heli").value,hn:n,ff:g("ff").value,unit:g("unit").value,gs:g("gs").value,res:g("res").value,fmt:g("fmt").value,mv:(g("mv")||{}).value||0,col:typeof RC!=="undefined"?RC:null,pts:pts.map(p=>({...p})),rec:{land:r.land.slice(),L},f0,n:R.legs.length}}
 function plSave(force){const s=MR.sv;if(!s)return;const nm=s.name.trim();if(!nm){tst("ใส่ชื่อแผนก่อน");return}const a=plans(),i=a.findIndex(p=>p.name===nm);
- if(i>=0&&!force){s.dup=true;render();return}const p=plSnap(nm);if(!p)return;if(i>=0)a[i]=p;else a.unshift(p);if(plPut(a)){MR.sv=null;tst("บันทึกแผน “"+nm+"” แล้ว");render()}}
-function plHtml(){const a=plans(),dt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+ if(i>=0&&!force){s.dup=true;render();return}const p=plSnap(nm);if(!p)return;if(sOn())p.pend=true;if(i>=0)a[i]=p;else a.unshift(p);if(plPut(a)){MR.sv=null;delPut(dels().filter(x=>x!==nm));tst("บันทึกแผน “"+nm+"” แล้ว");render();if(sOn()){if(MPS.ok===true)mpPush(p);else mpSync(false)}}}
+function plHtml(){const on=sOn(),a=plans(),dt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
  let h=`<div class="foh">${calcData.valid&&calcData.valid.length>1?`<button type="button" class="mrbk" data-mrback="1" aria-label="กลับ Multi-Route">◀</button>`:""}<b>📂 แผน Multi-Route ที่บันทึก</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="mrb">`;
- h+=a.length?a.map((p,i)=>`<div class="mrpl"><div><b>${esc(p.name)}</b><small>${dt(p.at)} · ${esc(p.hn||"")} · ${p.n||0} leg${(p.n||0)>1?"s":""} · ${(p.pts||[]).length} จุด</small></div><button type="button" class="go" data-mrpo="${i}">เปิด</button><button type="button" class="x" data-mrpd="${i}">ลบ</button></div>`).join(""):`<div class="mrnw">ยังไม่มีแผนที่บันทึก — เปิด 🧮 Multi-Route แล้วกด 💾 บันทึก</div>`;
+ h+=a.length?a.map((p,i)=>`<div class="mrpl"><div><b>${esc(p.name)}</b><small>${on?`<span class="mrst" title="${p.big?"ใหญ่เกิน — เก็บในเครื่องเท่านั้น":p.pend||!p.sync?"รอส่งขึ้นชีต":"ซิงก์แล้ว"}">${p.big?"💾":p.pend||!p.sync?"⏳":"☁"}</span> `:""}${dt(p.at)} · ${esc(p.hn||"")} · ${p.n||0} leg${(p.n||0)>1?"s":""} · ${(p.pts||[]).length} จุด</small></div><button type="button" class="go" data-mrpo="${i}">เปิด</button><button type="button" class="x" data-mrpd="${i}">ลบ</button></div>`).join(""):`<div class="mrnw">ยังไม่มีแผนที่บันทึก — เปิด 🧮 Multi-Route แล้วกด 💾 บันทึก</div>`;
+ h+=on?(MPS.ok===false?`<div class="mrsy bad">สคริปต์ซิงก์ยังไม่รองรับแผน Multi-Route — Deploy ใหม่ (แผนเก็บในเครื่องนี้ก่อน)</div>`:`<div class="mrsy">☁ ซิงก์แล้ว · ⏳ รอส่ง (ส่งใหม่ตอนเปิดหน้า) <button type="button" data-mrsy="1">⟳ ซิงก์</button></div>`):`<div class="mrsy">ใส่รหัสซิงก์ชีตเพื่อใช้แผนข้ามเครื่อง</div>`;
  return h+`<div class="mrfine">เปิดแผน = ตั้งเส้นทาง Active เป็นเส้นทางของแผน (ย้อนกลับได้ด้วย Undo) + เลือกแบบ ฮ. + คืนค่าทุก leg · ไม่แก้ค่าในหน้าต่าง W&amp;B<br>ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</div></div>`}
 function plOpen(i){const p=plans()[i];if(!p)return;try{
  const hs=g("heli");if(hs.value!==p.heli){hs.value=p.heli;hs.dispatchEvent(new Event("change",{bubbles:true}))}
@@ -8460,7 +8489,11 @@ function backList(){const i=MR.back;MR.leg=-1;render();const nb=FR.querySelector
 function upd(){/* ระหว่างพิมพ์: วาดเฉพาะส่วนผล (คีย์บอร์ด iPad ไม่หลุด) */const R=compute();if(!R)return;MR.R=R;MR.sig=sig(R);if(MR.leg<0)return;const o=R.legs[MR.leg];if(!o)return;const rs=FR.querySelector(".mrres");if(rs)rs.innerHTML=resHtml(R,o);const lt=FR.querySelector(".mrlit");if(lt)lt.textContent="("+n0(lit(o.up,R.u))+" L)"}
 function mut(i){const r=rec(true),G=legs(r)[i];if(!G)return null;const L=r.L[G.k]||(r.L[G.k]={}),n=hn(),h=L.h||(L.h={}),H=h[n]||(h[n]={}),R=compute(),o=R&&R.legs[i];return{r,L,H,E:o?o.E:{}}}
 window.mrOpen=function(){const V=calcData.valid;if(!V||V.length<2){tst("Multi-Route: ต้องมีเส้นทาง Active อย่างน้อย 2 จุด");return false}mp.querySelectorAll(".flyo").forEach(o=>{if(o!==FR)o.hidden=true});MR.view="";MR.leg=-1;MR.sv=null;render();FR.hidden=false;return true};
-window.mrPlans=function(){mp.querySelectorAll(".flyo").forEach(o=>{if(o!==FR)o.hidden=true});MR.view="pl";MR.leg=-1;render();FR.hidden=false;return true};
+window.mrPlans=function(){mp.querySelectorAll(".flyo").forEach(o=>{if(o!==FR)o.hidden=true});MR.view="pl";MR.leg=-1;render();FR.hidden=false;if(sOn()&&Date.now()-MPS.at>60000)mpSync(false);return true};
+/* b4: ซิงก์ตอนเปิดหน้า + เมื่อรีเฟรชเส้นทางของฉัน (rtLoad: เปิดหน้า/ใส่รหัส/ปุ่มรีเฟรช) + กลับมาออนไลน์ */
+setTimeout(()=>{if(Date.now()-MPS.at>30000)mpSync(false)},3500);
+try{if(typeof window.rtLoad==="function"){const o0=window.rtLoad;window.rtLoad=function(m){const r=o0.apply(this,arguments);if(m||Date.now()-MPS.at>60000)setTimeout(()=>mpSync(!!m),400);return r}}}catch(e){}
+addEventListener("online",()=>setTimeout(()=>mpSync(false),1500));
 FR.addEventListener("click",e=>{const t=e.target;let b;
  if(t.closest("[data-fx]")){if(MR.view!=="pl"&&MR.leg>=0){backList();return}FR.hidden=true;return}/* b2: ✕ ในหน้าต่างแก้ leg = กลับรายการ */
  if(t.closest("[data-mrback]")){if(MR.view==="pl"){MR.view="";MR.leg=-1;render();return}backList();return}
@@ -8469,7 +8502,8 @@ FR.addEventListener("click",e=>{const t=e.target;let b;
  if(t.closest("[data-mrsok]")){if(MR.sv)plSave(MR.sv.dup);return}
  if(t.closest("[data-mrpl]")){MR.view="pl";MR.sv=null;render();return}
  if((b=t.closest("[data-mrpo]"))){plOpen(+b.dataset.mrpo);return}
- if((b=t.closest("[data-mrpd]"))){if(!sure2(b,"ยืนยันลบ?"))return;const a=plans(),i=+b.dataset.mrpd,p=a[i];if(!p)return;a.splice(i,1);plPut(a);tst("ลบแผน “"+p.name+"” แล้ว");render();return}
+ if(t.closest("[data-mrsy]")){mpSync(true);return}
+ if((b=t.closest("[data-mrpd]"))){if(!sure2(b,"ยืนยันลบ?"))return;const a=plans(),i=+b.dataset.mrpd,p=a[i];if(!p)return;a.splice(i,1);plPut(a);if(sOn())mpDel(p.name);tst("ลบแผน “"+p.name+"” แล้ว");render();return}
  if(t.closest("[data-mrf0]")){const r=rec(true);delete r.f0;touch(r);render();return}
  if((b=t.closest("[data-mrp]"))){const i=+b.dataset.mrp,r=rec(true),K=keys(calcData.valid),x=K[i];if(!x)return;r.land=r.land.includes(x)?r.land.filter(y=>y!==x):r.land.concat(x);touch(r);render();return}
  if((b=t.closest("[data-mrleg]"))){const ob=FR.querySelector(".mrb");MR.sy=ob?ob.scrollTop:0;MR.back=+b.dataset.mrleg;MR.leg=MR.back;MR.sv=null;render();const nb=FR.querySelector(".mrb");if(nb)nb.scrollTop=0;return}
@@ -8502,7 +8536,7 @@ window.mrLogHtml=function(){if(!MR.log)return"";const R=compute();if(!R)return""
  const rows=R.legs.map(o=>`<tr>${td(o.i+1)}${td(esc(o.G.from.name)+" → <span class='to'>"+esc(o.G.to.name)+"</span>","l")}${td(n1(o.G.d))}${td(hmm(o.tf)+(o.dl>0?" +"+hmm(o.dl/60):""))}${td(o.up>0?n0(o.up)+" ("+n0(lit(o.up,u))+" L)":"")}${td(n0(o.toA)+(k==="Bell 429"&&o.toRow!==o.toA&&isFinite(o.toRow)?" ["+n0(o.toRow)+"]":""))}${td(n0(o.burn))}${td(n0(o.ldA)+((k==="Bell 429"||k==="H155"&&o.fok)&&isFinite(o.ldRow)?" ["+n0(o.ldRow)+"]":""))}${k?td(n0(o.zfw))+td(n0(o.tow))+td(cg(o,o.cg))+td(isFinite(o.pm)?sgn(o.pm):"-")+td(n0(o.ldw))+td(cg(o,o.ldcg)):""}${td(st(o))}</tr>`).join("");
  const unitN=k==="H155"?" · CG m":k==="Bell 429"?" · CG in":"";
  return`<div class="mrlg" style="margin-top:6px"><table class="nv"><thead><tr><th colspan="${th.length}" style="text-align:left">MULTI-ROUTE — ${R.legs.length} legs · ${esc(R.n)} · GS ${isFinite(R.gs)?R.gs:"-"} kt · ff ${n0(R.ff)} ${u}/hr · Reserve ${R.rm} min = ${n0(R.rsv)} ${u}${unitN}</th></tr><tr>${th.map(x=>"<th>"+x+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table><p class="fine">[ ] = แถวตารางน้ำมันที่ใช้คำนวณ W&amp;B (ปัดลง) · Hp จากข้อมูลความสูงพื้น · ${k?"":"ยังไม่มีข้อมูล W&amp;B ของ ฮ. แบบนี้ · "}ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</p></div>`};
-window.MRT={compute,legs:()=>legs(rec(false)),rec,keys,state:()=>ST,MR,render,lit,rho,plans,plSnap,plOpen};/* สำหรับชุดทดสอบ */
+window.MRT={compute,legs:()=>legs(rec(false)),rec,keys,state:()=>ST,MR,render,lit,rho,plans,plSnap,plOpen,mpSync,MPS,dels};/* สำหรับชุดทดสอบ */
 }catch(e){console.error("multiroute",e)}})();
 </script>
 <style id="numalcss">/* v4.9.13 b3 (ผู้ใช้สั่ง): ตัวเลขน้ำหนัก/น้ำมัน/CG ในหน้าต่าง W&B หลัก ชิดขวา หนา tabular-nums หน่วยคอลัมน์แยก */
