@@ -1388,5 +1388,28 @@ const NTCLK=`(()=>{const T0=Date.UTC(2026,11,4,5,0),O=Date,N=O.now.bind(O),d=T0-
  const r3=await q3.evaluate(()=>({nstd:window.PWASTD===false,nfly:!mp.classList.contains('fly')}));await c3.close();
  const R=Object.assign(r,r2,r3),bad=Object.keys(R).filter(k=>!R[k]);
  t('T98 v4.9.10: โหมดบิน กล่อง Aircraft / Summary / WX พื้นดำ ตัวขาว ช่องกรอกเข้ม (ธีมเดียวกับ Menu/LAYER) · PC ที่ติดตั้งเป็นเว็บแอป (display-mode standalone) เปิดแล้วเข้าแผนที่เต็มจอ/โหมดบินกะทัดรัดเอง · เปิดในเบราว์เซอร์ทดสอบปกติไม่เข้าเอง',bad.length===0,JSON.stringify(R)+' bad:'+bad.join())}
+/* ===== T101 v4.9.13 b3: Hide menu / ซ่อนแถบ INFO ไม่ปิดหน้าต่าง (iPad แนวตั้ง, iPhone, PC flypc) ===== */
+{const HW=[["menu","flyM"],["rrt","flyPk"],["wx","flyPk"],["wpt","flyWp"],["cv","flyCv"],["frat","flyFr"],["mr","flyMr"],["mrleg","flyMr"]];
+ const run=async(lab,o)=>{const c=await b.newContext(o.pc?{viewport:{width:1366,height:800}}:{viewport:o.vp,isMobile:true,hasTouch:true,userAgent:o.ua});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  const q=await c.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://localhost:8773/'+(o.pc?'?pcfly=1':''));await q.waitForTimeout(1600);
+  await q.evaluate(pc=>{$("fmt").value="dd";prevFmt="dd";pts.length=0;pts.push({name:"AAA",lat:"14.0",lon:"100.3"},{name:"BBB",lat:"14.1",lon:"100.6"},{name:"CCC",lat:"14.3",lon:"100.9"});drawPts();calc();
+   if(!mp.classList.contains('fly')){if(pc)fsToggle();else flyOn()}},!!o.pc);await q.waitForTimeout(600);
+  const bad=[];
+  for(const [k,id] of HW){const r=await q.evaluate(async([k,id])=>{const S=ms=>new Promise(r=>setTimeout(r,ms)),R=$("flyR");if(R&&!R.hidden)R.click();await S(150);
+    const fk=s=>document.querySelector('#flyT [data-fk="'+s+'"]').click();
+    if(k==="menu"||k==="rrt"||k==="wx"||k==="wpt")fk(k);else if(k==="cv")window.cvOpen("f");else if(k==="frat")window.fratOpen();else{window.mrOpen();if(k==="mrleg"){await S(100);MRT.MR.leg=0;MRT.render()}}
+    await S(250);const w=$(id),vis=()=>!w.hidden&&w.getClientRects().length>0,sc=w.querySelector('.mrb,.frb,.pkb')||w;sc.scrollTop=40;const sy=sc.scrollTop,ok0=vis();
+    fk("hide");await S(300);const rr=R.getBoundingClientRect(),wr=w.getBoundingClientRect(),inV=wr.left>=-1&&wr.top>=-1&&wr.right<=innerWidth+1&&wr.bottom<=innerHeight+1,
+     ov=!(wr.right<=rr.left||wr.left>=rr.right||wr.bottom<=rr.top||wr.top>=rr.bottom),a={k,ok0,h:vis(),inV,ov,sy:Math.min(sy,sc.scrollHeight-sc.clientHeight),sy1:sc.scrollTop,flyh:mp.classList.contains("flyh")};
+    R.click();await S(250);a.back=vis()&&!$("flyT").hidden;const fh=$("fbHide");if(fh&&fh.getClientRects().length){fh.click();await S(250);a.fb=vis();const sb=$("flySb");if(sb&&!sb.hidden)sb.click();await S(150)}else a.fb="na";
+    a.wd=null;if(k==="wpt"){const hd=w.querySelector('.foh');w.style.setProperty("left","30px","important");w.style.setProperty("top","200px","important");w.style.setProperty("transform","none","important");w.dataset.wd="1";fk("hide");await S(300);const r2=w.getBoundingClientRect();a.wd=Math.round(r2.left)===30&&Math.round(r2.top)===200&&vis();R.click();await S(200);if(window.wdReset)wdReset(w)}
+    return a},[k,id]);
+   if(!(r.ok0&&r.h&&r.inV&&!r.ov&&r.sy1===r.sy&&r.flyh&&r.back&&r.fb!==false&&r.wd!==false))bad.push(r)}
+  await c.close();return bad};
+ const R1=await run("ipad",{vp:{width:810,height:1080},ua:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'}),
+  R2=await run("iphone",{vp:{width:412,height:880},ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'}),
+  R3=await run("pc",{pc:true});
+ t('T101 v4.9.13 b3: Hide menu ไม่ปิดหน้าต่าง (Menu, Route, WX, Waypoint, Converter, FRAT, Multi-Route รายการ/แก้ leg) — ยังเห็น อยู่ในจอ ไม่ทับ #flyR ตำแหน่งเลื่อนเดิม · เรียกเมนูกลับยังเปิด · ซ่อนแถบ INFO ไม่ปิด · หน้าต่างที่ลากไว้คงที่ — iPad แนวตั้ง / iPhone 412 / PC flypc',
+  !R1.length&&!R2.length&&!R3.length,{ipad:R1,iphone:R2,pc:R3})}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});

@@ -70,10 +70,10 @@ const n0=v=>Math.round(v).toLocaleString("en-US");
  const r4b=await p.evaluate(()=>document.querySelector('#flyMr .mrres').innerText.replace(/\s+/g,' '));
  const ra=300/700,expA=[0,50,75,100,125,150,175,200,225,250,275,300,325,350,375,400,425,450,456].filter(x=>x<=ldE*ra+1e-9).pop(),expB=[0,50,75,100,125,150,175,200,225,250,275,300,325,350,375,400,425,450,456,475,500,525,550,556].filter(x=>x<=ldE*(1-ra)+1e-9).pop();
  t('T4 b H155 Landing fuel "เหลือจริง '+n0(ldE)+' kg · ใช้แถว '+(expA+expB)+' (A '+expA+' + B '+expB+')" (ปัดลงหาแถว ไม่เฉลี่ย) · LDG W = ZFW + แถว',
-  r4b.includes(`เหลือจริง ${n0(ldE)} kg · ใช้แถว ${expA+expB} (A ${expA} + B ${expB})`)&&Math.abs(L40.ldRow-(expA+expB))<1e-9&&Math.abs(L40.ldw-(L40.zfw+expA+expB))<1e-6,{r4b:r4b.slice(0,400)});
+  r4b.includes(`L/D Fuel ${n0(ldE)} kg เหลือจริง · ใช้แถว ${expA+expB} (A ${expA} + B ${expB})`)&&Math.abs(L40.ldRow-(expA+expB))<1e-9&&Math.abs(L40.ldw-(L40.zfw+expA+expB))<1e-6,{r4b:r4b.slice(0,400)});
  if(SHOT){await p.screenshot({path:path.join(SD,'t4913_3_leg1_h155.png')})}
  /* T5 H155 Leg 2: A/B ยังไม่เลือก = "–" → T/O W/CG "-" + CHECK · ข้อความ "ยอดรวมที่คำนวณได้ควรเป็น" · เลือก A/B → คำนวณได้ */
- await legOf(p,1);const r5a=await p.evaluate(()=>({fa:document.querySelector('#flyMr [data-mrf="fa"]').value,hint:document.querySelector('#flyMr .mrsec').innerText.replace(/\s+/g,' ')}));const m5a=await mr(p);
+ await legOf(p,1);/* b3: Leg 2 ค่าเริ่ม = ติ๊ก L/D fuel ก่อนหน้า — T5 ทดสอบแบบไม่ติ๊ก */await clk(p,'#flyMr [data-mrldp]');await W(150);const r5a=await p.evaluate(()=>({fa:document.querySelector('#flyMr [data-mrf="fa"]').value,hint:document.querySelector('#flyMr .mrsec').innerText.replace(/\s+/g,' ')}));const m5a=await mr(p);
  await setIn(p,'#flyMr [data-mrf="fa"]','200');await setIn(p,'#flyMr [data-mrf="fb"]','250');await W(200);const m5b=await mr(p);
  const ex5=await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(H155CALC.state()));const R=MRT.compute(),o=R.legs[1];Object.assign(S,{fa:200,fb:250,hp:o.hpS,oat:o.oaS});const c=H155CALC.calc(S);return{tow:c.tow,cg:c.cg}});
  t('T5 H155 Leg 2: A/B เริ่ม "–" → T/O W "-" + ข้อความ "เลือก Fuel A / Fuel B" + ข้อความ "ยอดรวมที่คำนวณได้ควรเป็น '+n0(m5a.legs[1].toA)+' kg" (= ลง leg 1) · เลือก A 200 / B 250 → T/O fuel 450, TOW/CG ตรง H155CALC',
@@ -92,11 +92,11 @@ const n0=v=>Math.round(v).toLocaleString("en-US");
  t('T7 Delay 10 นาที (± ทีละ 5): เผาผลาญเพิ่ม = ff/6 ('+n0(350/6)+' kg) · แถว Land "'+e7+'" (วงเล็บสีเทา) · การ์ด "+0:10" · LDG fuel ลดลงตาม',
   L7.dl===10&&Math.abs(L7.bD-350/6)<1e-9&&Math.abs(L7.burn-(L7.bF+350/6))<1e-9&&Math.abs(L7.ldA-(700-L7.burn))<1e-6&&r7.t===e7&&r7.g.length===2&&r7.g.every(c=>c==='rgb(154, 154, 154)')&&/Delay 0:10 hr/.test(r7.card)&&/\d:\d\d hr/.test(r7.card),{L7:{dl:L7.dl,bD:L7.bD},r7,e7});
  /* T8 Uplift + ลิตร (ρ จาก Converter) · การ์ด "เติม +300 kg (375 ล.) → …" */
- await legOf(p,1);await setIn(p,'#flyMr [data-mri="up"]','300');await W(200);const m8=await mr(p);const r8=await p.evaluate(()=>document.querySelector('#flyMr .mrlit').textContent);
+ await legOf(p,1);if(await p.evaluate(()=>{const c=document.querySelector('#flyMr [data-mrldp]');return c&&!c.checked}))await clk(p,'#flyMr [data-mrldp]');await setIn(p,'#flyMr [data-mri="up"]','300');await W(200);const m8=await mr(p);const r8=await p.evaluate(()=>document.querySelector('#flyMr .mrlit').textContent);
  await p.evaluate(()=>{CVCALC.state().rho=0.78});await W(1300);await legOf(p,1);const r8b=await p.evaluate(()=>({l:document.querySelector('#flyMr .mrlit').textContent,f:document.querySelector('#flyMr .mrsec').innerText}));await p.evaluate(()=>{CVCALC.state().rho=0.8});
  await clk(p,'#flyMr [data-mrback]');await W(300);const c8=await p.evaluate(()=>document.querySelector('#flyMr [data-mrleg="1"] .c2').textContent);
  t('T8 Uplift 300 kg → "(375 L)" (ρ 0.800) · ρ 0.78 → "(385 L)" + บรรทัด "ρ 0.780 kg/L" · H155 คำแนะนำ A/B = ลง leg 1 + 300 · การ์ด "Uplift 300 kg (375 L)" (b2: ลิตรใช้ "L")',
-  r8==='(375 L)'&&r8b.l==='(385 L)'&&!/ลิตร|ล\./.test(c8)&&/ρ 0\.780 kg\/L/.test(r8b.f)&&Math.abs(m8.legs[1].up-300)<1e-9&&r8b.f.includes('ควรเป็น '+n0(m8.legs[0].ldA+300)+' kg')&&c8.includes('Uplift 300 kg (375 L)'),{r8,r8b:r8b.l,c8});
+  r8==='(375 L)'&&r8b.l==='(385 L)'&&!/ลิตร|ล\./.test(c8)&&/ρ 0\.780 kg\/L/.test(r8b.f)&&Math.abs(m8.legs[1].up-300)<1e-9&&r8b.f.includes(n0(m8.legs[0].ldA)+' + 300 = '+n0(m8.legs[0].ldA+300))&&Math.abs(m8.legs[1].toA-(m8.legs[0].ldA+300))<1e-6&&c8.includes('Uplift 300 kg (375 L)'),{r8,r8b:r8b.l,c8});
  /* T9 จำค่าหลังโหลดใหม่ · เปลี่ยนเส้นทาง (เพิ่มจุด) → จุดเดิมคงค่า */
  await p.reload();await W(1800);await setup(p,{heli:"H155",unit:"kg",ff:350,gs:140,rt:RT});await p.evaluate(()=>mrOpen());await W(300);const m9=await mr(p);const l9=await lab();
  await setup(p,{heli:"H155",unit:"kg",ff:350,gs:140,rt:RT.slice(0,4).concat([["DDD","16.5","100.5"],RT[4]])});await p.evaluate(()=>mrOpen());await W(300);const m9b=await mr(p);const l9b=await lab();
@@ -144,7 +144,7 @@ const n0=v=>Math.round(v).toLocaleString("en-US");
  const w15=await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(B429WB.state()));const c=B429WB.calc(S),pp=B429WB.perf(c,S.pf);return{tow:c.to.w,cg:c.to.cg,m:pp.m}});const r15=await p.evaluate(()=>({lit:document.querySelector('#flyMr .mrlit').textContent,res:document.querySelector('#flyMr .mrres').innerText.replace(/\s+/g,' ')}));
  const L15=m15.legs,FL=[0,68,136,204,272,340,408,476,544,612,680,748,816,884,952,1020,1088,1156,1224,1292,1360,1428,1475,1741],dn=v=>FL.filter(x=>x<=v+1e-9).pop();
  t('T15 Bell 429 (lb): Leg 1 T/O 1,224 lb · TOW/CG/Perf margin ตรง B429WB.calc+perf ของหน้าต่างเดิม · Leg 2 T/O = ลง leg 1 + 660 → ใช้แถวปัดลง '+dn(L15[1].toA)+' · Uplift 660 lb = "(374 L)" · Landing "เหลือจริง … · ใช้แถว …"',
-  m15.u==='lb'&&L15[0].toA===1224&&Math.abs(L15[0].tow-w15.tow)<1e-6&&Math.abs(L15[0].cg-w15.cg)<1e-9&&Math.abs(L15[0].pm-w15.m)<1e-6&&Math.abs(L15[1].toA-(L15[0].ldA+660))<1e-6&&L15[1].toRow===dn(L15[1].toA)&&L15[1].ldRow===dn(L15[1].ldA)&&r15.lit==='(374 L)'&&/เหลือจริง [\d,]+ lb · ใช้แถว [\d,]+/.test(r15.res)&&/ใช้แถว [\d,]+ lb \(ตาราง 5-5\)/.test(r15.res),{L15:L15.map(o=>[o.toA,o.toRow,o.ldA,o.ldRow]),w15,lit:r15.lit});
+  m15.u==='lb'&&L15[0].toA===1224&&Math.abs(L15[0].tow-w15.tow)<1e-6&&Math.abs(L15[0].cg-w15.cg)<1e-9&&Math.abs(L15[0].pm-w15.m)<1e-6&&Math.abs(L15[1].toA-(L15[0].ldA+660))<1e-6&&L15[1].toRow===dn(L15[1].toA)&&L15[1].ldRow===dn(L15[1].ldA)&&r15.lit==='(374 L)'&&/L\/D Fuel [\d,]+ lb เหลือจริง · ใช้แถว [\d,]+/.test(r15.res)&&/ใช้แถว [\d,]+ lb \(ตาราง 5-5\)/.test(r15.res),{L15:L15.map(o=>[o.toA,o.toRow,o.ldA,o.ldRow]),w15,lit:r15.lit});
  if(SHOT)await p.screenshot({path:path.join(SD,'t4913_6_b429_leg2.png')});
  /* ===== b2 ===== */
  /* T19 การ์ด 6 ช่องไม่ล้น (iPad แนวตั้ง) · หน่วยใต้การ์ด lb · Uplift 0 = จาง · CG นอกขอบ (H155 Cargo หนัก) ยัง EXCEED และไม่มี CG ในการ์ด */
@@ -195,6 +195,43 @@ const n0=v=>Math.round(v).toLocaleString("en-US");
   const one=await q.evaluate(()=>{document.querySelector('#flyMr [data-mrp="2"]').click();const s=document.querySelectorAll('#flyMr .mrp')[2].querySelector('.mrs');const sp=[...s.children];return sp[0].offsetTop===sp[1].offsetTop});
   if(SHOT)await q.screenshot({path:path.join(SD,'t4913_8_pc.png')});const f17=await fit(q);
   t('T17 PC เต็มจอ (โหมดบินกะทัดรัด): Route › Multi-Route เปิดหน้าต่างในจอ · แถว Land บรรทัดเดียว · การ์ด 6 ช่องไม่ล้น',bt&&r17.pc&&r17.op&&r17.in&&r17.cards===1&&one&&f17.over.length===0&&f17.cw.every(x=>x<=0),{bt,r17,one,f17});await c3.close()}
+ /* ===== T22 b3: H155 ช่องติ๊ก "L/D fuel ก่อนหน้า" (Leg ≥ 2, ค่าเริ่ม = ติ๊ก) ===== */
+ {const c5=await ctxOf(b);const q=await pageOf(c5);await q.evaluate(()=>{localStorage.removeItem("heliMulti");localStorage.removeItem("heliMultiPlans")});
+  await setup(q,{heli:"H155",unit:"kg",ff:350,gs:140,rt:RT});await q.evaluate(()=>{const S=H155CALC.state();S.fa=300;S.fb=400;S.hp=1000;S.oat=30;h155Render()});
+  await q.evaluate(()=>mrOpen());await W(400);await clk(q,'#flyMr [data-mrp="2"]');await W(200);
+  await legOf(q,0);const l1=await q.evaluate(()=>!document.querySelector('#flyMr [data-mrldp]'));
+  await legOf(q,1);await setIn(q,'#flyMr [data-mri="up"]','300');await W(200);await legOf(q,1);
+  const a=await q.evaluate(()=>{const R=MRT.compute(),o=R.legs[1],o0=R.legs[0],ck=document.querySelector('#flyMr [data-mrldp]'),sel=[...document.querySelectorAll('#flyMr [data-mrf]')];
+   return{ck:!!ck&&ck.checked,lab:ck&&ck.closest('label').textContent.replace(/\s+/g,' '),dis:sel.length===2&&sel.every(s=>s.disabled),toA:o.toA,exp:o0.ldA+300,tow:o.tow,zfw:o.zfw,ldA:o.ldA,burn:o.burn,ldw:o.ldw,pm:o.pm,lim:o.lim,
+    tf:(document.querySelector('#flyMr .mrtf')||{}).textContent||"",cgn:document.querySelector('#flyMr .mrsec').innerText,l0:o0.ldA}});
+  await clk(q,'#flyMr [data-mrback]');await W(200);const card=await q.evaluate(()=>{const c=document.querySelector('#flyMr [data-mrleg="1"] .c4');return[...c.children].map(d=>d.querySelector('small').textContent+' '+d.querySelector('b').textContent)});
+  const n0f=v=>Math.round(v).toLocaleString("en-US");
+  await legOf(q,1);await clk(q,'#flyMr [data-mrldp]');await W(200);const u=await q.evaluate(()=>{const o=MRT.compute().legs[1],sel=[...document.querySelectorAll('#flyMr [data-mrf]')];return{ck:document.querySelector('#flyMr [data-mrldp]').checked,dis:sel.some(s=>s.disabled),tow:o.tow,fa:sel[0].value,hint:/ควรเป็น/.test(document.querySelector('#flyMr .mrsec').innerText)}});
+  /* บันทึกแผน (ไม่ติ๊ก) → โหลดใหม่ → เปิดแผน = ยังไม่ติ๊ก */
+  await q.evaluate(()=>{MRT.MR.leg=-1;MRT.render()});await clk(q,'#flyMr [data-mrsave]');await setIn(q,'#flyMr [data-mrsn]','p22');await clk(q,'#flyMr [data-mrsok]');await W(100);
+  await q.reload();await W(1800);await q.evaluate(()=>{if(!mp.classList.contains('fly'))flyOn();localStorage.removeItem("heliMulti")});await q.evaluate(()=>mrPlans());await W(200);await clk(q,'#flyMr [data-mrpo="0"]');await W(500);
+  await legOf(q,1);const pl=await q.evaluate(()=>{const c=document.querySelector('#flyMr [data-mrldp]');return c&&!c.checked});
+  await clk(q,'#flyMr [data-mrldp]');await W(150);await q.evaluate(()=>{MRT.MR.leg=-1;MRT.render()});await clk(q,'#flyMr [data-mrsave]');await setIn(q,'#flyMr [data-mrsn]','p22b');await clk(q,'#flyMr [data-mrsok]');await W(100);
+  const pl2=await q.evaluate(()=>{const P=MRT.plans().find(x=>x.name==="p22b");return!!P&&Object.values(P.rec.L).some(L=>L.h&&Object.values(L.h).some(H=>H.ldp===true))});
+  if(SHOT){await legOf(q,1);await W(200);await q.screenshot({path:path.join(SD,'t4913_10_ldp.png')})}
+  await c5.close();
+  t('T22 b3 H155: Leg 1 ไม่มีช่องติ๊ก · Leg 2 "L/D fuel ก่อนหน้า (Leg 1 เหลือ …)" ค่าเริ่มติ๊ก · T/O Fuel = L/D ก่อน (ค่าจริง) + Uplift 300 · TOW = ZFW + T/O Fuel · Fuel A/B กดไม่ได้ · การ์ด T/O Fuel/TOW ตรง · บรรทัด "CG ใช้ A … / B … (ประมาณ)" · เอาติ๊กออก = เลือก A/B เอง ("–" → TOW "-") · บันทึก/เปิดแผนคงค่าติ๊ก',
+   l1&&a.ck&&/L\/D fuel ก่อนหน้า \(Leg 1 เหลือ [\d,]+ kg\)/.test(a.lab)&&a.dis&&Math.abs(a.toA-a.exp)<1e-6&&Math.abs(a.tow-(a.zfw+a.toA))<1e-6&&Math.abs(a.ldA-(a.toA-a.burn))<1e-6&&Math.abs(a.pm-(a.lim-a.tow))<1e-6&&
+   a.tf.includes(n0f(a.l0)+' + 300 = '+n0f(a.exp))&&/CG ใช้ A \d+ \/ B \d+ \(ประมาณ/.test(a.cgn)&&card.includes('T/O Fuel '+n0f(a.exp))&&card.includes('TOW '+n0f(a.tow))&&
+   !u.ck&&!u.dis&&!isFinite(u.tow)&&u.fa==='0'&&u.hint&&pl&&pl2,{l1,a,card,u,pl,pl2})}
+ /* ===== T23 b3: ตัวเลขชิดขวาตรงแนว tabular-nums (หน้าต่างแก้ leg + W&B หลัก 3 แบบ) ===== */
+ {const c6=await ctxOf(b);const q=await pageOf(c6);await setup(q,{heli:"H155",unit:"kg",ff:350,gs:140,rt:RT});await q.evaluate(()=>{const S=H155CALC.state();S.fa=300;S.fb=400;h155Render()});
+  await q.evaluate(()=>mrOpen());await W(400);await clk(q,'#flyMr [data-mrp="2"]');await legOf(q,1);await W(200);
+  const ed=s=>s=>{const out=[];document.querySelectorAll(s).forEach(g=>{const bs=[...g.children].filter(e=>e.tagName==="B"&&!e.classList.contains("wide")&&e.getClientRects().length);const rs=bs.map(e=>Math.round(e.getBoundingClientRect().right));out.push({n:bs.length,sp:Math.max(...rs)-Math.min(...rs),tn:bs.every(e=>/tabular-nums/.test(getComputedStyle(e).fontVariantNumeric)),ra:bs.every(e=>getComputedStyle(e).textAlign==="right")})});return out};
+  const e1=await q.evaluate(ed(),'#flyMr .mrres .mrg');const ex1=await q.evaluate(()=>{const rs=[...document.querySelectorAll('#flyMr .mrres .mrg>b:not(.wide)')].map(e=>Math.round(e.getBoundingClientRect().right));return Math.max(...rs)-Math.min(...rs)});const cg2=await q.evaluate(()=>[...document.querySelectorAll('#flyMr .mrres .mrg>span')].map(s=>s.textContent).filter(x=>/^CG/.test(x)));
+  const wb=await q.evaluate(async()=>{const S=ms=>new Promise(r=>setTimeout(r,ms)),o={},pick=n=>{const i=HELIS.findIndex(h=>h.n===n);$("heli").value=String(i);$("heli").dispatchEvent(new Event("change",{bubbles:true}))};
+   const m=(sel)=>{const es=[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length),rs=es.map(e=>Math.round(e.getBoundingClientRect().right));return{n:es.length,sp:rs.length?Math.max(...rs)-Math.min(...rs):99,tn:es.every(e=>/tabular-nums/.test(getComputedStyle(e).fontVariantNumeric))}};
+   pick("AW189");$("tof").value="1500";$("tof").dispatchEvent(new Event("input",{bubbles:true}));TOWCALC.open(true);await S(400);o.aw=m('#awW .mtw .mr>b .nv');o.awt=$("twTow").textContent;TOWCALC.open(false);
+   pick("H155");H155CALC.open(true);await S(400);o.h5=m('#h5W .mtw .mr>b .nv');o.h5t=$("hwTow").textContent;H155CALC.open(false);
+   pick("Bell 429");b4wOpen();await S(400);o.b4=m('#b4w .b4r>div:first-child .v>:is(b,em)');return o});
+  await c6.close();
+  t('T23 b3 ตัวเลขชิดขวาแนวเดียวกัน (±1 px) tabular-nums: หน้าต่างแก้ leg (ป้าย | ตัวเลข | หน่วย, CG T/O / CG L/D แยกแถว) · หน้าต่าง W&B AW189 / H155 / Bell 429 · ข้อความค่าเดิม ("7,160 kg")',
+   e1.length===2&&e1.every(x=>x.n>=3&&x.sp<=1&&x.tn&&x.ra)&&ex1<=1&&cg2.join()==='CG T/O,CG L/D'&&['aw','h5','b4'].every(k=>wb[k].n>=3&&wb[k].sp<=1&&wb[k].tn)&&/^[\d,]+ kg$/.test(wb.awt)&&/^[\d,]+ kg$/.test(wb.h5t),{e1,ex1,cg2,wb})}
  /* T18 ไม่มี JS error */
  t('T18 ไม่มี JS error (pageerror) ทุกหน้า',errs.length===0,errs.slice(0,5));
  await b.close();srv.close();console.log(`\nผล: ผ่าน ${pass} / ไม่ผ่าน ${fail}`);process.exit(fail?1:0)})().catch(e=>{console.error(e);srv.close();process.exit(1)});
