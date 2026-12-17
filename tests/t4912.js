@@ -144,10 +144,13 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  const want=['TP:Tpadแม่แตง','TP:Tpadสุราษฏร์','TP:Tpadโคราช','AP:VTCC','AP:VTSB','BP:334แม่อาย','BP:14ประจวบ','BP:117ตราด','BP:144หนองหญ้าปล้อง','PT:สภ.อมก๋อย'],no=['TP:Tpad','TP:Tpadอรัญ','TP:Tpadแม่ริม','AP:VTSM','AP:VTBD','BP:13 พนมทวน','BP:144โป่งลึก','PT:ศฝร.5ลำปาง'];
  t('T18 ติ๊ก = ซ่อนจุดหมวดอื่นทั้งหมด แสดงเฉพาะจุดยอด > 0 · ยอด 0 (อรัญ T/F 0, VTSM 0 ล., ตชด.13 ถัง 0, ศฝร.5 ถัง 0) ไม่แสดง · ไอคอนบนแผนที่ = จำนวนในรายการ · ค่าหมวดเดิมไม่เปลี่ยน · จำใน heliJetLay',
   s18.on&&s18.jc&&s18.jf&&s18.poi===0&&want.every(w=>s18.list.includes(w))&&no.every(w=>!s18.list.includes(w))&&s18.jet===s18.list.length&&s18.c===s17.c&&s18.ls==='1',{list:s18.list,jet:s18.jet,poi:s18.poi,cSame:s18.c===s17.c,ls:s18.ls});
- const L=n=>(s18.lab.find(x=>x.t.indexOf(n+' ')===0)||{}).t||'';
- t('T19 ป้ายชื่อ + ยอด: TP แยก T/F+สนามบิน ด้วย + (ไม่รวมตัวเลข) + ถังเป็นถัง · AP = ICAO + ลิตร · ตชด./จุดอื่น = ถัง',
-  L('Tpadแม่แตง')==='Tpadแม่แตง 17,440+70,612 ล. · เต็ม 96 ถัง'&&L('Tpadโคราช')==='Tpadโคราช 9,710 ล. · เต็ม 18 ถัง'&&L('Tpadสุราษฏร์')==='Tpadสุราษฏร์ 12,000+66,508 ล.'&&L('VTCC')==='VTCC 70,612 ล.'&&L('117ตราด')==='117ตราด เต็ม 9 ถัง'&&L('สภ.อมก๋อย')==='สภ.อมก๋อย เต็ม 14 ถัง'&&!s18.lab.some(x=>/88,052|78,508/.test(x.t)),s18.lab);
- t('T20 ข้อมูลเก่ากว่าวันนี้ (สุราษฎร์, VTSB) = ไอคอน/ป้ายสีเทา · ที่เหลือสีส้ม',s18.stg.length===2&&s18.stg.every(k=>/^(TP|AP):/.test(k))&&s18.lab.filter(x=>x.st).length===2&&s18.lab.filter(x=>x.st).every(x=>/^(Tpadสุราษฏร์|VTSB) /.test(x.t))&&s18.gray==='rgb(138, 148, 158)'&&s18.org==='rgb(230, 81, 0)',{stg:s18.stg,gray:s18.gray,org:s18.org});
+ /* v4.9.12 b5 (ผู้ใช้สั่ง): ป้ายบนแผนที่ = ชื่อจุดอย่างเดียว · ยอดยังคำนวณใน jetList (ใช้ในกล่องเมื่อแตะ) */
+ const lb19=await p4.evaluate(()=>{const o={};PJWT.jetList().forEach(x=>{o[x.c==='AP'?x.p.c:x.p.n]=x.lab});return o});
+ const nm19=s18.lab.map(x=>x.t);
+ t('T19 b5: ป้ายบนแผนที่ = ชื่อจุดอย่างเดียว (ไม่มียอด ล./ถัง) · ยอดใน jetList ยังถูก (TP แยก T/F+สนามบิน, AP ลิตร, ตชด./จุดอื่น ถัง)',
+  nm19.length===s18.list.length&&['Tpadแม่แตง','Tpadโคราช','Tpadสุราษฏร์','VTCC','117ตราด','สภ.อมก๋อย'].every(n=>nm19.includes(n))&&!nm19.some(x=>/ล\.|ถัง|\d,\d/.test(x))&&
+  lb19['Tpadแม่แตง']==='17,440+70,612 ล. · เต็ม 96 ถัง'&&lb19['Tpadโคราช']==='9,710 ล. · เต็ม 18 ถัง'&&lb19['Tpadสุราษฏร์']==='12,000+66,508 ล.'&&lb19['VTCC']==='70,612 ล.'&&lb19['117ตราด']==='เต็ม 9 ถัง'&&lb19['สภ.อมก๋อย']==='เต็ม 14 ถัง',{nm19,lb19});
+ t('T20 ข้อมูลเก่ากว่าวันนี้ (สุราษฎร์, VTSB) = ไอคอน/ป้ายสีเทา · ที่เหลือสีส้ม',s18.stg.length===2&&s18.stg.every(k=>/^(TP|AP):/.test(k))&&s18.lab.filter(x=>x.st).length===2&&s18.lab.filter(x=>x.st).every(x=>/^(Tpadสุราษฏร์|VTSB)$/.test(x.t))&&s18.gray==='rgb(138, 148, 158)'&&s18.org==='rgb(230, 81, 0)',{stg:s18.stg,gray:s18.gray,org:s18.org});
  /* T21 แตะไอคอน = กล่องข้อมูลจุดเดิม */
  const k21=await p4.evaluate(()=>{const i=DB.TP.findIndex(q=>q.n==='Tpadแม่แตง');M.z=8;/* ซูม 6 ไอคอนทับ VTCC → แอปแสดงรายการให้เลือก (พฤติกรรมเดิม) */const q=wp(DB.TP[i].la,DB.TP[i].lo,M.z);M.cx=q[0];M.cy=q[1];drawMap(false);return 'TP:'+i});await W(300);
  await tapJet(p4,k21);await W(600);const b21=await box(p4);const m21=await p4.evaluate(()=>M.pop&&M.pop.c+':'+M.pop.i);

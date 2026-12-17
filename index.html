@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.12-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.12-b5"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -8118,7 +8118,7 @@ const JIC=`<circle class="jb" r="12" stroke="#fff" stroke-width="2"/><path d="M-
 window.jetLayer=function(z,ox,oy,W,H,isc){if(!window.JETON)return"";let s="";const sc=Math.max(.85,Math.min(1.25,isc||1));
  jetList().forEach(o=>{const p=o.p;if(!p)return;const q=wp(p.la,p.lo,z),x=q[0]-ox,y=q[1]-oy;if(x<-CULL||y<-CULL||x>W+CULL||y>H+CULL)return;
   s+=`<g class="hit jet${o.st?" st":""}" data-poi="${o.c}:${o.i}" data-jet="${o.c}:${o.i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(3)})">${JIC}<circle r="18" fill="transparent"/></g>`+
-   `<text class="jtl${o.st?" st":""}" x="${(x+15*sc+2).toFixed(1)}" y="${(y+5).toFixed(1)}">${e_(p.c&&o.c==="AP"?p.c:(p.n||p.c))} ${e_(o.lab)}</text>`});return s};
+   `<text class="jtl${o.st?" st":""}" x="${(x+15*sc+2).toFixed(1)}" y="${(y+5).toFixed(1)}">${e_(p.c&&o.c==="AP"?p.c:(p.n||p.c))}</text>`});return s};/* v4.9.12 b5 (ผู้ใช้สั่ง): ป้ายบนแผนที่ = ชื่อจุดอย่างเดียว (ป้ายยอดทับกันทั้งแผนที่) — ยอดดูในกล่องเมื่อแตะจุด · o.lab ยังเก็บไว้ใน jetList */
 function jetSync(){["jetc","jetf"].forEach(id=>{const b=$(id);if(b&&b.checked!==window.JETON)b.checked=window.JETON})}
 function jetSet(on){window.JETON=!!on;try{localStorage.setItem(JLS,on?"1":"0")}catch(e){}jetSync();
  if(on&&!PJ.j)toast("ยังไม่มีข้อมูล ปจว");else if(on&&!jetList().length)toast("ไม่มีจุดที่มียอด JET A-1 ในข้อมูล ปจว ล่าสุด");
