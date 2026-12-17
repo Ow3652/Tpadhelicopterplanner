@@ -461,6 +461,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
 // v4.8.1 b6: ค้นหาออนไลน์บน iPad — คีย์บอร์ดเปิดไม่ย่อ/ย้ายแผนที่ (เดิมวน resize/scroll จนค้าง) · กันแตะทะลุ · จำกัดเวลา 8 วินาที · เฉพาะภูมิภาคไทย
  {const c2=await b.newContext({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
   await c2.addInitScript(()=>{const et=new EventTarget();const vv={scale:1,offsetLeft:0,offsetTop:0,width:innerWidth,height:innerHeight,addEventListener:et.addEventListener.bind(et),removeEventListener:et.removeEventListener.bind(et),dispatchEvent:et.dispatchEvent.bind(et)};Object.defineProperty(window,'visualViewport',{value:vv,configurable:true});window.__vv=vv});
+  await c2.route(/ow3652\.github\.io\/Tpadterrain/,r=>r.abort());
   await c2.route(/photon\.komoot\.io/,()=>{});let nomU='';
   await c2.route(/nominatim/,r=>{nomU=r.request().url();r.fulfill({contentType:'application/json',body:JSON.stringify([{name:'Far',lat:'40.7',lon:'-73.9',display_name:'Far, USA'},{name:'Siriraj',lat:'13.758',lon:'100.485',display_name:'Siriraj, Bangkok'}])})});
   const q=await c2.newPage();await q.goto('http://localhost:8773/');await q.waitForTimeout(1300);
@@ -481,6 +482,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   const png=(()=>{const crc=b=>{let c,t=[];for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}let x=0xffffffff;for(const v of b)x=t[(x^v)&255]^(x>>>8);return (x^0xffffffff)>>>0};const ch=(ty,d)=>{const l=Buffer.alloc(4);l.writeUInt32BE(d.length);const td=Buffer.concat([Buffer.from(ty),d]);const c=Buffer.alloc(4);c.writeUInt32BE(crc(td));return Buffer.concat([l,td,c])};
    const ih=Buffer.alloc(13);ih.writeUInt32BE(256,0);ih.writeUInt32BE(256,4);ih[8]=8;ih[9]=2;const raw=Buffer.alloc(256*(1+256*3));for(let y=0;y<256;y++){raw[y*769]=0;for(let x=0;x<256;x++){raw[y*769+1+x*3]=128;raw[y*769+2+x*3]=50}}
    return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch('IHDR',ih),ch('IDAT',zlib.deflateSync(raw)),ch('IEND',Buffer.alloc(0))])})();
+  await c3.route(/ow3652\.github\.io\/Tpadterrain/,r=>r.abort());   // coverage.json ฯลฯ ไม่ไปเน็ตจริง (route ที่ลงทะเบียนทีหลังทำก่อน: แผ่นยังได้ภาพจำลองด้านล่าง)
   await c3.route(/terrarium|Tpadterrain\/\d/,r=>r.fulfill({contentType:'image/png',body:png,headers:{'Access-Control-Allow-Origin':'*'}}));
   await c3.addInitScript(()=>{window.__bm={n:0,c:0};const o=window.createImageBitmap;if(o)window.createImageBitmap=async(...a)=>{const bm=await o(...a);__bm.n++;const cl=bm.close.bind(bm);bm.close=()=>{__bm.c++;cl()};return bm}});
   const q=await c3.newPage();await q.goto('http://localhost:8773/');await q.waitForTimeout(1300);

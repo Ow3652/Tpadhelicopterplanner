@@ -23,7 +23,7 @@ const b=await chromium.launch();
 const c=await b.newContext({viewport:{width:1280,height:800}});
 let mode='ok';const hits=[];
 await c.route(/tile\.opentopomap|tile-cyclosm|tile\.openstreetmap|arcgisonline/,r=>{hits.push(r.request().url());if(mode==='fail')return r.abort();r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:PNG})});
-await c.route(/rainviewer|cartocdn|aviationweather|fonts\.g|script\.google\.com/,r=>r.abort());
+await c.route(/rainviewer|cartocdn|aviationweather|fonts\.g|script\.google\.com|ow3652\.github\.io\/Tpadterrain/,r=>r.abort());
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
 await p.goto(U);await p.waitForFunction(()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.active&&r.active.state==='activated'),null,{timeout:15000}).catch(()=>{});
 await p.waitForTimeout(1500);await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:15000}).catch(()=>{});await p.reload();await p.waitForTimeout(3000);

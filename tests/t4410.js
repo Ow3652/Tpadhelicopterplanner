@@ -20,7 +20,7 @@ await new Promise(r=>srv.listen(8769,r));const U='http://localhost:8769/';
 const b=await chromium.launch();const c=await b.newContext({viewport:{width:1280,height:800}});
 let maxZ=99,mode='ok';
 await c.route(/tile\.opentopomap|tile-cyclosm|tile\.openstreetmap|arcgisonline/,r=>{const u=r.request().url();if(mode==='fail'||zOf(u)>maxZ)return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:PNG})});
-await c.route(/rainviewer|cartocdn|aviationweather|fonts\.g|script\.google\.com|open-meteo|adsb|airplanes/,r=>r.abort());
+await c.route(/rainviewer|cartocdn|aviationweather|fonts\.g|script\.google\.com|open-meteo|adsb|airplanes|ow3652\.github\.io\/Tpadterrain/,r=>r.abort());
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
 await p.goto(U);await p.waitForFunction(()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.active),null,{timeout:15000}).catch(()=>{});
 await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:15000}).catch(()=>{});

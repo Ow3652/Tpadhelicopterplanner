@@ -140,7 +140,7 @@ const ta=await p.evaluate(async()=>(await (await caches.open('tiles-area')).keys
 t('T9 ดาวน์โหลดข้อมูลความสูงลงแคชพื้นที่ (tiles-area)',ta>0&&ta<=n1,ta+' / '+n1);
 await p.click('#omx');
 // แผนที่เต็มจอบน iPad จำลอง: ปุ่มใหม่สูง 40px ไม่มี error
-const c2=await b.newContext({...devices['iPad Pro 11 landscape']});await c2.route(/tile|arcgis|openstreetmap|elevation-tiles|fonts\.g|script\.google|aviationweather|rainviewer|cartocdn/,r=>r.abort());
+const c2=await b.newContext({...devices['iPad Pro 11 landscape']});await c2.route(/tile|arcgis|openstreetmap|elevation-tiles|fonts\.g|script\.google|aviationweather|rainviewer|cartocdn|ow3652\.github\.io\/Tpadterrain/,r=>r.abort());
 const p2=await c2.newPage();p2.on('pageerror',e=>errs.push('iPad: '+e.message));await p2.goto(U);await p2.waitForTimeout(1500);await p2.click('#fs');await p2.waitForTimeout(400);if(await p2.isVisible('#uis'))await p2.click('#uis');await p2.waitForTimeout(400);
 const hh=await p2.evaluate(()=>['fit','twb','pfb'].map(id=>document.getElementById(id).getBoundingClientRect().height));
 t('T10 iPad เต็มจอ: ปุ่ม TAWS/กราฟความสูงสูงเท่าแถวบน',hh.every(h=>Math.abs(h-hh[0])<=2),hh.join(','));
@@ -157,7 +157,7 @@ await p2.click('#pfb');await p2.waitForTimeout(800);
 t('T10 iPad: เปิดกราฟแบบไม่มีเส้นทาง แจ้งให้สร้างเส้นทาง',await p2.evaluate(()=>/อย่างน้อย 2 จุด/.test(document.getElementById('pfs').textContent)));
 // ความเร็ววาดชั้น TAWS บน iPad จำลอง (CPU ช้าลง 4 เท่า) ด้วยข้อมูลภูเขาจำลอง
 const c3=await b.newContext({...devices['iPad Pro 11 landscape']});await c3.route(/elevation-tiles-prod/,r=>{const m=r.request().url().match(/terrarium\/(\d+)\/(\d+)\/(\d+)\.png/);r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:tilePng(+m[1],+m[2],+m[3])})});
-await c3.route(/tile\.|arcgis|openstreetmap|fonts\.g|script\.google|aviationweather|rainviewer|cartocdn|open-meteo|adsb|airplanes/,r=>r.abort());
+await c3.route(/tile\.|arcgis|openstreetmap|fonts\.g|script\.google|aviationweather|rainviewer|cartocdn|open-meteo|adsb|airplanes|ow3652\.github\.io\/Tpadterrain/,r=>r.abort());
 const p3=await c3.newPage();p3.on('pageerror',e=>errs.push('iPad3: '+e.message));await p3.goto(U);await p3.waitForTimeout(1200);
 await p3.evaluate(()=>{$("fmt").value="dd";pts.length=0;pts.push({name:"AAA",lat:"14.0",lon:"100.3"},{name:"BBB",lat:"14.0",lon:"101.3"},{name:"CCC",lat:"14.6",lon:"101.3"});drawPts();calc();render();twSet({on:true,pf:true})});
 await p3.click('#fs');await p3.waitForTimeout(300);if(await p3.isVisible('#uis'))await p3.click('#uis');

@@ -11,7 +11,8 @@ const MIME={'.html':'text/html;charset=utf-8','.js':'application/javascript','.j
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(SITE,p);
  if(!f.startsWith(SITE)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream','cache-control':'max-age=600'});r.end(fs.readFileSync(f))});
 let pass=0,fail=0;const t=(l,ok,x)=>{console.log(ok?'PASS':'FAIL',l,x===undefined?'':x);ok?pass++:fail++};
-const mocks=async c=>{await c.route(/tile|arcgis|openstreetmap|opentopomap|rainviewer|cartocdn|aviationweather|fonts\.g|script\.google\.com/,r=>r.abort())};
+// Tpadterrain (ข้อมูลความสูง GitHub Pages) ต้องบล็อกด้วย: ไม่มีคำว่า tile ในที่อยู่ ถ้าเครื่องต่อเน็ตได้ แผ่นจริงจะเข้าแคช tiles-auto (P3/P5 นับแคชผิด)
+const mocks=async c=>{await c.route(/tile|arcgis|openstreetmap|opentopomap|rainviewer|cartocdn|aviationweather|fonts\.g|script\.google\.com|ow3652\.github\.io\/Tpadterrain/,r=>r.abort())};
 (async()=>{
 await new Promise(r=>srv.listen(8767,r));const U='http://localhost:8767/';
 const ver=(APP.match(/v(\d+\.\d+\.\d+)/)||[])[1];
@@ -69,7 +70,7 @@ await p2.goto('file://'+path.join(ROOT,APP));await p2.waitForTimeout(2000);
 t('P4 file:// ไม่ลงทะเบียน SW และไม่มีแถบ',await p2.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistrations().catch(()=>[]);return r.length===0&&!document.querySelector('#pwaupd')}));
 t('P4 file:// ไม่มี pageerror',e2.length===0,e2.slice(0,2));
 // v4.8.1 b12: service worker — ภาพแผนที่ค้าง (สัญญาณแย่) เลิกรอใน 15 วินาที · ตัดแคชอัตโนมัติด้วยการประมาณขนาด
-{const c3=await b.newContext();await c3.route(/rainviewer|aviationweather|fonts\.g|script\.google\.com|arcgis|opentopomap|cyclosm|openstreetmap\.fr/,r=>r.abort());
+{const c3=await b.newContext();await c3.route(/rainviewer|aviationweather|fonts\.g|script\.google\.com|arcgis|opentopomap|cyclosm|openstreetmap\.fr|ow3652\.github\.io\/Tpadterrain/,r=>r.abort());
  let hang=true;const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64');
  await c3.route(/tile\.openstreetmap\.org/,r=>{if(hang)return;r.fulfill({contentType:'image/png',body:png,headers:{'Access-Control-Allow-Origin':'*'}})});
  const q=await c3.newPage();await q.goto(U);for(let i=0;i<40;i++){if(await q.evaluate(()=>!!navigator.serviceWorker.controller))break;if(i===20)await q.reload();await q.waitForTimeout(500)}
