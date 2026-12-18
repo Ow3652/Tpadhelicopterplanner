@@ -86,11 +86,11 @@ const n0=v=>Math.round(v).toLocaleString("en-US");
  /* T7 Delay 10 นาที: เผาผลาญเพิ่ม ff/6 · แถว Land มีวงเล็บสีเทา · ปุ่ม ± ทีละ 5 */
  await legOf(p,0);await clk(p,'#flyMr [data-mrd="dl"][data-d="5"]');await W(100);await clk(p,'#flyMr [data-mrd="dl"][data-d="5"]');await W(200);const m7=await mr(p);
  await clk(p,'#flyMr [data-mrback]');await W(300);
- const r7=await p.evaluate(()=>{const s=document.querySelectorAll('#flyMr .mrp')[2].querySelector('.mrs');return{t:s.textContent.replace(/\s+/g,' '),g:[...s.querySelectorAll('.g')].map(e=>getComputedStyle(e).color),card:document.querySelector('#flyMr [data-mrleg="0"] .c2').textContent}});
+ const r7=await p.evaluate(()=>{const s=document.querySelectorAll('#flyMr .mrp')[2].querySelector('.mrs');return{t:s.textContent.replace(/\s+/g,' '),g:[...s.querySelectorAll('.g')].map(e=>getComputedStyle(e).color),card:document.querySelector('#flyMr [data-mrleg="0"] .c2').textContent,dlc:(e=>e?getComputedStyle(e).color:"")(document.querySelector('#flyMr [data-mrleg="0"] .c2 .mrdl'))}});
  const L7=m7.legs[0],x7=L7.tf;
  const e7=`${n0(L7.d)} NM ${hmm(x7)} hr. (+ 0:10 hr) = ${hmm(x7+10/60)} hr, Fuel ${n0(x7*350)} kg (+ ${n0(350/6)} kg) = ${n0(x7*350+350/6)} kg`;
- t('T7 Delay 10 นาที (± ทีละ 5): เผาผลาญเพิ่ม = ff/6 ('+n0(350/6)+' kg) · แถว Land "'+e7+'" (วงเล็บสีเทา) · การ์ด "+0:10" · LDG fuel ลดลงตาม',
-  L7.dl===10&&Math.abs(L7.bD-350/6)<1e-9&&Math.abs(L7.burn-(L7.bF+350/6))<1e-9&&Math.abs(L7.ldA-(700-L7.burn))<1e-6&&r7.t===e7&&r7.g.length===2&&r7.g.every(c=>c==='rgb(154, 154, 154)')&&/Delay 0:10 hr/.test(r7.card)&&/\d:\d\d hr/.test(r7.card),{L7:{dl:L7.dl,bD:L7.bD},r7,e7});
+ t('T7 Delay 10 นาที (± ทีละ 5): เผาผลาญเพิ่ม = ff/6 ('+n0(350/6)+' kg) · แถว Land "'+e7+'" (วงเล็บสีเทา) · การ์ด "h:mm hr (+0:10)" เวลา = ระยะ÷GS ไม่รวม Delay วงเล็บสีส้ม (b6) · LDG fuel ลดลงตาม',
+  L7.dl===10&&Math.abs(L7.bD-350/6)<1e-9&&Math.abs(L7.burn-(L7.bF+350/6))<1e-9&&Math.abs(L7.ldA-(700-L7.burn))<1e-6&&r7.t===e7&&r7.g.length===2&&r7.g.every(c=>c==='rgb(154, 154, 154)')&&(m=>m&&m[1]===(Math.floor(Math.round(L7.tf*60)/60)+":"+String(Math.round(L7.tf*60)%60).padStart(2,"0")))(r7.card.match(/ NM · (\d+:\d\d) hr \(\+0:10\)/))&&!/Delay/.test(r7.card)&&r7.dlc==="rgb(255, 167, 38)",{L7:{dl:L7.dl,bD:L7.bD},r7,e7});
  /* T8 Uplift + ลิตร (ρ จาก Converter) · การ์ด "เติม +300 kg (375 ล.) → …" */
  await legOf(p,1);if(await p.evaluate(()=>{const c=document.querySelector('#flyMr [data-mrldp]');return c&&!c.checked}))await clk(p,'#flyMr [data-mrldp]');await setIn(p,'#flyMr [data-mri="up"]','300');await W(200);const m8=await mr(p);const r8=await p.evaluate(()=>document.querySelector('#flyMr .mrlit').textContent);
  await p.evaluate(()=>{CVCALC.state().rho=0.78});await W(1300);await legOf(p,1);const r8b=await p.evaluate(()=>({l:document.querySelector('#flyMr .mrlit').textContent,f:document.querySelector('#flyMr .mrsec').innerText}));await p.evaluate(()=>{CVCALC.state().rho=0.8});

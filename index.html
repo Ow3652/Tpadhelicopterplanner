@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.13-b5"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.13-b6"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -8194,7 +8194,7 @@ window.PJWT={PJ,pull,unitOf,bppNo,TPU,EVERY,URL:PJURL,jetList,jetSet};
 #flyMr .mst.ok{background:#1b5e20;border-color:#66bb6a;color:#fff}
 #flyMr .mst.bad{background:#7f1d1d;border-color:#e53935;color:#ffcdd2}
 #flyMr .mst.chk{background:#6d4c00;border-color:#ffb300;color:#ffe082}
-#flyMr .mrc .c2{color:#bbb;font:400 13px system-ui,sans-serif}
+#flyMr .mrc .c2{color:#bbb;font:400 13px system-ui,sans-serif}#flyMr .mrc .c2 .mrdl{color:#ffa726}
 /* b2: การ์ด 6 ช่อง (Uplift · TOW · T/O Fuel · LDW · L/D Fuel · Perf) — ไม่ขยายหน้าต่าง ปรับความกว้างช่องแทน */
 #flyMr .c4{display:grid;grid-template-columns:.95fr 1.12fr 1fr 1.12fr 1fr .95fr;gap:2px}
 #flyMr .c4.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -8399,7 +8399,7 @@ function legLine(o,u){const dl=o.dl>0;return`<span>${n0(o.G.d)} NM&nbsp; ${hmm(o
 function upTxt(o,u){return o.up>0?`Add Fuel ${n0(o.up)} ${u} (${n0(lit(o.up,u))} L)`:""}
 /* b5 (handoff "Multi-Route-b5-ui.md"): การ์ด — กรอบตามสถานะ · หัว = สถานะ + › · TOW/LDW เน้น (.em) · คำ "Add Fuel" / "Fuel used" */
 function cardHtml(R,o){const k=R.k,u=R.u,G=o.G;
- const c2=[`${n0(G.d)} NM`,hmm(o.th)+" hr"+(o.dl>0?` (Delay ${hmm(o.dl/60)} hr)`:"")].concat(o.up>0?[upTxt(o,u)]:[]).concat(k?["Pax "+o.pax]:[]).join(" · ");
+ const c2=[`${n0(G.d)} NM`,hmm(o.tf)+" hr"+(o.dl>0?` <span class="mrdl">(+${hmm(o.dl/60)})</span>`:"")].concat(o.up>0?[upTxt(o,u)]:[]).concat(k?["Pax "+o.pax]:[]).join(" · ");
  let h=`<div class="mrc s-${o.st}" data-mrleg="${o.i}" role="button" aria-label="รายละเอียด Leg ${o.i+1}"><div class="ch"><b>Leg ${o.i+1} · ${esc(G.from.name)} → ${esc(G.to.name)}</b><span class="mst ${o.st}">${STT[o.st]}</span><span class="mra" aria-hidden="true">›</span></div><div class="c2">${c2}</div>`;
  const bx=(lab,v,c,bc)=>`<div class="${bc||""}"><small>${lab}</small><b class="${c||""}">${v}</b></div>`,ldc=!isFinite(o.ldA)?"":o.ldA<0?"bad":isFinite(R.rsv)&&o.ldA<R.rsv?"low":"";
  const up=o.i?bx("Add Fuel",n0(o.up),o.up>0?"":"dim"):bx("Add Fuel","–","dim"),tf=bx("T/O Fuel",isFinite(o.toA)?n0(o.toA):"-"),lf=bx("L/D Fuel",isFinite(o.ldA)?n0(o.ldA):"-",ldc,ldc==="bad"?"bad":ldc==="low"?"lowb":"");
