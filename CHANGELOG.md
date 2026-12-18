@@ -6,6 +6,15 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.13 b5 (18 ธ.ค. 2569)
+- ปรับหน้าตา Multi-Route ให้อ่านง่าย (ผู้ใช้อนุมัติภาพตัวอย่าง, `handoff\Multi-Route-b5-ui.md`) — สูตรคำนวณ/ข้อมูลที่เก็บไว้เดิม:
+  - เปลี่ยนคำ "Uplift" → "Add Fuel", "Fuel burn/Burn" → "Fuel used" ทั้งหน้าต่างและใบ Flight Log (ADD FUEL / FUEL USED)
+  - หน้ารายการ: หัว "MULTI-ROUTE · แบบ ฮ." + ปุ่มไอคอน 💾 📂 🖨 ✕ · หัวหมวดสีฟ้า ROUTE · n legs / LEGS · การ์ดกรอบแดง/ส้มตามสถานะ + › · ช่อง TOW/LDW เน้น (พื้นเข้ม ตัวเลข 14 px) · บรรทัดรอง "NM · hr · Add Fuel … · Pax n"
+  - หน้ารายละเอียด leg: ปุ่ม ◀ Leg n−1 / Leg n+1 ▶ (leg แรก/สุดท้ายไม่มีปุ่มฝั่งนั้น) + "Leg n / N" + "จุดขึ้น → จุดลง · NM" · แถบสถานะบอกเหตุผล ("EXCEED · TOW เกิน Limit 55 kg", "CHECK · L/D Fuel … ต่ำกว่าสำรอง …") · กล่องใหญ่ TOW | LDW (26 px, "kg · CG", กรอบเขียว/แดง) · หมวด FUEL (Delay · Add Fuel (L) · ติ๊ก L/D fuel ก่อนหน้า · Fuel A/B · T/O Fuel "487 + 300" · Fuel used (−, hr) · L/D Fuel · Reserve)
+  - หมวด LOAD (ผังที่นั่งรูปทรงจริงของแบบ ฮ. + Cargo + ZFW) และ PERFORMANCE (ตาราง/Hp/OAT/ลม/TDP + Limit + Margin) พับได้ เริ่มพับ หัวสรุปค่า · จำสถานะพับร่วมทุก leg (localStorage `heliMultiFold`)
+  - LDW เกิน MTOW = กล่อง/ช่อง LDW แดง · ช่องแก้ได้กรอบฟ้า
+- ทดสอบ (Playwright จำลอง ไม่ใช่ iPad จริง): t4300 33 · t4301 44 (+1 ข้ามตามแบบ) · t4400 38 · t4410 13 · t4500 48 · t4600 57 · t4700 181 · t4911 20 · t4912 26 · t4913 35
+
 ## v4.9.13 b4 (17 ธ.ค. 2569)
 - ซิงก์แผน Multi-Route ข้ามเครื่อง (`handoff\Multi-Route-sync.md`) ด้วยรหัสซิงก์ชีตเดิม (แบบ My_route):
   - `Pub_point Apps Script.gs`: ชนิด `t:"mplan"` (ต้องมีรหัส) แท็บ `My_MultiRoute__<user>` หัว Name | Saved | Data ในชีตส่วนตัว · op list/save/del · JSON เกิน 50,000 ตัวอักษร = err · ping 9 (+ mplan:true) — **ต้อง Deploy ใหม่**
