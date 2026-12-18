@@ -129,10 +129,15 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  mode.v='on';const c4=await ctxOf(b,mode);const p4=await c4.newPage();p4.on('pageerror',e=>errs.push(String(e)));await p4.goto('http://localhost:8792/index.html');
  for(let k=0;k<40;k++){await W(250);if(await p4.evaluate(()=>!!(window.PJWT&&PJWT.PJ.j&&!PJWT.PJ.busy)))break}
 /* แตะที่กลางไอคอนด้วยนิ้ว (ไม่ใช้ locator.tap เพราะกล่อง Aircraft/Summary ทับได้) */
- const tapJet=async(pg,k)=>{const el=pg.locator(`#ov [data-jet="${k}"]`);await el.scrollIntoViewIfNeeded();const bb=await el.boundingBox();await pg.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height/2)};
+ const tapJet=async(pg,k)=>{const el=pg.locator(`#ov [data-jet="${k}"]`);await el.scrollIntoViewIfNeeded();const bb=await el.boundingBox();await pg.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height/2);
+  /* v4.9.13 b7: หมวดอื่นยังแสดง — ถ้าไอคอนใกล้กันแอปแสดงรายการให้เลือก (พฤติกรรมเดิม) → เลือกจุดนี้ */
+  await W(350);await pg.evaluate(k=>{const m=$("cmenu");if(!m||m.hidden)return;const[c,i]=k.split(":"),p=DB[c][+i],nm=p.c||p.n;const b=[...m.querySelectorAll("button")].find(x=>x.textContent.includes(" · "+nm));if(b)b.click()},k)};
  const view=pg=>pg.evaluate(()=>{M.pop=null;M.z=6;const q=wp(13.6,100.9,6);M.cx=q[0];M.cy=q[1];drawMap(false)});
  const st=pg=>pg.evaluate(()=>{const ov=$("ov"),J=[...ov.querySelectorAll('[data-jet]')];return{on:window.JETON,jc:$("jetc")&&$("jetc").checked,jf:$("jetf")&&$("jetf").checked,
-  jet:J.length,poi:ov.querySelectorAll('[data-poi]:not([data-jet])').length,ls:localStorage.getItem('heliJetLay'),
+  jet:J.length,poi:ov.querySelectorAll('[data-poi]:not([data-jet])').length,
+  pk:[...ov.querySelectorAll('[data-poi]:not([data-jet])')].map(g=>g.dataset.poi),jk:J.map(g=>g.dataset.jet),
+  dup:(()=>{const S=new Set(J.map(g=>g.dataset.jet));return [...ov.querySelectorAll('[data-poi]:not([data-jet])')].filter(g=>S.has(g.dataset.poi)).length})(),
+  mld:(()=>{const S=new Set([...ov.querySelectorAll('text.jtl')].map(x=>x.textContent));return [...ov.querySelectorAll('text.ml')].filter(x=>S.has(x.textContent)).length})(),ls:localStorage.getItem('heliJetLay'),
   c:CATS.map(t=>t.k+':'+($("c_"+t.k).checked?1:0)).join(','),
   lab:[...ov.querySelectorAll('text.jtl')].map(x=>({t:x.textContent,st:x.classList.contains('st')})),
   stg:J.filter(g=>g.classList.contains('st')).map(g=>g.dataset.jet),
@@ -142,8 +147,13 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  t('T17 ชั้น JET A-1: เริ่มต้นปิด · มีช่องติ๊กใน #chips (jetc) และกล่อง LAYER #fp (jetf) · จุดหมวดปกติแสดง',s17.on===false&&s17.jc===false&&s17.jf===false&&s17.jet===0&&s17.poi>20,{on:s17.on,jc:s17.jc,jf:s17.jf,jet:s17.jet,poi:s17.poi});
  await p4.click('#jetc');await W(400);const s18=await st(p4);
  const want=['TP:Tpadแม่แตง','TP:Tpadสุราษฏร์','TP:Tpadโคราช','AP:VTCC','AP:VTSB','BP:334แม่อาย','BP:14ประจวบ','BP:117ตราด','BP:144หนองหญ้าปล้อง','PT:สภ.อมก๋อย'],no=['TP:Tpad','TP:Tpadอรัญ','TP:Tpadแม่ริม','AP:VTSM','AP:VTBD','BP:13 พนมทวน','BP:144โป่งลึก','PT:ศฝร.5ลำปาง'];
- t('T18 ติ๊ก = ซ่อนจุดหมวดอื่นทั้งหมด แสดงเฉพาะจุดยอด > 0 · ยอด 0 (อรัญ T/F 0, VTSM 0 ล., ตชด.13 ถัง 0, ศฝร.5 ถัง 0) ไม่แสดง · ไอคอนบนแผนที่ = จำนวนในรายการ · ค่าหมวดเดิมไม่เปลี่ยน · จำใน heliJetLay',
-  s18.on&&s18.jc&&s18.jf&&s18.poi===0&&want.every(w=>s18.list.includes(w))&&no.every(w=>!s18.list.includes(w))&&s18.jet===s18.list.length&&s18.c===s17.c&&s18.ls==='1',{list:s18.list,jet:s18.jet,poi:s18.poi,cSame:s18.c===s17.c,ls:s18.ls});
+ t('T18 b7: ติ๊ก = หมวดอื่นยังแสดง (ทุกจุดเดิมที่ไม่มี JET A-1 ยังอยู่) · จุดยอด > 0 เป็นปั๊มแทนไอคอนเดิม ไม่มีไอคอน/ป้ายหมวดซ้อน · ยอด 0 (อรัญ T/F 0, VTSM 0 ล., ตชด.13 ถัง 0, ศฝร.5 ถัง 0) ไม่แสดง · ไอคอนบนแผนที่ = จำนวนในรายการ · ค่าหมวดเดิมไม่เปลี่ยน · จำใน heliJetLay',
+  s18.on&&s18.jc&&s18.jf&&s18.dup===0&&s18.mld===0&&s18.poi>20&&s17.pk.filter(k=>!s18.jk.includes(k)).every(k=>s18.pk.includes(k))&&s18.poi===s17.pk.filter(k=>!s18.jk.includes(k)).length&&s17.pk.some(k=>s18.jk.includes(k))&&want.every(w=>s18.list.includes(w))&&no.every(w=>!s18.list.includes(w))&&s18.jet===s18.list.length&&s18.c===s17.c&&s18.ls==='1',{list:s18.list,jet:s18.jet,poi:s18.poi,poi17:s17.poi,dup:s18.dup,mld:s18.mld,cSame:s18.c===s17.c,ls:s18.ls});
+ /* T18b b7: หมวดที่ปิดอยู่แต่มี JET A-1 → ยังมีปั๊ม + ชื่อ · ไม่มีไอคอนหมวดนั้น · ไม่แก้ค่าหมวด */
+ await p4.evaluate(()=>{['AP','PT'].forEach(k=>{$("c_"+k).checked=false});drawMap(false)});await W(300);const s18b=await st(p4);
+ t('T18b b7: ปิดหมวด Airport/Point แล้วจุดที่มี JET A-1 (VTCC, สภ.อมก๋อย) ยังเป็นปั๊ม + ชื่อ · ไม่มีไอคอน AP/PT อื่น · หมวดยังปิดตามผู้ใช้',
+  s18b.jk.some(k=>/^AP:/.test(k))&&s18b.jk.some(k=>/^PT:/.test(k))&&s18b.lab.some(x=>x.t==='VTCC')&&s18b.lab.some(x=>x.t==='สภ.อมก๋อย')&&!s18b.pk.some(k=>/^(AP|PT):/.test(k))&&/AP:0/.test(s18b.c)&&/PT:0/.test(s18b.c)&&s18b.jet===s18.jet,{jk:s18b.jk,c:s18b.c});
+ await p4.evaluate(()=>{['AP','PT'].forEach(k=>{$("c_"+k).checked=true});drawMap(false)});await W(200);
  /* v4.9.12 b5 (ผู้ใช้สั่ง): ป้ายบนแผนที่ = ชื่อจุดอย่างเดียว · ยอดยังคำนวณใน jetList (ใช้ในกล่องเมื่อแตะ) */
  const lb19=await p4.evaluate(()=>{const o={};PJWT.jetList().forEach(x=>{o[x.c==='AP'?x.p.c:x.p.n]=x.lab});return o});
  const nm19=s18.lab.map(x=>x.t);
@@ -162,7 +172,7 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  await p4.evaluate(()=>{CATS.forEach(t=>{const c=$("c_"+t.k);c.checked=['AP','TP','BP','RP','PT','MY','CU','MK'].includes(t.k)})});
  const c22b=await p4.evaluate(()=>CATS.map(t=>t.k+':'+($("c_"+t.k).checked?1:0)).join(','));
  await p4.click('#jetc');await view(p4);await W(300);const s22=await st(p4);
- t('T22 Hide All ไม่เปลี่ยนสถานะช่อง JET · เอาติ๊กออก = ไม่มีไอคอน ⛽, จุดหมวดเดิมกลับมา, ค่าหมวดเดิมคงอยู่, heliJetLay = 0',h22.on===true&&h22.jc===true&&!s22.on&&!s22.jc&&!s22.jf&&s22.jet===0&&s22.poi>20&&s22.c===c22b&&s22.ls==='0',{h22,s22:{on:s22.on,jet:s22.jet,poi:s22.poi,ls:s22.ls},c22,c22b,c:s22.c});
+ t('T22 Hide All ไม่เปลี่ยนสถานะช่อง JET · เอาติ๊กออก = ไม่มีไอคอน ⛽, จุดหมวดเดิมกลับมา, ค่าหมวดเดิมคงอยู่, heliJetLay = 0',h22.on===true&&h22.jc===true&&!s22.on&&!s22.jc&&!s22.jf&&s22.jet===0&&s22.poi>20&&s22.dup===0&&s22.c===c22b&&s22.ls==='0',{h22,s22:{on:s22.on,jet:s22.jet,poi:s22.poi,ls:s22.ls},c22,c22b,c:s22.c});
  /* T23 โหมดบิน iPad: ช่องใน LAYER + ภาพหน้าจอ */
  await p4.evaluate(()=>{if(!mp.classList.contains('fly'))flyOn();macShow(false);sumShow(false)});await W(700);
  await p4.click('#flyT [data-fk="lay"]');await W(500);const f23=await p4.evaluate(()=>{const b=$("jetf"),r=b&&b.closest('label').getBoundingClientRect();return{fp:!$("fp").hidden,w:r?r.width:0,h:r?r.height:0}});
@@ -173,7 +183,7 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  const k23=await p4.evaluate(()=>{const i=DB.TP.findIndex(q=>q.n==='Tpadแม่แตง');M.z=8;const q=wp(DB.TP[i].la,DB.TP[i].lo,8);M.cx=q[0]+150;M.cy=q[1]+150;drawMap(false);return 'TP:'+i});await W(400);
  await tapJet(p4,k23);await W(700);const b23=await box(p4);
  if(SD)await p4.screenshot({path:path.join(SD,'t4912_jet_pop_fly_ipad.png')});
- t('T23 โหมดบิน iPad: ช่อง "⛽ จุดเติม JET A-1" ในกล่อง LAYER · ติ๊กแล้วไอคอนแสดง ไม่มีจุดหมวดอื่น · แตะไอคอนเปิดกล่อง JET A-1',f23.fp&&f23.w>60&&f23.h>20&&s23.on&&s23.jet===s23.list.length&&s23.jet>=10&&s23.poi===0&&!b23.none&&/⛽ JET A-1/.test(b23.txt)&&!/ดีเซล/.test(b23.txt),{f23,on:s23.on,jet:s23.jet,poi:s23.poi,b23});
+ t('T23 โหมดบิน iPad: ช่อง "⛽ จุดเติม JET A-1" ในกล่อง LAYER · ติ๊กแล้วปั๊มแสดง หมวดอื่นยังแสดง ไม่ซ้อน · แตะไอคอนเปิดกล่อง JET A-1',f23.fp&&f23.w>60&&f23.h>20&&s23.on&&s23.jet===s23.list.length&&s23.jet>=10&&s23.poi>0&&s23.dup===0&&!b23.none&&/⛽ JET A-1/.test(b23.txt)&&!/ดีเซล/.test(b23.txt),{f23,on:s23.on,jet:s23.jet,poi:s23.poi,b23});
  await c4.close();
  /* T24 PC โหมดบิน (flypc) */
  const c5=await b.newContext({viewport:{width:1440,height:900}});await c5.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
@@ -184,13 +194,13 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  await p5.click('#flyT [data-fk="lay"]');await W(400);const f24=await p5.evaluate(()=>{const b=$("jetf");return{pc:mp.classList.contains('flypc'),vis:!!(b&&b.closest('label').getBoundingClientRect().width)}});
  await p5.locator('#jetf').click();await W(300);await p5.click('#fpx');await view(p5);await W(500);const s24=await st(p5);
  if(SD)await p5.screenshot({path:path.join(SD,'t4912_jet_fly_pc.png')});
- t('T24 PC โหมดบิน: ช่องใน LAYER ใช้ได้ · ไอคอน = รายการ · จุดหมวดอื่นซ่อน',f24.pc&&f24.vis&&s24.on&&s24.jet===s24.list.length&&s24.jet>=10&&s24.poi===0,{f24,on:s24.on,jet:s24.jet,poi:s24.poi});
+ t('T24 PC โหมดบิน: ช่องใน LAYER ใช้ได้ · ไอคอน = รายการ · หมวดอื่นยังแสดง ไม่ซ้อน',f24.pc&&f24.vis&&s24.on&&s24.jet===s24.list.length&&s24.jet>=10&&s24.poi>0&&s24.dup===0,{f24,on:s24.on,jet:s24.jet,poi:s24.poi});
  await c5.close();
  /* T25 ยังไม่มีข้อมูล ปจว เลย = toast + ไม่มีไอคอน */
  mode.v='off';const c6=await ctxOf(b,mode);const p6=await c6.newPage();p6.on('pageerror',e=>errs.push(String(e)));await p6.goto('http://localhost:8792/index.html');
  for(let k=0;k<40;k++){await W(250);if(await p6.evaluate(()=>!!(window.PJWT&&PJWT.PJ.n&&!PJWT.PJ.busy)))break}
  await p6.evaluate(()=>{toast.cap=[]});await p6.click('#jetc');await W(300);const s25=await st(p6);const tc=await p6.evaluate(()=>{const a=toast.cap;toast.cap=null;return a});
- t('T25 ยังไม่มีข้อมูล ปจว = toast "ยังไม่มีข้อมูล ปจว" + ไม่มีไอคอน (หมวดอื่นซ่อนตามที่ติ๊ก)',s25.on&&s25.jet===0&&(tc||[]).includes('ยังไม่มีข้อมูล ปจว'),{s25:{on:s25.on,jet:s25.jet,poi:s25.poi},tc});
+ t('T25 ยังไม่มีข้อมูล ปจว = toast "ยังไม่มีข้อมูล ปจว" + ไม่มีไอคอน (หมวดอื่นยังแสดง)',s25.on&&s25.jet===0&&s25.poi>20&&(tc||[]).includes('ยังไม่มีข้อมูล ปจว'),{s25:{on:s25.on,jet:s25.jet,poi:s25.poi},tc});
  await c6.close();
  /* T15 sw.js ไม่แคช script.google.com · เวอร์ชัน */
  const sw=fs.readFileSync(path.join(ROOT,'pwa','sw.js'),'utf8');const vm=require('vm');const sb={self:{addEventListener(){},location:{origin:'http://localhost'},registration:{}},caches:{},URL,console,fetch(){},Response:function(){},setTimeout,clearTimeout,AbortController};vm.createContext(sb);vm.runInContext(sw,sb);const isTile=sb.isTile||vm.runInContext('isTile',sb);

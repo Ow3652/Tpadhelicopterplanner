@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.13-b6"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.13-b7"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -1842,7 +1842,7 @@ if($("rb").checked)calcData.legs.forEach((l,i)=>{if(M.mdrag&&M.mvi!=null&&(i===M
 s+=`<text class="lt" transform="translate(${((a[0]+c[0])/2).toFixed(1)} ${((a[1]+c[1])/2).toFixed(1)}) rotate(${ang.toFixed(1)})" x="0" y="-7" text-anchor="middle">${String(Math.round(l.brg)%360).padStart(3,"0")}° / ${l.d.toFixed(1)} NM</text>`}});
 v.forEach((p,i)=>{s+=`<g class="hit" data-rp="${i}"><circle class="rp" cx="${sv[i][0].toFixed(1)}" cy="${sv[i][1].toFixed(1)}" r="6"/><circle cx="${sv[i][0].toFixed(1)}" cy="${sv[i][1].toFixed(1)}" r="13" fill="transparent"/></g><text class="pl" x="${(sv[i][0]+15*((z>=11?1.15:z>=8?1:.75)*IS)+2).toFixed(1)}" y="${(sv[i][1]+5).toFixed(1)}">${esc(p.name)}</text>`});
 let m="";const isc=(z>=11?1.15:z>=8?1:.75)*IS;
-/* v4.7.9 b9: วาดหมวด OSM ก่อน (อยู่ล่าง) ให้ยอดเขา x (MT) และหมวดอื่นทับด้านบน */(q=>q.filter(t=>t.k==="OH"||t.k==="OP").concat(q.filter(t=>t.k!=="OH"&&t.k!=="OP")))(mp.classList.contains("full")?CATS.map((c,i)=>[c,i]).sort((u,v)=>((({IFR:1,RP:2,AP:3,TP:4})[u[0].k]||0)-(({IFR:1,RP:2,AP:3,TP:4})[v[0].k]||0))||u[1]-v[1]).map(q=>q[0]):CATS).forEach(ct=>{if(window.JETON||!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach((p,i)=>{const q=wp(p.la,p.lo,z),x=q[0]-ox,y=q[1]-oy;if(x<-CULL||y<-CULL||x>W+CULL||y>H+CULL)return;
+/* v4.9.13 b7: จุดที่มี JET A-1 ขณะเปิดชั้น ⛽ = ไม่วาดไอคอน/ป้ายหมวด (jetLayer วาดปั๊มแทนที่ตำแหน่งเดียวกัน) */const JKS_=window.JETON&&typeof jetKeys==="function"?(()=>{try{return jetKeys()}catch(e){return null}})():null;/* v4.7.9 b9: วาดหมวด OSM ก่อน (อยู่ล่าง) ให้ยอดเขา x (MT) และหมวดอื่นทับด้านบน */(q=>q.filter(t=>t.k==="OH"||t.k==="OP").concat(q.filter(t=>t.k!=="OH"&&t.k!=="OP")))(mp.classList.contains("full")?CATS.map((c,i)=>[c,i]).sort((u,v)=>((({IFR:1,RP:2,AP:3,TP:4})[u[0].k]||0)-(({IFR:1,RP:2,AP:3,TP:4})[v[0].k]||0))||u[1]-v[1]).map(q=>q[0]):CATS).forEach(ct=>{if(!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach((p,i)=>{if(JKS_&&JKS_.has(ct.k+":"+i))return;const q=wp(p.la,p.lo,z),x=q[0]-ox,y=q[1]-oy;if(x<-CULL||y<-CULL||x>W+CULL||y>H+CULL)return;
 m+=`<g class="hit" data-poi="${ct.k}:${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${ct.k==="AP"?(isc*1.1).toFixed(3):isc})">${SHAPE[ct.k](ct.c)}<circle r="17" fill="transparent"/></g>`;
 if(z>=ct.lz)m+=`<text class="ml${ct.k==="MT"?" mt":""}" x="${(x+15*isc+2).toFixed(1)}" y="${(y+5).toFixed(1)}">${esc(p.c||p.n)}</text>`})});
 /* v4.9.12 b4: ชั้น "⛽ จุดเติม JET A-1" (โมดูล pjwfuel) */if(window.JETON&&typeof jetLayer==="function")try{m+=jetLayer(z,ox,oy,W,H,isc)}catch(e){}
@@ -1861,7 +1861,7 @@ if(pe.dataset.k!==key){pe.dataset.k=key;pe.innerHTML=popHtml(M.pop.c,M.pop.i)}
 pe.hidden=false;popPlace()}else{pe.hidden=true;pe.dataset.k=""}
 let lh="";for(let i=0;i<sv.length-1;i++)lh+=`<line class="hit" data-leg="${i}" x1="${sv[i][0].toFixed(1)}" y1="${sv[i][1].toFixed(1)}" x2="${sv[i+1][0].toFixed(1)}" y2="${sv[i+1][1].toFixed(1)}" stroke="transparent" stroke-width="18" stroke-linecap="round" style="cursor:copy"><title>ลากเพื่อเพิ่มจุด</title></line>`;
 let dg="",dgl="";if(M.drag&&sv[M.drag.leg]&&sv[M.drag.leg+1]){const a=sv[M.drag.leg],b=sv[M.drag.leg+1],d=M.drag;
-let sn=null,bd=34;CATS.forEach(ct=>{if(window.JETON||!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach((p,i)=>{const q=wp(p.la,p.lo,z),px=q[0]-ox,py=q[1]-oy,dd=Math.hypot(px-d.x,py-d.y);if(dd<bd){bd=dd;sn={c:ct.k,i,x:px,y:py}}})});
+let sn=null,bd=34;CATS.forEach(ct=>{if(!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach((p,i)=>{const q=wp(p.la,p.lo,z),px=q[0]-ox,py=q[1]-oy,dd=Math.hypot(px-d.x,py-d.y);if(dd<bd){bd=dd;sn={c:ct.k,i,x:px,y:py}}})});
 d.snap=sn;const ex=sn?sn.x:d.x,ey=sn?sn.y:d.y;
 
 const pl=`${a[0]},${a[1]} ${ex},${ey} ${b[0]},${b[1]}`;
@@ -1870,7 +1870,7 @@ if(sn){const p=DB[sn.c][sn.i];dg+=`<circle cx="${ex}" cy="${ey}" r="22" fill="no
 else dg+=`<circle cx="${d.x}" cy="${d.y}" r="8" fill="#fff" stroke="${RC}" stroke-width="3"/>`}
 dg+=dgl;
 if(M.mvi!=null&&sv[M.mvi]){const a=sv[M.mvi];dg+=`<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="18" fill="none" stroke="#fff" stroke-width="6"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="18" fill="none" stroke="#ff6f00" stroke-width="3" stroke-dasharray="5 4"/><text class="ml" style="font-size:14px" x="${(a[0]+24).toFixed(1)}" y="${(a[1]-14).toFixed(1)}">ลากจุดไปตำแหน่งใหม่ (Esc ยกเลิก)</text>`;
-if(M.mdrag){const md=M.mdrag;let sn=null,bd=34;CATS.forEach(ct=>{if(window.JETON||!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach(p=>{const q=wp(p.la,p.lo,z),px=q[0]-ox,py=q[1]-oy,dd=Math.hypot(px-md.x,py-md.y);if(dd<bd){bd=dd;sn={la:p.la,lo:p.lo,n:p.c||p.n,x:px,y:py}}})});
+if(M.mdrag){const md=M.mdrag;let sn=null,bd=34;CATS.forEach(ct=>{if(!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach(p=>{const q=wp(p.la,p.lo,z),px=q[0]-ox,py=q[1]-oy,dd=Math.hypot(px-md.x,py-md.y);if(dd<bd){bd=dd;sn={la:p.la,lo:p.lo,n:p.c||p.n,x:px,y:py}}})});
 md.snap=sn;const ex=sn?sn.x:md.x,ey=sn?sn.y:md.y,ll=sn?[sn.la,sn.lo]:wxLL(ox+ex,oy+ey,z),P=v[M.mvi-1],N=v[M.mvi+1],nw={la:ll[0],lo:ll[1]};
 const pts2=[];if(P)pts2.push(sv[M.mvi-1][0].toFixed(1)+","+sv[M.mvi-1][1].toFixed(1));pts2.push(ex.toFixed(1)+","+ey.toFixed(1));if(N)pts2.push(sv[M.mvi+1][0].toFixed(1)+","+sv[M.mvi+1][1].toFixed(1));
 dg+=`<polyline points="${pts2.join(" ")}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" opacity=".6"/><polyline points="${pts2.join(" ")}" fill="none" stroke="${RC}" stroke-width="4" stroke-dasharray="8 6" stroke-linejoin="round"/>`;
@@ -1929,7 +1929,7 @@ var ACT={src:"",name:"",hid:false};try{const a=JSON.parse(localStorage.getItem("
 var RLC="#ffd600";try{const c=localStorage.getItem("heliRulCol2");if(/^#[0-9a-f]{6}$/i.test(c||""))RLC=c}catch(e){}
 function rlDark(c){const n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return(.299*r+.587*g+.114*b)/255>.7?"#222":c}
 function rulSnap(px,py,ox,oy,z){const q0=wxLL(ox+px,oy+py,z);let r={la:q0[0],lo:q0[1],x:px,y:py,n:null},bd=20;
-CATS.forEach(ct=>{if(window.JETON||!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach(p=>{const q=wp(p.la,p.lo,z),dx=q[0]-ox,dy=q[1]-oy,dd=Math.hypot(dx-px,dy-py);if(dd<bd){bd=dd;r={la:p.la,lo:p.lo,x:dx,y:dy,n:p.c||p.n}}})});return r}
+CATS.forEach(ct=>{if(!$("c_"+ct.k).checked||(ct.mz&&z<ct.mz))return;DB[ct.k].forEach(p=>{const q=wp(p.la,p.lo,z),dx=q[0]-ox,dy=q[1]-oy,dd=Math.hypot(dx-px,dy-py);if(dd<bd){bd=dd;r={la:p.la,lo:p.lo,x:dx,y:dy,n:p.c||p.n}}})});return r}
 function rulOn(on){if(!on&&M.prot&&M.prot.on){M.prot.on=false;M.prot.tgt=null;$("rlpr").classList.remove("on");$("rlpr").setAttribute("aria-pressed","false");$("rlpc").hidden=true}if(on)M.pop=null;if(on&&!M.rul.on&&!mp.classList.contains("full"))toast("ไม้บรรทัด: คลิกซ้ายวางจุด · กดค้างที่จุดแล้วลากเพื่อย้าย · คลิกขวา: ลบจุดล่าสุดทีละจุด → ล้างเส้น → ออก");M.rul.on=on;M.rul.fin=false;M.rul.cur=null;$("rl").classList.toggle("on",on);$("rulb").hidden=!on;mp.classList.toggle("ruler",on);if(!on)M.rul.pts=[];M.hov=null;$("rlt").textContent="0.0 NM";drawMap(false)}
 $("rb").onchange=()=>{$("frb").checked=$("rb").checked;drawMap(false)};
 $("rlcol").value=RLC;$("rlcol").oninput=()=>{RLC=$("rlcol").value;try{localStorage.setItem("heliRulCol2",RLC)}catch(e){}drawMap(false)};
@@ -8100,7 +8100,7 @@ setInterval(()=>{if(!document.hidden)pull(false)},60e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull(false)});
 addEventListener("online",()=>{if(PJ.err)pull(true)});
 /* v4.9.12 b4 (ผู้ใช้อนุมัติหน้าตา 17 ธ.ค. 2569): ชั้น "⛽ จุดเติม JET A-1"
-   ติ๊ก = ซ่อนจุดฐานข้อมูลทุกหมวด (window.JETON ในลูปวาดจุดของ drawMap) แต่ไม่แก้ค่า c_* ของผู้ใช้ — เอาติ๊กออกแล้วหมวดเดิมกลับมา
+   ติ๊ก (v4.9.13 b7 ผู้ใช้อนุมัติ) = หมวดอื่นแสดงตามที่ผู้ใช้เปิดไว้ · จุดที่มี JET A-1 วาดปั๊มแทนไอคอนเดิม (ลูปวาดจุดของ drawMap ข้ามคีย์ใน jetKeys()) รวมจุดที่หมวดปิดอยู่ · ไม่แก้ค่า c_* ของผู้ใช้
    แสดงเฉพาะจุดที่ยอด > 0: TP (T/F หรือสนามบิน > 0 หรือถังเต็มที่หน่วย ≥ 1) · AP (liters > 0) · BP/จุดอื่น (full ≥ 1)
    ป้าย = ชื่อ + ยอด (TP แยก T/F+สนามบิน ห้ามรวม, ถังนับเป็นถัง) · ข้อมูลเก่ากว่าวันนี้ = สีเทา · แตะ = กล่องข้อมูลจุดเดิม (data-poi) */
 const JLS="heliJetLay";window.JETON=false;try{window.JETON=localStorage.getItem(JLS)==="1"}catch(e){}
@@ -8121,11 +8121,12 @@ window.jetLayer=function(z,ox,oy,W,H,isc){if(!window.JETON)return"";let s="";con
  jetList().forEach(o=>{const p=o.p;if(!p)return;const q=wp(p.la,p.lo,z),x=q[0]-ox,y=q[1]-oy;if(x<-CULL||y<-CULL||x>W+CULL||y>H+CULL)return;
   s+=`<g class="hit jet${o.st?" st":""}" data-poi="${o.c}:${o.i}" data-jet="${o.c}:${o.i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(3)})">${JIC}<circle r="18" fill="transparent"/></g>`+
    `<text class="jtl${o.st?" st":""}" x="${(x+15*sc+2).toFixed(1)}" y="${(y+5).toFixed(1)}">${e_(p.c&&o.c==="AP"?p.c:(p.n||p.c))}</text>`});return s};/* v4.9.12 b5 (ผู้ใช้สั่ง): ป้ายบนแผนที่ = ชื่อจุดอย่างเดียว (ป้ายยอดทับกันทั้งแผนที่) — ยอดดูในกล่องเมื่อแตะจุด · o.lab ยังเก็บไว้ใน jetList */
+window.jetKeys=()=>new Set(jetList().map(o=>o.c+":"+o.i));
 function jetSync(){["jetc","jetf"].forEach(id=>{const b=$(id);if(b&&b.checked!==window.JETON)b.checked=window.JETON})}
 function jetSet(on){window.JETON=!!on;try{localStorage.setItem(JLS,on?"1":"0")}catch(e){}jetSync();
  if(on&&!PJ.j)toast("ยังไม่มีข้อมูล ปจว");else if(on&&!jetList().length)toast("ไม่มีจุดที่มียอด JET A-1 ในข้อมูล ปจว ล่าสุด");
  M.pop=null;try{drawMap(false)}catch(e){}}
-const JCH=id=>`<label class="chip jetck" style="--c:#e65100" title="แสดงเฉพาะจุดที่มี JET A-1 (ข้อมูล ปจว) — ซ่อนจุดหมวดอื่นชั่วคราว"><input type="checkbox" id="${id}">⛽ จุดเติม JET A-1</label>`;
+const JCH=id=>`<label class="chip jetck" style="--c:#e65100" title="จุดที่มี JET A-1 (ข้อมูล ปจว) แสดงเป็นไอคอนปั๊มแทนไอคอนเดิม"><input type="checkbox" id="${id}">⛽ จุดเติม JET A-1</label>`;
 try{const ch=$("chips");if(ch&&!$("jetc"))ch.insertAdjacentHTML("afterbegin",JCH("jetc"));
  const fl=document.querySelector("#fp .fpl");if(fl&&!$("jetf"))fl.insertAdjacentHTML("afterbegin",JCH("jetf"));
  ["jetc","jetf"].forEach(id=>{const b=$(id);if(b)b.addEventListener("change",e=>{e.stopPropagation();jetSet(b.checked)})});
