@@ -75,4 +75,61 @@ const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KH
   t(`T10 ${L}: ไม่เลื่อนแนวนอน · อยู่ในจอ · Flight log · ✕ ปิด · ฮ. อื่นซ่อน`,r.noX&&r.inView&&r.log&&r.sum&&r.close&&r.hideOther,bad);
   t(`T11 ${L}: ไม่มี error`,!er.length,er);
   await c.close()}
+ /* ---- v4.9.16 b2 (handoff\Bell412EPI-b2.md): เบาะ 34 + Multi-Route รองรับ Bell 412EPI ---- */
+ {const er=[];const c=await b.newContext({viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8794/?start=auto');await q.waitForTimeout(1500);
+  const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={},near=(a,b,e)=>Math.abs(a-b)<=(e==null?0.1:e);try{g('kyd').hidden=true;g('kyno').click()}catch(e){}
+   ['heliB412wb','heliMulti','heliMultiPlans','heliMultiFold'].forEach(k=>localStorage.removeItem(k));if(!mp.classList.contains('fly'))flyOn();await w(300);const X=window.B412WB,h=g('heli');
+   h.value=String(HELIS.findIndex(x=>x.n==='Bell 412EPI'));h.dispatchEvent(new Event('change',{bubbles:true}));await w(120);
+   /* T12 ผังเบาะ 34 */const SP={pl:[86,78,34],pr:[174,78,34],f1:[74.5,146,34],f2:[111.5,146,34],f3:[148.5,146,34],f4:[185.5,146,34],m1:[60,200,33],m2:[95,200,33],m3:[130,200,33],m4:[165,200,33],m5:[200,200,33],o1:[76,252,34],o2:[184,252,34],o3:[76,292,34],o4:[184,292,34]};
+   const all={};Object.keys(SP).forEach(k=>all[k]=170);const dv=document.createElement('div');dv.style.cssText='position:fixed;left:0;top:0;width:260px';dv.innerHTML=X.seatSvg({s:all,bag:0});document.body.appendChild(dv);
+   const sv=dv.querySelector('svg'),body=sv.querySelector('path'),pt=sv.createSVGPoint(),inF=(x,y)=>{pt.x=x;pt.y=y;return body.isPointInFill(pt)};o.geo=[];o.inBody=[];
+   Object.keys(SP).forEach(k=>{const r=sv.querySelector(`[data-seat="${k}"] rect`),x=+r.getAttribute('x'),y=+r.getAttribute('y'),W=+r.getAttribute('width'),[cx,cy,sz]=SP[k];
+    if(!(near(x+W/2,cx,.01)&&near(y+W/2,cy,.01)&&W===sz&&+r.getAttribute('height')===sz&&r.getAttribute('rx')==='9'))o.geo.push(k);
+    if(![[x,y],[x+W,y],[x,y+W],[x+W,y+W]].every(p=>inF(p[0],p[1])&&p[0]>=38&&p[0]<=222))o.inBody.push(k)});
+   const man=sv.querySelector('[data-seat="pr"] g'),tf=man&&man.getAttribute('transform')||'',sc=+(tf.match(/scale\(([\d.]+)\)/)||[])[1];o.head=near(3.4*sc,5.8,.05);
+   const cr=sv.querySelector('circle[r="6"]');o.cross=!!cr&&+cr.getAttribute('cx')===130&&+cr.getAttribute('cy')===252;o.fsLab=[...sv.querySelectorAll('text')].some(t=>t.textContent==='FS 156.0'&&t.getAttribute('y')==='295');
+   o.calcSame=near(X.calc({ac:'2613',s:{m3:170},bag:0,to:-1,ld:-1,pf:{k:'igeT',hp:0,oat:30}}).zfw.m-X.calc({ac:'2613',s:{},bag:0,to:-1,ld:-1,pf:{k:'igeT',hp:0,oat:30}}).zfw.m,170*114.7,1e-6);dv.remove();
+   /* Multi-Route: เส้นทาง 5 จุด ลงที่ BBB = 2 leg */
+   g('unit').value='lbs';g('ff').value='720';g('gs').value='120';g('res').value='30';g('fmt').value='dd';prevFmt='dd';pts.length=0;
+   [["VTBD","13.912","100.607"],["AAA","14.5","100.9"],["BBB","15.2","101.2"],["CCC","15.9","101.0"],["VTCC","18.77","98.96"]].forEach(x=>pts.push({name:x[0],lat:x[1],lon:x[2]}));drawPts();calc();
+   X.set({to:2040,ld:-2,pu:'lb',pv:170,s:{pr:170,pl:170,f1:170,f2:200},bag:100,pf:{k:'igeT',hp:0,oat:30}});await w(80);
+   const rr=MRT.rec(true);rr.land=[MRT.keys(calcData.valid)[2]];mrOpen();await w(200);
+   let R=MRT.compute();const L0=R.legs[0],L1=R.legs[1],dn=v=>{let r=X.FL[0];for(const f of X.FL)if(f<=v+1e-9)r=f;return r};
+   o.kind=R.k==='Bell 412EPI'&&R.u==='lb'&&R.legs.length===2&&!document.querySelector('#flyMr .mrnw');
+   const ex=i=>{const O=R.legs[i],S0=X.state(),tr=dn(Math.min(O.toA,2247)),lr=dn(Math.max(0,O.ldA));return X.calc(Object.assign({},S0,{s:O.E.s,bag:O.E.bag,to:tr,ld:lr,pf:O.pf}))};
+   const e0=ex(0);o.leg1=L0.toA===2040&&L0.toRow===2040&&near(L0.tow,e0.to.w,1e-6)&&near(L0.cg,e0.to.cg,1e-9)&&near(L0.ldw,e0.ld.w,1e-6)&&near(L0.zfw,X.calc().zfw.w,1e-6)&&L0.pax===2&&L0.E.bag===100&&L0.ldRow===dn(L0.ldA);
+   o.leg2=near(L1.toA,L0.ldA,1e-6)&&L1.toRow===dn(L1.toA)&&JSON.stringify(L1.E.s)===JSON.stringify(L0.E.s)&&L1.E.bag===100&&near(L1.tow,ex(1).to.w,1e-6);
+   o.v={tow0:L0.tow,cg0:L0.cg,ld0:L0.ldA,to1:L1.toA,row1:L1.toRow};
+   /* หน้า leg: LOAD ผังเบาะ + น้ำหนักรายคน + Baggage */MRT.FD.ld=true;MRT.FD.pf=true;MRT.MR.leg=0;MRT.render();await w(50);const F=g('flyMr');
+   o.legUi=F.querySelectorAll('.mrseat svg [data-seat]').length===15&&F.querySelectorAll('[data-mbs]').length===4&&F.querySelector('select[data-mrs="bag"]').options.length===21&&/CG 1\d\d\.\d in/.test(F.querySelector('.mrbig').textContent)&&/ตาราง/.test(F.querySelector('.mrpres').previousElementSibling?F.textContent:'')&&F.querySelector('select[data-mrs="pk"]').options.length===4;
+   o.lsum=/Pax 2 · Cargo 100 · ZFW/.test(F.querySelector('.mrlsum').textContent);
+   F.querySelector('[data-seat="m3"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(60);R=MRT.compute();o.tapMr=R.legs[0].E.s.m3===170&&!('m3' in X.state().s)&&R.legs[1].E.s.m3===170&&R.legs[0].pax===3;
+   const bg=F.querySelector('select[data-mrs="bag"]');bg.value='200';bg.dispatchEvent(new Event('change',{bubbles:true}));await w(60);R=MRT.compute();o.bagMr=R.legs[0].E.bag===200&&X.state().bag===100&&R.legs[1].E.bag===200;
+   F.querySelector('[data-seat="m3"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(60);R=MRT.compute();o.tapOff=!('m3' in R.legs[0].E.s)&&R.legs[0].pax===2;
+   /* Leg 2 แก้เองได้ ไม่กระทบ leg 1 */MRT.MR.leg=1;MRT.render();await w(50);g('flyMr').querySelector('[data-seat="o4"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(60);R=MRT.compute();o.leg2own=R.legs[1].E.s.o4===170&&!R.legs[0].E.s.o4;
+   /* CG นอก envelope → EXCEED */const kk=MRT.rec(false).L[R.legs[1].G.k].h['Bell 412EPI'];kk.s={pr:170,o3:400,o4:400};kk.bag=400;R=MRT.compute();o.cgBad=R.legs[1].bad&&R.legs[1].msg.some(m=>/CG envelope/.test(m[1]));delete kk.bag;kk.s={pr:170,pl:170,f1:170,f2:200,o4:170};
+   /* Performance: OGE Margin = Area A · Area B บรรทัดรอง */MRT.MR.leg=0;MRT.render();await w(50);let ps=g('flyMr').querySelector('select[data-mrs="pk"]');ps.value='ogeT';ps.dispatchEvent(new Event('change',{bubbles:true}));await w(60);
+   const si=(sel,v)=>{const e=g('flyMr').querySelector(sel);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};si('[data-mri="hp"]','4000');si('[data-mri="oat"]','20');await w(60);R=MRT.compute();let P=R.legs[0];
+   o.oge=P.oge&&P.lim===11570&&P.limB===11900&&near(P.pm,11570-P.tow,1e-6)&&near(P.pmB,11900-P.tow,1e-6);MRT.render();await w(50);
+   const pr=g('flyMr').querySelector('.mrpres').textContent;o.ogeUi=/Limit A/.test(pr)&&/Limit B/.test(pr)&&/Area A · (Margin available|Exceed)/.test(pr)&&/Area B · (Margin available|Exceed)/.test(pr)&&/CAUTION/.test(pr)&&/ A [+−]/.test(g('flyMr').querySelector('.mrpsum').textContent);
+   o.hpUp=(si('[data-mri="hp"]','4100'),si('[data-mri="oat"]','17'),R=MRT.compute(),R.legs[0].hpS===5000&&R.legs[0].oaS===20);
+   ps=g('flyMr').querySelector('select[data-mrs="pk"]');ps.value='igeT';ps.dispatchEvent(new Event('change',{bubbles:true}));await w(60);si('[data-mri="hp"]','10000');si('[data-mri="oat"]','50');await w(60);R=MRT.compute();P=R.legs[0];
+   o.outChk=!P.oge&&P.st!=='ok'&&P.msg.some(m=>/Performance นอกกราฟ — ตรวจ RFM/.test(m[1]))&&!isFinite(P.pm);si('[data-mri="hp"]','4000');si('[data-mri="oat"]','20');ps=g('flyMr').querySelector('select[data-mrs="pk"]');ps.value='ogeT';ps.dispatchEvent(new Event('change',{bubbles:true}));await w(60);
+   /* การ์ดหน้ารายการ */MRT.MR.leg=-1;MRT.render();await w(50);o.cards=g('flyMr').querySelectorAll('.mrc .c4:not(.c3)').length===2;
+   /* Flight log */MRT.MR.log=true;const lg=window.mrLogHtml();MRT.MR.log=false;o.log=/MULTI-ROUTE/.test(lg)&&/Bell 412EPI/.test(lg)&&/CG in/.test(lg)&&/A [+−][\d,]+<br>B [+−][\d,]+/.test(lg)&&/Area A/.test(lg);
+   /* บันทึก/เปิดแผน */const sn=MRT.plSnap('T412');const H0=sn.rec.L[R.legs[0].G.k].h['Bell 412EPI'];o.snap=!!H0&&H0.pk==='ogeT'&&H0.bag===200&&!!H0.s&&H0.s.pr===170&&sn.hn==='Bell 412EPI';
+   localStorage.setItem('heliMultiPlans',JSON.stringify([sn]));const before=JSON.stringify(MRT.compute().legs.map(o=>[o.tow,o.cg,o.pm]));MRT.state().r=[];MRT.plOpen(0);await w(200);
+   o.reopen=JSON.stringify(MRT.compute().legs.map(o=>[o.tow,o.cg,o.pm]))===before;
+   const fw=g('flyMr').getBoundingClientRect();o.inView=!g('flyMr').hidden&&fw.right<=innerWidth+1&&fw.left>=-1;MRT.MR.leg=0;MRT.render();
+   return o});
+  if(process.env.SHOT){await q.screenshot({path:path.join(os.tmpdir(),'b412_mr.png')});console.log('shot',path.join(os.tmpdir(),'b412_mr.png'))}
+  const bad=Object.keys(r).filter(k=>r[k]===false);
+  t('T12 iPad: ผังเบาะ 34 (MID 33, rx 9) ตำแหน่งตามสเปก · ทุกเบาะในลำตัว · หัว r≈5.8 · ⊕ (130,252) · ป้าย FS · การคำนวณใช้ arm เดิม',!r.geo.length&&!r.inBody.length&&r.head&&r.cross&&r.fsLab&&r.calcSame,{geo:r.geo,inBody:r.inBody,head:r.head,cross:r.cross,fsLab:r.fsLab});
+  t('T13 iPad: Multi-Route Bell 412EPI (lb) · Leg 1 = T/O fuel W&B · แถวน้ำมันปัดลง · TOW/CG/LDW = B412WB.calc · Leg 2 คัดจาก Leg 1',r.kind&&r.leg1&&r.leg2,r.v);
+  t('T14 iPad: หน้า leg LOAD ผังเบาะ 15 + น้ำหนักรายคน + Baggage 21 แถว · แตะเบาะ/สัมภาระต่อ leg ไม่แก้หน้าต่าง W&B · Leg 2 แก้เอง · CG นอกเกณฑ์ = EXCEED',r.legUi&&r.lsum&&r.tapMr&&r.bagMr&&r.tapOff&&r.leg2own&&r.cgBad,bad);
+  t('T15 iPad: PERFORMANCE 4 กราฟ · OGE Margin = Area A + Area B บรรทัดรอง + CAUTION · Hp/OAT ปัดขึ้น · นอกกราฟ = CHECK',r.oge&&r.ogeUi&&r.hpUp&&r.outChk&&r.cards,bad);
+  t('T16 iPad: Flight log ตาราง Multi-Route (A/B) · บันทึก/เปิดแผนคืนค่า 412EPI ต่อ leg · หน้าต่างอยู่ในจอ',r.log&&r.snap&&r.reopen&&r.inView,bad);
+  t('T17 iPad: ไม่มี error (Multi-Route)',!er.length,er);
+  await c.close()}
  await b.close();srv.close();console.log(`\n${pass} PASS / ${fail} FAIL`);process.exit(fail?1:0)})();

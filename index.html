@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.16-b1"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.16-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -6428,20 +6428,23 @@ box.innerHTML=`<div class="b4sum"><button type="button" class="b4open" aria-labe
 /* ---- หน้าต่าง ---- */
 const WIN=document.createElement("div");WIN.id="b412w";WIN.hidden=true;WIN.setAttribute("role","dialog");WIN.setAttribute("aria-label","Bell 412EPI Weight and Balance");document.body.appendChild(WIN);
 ["pointerdown","touchstart","wheel","contextmenu","keydown"].forEach(ev=>WIN.addEventListener(ev,x=>x.stopPropagation(),ev==="wheel"||ev==="touchstart"?{passive:true}:false));
-/* ผังที่นั่งแบบที่ 5: viewBox 260×580 · FS 1.9 px/in (หัวเครื่องด้านบน) · BL 2 px/in · เบาะหันหน้าไปหน้าเครื่อง (พนักพิงด้านล่าง) */
-const YF=fs=>10+(fs-15)*1.9,XB=bl=>130+bl*2;
+/* ผังที่นั่งแบบที่ 5: viewBox 260×580 · เบาะหันหน้าไปหน้าเครื่อง (พนักพิงด้านล่าง)
+   b2 (ผู้ใช้อนุมัติภาพเบาะ 34, handoff\Bell412EPI-b2.md): เบาะ 34 px (MID 33) มุม rx 9 · ตำแหน่งตามตาราง SP ไม่ตามสเกล FS/BL แล้ว (การคำนวณยังใช้ arm ใน SEATS) */
+const YF=fs=>10+(fs-15)*1.9;
+const SP={pl:[86,78,34],pr:[174,78,34],f1:[74.5,146,34],f2:[111.5,146,34],f3:[148.5,146,34],f4:[185.5,146,34],
+ m1:[60,200,33],m2:[95,200,33],m3:[130,200,33],m4:[165,200,33],m5:[200,200,33],o1:[76,252,34],o2:[184,252,34],o3:[76,292,34],o4:[184,292,34]};
+const SPY=[[78,"47.0"],[146,"85.7"],[200,"114.7"],[252,"139.7"],[292,"156.0"]];
 function seatSvg(st){const S0=st||S,v=k=>+(S0.s||{})[k]||0;
- const man=(cx,cy)=>`<g transform="translate(${cx} ${cy})" fill="#fff" pointer-events="none"><circle cx="0" cy="-4.6" r="3.4"/><path d="M-6 6.5 C-6 1 -3.2 -.4 0 -.4 C3.2 -.4 6 1 6 6.5Z"/></g>`;
- const SW=26,SH=26;
+ const man=(cx,cy,k)=>`<g transform="translate(${cx} ${cy}) scale(${k})" fill="#fff" pointer-events="none"><circle cx="0" cy="-4.6" r="3.4"/><path d="M-6 6.5 C-6 1 -3.2 -.4 0 -.4 C3.2 -.4 6 1 6 6.5Z"/></g>`;
  let s=`<svg viewBox="0 0 260 580" role="img" aria-label="ผังที่นั่ง Bell 412EPI แตะเบาะ = มีคน/ว่าง" font-family="sans-serif">`;
  s+=`<path d="M130 6 C74 6 36 84 33 176 C31 262 62 362 102 443 L104 578 L156 578 L158 443 C198 362 229 262 227 176 C224 84 186 6 130 6Z" fill="#1a1a1a" stroke="#666" stroke-width="1.5"/>`;
  s+=`<text x="130" y="30" text-anchor="middle" font-size="9" fill="#888">FWD ▲</text>`;
- [[47,"47.0"],[85.7,"85.7"],[114.7,"114.7"],[139.7,"139.7"],[156,"156.0"]].forEach(([f,t])=>{s+=`<text x="4" y="${(YF(f)+3).toFixed(1)}" font-size="7" fill="#777">FS ${t}</text>`});
- /* ⊕ FS 138.00 */const cy=YF(138);s+=`<g stroke="#ffd54f" stroke-width="1.2" fill="none" pointer-events="none"><circle cx="130" cy="${cy.toFixed(1)}" r="6"/><path d="M122 ${cy.toFixed(1)}H138M130 ${(cy-8).toFixed(1)}V${(cy+8).toFixed(1)}"/></g><text x="130" y="${(cy+17).toFixed(1)}" text-anchor="middle" font-size="7" fill="#ffd54f">FS 138.00</text>`;
- SK.forEach(k=>{const q=SEATS[k],x=XB(q[3])-SW/2,y=YF(q[2])-SH/2,on=v(k)>0;
-  s+=`<g data-seat="${k}" role="button" aria-label="${esc(q[1])} ${on?"มีคน":"ว่าง"}"><rect x="${x}" y="${y.toFixed(1)}" width="${SW}" height="${SH}" rx="6" fill="${on?"#0f6c78":"#262626"}" stroke="${on?"#4dd0e1":"#777"}" stroke-width="1.5"${on?"":' stroke-dasharray="3 2.5"'}/>`+
-   `<rect x="${x+3}" y="${(y+SH-6).toFixed(1)}" width="${SW-6}" height="4" rx="2" fill="${on?"#4dd0e1":"#555"}" pointer-events="none"/>`+
-   (on?man(x+SW/2,y+SH/2-1.5):`<text x="${x+SW/2}" y="${(y+SH/2+1).toFixed(1)}" text-anchor="middle" font-size="7.5" fill="#999" pointer-events="none">${q[0]}</text>`)+`</g>`});
+ SPY.forEach(([y,t])=>{s+=`<text x="4" y="${y+3}" font-size="7" fill="#777">FS ${t}</text>`});
+ /* ⊕ FS 138.00 (b2: วางระหว่างเบาะ O/B หน้า) */const cy=252;s+=`<g stroke="#ffd54f" stroke-width="1.2" fill="none" pointer-events="none"><circle cx="130" cy="${cy.toFixed(1)}" r="6"/><path d="M122 ${cy.toFixed(1)}H138M130 ${(cy-8).toFixed(1)}V${(cy+8).toFixed(1)}"/></g><text x="130" y="${(cy+17).toFixed(1)}" text-anchor="middle" font-size="7" fill="#ffd54f">FS 138.00</text>`;
+ SK.forEach(k=>{const q=SEATS[k],p=SP[k],SW=p[2],SH=p[2],kk=SW/26,x=p[0]-SW/2,y=p[1]-SH/2,on=v(k)>0;
+  s+=`<g data-seat="${k}" role="button" aria-label="${esc(q[1])} ${on?"มีคน":"ว่าง"}"><rect x="${x}" y="${y}" width="${SW}" height="${SH}" rx="9" fill="${on?"#0f6c78":"#262626"}" stroke="${on?"#4dd0e1":"#777"}" stroke-width="1.5"${on?"":' stroke-dasharray="3 2.5"'}/>`+
+   `<rect x="${x+4}" y="${y+SH-7}" width="${SW-8}" height="5" rx="2.5" fill="${on?"#4dd0e1":"#555"}" pointer-events="none"/>`+
+   (on?man(p[0],p[1]-3,(1.7*kk*26/34).toFixed(3)):`<text x="${p[0]}" y="${p[1]+1}" text-anchor="middle" font-size="${(10*kk*26/34).toFixed(1)}" fill="#999" pointer-events="none">${q[0]}</text>`)+`</g>`});
  /* บูมหาง: ห้องสัมภาระ FS 243–327 (ตัดแสดงถึง ~FS 300 ไม่ตามสเกล) */
  const by=YF(243),bw=+S0.bag||0;s+=`<path d="M100 ${(by-4).toFixed(1)}h60" stroke="#666" stroke-dasharray="3 3"/><rect x="109" y="${(by+4).toFixed(1)}" width="42" height="96" rx="6" fill="${bw?"#4e342e":"#222"}" stroke="#ffb74d" stroke-width="1.5"${bw?"":' stroke-dasharray="4 3"'}/>`+
   `<text x="130" y="${(by+26).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#ffcc80">BAG</text><text x="130" y="${(by+46).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${bw?n0(bw):"–"}</text><text x="130" y="${(by+58).toFixed(1)}" text-anchor="middle" font-size="7.5" fill="#ffcc80">lb</text><text x="130" y="${(by+92).toFixed(1)}" text-anchor="middle" font-size="6.5" fill="#999">FS 243–327</text>`+
@@ -8514,7 +8517,7 @@ window.PJWT={PJ,pull,unitOf,bppNo,TPU,EVERY,URL:PJURL,jetList,jetSet};
 #flyMr .mrg>span{color:#aaa}#flyMr .mrg>b{color:#fff;font:600 16px system-ui,sans-serif;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #flyMr .mrg>b small{color:#aaa;font-weight:400;font-size:12px}
 #flyMr .mrpr{border-radius:8px;padding:8px 12px;font:700 16px system-ui,sans-serif;border:1px solid}
-#flyMr .mrwn{color:#ffb74d;font:700 13px system-ui,sans-serif}#flyMr .mrpr.ok{background:#1b5e20;border-color:#66bb6a;color:#fff}#flyMr .mrpr.bad{background:#7f1d1d;border-color:#e53935;color:#fff}#flyMr .mrpr.na{background:#2a2a2a;border-color:#555;color:#bbb;font-weight:400;font-size:14px}
+#flyMr .mrpb{margin-top:6px;font-size:14.5px}#flyMr .mrwn{color:#ffb74d;font:700 13px system-ui,sans-serif}#flyMr .mrpr.ok{background:#1b5e20;border-color:#66bb6a;color:#fff}#flyMr .mrpr.bad{background:#7f1d1d;border-color:#e53935;color:#fff}#flyMr .mrpr.na{background:#2a2a2a;border-color:#555;color:#bbb;font-weight:400;font-size:14px}
 @media (max-width:600px){#flyMr .mrseat{grid-template-columns:1fr}#flyMr .mrseat svg{max-width:260px;margin:0 auto}#flyMr .mrt{min-width:64px;padding:5px 6px}#flyMr .mrnm{font-size:15px}}
 /* v4.9.13 b5 (handoff "Multi-Route-b5-ui.md", ผู้ใช้อนุมัติภาพตัวอย่าง 18 ธ.ค. 2569): หัวหมวดสีฟ้า · การ์ด TOW/LDW เน้น · หน้ารายละเอียด leg ◀ ▶ + แถบสถานะ + กล่องใหญ่ + หมวดพับได้ */
 #flyMr .mrb{font-size:14px}
@@ -8588,8 +8591,10 @@ const num=v=>v!=null&&v!==""&&isFinite(+v);
 const MR={leg:-1,log:false,sig:"",view:"",sy:0,back:-1,sv:null};
 const PLK="heliMultiPlans",plans=()=>{try{const a=JSON.parse(localStorage.getItem(PLK)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}},plPut=a=>{try{localStorage.setItem(PLK,JSON.stringify(a));return true}catch(e){tst("บันทึกแผนไม่ได้ (พื้นที่เก็บข้อมูลเต็ม?)");return false}};
 function hn(){try{const v=g("heli").value;return v==="c"?"Custom":HELIS[+v].n}catch(e){return"Custom"}}
-function kind(){const n=hn();return n==="AW189"&&window.TOWCALC?"AW189":n==="H155"&&window.H155CALC?"H155":n==="Bell 429"&&window.B429WB?"Bell 429":null}
-function wu(k){return k==="Bell 429"?"lb":k?"kg":(g("unit").value==="kg"?"kg":"lb")}
+function kind(){const n=hn();return n==="AW189"&&window.TOWCALC?"AW189":n==="H155"&&window.H155CALC?"H155":n==="Bell 429"&&window.B429WB?"Bell 429":n==="Bell 412EPI"&&window.B412WB?"Bell 412EPI":null}
+/* v4.9.16 b2 (handoff\Bell412EPI-b2.md): Bell 412EPI แบบเดียวกับ Bell 429 — lb/in · ที่นั่ง s + สัมภาระ bag (Table 5-5) · น้ำมันแถว Table 5-6 · Perf 4 กราฟ (OGE: Margin = Area A, Area B บรรทัดรอง) */
+const isB=k=>k==="Bell 429"||k==="Bell 412EPI";
+function wu(k){return isB(k)?"lb":k?"kg":(g("unit").value==="kg"?"kg":"lb")}
 const ou=u=>u==="kg"?"lb":"kg",oc=(v,u)=>u==="kg"?v*KG:v/KG;/* อีกหน่วย */
 function ffW(u){const ff=parseFloat(g("ff").value),fu=g("unit").value==="kg"?"kg":"lb";if(!(ff>0))return NaN;return fu===u?ff:u==="kg"?ff/KG:ff*KG}
 function rho(){try{const r=+CVCALC.state().rho;return r>0.6&&r<1?r:0.8}catch(e){return 0.8}}
@@ -8606,8 +8611,8 @@ function legs(r){const V=calcData.valid,K=keys(V),last=V.length-1,L=[];let a=0,d
 function elev(p){try{const e=trElev(p.la,p.lo,TEZ,true);return e==null?null:Math.round(Math.max(0,e*FT)/100)*100}catch(x){return null}}
 const upA=(a,v)=>a.includes(+v)?+v:(a.find(x=>x>=+v)??a[a.length-1]);/* ปัดขึ้นเข้าแกนตาราง (แบบ axFix ของ AW189 — ด้านปลอดภัย) */
 const dnL=(L,v)=>{let r=L[0];for(const x of L)if(x<=v+1e-9)r=x;return r};/* ปัดลงหาแถวตารางน้ำมัน (ห้ามเฉลี่ย) */
-function base(k){try{return k==="AW189"?TOWCALC.state():k==="H155"?H155CALC.state():k==="Bell 429"?B429WB.state():null}catch(e){return null}}
-function paxN(k,E){try{if(k==="Bell 429")return Object.keys(E.s||{}).filter(x=>x!=="bag"&&x!=="meq"&&x!=="pl"&&x!=="pr"&&+E.s[x]>0).length;const P=["pl","pr"];return Object.keys(E.ss||{}).filter(x=>!P.includes(x)&&+E.ss[x]>0).length}catch(e){return 0}}
+function base(k){try{return k==="AW189"?TOWCALC.state():k==="H155"?H155CALC.state():k==="Bell 429"?B429WB.state():k==="Bell 412EPI"?B412WB.state():null}catch(e){return null}}
+function paxN(k,E){try{if(k==="Bell 412EPI")return Object.keys(E.s||{}).filter(x=>x!=="pl"&&x!=="pr"&&+E.s[x]>0).length;if(k==="Bell 429")return Object.keys(E.s||{}).filter(x=>x!=="bag"&&x!=="meq"&&x!=="pl"&&x!=="pr"&&+E.s[x]>0).length;const P=["pl","pr"];return Object.keys(E.ss||{}).filter(x=>!P.includes(x)&&+E.ss[x]>0).length}catch(e){return 0}}
 /* ---- คำนวณทุก leg ---- */
 function compute(){const V=calcData.valid;if(!V||V.length<2)return null;
  const k=kind(),u=wu(k),ff=ffW(u),gs=parseFloat(g("gs").value),rm=parseFloat(g("res").value)||0,rsv=ff>0?ff*rm/60:NaN,r=rec(false),LG=legs(r),n=hn(),b=base(k);
@@ -8616,12 +8621,13 @@ function compute(){const V=calcData.valid;if(!V||V.length<2)return null;
   const dl=Math.min(DLMAX,Math.max(0,Math.round(+L.dl||0))),up=i?Math.max(0,+L.up||0):0;
   const tf=gs>0?G.d/gs:NaN,bF=ff>0?tf*ff:NaN,bD=ff>0?dl/60*ff:NaN,burn=bF+bD,hint=i?prevLd+up:NaN;
   const o={i,G,dl,up,tf,th:tf+dl/60,bF,bD,burn,hint,msg:[],bad:false,chk:false,E:{}};const E=o.E;
-  let toA=i?hint:num(r.f0)&&k!=="H155"?+r.f0:(k==="AW189"?tofIn("kg"):k==="H155"?NaN:k==="Bell 429"?(b&&b.to>=0?+b.to:NaN):parseFloat(g("tof").value));
+  let toA=i?hint:num(r.f0)&&k!=="H155"?+r.f0:(k==="AW189"?tofIn("kg"):k==="H155"?NaN:isB(k)?(b&&b.to>=0?+b.to:NaN):parseFloat(g("tof").value));
   if(b){const pv=(key,bv)=>H[key]!=null?H[key]:prev&&prev[key]!=null?prev[key]:bv;
-   E.oat=num(L.oat)?+L.oat:prev?prev.oat:(k==="Bell 429"?+b.pf.oat:+b.oat);
+   E.oat=num(L.oat)?+L.oat:prev?prev.oat:(isB(k)?+b.pf.oat:+b.oat);
    const te=elev(G.from);o.te=te;o.hpSrc=num(L.hp)?"user":te!=null?"taws":"none";
-   E.hp=num(L.hp)?+L.hp:te!=null?te:num(L.hpT)?+L.hpT:prev?prev.hp:(k==="Bell 429"?+b.pf.hp:+b.hp);
+   E.hp=num(L.hp)?+L.hp:te!=null?te:num(L.hpT)?+L.hpT:prev?prev.hp:(isB(k)?+b.pf.hp:+b.hp);
    if(k==="Bell 429"){E.s=pv("s",b.s);E.pk=pv("pk",b.pf.k);E.w=+pv("w",+b.pf.w||0)}
+   else if(k==="Bell 412EPI"){E.s=pv("s",b.s);E.bag=+pv("bag",+b.bag||0);E.pk=pv("pk",b.pf.k)}
    else{E.ss=pv("ss",b.ss);E.cg=+pv("cg",+b.cg||0);E.wt=pv("wt",b.wt);if(k==="AW189")E.wind=+pv("wind",+b.wind||0)}
    if(k==="H155"){E.fa=H.fa!=null?+H.fa:i?0:+b.fa||0;E.fb=H.fb!=null?+H.fb:i?0:+b.fb||0}}
   if(k==="AW189"){const C=TOWCALC,T=C.TABS[E.wt]?C.TABS[E.wt]:C.TABS.cb;if(!C.TABS[E.wt])E.wt="cb";o.hpS=upA(T.hp,E.hp);o.oaS=upA(T.oat,E.oat);o.tab=T.n;o.wind=!!T.wind;
@@ -8643,6 +8649,8 @@ function compute(){const V=calcData.valid;if(!V||V.length<2)return null;
    else{o.tow=NaN;o.chk=true;o.msg.push(["chk","เลือก Fuel A / Fuel B ของ leg นี้"]);if(i)toA=hint}}
   else if(k==="Bell 429"){const C=B429WB,FL=C.FL;if(!C.PK[E.pk])E.pk="top";const pf={k:E.pk,hp:upA(C.PHP,E.hp),oat:upA(C.POAT,E.oat),w:E.w};o.hpS=pf.hp;o.oaS=pf.oat;o.tab=C.PK[E.pk][0];o.wind=!!C.PK[E.pk][3];
    o.toRow=isFinite(toA)?dnL(FL,Math.min(toA,FL[FL.length-1])):NaN;o.pf=pf;o.mtow=C.MAXW;}
+  else if(k==="Bell 412EPI"){const C=B412WB,FL=C.FL;if(!C.PK[E.pk])E.pk="igeT";if(!C.BL.includes(+E.bag))E.bag=0;const ax=C.PK[E.pk][2],pf={k:E.pk,hp:upA(C.PHP,E.hp),oat:upA(ax,E.oat)};o.hpS=pf.hp;o.oaS=pf.oat;o.tab=C.PK[E.pk][0];o.wind=false;o.oge=E.pk.slice(0,3)==="oge";
+   o.toRow=isFinite(toA)?dnL(FL,Math.min(toA,FL[FL.length-1])):NaN;o.pf=pf;o.mtow=C.MAXW;}
   const ldA=toA-burn;o.toA=toA;o.ldA=ldA;
   if(k==="H155"&&(o.fok||o.ldp&&E.fa+E.fb>0)){const C=H155CALC,ra=E.fa/(E.fa+E.fb),v=Math.max(0,ldA),la=dnL([0].concat(C.LA),v*ra),lb=dnL([0].concat(C.LB),v*(1-ra));
    const cl=C.calc(Object.assign({},b,{ss:E.ss,cg:E.cg,wt:E.wt,hp:o.hpS,oat:o.oaS,fa:la,fb:lb}));o.lda=la;o.ldb=lb;o.ldRow=la+lb;o.ldw=cl.zfw+o.ldRow;o.ldcg=o.ldw>0?cl.mom/o.ldw:NaN;
@@ -8656,6 +8664,13 @@ function compute(){const V=calcData.valid;if(!V||V.length<2)return null;
    if(c.to){if(!o.toOk){o.bad=true;o.msg.push(["bad","T/O นอก CG envelope ("+(c.k.to.why||"")+")"])}if(!o.ldOk){o.bad=true;o.msg.push(["bad","Landing นอก CG envelope ("+(c.k.ld.why||"")+")"])}
     ["fwd","aft"].forEach(q=>{if(c.k[q]&&!c.k[q].ok){o.bad=true;o.msg.push(["bad",(q==="fwd"?"Most FWD":"Most AFT")+" นอก CG envelope"])}});
     if(p.st==="out"||p.st==="na"){o.chk=true;o.msg.push(["chk","Performance นอกกราฟ — ตรวจ RFM"])}}}
+  else if(k==="Bell 412EPI"){const C=B412WB,FL=C.FL;o.ldRow=isFinite(ldA)?dnL(FL,Math.max(0,ldA)):NaN;
+   const s=Object.assign({},b,{s:E.s,bag:E.bag,to:isFinite(o.toRow)?o.toRow:-1,ld:isFinite(o.ldRow)?o.ldRow:-1,pf:o.pf}),c=C.calc(s),p=C.perf(c,o.pf),A=p.ar[0],B=p.ar[1];o.c=c;o.p=p;
+   o.zfw=c.zfw.w;o.zcg=c.zfw.cg;o.tow=c.to?c.to.w:NaN;o.cg=c.to?c.to.cg:NaN;o.ldw=c.ld?c.ld.w:NaN;o.ldcg=c.ld?c.ld.cg:NaN;o.toOk=!!(c.k.to&&c.k.to.ok);o.ldOk=!c.ld||!!(c.k.ld&&c.k.ld.ok);
+   const mg=r=>r&&r.m!=null&&r.st!=="out"&&r.st!=="na"?r.m:NaN;o.lim=A.lim;o.pm=mg(A);o.ptx=C.perfTxt(A);if(B){o.limB=B.lim;o.pmB=mg(B);o.ptxB=C.perfTxt(B);o.outB=B.st==="out"}
+   if(c.to){if(!o.toOk){o.bad=true;o.msg.push(["bad","T/O นอก CG envelope ("+(c.k.to.why||"")+")"])}if(!o.ldOk){o.bad=true;o.msg.push(["bad","Landing นอก CG envelope ("+(c.k.ld.why||"")+")"])}
+    if(c.k.fwd&&!c.k.fwd.ok){o.bad=true;o.msg.push(["bad","Most FWD นอก CG envelope"])}
+    if(A.st==="out"||A.st==="na"){o.chk=true;o.msg.push(["chk","Performance นอกกราฟ — ตรวจ RFM"])}}}
   if(isFinite(o.pm)&&o.pm<0){o.bad=true;o.msg.push(["bad","TOW เกิน Limit "+n0(-o.pm)+" "+u])}
   if(!isFinite(toA)){o.chk=true;o.msg.push(["chk",i?"ยังไม่มีน้ำมัน T/O (leg ก่อนหน้าคำนวณไม่ได้)":"ใส่ Take off fuel ในกล่อง Aircraft / W&B"])}
   else if(!isFinite(burn)){o.chk=true;o.msg.push(["chk","ใส่ GS / Fuel flow"])}
@@ -8689,7 +8704,7 @@ function mainHtml(R){const V=calcData.valid,K=keys(V),last=V.length-1,u=R.u,byB=
  if(!R.k)h+=`<div class="mrnw">ยังไม่มีข้อมูล W&amp;B ของ ฮ. แบบนี้ (${esc(R.n)}) — แสดงเฉพาะระยะ เวลา และน้ำมัน</div>`;
  h+=R.legs.map(o=>cardHtml(R,o)).join("");
  h+=`<div class="mrun">น้ำหนัก/น้ำมันหน่วย ${u} · แตะการ์ดเพื่อดูรายละเอียด · ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</div>`;
- h+=`<div class="mrfine">${R.k?"Perf = Margin ("+u+") · ":""}L/D Fuel = น้ำมันเหลือจริงตอนลง · น้ำมัน = (ระยะ ÷ GS + Delay) × Fuel flow · Leg 1 ใช้ Take off fuel ของ W&amp;B · leg ถัดไป = น้ำมันตอนลง + Add Fuel${R.k==="H155"||R.k==="Bell 429"?" · W&amp;B ใช้แถวตารางน้ำมันที่ปัดลง (ไม่เฉลี่ย)":""} · Hp จากข้อมูลความสูง TAWS (≈ ความสูงพื้น, ไม่ใช่ pressure altitude จริง)</div></div>`;
+ h+=`<div class="mrfine">${R.k?"Perf = Margin ("+u+") · ":""}L/D Fuel = น้ำมันเหลือจริงตอนลง · น้ำมัน = (ระยะ ÷ GS + Delay) × Fuel flow · Leg 1 ใช้ Take off fuel ของ W&amp;B · leg ถัดไป = น้ำมันตอนลง + Add Fuel${R.k==="H155"||isB(R.k)?" · W&amp;B ใช้แถวตารางน้ำมันที่ปัดลง (ไม่เฉลี่ย)":""} · Hp จากข้อมูลความสูง TAWS (≈ ความสูงพื้น, ไม่ใช่ pressure altitude จริง)</div></div>`;
  return h}
 /* ---- หน้าต่างแก้ leg ---- */
 const stp=(key,d,v,lab)=>`<span class="st"><button type="button" data-mrd="${key}" data-d="${-d}" aria-label="ลด ${lab}">−</button><input type="number" inputmode="decimal" min="0" step="any" data-mri="${key}" value="${v}" aria-label="${lab}"><button type="button" data-mrd="${key}" data-d="${d}" aria-label="เพิ่ม ${lab}">+</button></span>`;
@@ -8699,6 +8714,8 @@ function seatHtml(R,o){const k=R.k,E=o.E,b=base(k);
   return`<div class="mrseat"><div>${hwSeatSvg(s)}</div><div class="hwrows">${hwSeatRows(s)}</div></div><div class="mr2"><span>Cargo${k==="H155"?" B3":""} <small>kg</small></span>${stp("cg",10,Math.round(E.cg||0),"Cargo kg")}</div><div class="mrfine">แตะที่นั่ง = มีคน (${n0(b.kg)} kg/คน ตามหน้าต่าง W&amp;B) / ว่าง · แก้น้ำหนักรายคนในช่องด้านข้าง</div>`}
  if(k==="Bell 429"){const C=B429WB,s=Object.assign({},b,{s:E.s}),av=C.seatsOf(s);
   return`<div class="mrseat"><div>${C.seatSvg(s)}</div><div class="hwrows">${av.map(q=>`<label class="hwrow"><span>${esc(C.SEATS[q][0])}</span><span><input type="number" min="0" step="1" inputmode="decimal" data-mbs="${q}" value="${+E.s[q]?Math.round(E.s[q]*10)/10:""}" placeholder="0" aria-label="น้ำหนัก ${esc(C.SEATS[q][0])}"><small>lb</small></span></label>`).join("")}</div></div><div class="mrfine">แตะเก้าอี้ = มีคน (${n0(b.pp)} lb/คน ตามหน้าต่าง W&amp;B) / ว่าง · ${esc(C.CFG[b.cfg][0])} · เครื่อง ${esc(b.ac)} (อุปกรณ์ที่ถอดตามหน้าต่าง W&amp;B)</div>`}
+ if(k==="Bell 412EPI"){const C=B412WB,s={s:E.s||{},bag:E.bag},on=Object.keys(C.SEATS).filter(q=>+s.s[q]>0);
+  return`<div class="mrseat"><div>${C.seatSvg(s)}</div><div class="hwrows">${on.length?on.map(q=>`<label class="hwrow"><span>${esc(C.SEATS[q][0])} <small>${C.SEATS[q][2]}</small></span><span><input type="number" min="0" step="1" inputmode="decimal" data-mbs="${q}" value="${Math.round(s.s[q]*10)/10}" placeholder="0" aria-label="น้ำหนัก ${esc(C.SEATS[q][1])}"><small>lb</small></span></label>`).join(""):`<div class="mrfine">แตะเบาะในผังเพื่อเพิ่มคน</div>`}</div></div><div class="mr2"><span>Baggage <small>lb · Table 5-5</small></span><select data-mrs="bag" aria-label="Baggage lb">${C.BL.map(w=>`<option value="${w}"${+E.bag===w?" selected":""}>${w?w.toLocaleString("en-US")+" lb":"0"}</option>`).join("")}</select></div><div class="mrfine">แตะเบาะ = มีคน (${n1(C.ppLb(b))} lb/คน ตามหน้าต่าง W&amp;B) / ว่าง · เครื่อง ${esc(b.ac)} · Engine oil ${C.OIL[1]} lb รวมแล้ว</div>`}
  return""}
 function perfInHtml(R,o){const k=R.k,E=o.E;let tb="",wd="";
  if(k==="AW189"){const C=TOWCALC;tb=`<select data-mrs="wt" aria-label="ตาราง WAT">${C.TK.map((x,j)=>`<option value="${x}"${x===E.wt?" selected":""}>${j+1}. ${esc(C.TABS[x].n.replace(/^WAT for /,""))}</option>`).join("")}</select>`;
@@ -8706,6 +8723,8 @@ function perfInHtml(R,o){const k=R.k,E=o.E;let tb="",wd="";
  else if(k==="H155"){const C=H155CALC;tb=`<select data-mrs="wt" aria-label="ตาราง Performance">${C.TK.map((x,j)=>`<option value="${x}"${x===E.wt?" selected":""}>${j+1}. ${esc(C.TABS[x].n)}</option>`).join("")}</select>`}
  else if(k==="Bell 429"){const C=B429WB;tb=`<select data-mrs="pk" aria-label="กราฟ Performance">${Object.keys(C.PK).map(x=>`<option value="${x}"${x===E.pk?" selected":""}>${esc(C.PK[x][0])}</option>`).join("")}</select>`;
   if(o.wind)wd=`<div class="mr2"><span>Headwind <small>kt</small></span><select data-mrs="w" aria-label="ลมหน้า kt">${opt([0,5,10,15,20,25,30],E.w)}</select></div>`}
+ else if(k==="Bell 412EPI"){const C=B412WB;tb=`<select data-mrs="pk" aria-label="กราฟ Performance">${Object.keys(C.PK).map(x=>`<option value="${x}"${x===E.pk?" selected":""}>${esc(C.PK[x][0])}</option>`).join("")}</select>`;
+  wd=`<div class="mrfine">Hover ceiling BHT-412-FM-5 · Hp/OAT ปัดขึ้นเป็นแถว/คอลัมน์ของกราฟ (${n0(o.hpS)} ft / ${o.oaS} °C)${o.oge?" · OGE: Margin ใช้ Area A":""}</div>`}
  const hs=o.te!=null?(o.hpSrc==="user"?"แก้เอง · ":"")+"TAWS "+n0(o.te):"ยังไม่มีข้อมูลความสูง";
  return`<div class="mr2"><span>ตาราง</span>${tb}</div><div class="mr2"><span>Hp <small>ft · ${hs}</small></span><span class="st"><input type="number" inputmode="numeric" step="100" data-mri="hp" value="${Math.round(E.hp)}" aria-label="Hp ft"><button type="button" class="mrsb" data-mrrst="hp" style="width:auto"${o.hpSrc==="user"?"":" disabled"}>⛰ TAWS</button></span></div><div class="mr2"><span>OAT <small>°C</small></span><span class="st"><input type="number" inputmode="numeric" step="1" data-mri="oat" value="${E.oat}" aria-label="OAT °C"></span></div>${wd}`}
 /* b5: หน้ารายละเอียด leg — แถบสถานะ (เหตุผล) · กล่องใหญ่ TOW | LDW · FUEL · LOAD/PERFORMANCE พับได้ (จำสถานะร่วมทุก leg: localStorage heliMultiFold) */
@@ -8715,28 +8734,30 @@ const rowN=(l,v,un,c,nt)=>`<span>${l}</span><b class="${c||""}">${v}</b><i>${un|
 function stHtml(o){return`<div class="mrstb ${o.st}">${STT[o.st]}${o.msg.length?" · "+o.msg.map(m=>esc(m[1])).join(" · "):""}</div>`}
 function ldBad(o){return o.ldOk===false||isFinite(o.ldw)&&o.ldw>o.mtow}
 function towBad(o){return isFinite(o.tow)&&(o.tow>o.mtow||o.toOk===false||isFinite(o.pm)&&o.pm<0)}
-function bigHtml(R,o){const k=R.k,u=R.u,cg=v=>!isFinite(v)?"":k==="H155"?` · CG ${n3(v)} m`:k==="Bell 429"?` · CG ${n1(v)} in`:"";
+function bigHtml(R,o){const k=R.k,u=R.u,cg=v=>!isFinite(v)?"":k==="H155"?` · CG ${n3(v)} m`:isB(k)?` · CG ${n1(v)} in`:"";
  const bx=(l,v,bad,sub)=>`<div class="${!isFinite(v)?"na":bad?"bad":"ok"}"><small>${l}</small><b>${isFinite(v)?n0(v):"-"}</b><span>${u}${sub}</span></div>`;
  return bx("TOW",o.tow,towBad(o),cg(o.cg))+bx("LDW",o.ldw,ldBad(o),cg(o.ldcg))}
 function fuelHtml(R,o){const k=R.k,u=R.u,eqH=o.i&&isFinite(o.toA)&&(k!=="H155"||o.ldp);
  let f=rowN("T/O Fuel",isFinite(o.toA)?n0(o.toA):"-",u,"",eqH?`${n0(o.hint-o.up)} + ${n0(o.up)}`+(o.ldp?" (L/D fuel ก่อนหน้า + Add Fuel)":" (L/D ก่อนหน้า + Add Fuel)"):"");
- if(k==="Bell 429"&&isFinite(o.toA)&&o.toRow!==o.toA)f+=`<small class="nt">ใช้แถว ${n0(o.toRow)} lb (ตาราง 5-5)</small>`;
+ if(isB(k)&&isFinite(o.toA)&&o.toRow!==o.toA)f+=`<small class="nt">ใช้แถว ${n0(o.toRow)} lb (ตาราง ${k==="Bell 412EPI"?"5-6":"5-5"})</small>`;
  f+=rowN(`Fuel used <small>${hmm(o.th)} hr</small>`,isFinite(o.burn)?"−"+n0(o.burn):"-",u,"",o.dl>0?`Delay ${o.dl} min = ${n0(o.bD)} ${u}`:"");
- const ldS=isFinite(o.ldA)&&(k==="H155"&&(o.fok||o.ldp)&&isFinite(o.ldRow)||k==="Bell 429")?`เหลือจริง · ใช้แถว ${n0(o.ldRow)}${k==="H155"?` (A ${o.lda} + B ${o.ldb})`:""}`:"";
+ const ldS=isFinite(o.ldA)&&(k==="H155"&&(o.fok||o.ldp)&&isFinite(o.ldRow)||isB(k))?`เหลือจริง · ใช้แถว ${n0(o.ldRow)}${k==="H155"?` (A ${o.lda} + B ${o.ldb})`:""}`:"";
  f+=rowN("L/D Fuel",isFinite(o.ldA)?n0(o.ldA):"-",u,o.ldA<0?"bad":isFinite(R.rsv)&&o.ldA<R.rsv?"low":"",ldS);
  f+=rowN("Reserve "+R.rm+" min",isFinite(R.rsv)?(R.rsv>0?"−":"")+n0(R.rsv):"-",u);
  return`<div class="mrg">${f}</div>`}
-function loadSum(R,o){const E=o.E,cg=R.k==="Bell 429"?+(E.s&&E.s.bag)||0:+E.cg||0;return`<b>LOAD</b> · Pax ${o.pax} · Cargo ${n0(cg)} · ZFW ${isFinite(o.zfw)?n0(o.zfw):"-"} ${R.u}`}
+function loadSum(R,o){const E=o.E,cg=R.k==="Bell 429"?+(E.s&&E.s.bag)||0:R.k==="Bell 412EPI"?+E.bag||0:+E.cg||0;return`<b>LOAD</b> · Pax ${o.pax} · Cargo ${n0(cg)} · ZFW ${isFinite(o.zfw)?n0(o.zfw):"-"} ${R.u}`}
 function zfwHtml(R,o){const u=R.u;return`<div class="mrg">${rowN("ZFW",isFinite(o.zfw)?n0(o.zfw):"-",`${u} <small>(${isFinite(o.zfw)?n0(oc(o.zfw,u)):"-"} ${ou(u)})</small>`)}</div>`}
 function perfSum(R,o){const t=String(o.tabS||o.tab||"").replace(/^WAT for /,""),m=isFinite(o.pm)?`<em class="${o.pm<0?"bad":"ok"}">${sgn(o.pm)} ${R.u}</em>`:`<em>-</em>`;
- return`<b>PERFORMANCE</b> · ${esc(t)} · ${isFinite(o.hpS)?n0(o.hpS):"-"} ft / ${o.oaS} °C · ${m}${o.hasTod?" · T/O dist "+(isFinite(o.tod)?o.tod+" m":"-"):""}`}
+ return`<b>PERFORMANCE</b> · ${esc(t)} · ${isFinite(o.hpS)?n0(o.hpS):"-"} ft / ${o.oaS} °C · ${o.oge?"A ":""}${m}${o.oge?` · B ${isFinite(o.pmB)?sgn(o.pmB):"-"}`:""}${o.hasTod?" · T/O dist "+(isFinite(o.tod)?o.tod+" m":"-"):""}`}
 function perfResHtml(R,o){const k=R.k,u=R.u,uo=ou(u);
- let q=rowN("Limit",isFinite(o.lim)?n0(o.lim):"-",isFinite(o.lim)?`${u} <small>(${n0(oc(o.lim,u))} ${uo})</small>`:u,"",`${esc(o.tab||"")} · Hp ${n0(o.hpS)} ft · OAT ${o.oaS} °C${o.wind?" · ลม "+(k==="AW189"?o.E.wind:(o.p&&o.p.weff!=null?o.p.weff:o.E.w))+" kt":""}`);
+ let q=rowN(o.oge?"Limit A":"Limit",isFinite(o.lim)?n0(o.lim):"-",isFinite(o.lim)?`${u} <small>(${n0(oc(o.lim,u))} ${uo})</small>`:u,"",`${esc(o.tab||"")} · Hp ${n0(o.hpS)} ft · OAT ${o.oaS} °C${o.wind?" · ลม "+(k==="AW189"?o.E.wind:(o.p&&o.p.weff!=null?o.p.weff:o.E.w))+" kt":""}`);
  q+=rowN("TOW",isFinite(o.tow)?n0(o.tow):"-",u,towBad(o)?"bad":"");
  if(o.tdp)q+=`<span>TDP / LDP</span><b class="wide">${B429WB.tdpTxt(o.tdp)}</b>`;
- const pt=k==="Bell 429"?o.ptx:!isFinite(o.tow)?["na",k==="H155"?"เลือก Fuel A และ Fuel B":"ใส่ Take off fuel"]:!isFinite(o.wat)?["na","นอกตาราง — ตรวจ RFM"]:o.pm<0?["bad","🔴 Exceed "+n0(-o.pm)+" kg ("+n0(-o.pm*KG)+" lb)"]:["ok","🟢 Margin available "+n0(o.pm)+" kg ("+n0(o.pm*KG)+" lb)"];
+ if(o.oge)q+=rowN("Limit B",isFinite(o.limB)?n0(o.limB):o.outB?"นอกกราฟ":"-",isFinite(o.limB)?`${u} <small>(${n0(oc(o.limB,u))} ${uo})</small>`:u,"","Area B: ลมสงบ หรือนอกมุมวิกฤต");
+ const pt=isB(k)?o.ptx:!isFinite(o.tow)?["na",k==="H155"?"เลือก Fuel A และ Fuel B":"ใส่ Take off fuel"]:!isFinite(o.wat)?["na","นอกตาราง — ตรวจ RFM"]:o.pm<0?["bad","🔴 Exceed "+n0(-o.pm)+" kg ("+n0(-o.pm*KG)+" lb)"]:["ok","🟢 Margin available "+n0(o.pm)+" kg ("+n0(o.pm*KG)+" lb)"];
  const td=o.hasTod?`<div class="mrg">${rowN("T/O distance <small>(clear 50 ft)</small>",isFinite(o.tod)?o.tod:"-","m","",H155CALC.TODN)}</div>`:"";
- return`<div class="mrg">${q}</div><div class="mrpr ${pt[0]}">${esc(pt[1])}</div>${o.warn?`<div class="mrwn">⚠ ${esc(o.warn)}</div>`:""}${td}`}
+ const pB=o.oge&&o.ptxB?`<div class="mrpr mrpb ${o.ptxB[0]}">Area B · ${esc(o.ptxB[1])}</div><div class="mrwn">CAUTION: OGE hover may result in violation of H-V limitations</div>`:"";
+ return`<div class="mrg">${q}</div><div class="mrpr ${pt[0]}">${o.oge?"Area A · ":""}${esc(pt[1])}</div>${pB}${o.warn?`<div class="mrwn">⚠ ${esc(o.warn)}</div>`:""}${td}`}
 const fold=(key,sumCls,sum,body)=>`<div class="mrfd${FD[key]?" open":""}"><button type="button" class="mrfh" data-mrfold="${key}" aria-expanded="${FD[key]}"><span class="${sumCls}">${sum}</span><i aria-hidden="true">▸</i></button><div class="mrsec mrfb"${FD[key]?"":" hidden"}>${body}</div></div>`;
 function legHtml(R,o){const k=R.k,u=R.u,G=o.G,E=o.E,N=R.legs.length,i=o.i;
  const nv=d=>{const j=i+d;return j<0||j>=N?`<span class="mrnv0"></span>`:`<button type="button" class="mrnv" data-mrnav="${d}" aria-label="ไป Leg ${j+1}" title="Leg ${j+1}">${d<0?"◀ Leg "+(j+1):"Leg "+(j+1)+" ▶"}</button>`};
@@ -8758,7 +8779,7 @@ function legHtml(R,o){const k=R.k,u=R.u,G=o.G,E=o.E,N=R.legs.length,i=o.i;
 /* ---- หน้าต่าง ---- */
 const FR=document.createElement("div");FR.id="flyMr";FR.className="fly-ui flyo flyw";FR.hidden=true;mp.appendChild(FR);
 ["pointerdown","pointerup","click","dblclick","touchstart","touchend","wheel","contextmenu","mousedown"].forEach(ev=>FR.addEventListener(ev,x=>{x.stopPropagation();if(ev==="contextmenu"||ev==="dblclick")x.preventDefault()},ev==="wheel"||ev==="touchstart"?{passive:true}:false));
-function sig(R){if(!R)return"";return JSON.stringify([R.k,R.u,R.ff,R.gs,R.rm,rho(),R.legs.map(o=>[o.G.a,o.G.b,o.G.d,o.toA,o.ldA,o.tow,o.ldw,o.cg,o.pm,o.st,o.E&&o.E.hp,o.te])])}
+function sig(R){if(!R)return"";return JSON.stringify([R.k,R.u,R.ff,R.gs,R.rm,rho(),R.legs.map(o=>[o.G.a,o.G.b,o.G.d,o.toA,o.ldA,o.tow,o.ldw,o.cg,o.pm,o.pmB,o.st,o.E&&o.E.hp,o.te])])}
 /* b2: บันทึก/เปิดแผน */
 /* v4.9.13 b4: ซิงก์แผนข้ามเครื่อง — Pub_point Apps Script t:"mplan" (แท็บ My_MultiRoute__<user> ในชีตส่วนตัว) แบบ My_route
    ส่ง save/del เฉพาะเมื่อ list ตอบ plans (MPS.ok) แล้วเท่านั้น — สคริปต์เก่าไม่รู้จัก mplan จะถือเป็นจุดร่วมและบันทึก log ลงชีตสาธารณะ ห้ามส่งข้อมูลแผนให้สคริปต์เก่า */
@@ -8795,7 +8816,7 @@ function saveBox(){const s=MR.sv;if(s.dup){const p=plans().find(x=>x.name===s.na
 function defName(){const V=calcData.valid,d=new Date(),p=n=>String(n).padStart(2,"0");return`${V[0].name} → ${V[V.length-1].name} ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`}
 function plSnap(name){const R=compute();if(!R)return null;const n=R.n,r=R.r,L={};
  R.legs.forEach(o=>{const s=JSON.parse(JSON.stringify(r.L[o.G.k]||{})),E=o.E;s.dl=o.dl;if(o.i)s.up=o.up;if(R.k){s.oat=E.oat;if(o.hpSrc!=="user")s.hpT=E.hp;const h=s.h||(s.h={}),H=h[n]||(h[n]={});
-  if(R.k==="Bell 429"){H.s=E.s;H.pk=E.pk;H.w=E.w}else{H.ss=E.ss;H.cg=E.cg;H.wt=E.wt;if(R.k==="AW189")H.wind=E.wind}if(R.k==="H155"){H.fa=E.fa;H.fb=E.fb;if(o.i)H.ldp=!!o.ldp}}L[o.G.k]=s});
+  if(R.k==="Bell 429"){H.s=E.s;H.pk=E.pk;H.w=E.w}else if(R.k==="Bell 412EPI"){H.s=E.s;H.bag=E.bag;H.pk=E.pk}else{H.ss=E.ss;H.cg=E.cg;H.wt=E.wt;if(R.k==="AW189")H.wind=E.wind}if(R.k==="H155"){H.fa=E.fa;H.fb=E.fb;if(o.i)H.ldp=!!o.ldp}}L[o.G.k]=s});
  const f0=R.k==="H155"?null:R.legs[0]&&isFinite(R.legs[0].toA)?R.legs[0].toA:null;
  return{name,at:Date.now(),heli:g("heli").value,hn:n,ff:g("ff").value,unit:g("unit").value,gs:g("gs").value,res:g("res").value,fmt:g("fmt").value,mv:(g("mv")||{}).value||0,col:typeof RC!=="undefined"?RC:null,pts:pts.map(p=>({...p})),rec:{land:r.land.slice(),L},f0,n:R.legs.length}}
 function plSave(force){const s=MR.sv;if(!s)return;const nm=s.name.trim();if(!nm){tst("ใส่ชื่อแผนก่อน");return}const a=plans(),i=a.findIndex(p=>p.name===nm);
@@ -8848,8 +8869,8 @@ FR.addEventListener("click",e=>{const t=e.target;let b;
  if((b=t.closest("[data-mrd]"))){const m=mut(MR.leg);if(!m)return;const q=b.dataset.mrd,d=+b.dataset.d;
   if(q==="dl")m.L.dl=Math.min(DLMAX,Math.max(0,Math.round((+m.L.dl||0)+d)));else if(q==="up")m.L.up=Math.max(0,Math.round((+m.L.up||0)+d));else if(q==="cg")m.H.cg=Math.max(0,Math.round((+m.E.cg||0)+d));touch(m.r);render();return}
  if((b=t.closest("[data-seat]"))){const m=mut(MR.leg);if(!m)return;const k=kind(),bs=base(k),q=b.dataset.seat;
-  if(k==="Bell 429"){m.H.s=Object.assign({},m.E.s);m.H.s[q]=+m.H.s[q]>0?0:+bs.pp}else{m.H.ss=Object.assign({},m.E.ss);m.H.ss[q]=+m.H.ss[q]>0?0:+bs.kg}touch(m.r);render();return}
- if((b=t.closest("[data-mrrst]"))){const m=mut(MR.leg);if(!m)return;if(b.dataset.mrrst==="hp")delete m.L.hp;else{delete m.H.ss;delete m.H.s;delete m.H.cg}touch(m.r);render();return}});
+  if(k==="Bell 429"){m.H.s=Object.assign({},m.E.s);m.H.s[q]=+m.H.s[q]>0?0:+bs.pp}else if(k==="Bell 412EPI"){m.H.s=Object.assign({},m.E.s);if(+m.H.s[q]>0)delete m.H.s[q];else m.H.s[q]=B412WB.ppLb(bs)}else{m.H.ss=Object.assign({},m.E.ss);m.H.ss[q]=+m.H.ss[q]>0?0:+bs.kg}touch(m.r);render();return}
+ if((b=t.closest("[data-mrrst]"))){const m=mut(MR.leg);if(!m)return;if(b.dataset.mrrst==="hp")delete m.L.hp;else{delete m.H.ss;delete m.H.s;delete m.H.cg;delete m.H.bag}touch(m.r);render();return}});
 FR.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.mrsn&&MR.sv){MR.sv.name=t.value;const k=FR.querySelector(".mrpn");if(k){k.remove();MR.sv.pre=false}return}if(!(d.mri||d.ts||d.mbs))return;const m=mut(MR.leg);if(!m)return;const v=t.value===""?NaN:+t.value;
  if(d.mri==="dl"){if(isFinite(v))m.L.dl=Math.min(DLMAX,Math.max(0,Math.round(v)))}
  else if(d.mri==="up"){if(isFinite(v))m.L.up=Math.max(0,v)}
@@ -8857,7 +8878,7 @@ FR.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.mrsn&&MR.sv){M
  else if(d.mri==="oat"){if(isFinite(v))m.L.oat=v;else delete m.L.oat}
  else if(d.mri==="cg"){if(isFinite(v))m.H.cg=Math.max(0,v)}
  else if(d.ts){if(isFinite(v)&&v>0){m.H.ss=Object.assign({},m.E.ss);m.H.ss[d.ts]=v}}
- else if(d.mbs){m.H.s=Object.assign({},m.E.s);m.H.s[d.mbs]=isFinite(v)?Math.max(0,v):0}
+ else if(d.mbs){m.H.s=Object.assign({},m.E.s);m.H.s[d.mbs]=isFinite(v)?Math.max(0,v):0;if(kind()==="Bell 412EPI"&&!(m.H.s[d.mbs]>0))delete m.H.s[d.mbs]}
  touch(m.r);upd()});
 FR.addEventListener("change",e=>{const t=e.target,d=t.dataset;
  if(d.mrldp){const m=mut(MR.leg);if(!m)return;m.H.ldp=!!t.checked;touch(m.r);render();return}
@@ -8868,11 +8889,11 @@ FR.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target
 setInterval(()=>{try{if(FR.hidden||document.hidden||MR.view==="pl"||MR.sv)return;const a=document.activeElement;if(a&&FR.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName))return;const R=compute();if(!R){FR.hidden=true;return}if(sig(R)!==MR.sig)render()}catch(e){}},1000);
 /* ---- ใบ Flight Log (เฉพาะเมื่อสั่งจากปุ่ม 🖨 ของหน้าต่างนี้) ---- */
 window.mrLogHtml=function(){if(!MR.log)return"";const R=compute();if(!R)return"";const k=R.k,u=R.u,td=(v,c)=>`<td${c?` class="${c}"`:""}>${v}</td>`,st=o=>o.st==="ok"?"OK":o.st==="bad"?"<b>EXCEED</b>":"<b>CHECK</b>";
- const cg=(o,v)=>k==="H155"?n3(v):k==="Bell 429"?n1(v):"-";
+ const cg=(o,v)=>k==="H155"?n3(v):isB(k)?n1(v):"-";
  const th=["LEG","FROM → TO","DIST<br>NM","TIME<br>(+DELAY)","ADD FUEL<br>"+u,"T/O FUEL<br>"+u,"FUEL USED<br>"+u,"LDG FUEL<br>"+u].concat(k?["ZFW<br>"+u,"T/O W<br>"+u,"CG T/O","PERF<br>MARGIN","LDG W<br>"+u,"CG LDG"]:[]).concat(["STATUS"]);
- const rows=R.legs.map(o=>`<tr>${td(o.i+1)}${td(esc(o.G.from.name)+" → <span class='to'>"+esc(o.G.to.name)+"</span>","l")}${td(n1(o.G.d))}${td(hmm(o.tf)+(o.dl>0?" +"+hmm(o.dl/60):""))}${td(o.up>0?n0(o.up)+" ("+n0(lit(o.up,u))+" L)":"")}${td(n0(o.toA)+(k==="Bell 429"&&o.toRow!==o.toA&&isFinite(o.toRow)?" ["+n0(o.toRow)+"]":""))}${td(n0(o.burn))}${td(n0(o.ldA)+((k==="Bell 429"||k==="H155"&&o.fok)&&isFinite(o.ldRow)?" ["+n0(o.ldRow)+"]":""))}${k?td(n0(o.zfw))+td(n0(o.tow))+td(cg(o,o.cg))+td((isFinite(o.pm)?sgn(o.pm):"-")+(o.hasTod?"<br><small>T/O dist "+(isFinite(o.tod)?o.tod+" m":"-")+"</small>":""))+td(n0(o.ldw))+td(cg(o,o.ldcg)):""}${td(st(o))}</tr>`).join("");
- const unitN=k==="H155"?" · CG m":k==="Bell 429"?" · CG in":"";
- return`<div class="mrlg" style="margin-top:6px"><table class="nv"><thead><tr><th colspan="${th.length}" style="text-align:left">MULTI-ROUTE — ${R.legs.length} legs · ${esc(R.n)} · GS ${isFinite(R.gs)?R.gs:"-"} kt · ff ${n0(R.ff)} ${u}/hr · Reserve ${R.rm} min = ${n0(R.rsv)} ${u}${unitN}</th></tr><tr>${th.map(x=>"<th>"+x+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table><p class="fine">[ ] = แถวตารางน้ำมันที่ใช้คำนวณ W&amp;B (ปัดลง) · Hp จากข้อมูลความสูงพื้น · ${R.legs.some(o=>o.hasTod)?"T/O dist = ระยะพ้น 50 ft ("+H155CALC.TODN+") · Hover IGE: Headwind ±60° เท่านั้น · ":""}${k?"":"ยังไม่มีข้อมูล W&amp;B ของ ฮ. แบบนี้ · "}ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</p></div>`};
+ const rows=R.legs.map(o=>`<tr>${td(o.i+1)}${td(esc(o.G.from.name)+" → <span class='to'>"+esc(o.G.to.name)+"</span>","l")}${td(n1(o.G.d))}${td(hmm(o.tf)+(o.dl>0?" +"+hmm(o.dl/60):""))}${td(o.up>0?n0(o.up)+" ("+n0(lit(o.up,u))+" L)":"")}${td(n0(o.toA)+(isB(k)&&o.toRow!==o.toA&&isFinite(o.toRow)?" ["+n0(o.toRow)+"]":""))}${td(n0(o.burn))}${td(n0(o.ldA)+((isB(k)||k==="H155"&&o.fok)&&isFinite(o.ldRow)?" ["+n0(o.ldRow)+"]":""))}${k?td(n0(o.zfw))+td(n0(o.tow))+td(cg(o,o.cg))+td((o.oge?"A ":"")+(isFinite(o.pm)?sgn(o.pm):"-")+(o.oge?"<br>B "+(isFinite(o.pmB)?sgn(o.pmB):"-"):"")+(o.hasTod?"<br><small>T/O dist "+(isFinite(o.tod)?o.tod+" m":"-")+"</small>":""))+td(n0(o.ldw))+td(cg(o,o.ldcg)):""}${td(st(o))}</tr>`).join("");
+ const unitN=k==="H155"?" · CG m":isB(k)?" · CG in":"";
+ return`<div class="mrlg" style="margin-top:6px"><table class="nv"><thead><tr><th colspan="${th.length}" style="text-align:left">MULTI-ROUTE — ${R.legs.length} legs · ${esc(R.n)} · GS ${isFinite(R.gs)?R.gs:"-"} kt · ff ${n0(R.ff)} ${u}/hr · Reserve ${R.rm} min = ${n0(R.rsv)} ${u}${unitN}</th></tr><tr>${th.map(x=>"<th>"+x+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table><p class="fine">[ ] = แถวตารางน้ำมันที่ใช้คำนวณ W&amp;B (ปัดลง) · Hp จากข้อมูลความสูงพื้น · ${R.legs.some(o=>o.hasTod)?"T/O dist = ระยะพ้น 50 ft ("+H155CALC.TODN+") · Hover IGE: Headwind ±60° เท่านั้น · ":""}${R.legs.some(o=>o.oge)?"OGE: A = Area A (ลมทุกทิศ) / B = Area B · ":""}${k?"":"ยังไม่มีข้อมูล W&amp;B ของ ฮ. แบบนี้ · "}ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM</p></div>`};
 window.MRT={FD,compute,legs:()=>legs(rec(false)),rec,keys,state:()=>ST,MR,render,lit,rho,plans,plSnap,plOpen,mpSync,MPS,dels};/* สำหรับชุดทดสอบ */
 }catch(e){console.error("multiroute",e)}})();
 </script>
