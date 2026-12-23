@@ -3,7 +3,7 @@
 ## ภาพรวม
 - แอปไฟล์ HTML/JS ไฟล์เดียว (single-file) ภาษาไทย
 - ใช้งานบน Google Sites, iPad (ผ่านแอป Pagira) และ PC
-- ไฟล์งานหลัก: `Tpad helicopter planner v<เวอร์ชัน>.html` (ปัจจุบัน v4.9.14)
+- ไฟล์งานหลัก: `Tpad helicopter planner v<เวอร์ชัน>.html` (ปัจจุบัน v4.9.15)
 
 ## กฎการทำงาน
 - ตอบผู้ใช้เป็นภาษาไทยเสมอ
