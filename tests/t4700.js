@@ -1439,5 +1439,43 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  t('T102 v4.9.13 b8 H155 Hover IGE (Headwind ±60°) + T/O distance (clear 50 ft): ค่าตามตารางที่ผู้ใช้ตรวจ (4,750 / 4,410 / null · 200 / 295 / null) เพิ่มลดทางเดียว · หน้าต่าง W&B + Flight Log มีคำเตือน/เงื่อนไข · ตารางอื่นไม่แสดง',ok('A')&&!er.length,{bad:bad('A'),er});
  t('T103 v4.9.13 b8 กล่อง Aircraft: แก้ Fuel flow/GS/หน่วย → แบบ ฮ. คงเดิม (H155/AW189/Bell 429 ยังมี W&B) กรอบส้ม + "ปรับจากค่าแบบ" + ↺ คืนค่า · จำต่อแบบ · เปลี่ยนหน่วยแปลงค่า น้ำมัน W&B เท่าเดิม · "กำหนดเอง" เฉพาะเลือกเอง · ชื่อแบบ/ตัวเลขทุกแถวแนวเดียวกัน — iPad/iPhone/PC',ok('B')&&!er.length,{bad:bad('B'),er});
  t('T104 v4.9.13 b8 แถบ NOTAM เริ่มถัดขวาของป้ายผู้ใช้ + ไอคอนกันจอดับ 8 px แนวบนเดียวกัน ไม่ทับคอลัมน์ขวา · ไม่มีไอคอน/ป้าย = เลื่อนซ้าย · ไอคอนย่อไม่ทับ · ซ่อนเมนูแล้วไม่ทับปุ่มเรียกเมนู — iPad ตั้ง/นอน, iPhone, PC',ok('N')&&!er.length,{bad:bad('N'),er})}
+// v4.9.14 (handoff "Batch-23Dec.md"): MY POS กดค้าง · ขนาดไอคอน 125/150 + ตัวอักษร · ปุ่ม ✕ #msel · VOR LOB
+{const UAP='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+ const c=await b.newContext({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:UAP});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+ await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+ const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const o={};try{$('kyd').hidden=true}catch(e){}
+  if(!mp.classList.contains('fly'))flyOn();await w(300);
+  pts.length=0;pts.push({name:"AAA",lat:"14.0",lon:"100.3"},{name:"BBB",lat:"14.1",lon:"100.6"});drawPts();calc();drawMap(false);
+  MLP.on=false;MLP.la=null;MLP.lo=null;
+  const me=document.querySelector('#flyZ [data-fk="me"]'),GP=document.getElementById('flyG');
+  const hold=async(ms)=>{const R=me.getBoundingClientRect(),x=R.left+R.width/2,y=R.top+R.height/2;return{x,y}};
+  // กดค้าง 800 ms (GPS ปิด) → หน้าต่าง GPS เปิด
+  let P=await hold();GP.hidden=true;const ev=[];
+  me.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:P.x,clientY:P.y,button:0}));await w(800);me.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,clientX:P.x,clientY:P.y,button:0}));
+  o.hold=!GP.hidden;
+  // กดสั้น (120 ms) → ไม่เปิดหน้าต่าง GPS
+  GP.hidden=true;me.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:P.x,clientY:P.y,button:0}));await w(120);me.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,clientX:P.x,clientY:P.y,button:0}));me.click();await w(120);
+  o.tap=GP.hidden;
+  // contextmenu ถูกยกเลิก
+  const cm=new MouseEvent('contextmenu',{bubbles:true,cancelable:true});me.dispatchEvent(cm);o.ctx=cm.defaultPrevented;
+  // ไอคอน 150% + ตัวอักษร 175% → ค่าจริงบนหน้าจอ + จำค่า
+  setIS(1.5);setTS(1.75);await w(200);
+  o.isz=$('isz').value==='1.5'&&$('isz2').value==='1.5';o.tsz=$('tsz').value==='1.75'&&$('tsz2').value==='1.75';
+  const lab=document.querySelector('#ov text.pl:not([style]), #ov text.ml:not([style]), #ov text.lt:not([style])');
+  o.font=!!lab&&Math.abs(parseFloat(getComputedStyle(lab).fontSize)-14*1.75)<0.6;
+  const tri=document.querySelector('#ov g[transform*="scale(1.5)"]');
+  setIS(1);setTS(1);await w(120);o.font1=(()=>{const l=document.querySelector('#ov text.pl:not([style]), #ov text.ml:not([style]), #ov text.lt:not([style])');return!!l&&Math.abs(parseFloat(getComputedStyle(l).fontSize)-14)<0.6})();
+  setTS(1.5);await w(50);o.saved=(()=>{try{const s=JSON.parse(localStorage.getItem('heliOpt')||'{}');return s.ts===1.5&&s.is===1}catch(e){return false}})();
+  // ปุ่ม ✕ ของ #msel ปิดกล่องได้และไม่ error
+  $('msel').classList.add('on');$('mselx').click();await w(80);o.mselx=!$('msel').classList.contains('on');
+  // VOR LOB ในฐานข้อมูล
+  o.lob=DB.VOR.some(x=>JSON.stringify(x).includes('LOB')&&JSON.stringify(x).includes('116.8'));
+  return o});
+ await q.reload();await q.waitForTimeout(1200);
+ const r2=await q.evaluate(()=>({ts:$('tsz')&&$('tsz').value,is:$('isz')&&$('isz').value}));
+ r.keep=r2.ts==='1.5'&&r2.is==='1';
+ const ok=r.hold&&r.tap&&r.ctx&&r.isz&&r.tsz&&r.font&&r.font1&&r.saved&&r.mselx&&r.lob&&r.keep&&er.length===0;
+ t('T105 v4.9.14 MY POS กดค้าง ~500 ms (GPS ปิด) เปิด #flyG · กดสั้นไม่เปิด · contextmenu ถูกยกเลิก · ไอคอน 150% / ตัวอักษร 175% (ป้าย pl/ml/lt ขนาด 14 × 1.75 px) · จำค่า (heliOpt ts/is) หลังโหลดใหม่ · ✕ #msel ปิดได้โดยไม่ error · VOR LOB 116.80 อยู่ในฐานข้อมูล',ok,{r,r2,er});
+ await c.close()}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});

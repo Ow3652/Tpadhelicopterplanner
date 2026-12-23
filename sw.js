@@ -6,9 +6,9 @@
  * แคชแผนที่แยกจากแคชของแอป (ชื่อไม่ขึ้นต้นด้วย tpad-) เพื่อไม่ถูกลบเมื่ออัปเดตเวอร์ชัน
  * เวอร์ชันใหม่จะรอ (ไม่สลับเอง) จนกว่าผู้ใช้กด "อัปเดตตอนนี้" ในแอป
  */
-const VERSION = '4.9.13';
+const VERSION = '4.9.14';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b8';
+const BUILD = 'b1';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
 const MYB = VERSION + '-' + BUILD;   // ต้องตรงกับ <meta name="tpad-build"> ในไฟล์แอป (t4300 P0)
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';
@@ -17,7 +17,7 @@ const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png
 self.addEventListener('install', (e) => {
   // v4.8.1 b11: './' กับ 'index.html' เป็นไฟล์เดียวกัน — ดาวน์โหลดครั้งเดียวแล้วเก็บทั้งสองชื่อ (เดิมโหลด 1.2 MB ซ้ำสองครั้ง)
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.filter((u) => u !== './').map((u) =>
-    fetch(new Request(u, { cache: 'reload' })).then((r) => {
+    tfetch(new Request(u, { cache: 'reload' }), 20000).then((r) => {
       if (!r.ok) throw new Error('precache ' + u + ' ' + r.status);
       return u === 'index.html' ? Promise.all([c.put('./', r.clone()), c.put(u, r)]) : c.put(u, r);
     })
@@ -170,6 +170,12 @@ async function docFetch(e) {
 /* v4.8.1 b14: เปิดหน้าแอป — อ่านจากแคชและโหลดจากเน็ตพร้อมกัน ใช้อันที่มาก่อน
  * เหตุ: Safari อ่าน Cache Storage ครั้งแรกหลังเปิดแอปช้ามาก (วัดบน iPad: ~9 วินาที) เมื่อมีภาพแผนที่ออฟไลน์จำนวนมาก (Chrome บน iPad ไม่ใช้ SW: 0.2 วินาที)
  * จากเน็ตใช้ได้เฉพาะเมื่อเป็นบิลด์เดียวกับ SW นี้ (meta tpad-build) — ถ้าเป็นเวอร์ชันใหม่กว่า รอแคช แล้วให้ผู้ใช้กดอัปเดตเองตามเดิม · ออฟไลน์ใช้แคช */
+/* v4.9.14: fetch ที่มีเวลาจำกัด (ทุก fetch ของ sw ต้องมี — กันหน้าค้างเมื่อเน็ตแขวน) */
+function tfetch(req, ms) {
+  const a = new AbortController(), t = setTimeout(() => a.abort(), ms);
+  return fetch(req, { signal: a.signal }).finally(() => clearTimeout(t));
+}
+
 async function navFetch(req, rel) {
   const fromCache = caches.open(CACHE).then(async (c) => (await c.match(rel === '' ? './' : rel, { ignoreSearch: true })) || (await c.match('index.html')))
     .then((h) => { if (!h) throw new Error('nocache'); return h; });
@@ -187,6 +193,6 @@ async function navFetch(req, rel) {
   try { return await Promise.any([fromCache, fromNet]); }
   catch (err) {
     try { return await fromCache; } catch (e2) {}
-    try { return await fetch(req); } catch (e3) { return Response.error(); }
+    try { return await tfetch(req, 10000); } catch (e3) { return Response.error(); }
   }
 }
