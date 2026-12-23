@@ -121,6 +121,17 @@ const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KH
    /* บันทึก/เปิดแผน */const sn=MRT.plSnap('T412');const H0=sn.rec.L[R.legs[0].G.k].h['Bell 412EPI'];o.snap=!!H0&&H0.pk==='ogeT'&&H0.bag===200&&!!H0.s&&H0.s.pr===170&&sn.hn==='Bell 412EPI';
    localStorage.setItem('heliMultiPlans',JSON.stringify([sn]));const before=JSON.stringify(MRT.compute().legs.map(o=>[o.tow,o.cg,o.pm]));MRT.state().r=[];MRT.plOpen(0);await w(200);
    o.reopen=JSON.stringify(MRT.compute().legs.map(o=>[o.tow,o.cg,o.pm]))===before;
+   /* b3: Leg 2 ติ๊ก "L/D fuel ก่อนหน้า" (ค่าเริ่ม) / เอาติ๊กออก = เลือกแถว T/O Fuel เอง */
+   {MRT.MR.leg=1;MRT.render();await w(50);let F2=g('flyMr'),R3=MRT.compute(),A=R3.legs[0],B=R3.legs[1];const ck=F2.querySelector('[data-mrldp]'),ts=F2.querySelector('select[data-mrf="to"]');
+    o.b3def=!!ck&&ck.checked&&B.ldp&&near(B.toA,A.ldA+B.up,1e-6)&&!!ts&&ts.disabled&&ts.options.length===40&&+ts.value===B.toRow&&/CG ใช้แถว [\d,]+ lb \(ปัดลงแถว Table 5-6\)/.test(F2.textContent)&&/L\/D fuel ก่อนหน้า \+ Add Fuel/.test(F2.querySelector('.mrres').textContent);
+    o.leg1No=(MRT.MR.leg=0,MRT.render(),!g('flyMr').querySelector('[data-mrldp]'));MRT.MR.leg=1;MRT.render();await w(30);
+    const c2=g('flyMr').querySelector('[data-mrldp]');c2.checked=false;c2.dispatchEvent(new Event('change',{bubbles:true}));await w(60);F2=g('flyMr');R3=MRT.compute();B=R3.legs[1];
+    const ts2=F2.querySelector('select[data-mrf="to"]');o.b3un=!B.ldp&&!isFinite(B.toA)&&B.st==='chk'&&B.msg.some(m=>m[1]==='เลือก T/O Fuel ของ leg นี้')&&!ts2.disabled&&ts2.value==='-1'&&/ยอดที่คำนวณได้ควรเป็น [\d,]+ lb/.test(F2.textContent);
+    ts2.value='1020';ts2.dispatchEvent(new Event('change',{bubbles:true}));await w(60);R3=MRT.compute();B=R3.legs[1];
+    o.b3sel=B.toA===1020&&B.toRow===1020&&near(B.ldA,1020-B.burn,1e-6)&&near(B.tow,X.calc(Object.assign({},X.state(),{s:B.E.s,bag:B.E.bag,to:1020,ld:B.ldRow,pf:B.pf})).to.w,1e-6)&&!/L\/D fuel ก่อนหน้า/.test(g('flyMr').querySelector('.mrres').textContent);
+    const sp=MRT.plSnap('T412b'),H2=sp.rec.L[B.G.k].h['Bell 412EPI'];o.b3snap=H2.ldp===false&&H2.to===1020;
+    localStorage.setItem('heliMultiPlans',JSON.stringify([sp]));MRT.state().r=[];MRT.plOpen(0);await w(200);R3=MRT.compute();o.b3reopen=R3.legs[1].ldp===false&&R3.legs[1].toA===1020;
+    MRT.MR.leg=1;MRT.render();await w(30);const c3=g('flyMr').querySelector('[data-mrldp]');c3.checked=true;c3.dispatchEvent(new Event('change',{bubbles:true}));await w(60);R3=MRT.compute();o.b3back=R3.legs[1].ldp&&near(R3.legs[1].toA,R3.legs[0].ldA+R3.legs[1].up,1e-6)}
    const fw=g('flyMr').getBoundingClientRect();o.inView=!g('flyMr').hidden&&fw.right<=innerWidth+1&&fw.left>=-1;MRT.MR.leg=0;MRT.render();
    return o});
   if(process.env.SHOT){await q.screenshot({path:path.join(os.tmpdir(),'b412_mr.png')});console.log('shot',path.join(os.tmpdir(),'b412_mr.png'))}
@@ -130,6 +141,7 @@ const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KH
   t('T14 iPad: หน้า leg LOAD ผังเบาะ 15 + น้ำหนักรายคน + Baggage 21 แถว · แตะเบาะ/สัมภาระต่อ leg ไม่แก้หน้าต่าง W&B · Leg 2 แก้เอง · CG นอกเกณฑ์ = EXCEED',r.legUi&&r.lsum&&r.tapMr&&r.bagMr&&r.tapOff&&r.leg2own&&r.cgBad,bad);
   t('T15 iPad: PERFORMANCE 4 กราฟ · OGE Margin = Area A + Area B บรรทัดรอง + CAUTION · Hp/OAT ปัดขึ้น · นอกกราฟ = CHECK',r.oge&&r.ogeUi&&r.hpUp&&r.outChk&&r.cards,bad);
   t('T16 iPad: Flight log ตาราง Multi-Route (A/B) · บันทึก/เปิดแผนคืนค่า 412EPI ต่อ leg · หน้าต่างอยู่ในจอ',r.log&&r.snap&&r.reopen&&r.inView,bad);
+  t('T18 iPad: Leg 2 ติ๊ก "L/D fuel ก่อนหน้า" (ค่าเริ่ม) = L/D ก่อน + Add Fuel · เอาติ๊กออก = เลือกแถว T/O Fuel เอง (– = CHECK) · Leg 1 ไม่มีติ๊ก · บันทึก/เปิดแผนเก็บ ldp/to',r.b3def&&r.leg1No&&r.b3un&&r.b3sel&&r.b3snap&&r.b3reopen&&r.b3back,{def:r.b3def,leg1No:r.leg1No,un:r.b3un,sel:r.b3sel,snap:r.b3snap,reopen:r.b3reopen,back:r.b3back});
   t('T17 iPad: ไม่มี error (Multi-Route)',!er.length,er);
   await c.close()}
  await b.close();srv.close();console.log(`\n${pass} PASS / ${fail} FAIL`);process.exit(fail?1:0)})();
