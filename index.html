@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.15-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.15-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -4725,7 +4725,7 @@ function prfShow(v){twSet({pf:!!v});prfFit();if(!v){PRF.hl=null;$("pft").textCon
 "#twb.on,#pfb.on{background:var(--accent,#0f766e);color:#fff}"+
 "@media(hover:none) and (pointer:coarse) and (min-width:621px){#map.full .fp{top:calc(var(--tbb,108px) + env(safe-area-inset-top,0px));max-height:calc(100% - var(--tbb,108px) - 42px)}}"+
 ".fp2.twf{grid-template-columns:auto minmax(0,1fr) auto}#twdl{grid-column:1/-1;justify-self:start}.fp2.twf>.chip{white-space:nowrap}#twdl{margin-bottom:8px;white-space:nowrap}"+
-/* v4.6.1: ดาวน์โหลดแผนที่/TAWS + FLTA + เสียง อยู่แถวเดียวกัน (ขึ้นบรรทัดใหม่เองถ้าจอแคบมาก) */".fp2.fldl{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}#flr{margin-left:4px;padding:2px 2px;font-size:.85em;width:auto;min-width:0}.fp2.fldl>.chip{padding:6px 8px}"+".fp2.fldl>#twdl{grid-column:auto}.fp2.fldl>*{margin-bottom:8px}.fp2.fldl>label:last-child{margin-left:auto}"+
+/* v4.6.1: ดาวน์โหลดแผนที่/TAWS + FLTA + เสียง อยู่แถวเดียวกัน (ขึ้นบรรทัดใหม่เองถ้าจอแคบมาก) */".fp2.fldl{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}#flr{margin-left:0;padding:2px 2px;font-size:.85em;width:auto;min-width:0}.fp2.fldl>.chip{padding:6px 8px}"+".fp2.fldl>#twdl{grid-column:auto}.fp2.fldl>*{margin-bottom:8px}.fp2.fldl>label:last-child{margin-left:auto}"+
 /* v4.5.0: แถวปุ่มที่สองของแผนที่เต็มจอขึ้นบรรทัดใหม่ได้เมื่อจอแคบ (iPad แนวตั้ง) ไม่ให้ปุ่มท้ายแถวตกขอบจอ */
 "#map.full .mc{max-width:calc(100% - 16px)}#map.full .mc>.mr+.mr{flex-wrap:wrap;row-gap:6px}"+
 "@media(hover:none) and (pointer:coarse){#map.full #twb,#map.full #pfb{height:40px;padding-top:0;padding-bottom:0}#mprof .pfo input[type=number]{font-size:16px}}";
@@ -8751,7 +8751,7 @@ body:not(.flypc) #flyR::before{content:"";position:absolute;top:0;left:12px;widt
 body:not(.flypc) #flyR::after{content:"";position:absolute;top:8px;left:33px;width:30px;height:4px;border-radius:2px;background:#fff}
 body:not(.flypc) #flyR:active::before{background:#0d47a1}
 </style>
-<style id="v4915css">/* v4.9.15 b2: R/B กับ 🔊 อยู่กลุ่มเดียวกัน ขึ้นบรรทัดพร้อมกันเสมอ (ไม่แยกแถว) */.fp2.fldl>.rbsnd{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-left:auto;margin-bottom:8px}.fp2.fldl>.rbsnd>.chip{margin:0;padding:6px 8px;white-space:nowrap}</style>
+<style id="v4915css">/* v4.9.15 b2: R/B กับ 🔊 อยู่กลุ่มเดียวกัน ขึ้นบรรทัดพร้อมกันเสมอ (ไม่แยกแถว) */.fp2.fldl>.rbsnd{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-left:auto;margin-bottom:8px}.fp2.fldl>.rbsnd>.chip{margin:0;padding:6px 6px;white-space:nowrap}.fp2.fldl{gap:0 4px}.fp2.fldl>.rbsnd{gap:3px}#fp .fp2.fldl>#twdl{padding-left:7px!important;padding-right:7px!important;font-size:13px!important}#flr{margin-left:0!important}.fp2.fldl>.chip:has(#flon2){gap:0;padding:6px 6px}</style>
 <style id="v4914css">/* v4.9.14: ขนาดตัวอักษรป้ายบนแผนที่ (ไม่แตะป้ายที่กำหนด style เอง = ป้ายที่เลือก/ลาก) */
 #ov text.pl:not([style]),#ov text.ml:not([style]),#ov text.lt:not([style]){font-size:calc(14px * var(--tf,1))!important}</style>
 <style id="v4910css">
