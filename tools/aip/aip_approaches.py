@@ -180,7 +180,7 @@ def rwy_of(n):
     m = re.search(r"RWY\s*(\d{2}[LRC]?(?:\s*/\s*\d{2}[LRC]?)*)", n.upper())
     return m.group(1).replace(" ", "") if m else ""
 
-AP = {}; REP = []
+AP = {}; REP = []; WPL = {}
 for icao in ICAOS:
     u = BASE + f"VT-AD-2.{icao}-en-GB.html"
     try:
@@ -211,6 +211,8 @@ for icao in ICAOS:
     pts = []
     for m in re.finditer(r"([A-Z][A-Z0-9 \-']{2,30}?)\s*[\(:]?\s*(\d{6}(?:\.\d+)?[NS])\s*(\d{7}(?:\.\d+)?[EW])", strip(s22)):
         pts.append({"n": m.group(1).strip(), "la": dd(m.group(2)), "lo": dd(m.group(3))})
+    WPL[icao] = [pg["url"] for c in C if not ptype(c["name"]) for pg in c["pages"]
+                 if re.search(r"Waypoint list|Fix and point list", pg["kind"], re.I)]
     AP[icao] = {"rwy": R, "procedures": procs, "vfr": {"points": pts, "routes": [], "charts": vfrc}}
     why = []
     if not R: why.append("ไม่พบ RWY ใน AD 2.12")
@@ -236,6 +238,27 @@ for icao, a in AP.items():
             except Exception as e:
                 log(f"pdf {fn}: {e}")
 log("pdftotext:", NT)
+# ตาราง Waypoint/Fix ของ SID/STAR (หาพิกัดจุดที่ชาร์ต Approach ไม่ได้ให้ไว้)
+os.makedirs(os.path.join(RAW, "wpl"), exist_ok=True); NW = 0
+for icao, L in WPL.items():
+    for i, url in enumerate(L):
+        pdf = os.path.join(PDFD, f"w_{icao}_{i}.pdf")
+        try:
+            b = fetch(url, True)
+            if b[:4] != b"%PDF":
+                raise IOError("ไม่ใช่ PDF")
+            open(pdf, "wb").write(b)
+            subprocess.run(["pdftotext", "-layout", pdf, os.path.join(RAW, "wpl", f"{icao}_{i}.txt")], check=True, timeout=60)
+            NW += 1
+        except Exception as e:
+            log(f"wpl {icao}_{i}: {e}")
+log("waypoint tables:", NW)
+# ENR 4.1 (เครื่องช่วยเดินอากาศ) / ENR 4.4 (จุดชื่อ 5 ตัวอักษร) — พิกัดจุดอ้างอิง
+for pg in ("4.1", "4.4"):
+    try:
+        open(os.path.join(RAW, f"ENR-{pg}.html"), "w", encoding="utf-8").write(fetch(BASE + f"VT-ENR-{pg}-en-GB.html"))
+    except Exception as e:
+        log(f"ENR {pg}: {e}")
 
 # ---------- 4) ผลลัพธ์ ----------
 meta = {"airac": AIRAC, "source": BASE, "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
