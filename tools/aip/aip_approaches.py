@@ -169,18 +169,19 @@ def unline(png):
     d = a < 128
     a[d.mean(axis=1) > 0.5, :] = 255
     a[:, d.mean(axis=0) > 0.5] = 255
-    # เส้นยาวบางส่วน: ช่วงต่อเนื่อง > 150 px ในแถว/คอลัมน์
-    for axis in (0, 1):
-        m = d if axis == 0 else d.T
-        b = a if axis == 0 else a.T
-        for i in range(m.shape[0]):
-            r = m[i]
-            if r.sum() < 150:
-                continue
-            x = np.flatnonzero(np.diff(np.concatenate(([0], r.astype(np.int8), [0]))))
-            for s0, s1 in zip(x[::2], x[1::2]):
-                if s1 - s0 > 150:
-                    b[i, s0:s1] = 255
+    # เส้นยาวบางส่วน (ช่วงต่อเนื่อง ≥ 150 px) แบบ vectorized ด้วยผลรวมสะสม
+    W = 150
+    for axis in (1, 0):
+        m = d if axis == 1 else d.T
+        c = np.cumsum(np.pad(m.astype(np.int32), ((0, 0), (1, 0))), axis=1)
+        st = (c[:, W:] - c[:, :-W]) == W            # หน้าต่างที่เข้มทั้งช่วง เริ่มที่ j
+        mk = np.cumsum(np.pad(st.astype(np.int32), ((0, 0), (W, W))), axis=1)
+        cov = (mk[:, W:] - mk[:, :-W]) > 0          # พิกเซลที่อยู่ในหน้าต่างใดๆ
+        cov = cov[:, :m.shape[1]]
+        if axis == 1:
+            a[:, :cov.shape[1]][cov] = 255
+        else:
+            a.T[:, :cov.shape[1]][cov] = 255
     out = png[:-4] + "_u.png"
     Image.fromarray(a).save(out)
     return out
@@ -198,7 +199,7 @@ def pdftext(pdf, txt):
         for png in sorted(glob.glob(base + "*.png")):
             r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"], capture_output=True, text=True, timeout=180)
             ocr.append(r.stdout)
-            u = unline(png)
+            u = unline(png) if re.search(r"TABULAR|Serial|Path|Descriptor", r.stdout, re.I) else None
             if u:
                 r = subprocess.run(["tesseract", u, "stdout", "--psm", "6", "-c", "preserve_interword_spaces=1"],
                                    capture_output=True, text=True, timeout=180)
