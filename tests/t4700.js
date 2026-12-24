@@ -529,7 +529,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
 // v4.8.1 b17: บันทึกปัญหา — ตรวจการปิดผิดปกติ (heliSess ไม่ clean ขณะหน้าจอเปิด) · ข้อผิดพลาด JS · Menu › 🩺 · คัดลอก/ล้าง (ล้างต้องแตะ 2 ครั้ง)
  {const c=await b.newContext({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
   await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
-  await c.addInitScript(()=>{if(!sessionStorage.getItem('t61')){sessionStorage.setItem('t61','1');const n=Date.now();localStorage.setItem('heliSess',JSON.stringify({start:n-600000,last:n-5000,clean:0,hid:0,st:{fly:1,gps:1,kt:110,nav:1,z:11,tiles:40,on:1},act:[[n-6000,'dto','-D→']]}));
+  await c.addInitScript(()=>{if(!sessionStorage.getItem('t61')){sessionStorage.setItem('t61','1');const n=Date.now();localStorage.setItem('heliSess',JSON.stringify({start:n-600000,last:n-5000,clean:0,hid:0,st:{fly:1,gps:1,kt:110,nav:1,z:11,tiles:40,on:1,lag:1500},act:[[n-6000,'dto','-D→']]}));/* v4.9.16 b5: หน่วงสูงสุด ≥ 1,000 ms = ปิดผิดปกติ */
    localStorage.setItem('heliHid',JSON.stringify(1))}});
   const q=await c.newPage();const qe=[];q.on('pageerror',e=>qe.push(e.message));
   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
@@ -545,7 +545,32 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
   t('T61 v4.8.1 b17 บันทึกปัญหา: ครั้งก่อนปิดผิดปกติ → บันทึก + แจ้ง · ข้อผิดพลาดซ้ำรวมเป็น ×2 (เน็ตหลุดไม่นับ) · Menu › 🩺 แสดงสถานะ/การแตะล่าสุด · คัดลอกได้ · ล้างต้องแตะ 2 ครั้ง · โหลดหน้าใหม่ตามปกติไม่นับเป็นปิดผิดปกติ',
    r1.prev&&r1.mins===10&&r1.st===1&&r1.err===1&&r1.n===2&&/t61 boom/.test(r1.msg)&&r1.ss&&/ปิดผิดปกติ 1 ครั้ง · ข้อผิดพลาด 2/.test(r1.line)&&r1.bad&&r1.win&&r1.menuHid&&/GPS 110 kt/.test(r1.txt)&&/-D→/.test(r1.txt)&&/แตะอีกครั้ง/.test(r1.sure)&&r1.still===1&&r1.clr&&!r2.prev&&r2.n===0,{r1:Object.assign({},r1,{txt:r1.txt.slice(0,160)}),r2,qe:qe.filter(m=>!/t61 boom/.test(m))});
   await c.close()}
-// v4.8.1 b19: ชาร์ต ENR เลยรอบ AIRAC (วันมีผล + 28 วัน) → ป้ายเตือนบนแถบที่มา + แจ้งวันละครั้ง
+
+// v4.9.16 b5: แยก "ปิดไม่ทราบสาเหตุ" (ไม่มีข้อผิดพลาด) ออกจาก "ปิดผิดปกติ" · บันทึกเก่าไม่มี k จัดประเภทตอนอ่าน · blur/beforeunload/freeze ตั้งสัญญาณ
+ {const mk=async(init)=>{const c=await b.newContext({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+   await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await c.addInitScript(init);const q=await c.newPage();const qe=[];q.on('pageerror',e=>qe.push(e.message));
+   await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);return {c,q,qe}};
+  const A=await mk(()=>{if(sessionStorage.getItem('t61u'))return;sessionStorage.setItem('t61u','1');const n=Date.now();
+   localStorage.setItem('heliSess',JSON.stringify({start:n-1300000,last:n-60000,clean:0,hid:0,st:{fly:1,z:10,on:1,lag:0,mb:13},act:[[n-61000,'','ปิด']]}));
+   localStorage.setItem('heliErr','[]');localStorage.setItem('heliCrash',JSON.stringify([{start:n-9e6,last:n-8e6,st:{fly:1},act:[],ne:0},{start:n-7e6,last:n-6e6,st:{fly:1},act:[],ne:2}]))});
+  const ra=await A.q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const L=CRASH.crash,o={n:L.length,k:L[L.length-1].k,ks:L.map(c=>CRASH.kind(c)).join(''),prev:!!CRASH.prev,
+    sk:JSON.parse(localStorage.getItem('heliCrash'))[2].k};
+   if(!mp.classList.contains('fly'))flyOn();await w(300);document.querySelector('#flyT [data-fk="menu"]').click();await w(200);const fe=document.querySelector('#flyM .fer');o.line=fe.textContent;o.bad=fe.classList.contains('bad');
+   fe.click();await w(200);const er=document.querySelector('#flyEr');const tx=er.textContent;o.win=tx.includes('แอปปิดผิดปกติ (1)')&&tx.includes('ปิดไม่ทราบสาเหตุ (2)');o.dim=er.querySelectorAll('.erc.eru').length;
+   o.op=parseFloat(getComputedStyle(er.querySelector('.erc.eru')).opacity);o.txt=erText();er.querySelector('[data-fx]').click();
+   dispatchEvent(new Event('blur'));o.bl=JSON.parse(localStorage.getItem('heliSess')).bl;dispatchEvent(new Event('focus'));o.bl0=JSON.parse(localStorage.getItem('heliSess')).bl;
+   document.dispatchEvent(new Event('freeze'));o.fz=JSON.parse(localStorage.getItem('heliSess')).fz;document.dispatchEvent(new Event('resume'));
+   dispatchEvent(new Event('beforeunload'));o.cl=JSON.parse(localStorage.getItem('heliSess')).clean;return o});
+  await A.c.close();
+  const B=await mk(()=>{if(sessionStorage.getItem('t61x'))return;sessionStorage.setItem('t61x','1');const n=Date.now();
+   localStorage.setItem('heliSess',JSON.stringify({start:n-600000,last:n-5000,clean:0,hid:0,bl:1,st:{fly:1,lag:0},act:[]}));
+   localStorage.setItem('heliErr',JSON.stringify([{t:n-300000,m:'TypeError: x is undefined',s:'index.html:1:1'}]));localStorage.setItem('heliCrash','[]')});
+  const rb=await B.q.evaluate(()=>({n:CRASH.crash.length,k:(CRASH.crash[0]||{}).k,bl:(CRASH.crash[0]||{}).bl,prev:!!CRASH.prev,txt:erText()}));
+  await B.c.close();
+  t('T61b v4.9.16 b5 บันทึกปัญหา: ไม่ clean + ไม่มีข้อผิดพลาด = "ปิดไม่ทราบสาเหตุ" (สีจาง ไม่แจ้ง ไม่นับในตัวนับเตือน) · มีข้อผิดพลาดในรอบนั้น = "ปิดผิดปกติ" + แจ้ง · บันทึกเก่าจัดประเภทตอนอ่าน · ข้อความคัดลอกแสดงประเภท · blur/freeze/beforeunload ตั้งสัญญาณ',
+   ra.n===3&&ra.k==='u'&&ra.sk==='u'&&ra.ks==='uxu'&&!ra.prev&&/ปิดผิดปกติ 1 ครั้ง · ข้อผิดพลาด 0 · ปิดไม่ทราบสาเหตุ 2/.test(ra.line)&&ra.bad&&ra.win&&ra.dim===2&&ra.op<0.7&&
+   /ปิดไม่ทราบสาเหตุ \(ไม่มีข้อผิดพลาด — อาจปิดเบราว์เซอร์หรือระบบปิดแท็บ\) #1/.test(ra.txt)&&/ปิดผิดปกติ #1/.test(ra.txt)&&ra.bl===1&&ra.bl0===0&&ra.fz===1&&ra.cl===1&&
+   rb.n===1&&rb.k==='x'&&rb.bl===1&&rb.prev&&/ปิดผิดปกติ #1:.*ข้อผิดพลาดระหว่างนั้น 1 · หน้าต่างไม่ได้โฟกัส/.test(rb.txt)&&!A.qe.length&&!B.qe.length,{ra:Object.assign({},ra,{txt:ra.txt.slice(0,300)}),rb:Object.assign({},rb,{txt:rb.txt.slice(0,200)}),qa:A.qe,qb:B.qe});}// v4.8.1 b19: ชาร์ต ENR เลยรอบ AIRAC (วันมีผล + 28 วัน) → ป้ายเตือนบนแถบที่มา + แจ้งวันละครั้ง
  {const r=await p.evaluate(()=>{const m0=ENR.m,on0=ENR.on;ENR.m={airac:"11/26",effective:"29 OCT 26",zmax:11,bounds:m0.bounds};
    const a=enrAge(Date.UTC(2026,10,10)),b=enrAge(Date.UTC(2026,10,26)),c=enrAge(Date.UTC(2026,11,30));
    localStorage.removeItem('heliEnrWarn');ENR.on=true;enrAt();const at=document.getElementById('at');const o={a,b,c,old:!!at.querySelector('.enrold'),tx:at.textContent,warned:!!localStorage.getItem('heliEnrWarn')};

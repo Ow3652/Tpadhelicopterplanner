@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.16-b4"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.16-b5"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -18,15 +18,26 @@ addEventListener("error",function(ev){if(ev.target&&ev.target!==window)return;/*
  C.add(ev.message||"error",String(ev.filename||"").split("/").pop()+":"+(ev.lineno||0)+":"+(ev.colno||0),ev.error&&ev.error.stack)},true);
 addEventListener("unhandledrejection",function(ev){var r=ev.reason;if(r&&r.name==="AbortError")return;C.add("Promise: "+((r&&r.message)||r),"",r&&r.stack)});
 var p=J("heliSess",null);
-if(p&&p.start&&!p.clean&&!p.hid){/* ครั้งก่อนจบขณะหน้าจอเปิดอยู่ โดยไม่ได้ปิด/โหลดหน้าใหม่ตามปกติ = แอปค้าง/ถูกระบบปิด */
+/* v4.9.16 b5: แยกประเภท k — "x" = ปิดผิดปกติ (มีข้อผิดพลาดในรอบนั้น / หน่วงสูงสุด ≥ 1,000 ms / DOM หรือหน่วยความจำสูงผิดปกติ) · "u" = ปิดไม่ทราบสาเหตุ (ไม่มีข้อผิดพลาด — อาจปิดเบราว์เซอร์/ระบบปิดแท็บ ไม่นับในตัวนับเตือน) */
+var LAGHI=1000,DOMHI=25000,MBHI=500;
+C.kind=function(c){if(!c)return"u";if(c.k==="x"||c.k==="u")return c.k;var st=c.st||{};return(c.ne>0||(st.lag||0)>=LAGHI||(st.dom||0)>=DOMHI||(st.mb||0)>=MBHI)?"x":"u"};
+if(p&&p.start&&!p.clean&&!p.hid){/* ครั้งก่อนจบขณะหน้าจอเปิดอยู่ โดยไม่ได้ปิด/โหลดหน้าใหม่ตามปกติ */
  var c={start:p.start,last:p.last||p.start,st:p.st||{},act:p.act||[],ne:C.err.filter(function(e){return e.t>=p.start}).length};
- C.crash.push(c);while(C.crash.length>10)C.crash.shift();S("heliCrash",C.crash);C.prev=c}
+ if(p.bl)c.bl=1;if(p.fz)c.fz=1;c.k=C.kind(c);
+ C.crash.push(c);while(C.crash.length>10)C.crash.shift();S("heliCrash",C.crash);if(c.k==="x")C.prev=c}
 var ss={start:C.start,last:C.start,clean:0,hid:document.hidden?1:0};C.sess=ss;
 function beat(){ss.last=Date.now();ss.hid=document.hidden?1:0;try{if(window.CRASHST)ss.st=window.CRASHST()}catch(e){}ss.act=C.act.slice(-8);S("heliSess",ss)}
-C.beat=beat;beat();setInterval(function(){if(!document.hidden)beat()},5000);
+C.beat=beat;beat();setInterval(function(){if(document.hidden)return;/* beforeunload ที่ไม่ได้ปิดหน้าจริง (ไม่มี pagehide ภายใน 3 วินาที) → กลับเป็นยังไม่ปิด */
+ if(ss.bu&&!ss.ph&&Date.now()-ss.bu>3000){ss.clean=0;ss.bu=0}if(ss.bl&&document.hasFocus&&document.hasFocus())ss.bl=0;beat()},5000);
 document.addEventListener("visibilitychange",beat);
-addEventListener("pagehide",function(){ss.clean=1;beat()});
-addEventListener("pageshow",function(e){if(e.persisted){ss.clean=0;beat()}});
+addEventListener("pagehide",function(){ss.clean=1;ss.ph=1;beat()});
+addEventListener("pageshow",function(e){if(e.persisted){ss.clean=0;ss.ph=0;ss.bu=0;beat()}});
+/* v4.9.16 b5: สัญญาณก่อนหน้าเว็บถูกปิด (Samsung Internet/Android ปัดปิดแอปอาจฆ่าหน้าเว็บก่อน visibilitychange/pagehide) */
+addEventListener("blur",function(e){if(e.target&&e.target!==window)return;ss.bl=1;beat()});
+addEventListener("focus",function(e){if(e.target&&e.target!==window)return;if(ss.bl){ss.bl=0;beat()}});
+document.addEventListener("freeze",function(){ss.fz=1;beat()});
+document.addEventListener("resume",function(){ss.fz=0;beat()});
+addEventListener("beforeunload",function(){ss.clean=1;ss.bu=Date.now();beat()});
 document.addEventListener("pointerup",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[data-fk],[data-fm],a,label,summary");if(!b)return;
  var k=(b.dataset&&(b.dataset.fk||b.dataset.fm))||b.id||"",tx=cut(String(b.getAttribute("aria-label")||b.textContent||"").replace(/\s+/g," ").trim(),24);
  C.act.push([Date.now(),cut(k,16),tx]);if(C.act.length>12)C.act.shift()},true);
@@ -5285,7 +5296,7 @@ body.flying #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #flyRd .rdw2{padding:4px 14px 12px;max-height:62vh;overflow:auto;color:#ddd;font:15px system-ui,sans-serif}#flyRd .rdb button{background:#2a2a2a;color:#fff;border:1px solid #555}#flyRd .rdb button:disabled{opacity:.45}#flyRd .rdv b{font-size:16px}
 #flyM .fer{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #333;color:#9e9e9e;font:14px system-ui,sans-serif;cursor:pointer}#flyM .fer.bad{color:#ffb74d;font-weight:700}
 #flyEr .erl{padding:4px 14px 8px;max-height:58vh;overflow:auto;color:#ddd;font:15px system-ui,sans-serif}#flyEr h4{margin:12px 0 6px;color:#ffd54f;font-size:16px}#flyEr p{margin:6px 0;color:#bbb}#flyEr .ern{font-size:13px;color:#9e9e9e}
-#flyEr .erc{border:1px solid #444;border-radius:10px;padding:8px 10px;margin:6px 0;background:#1d1d1d;word-break:break-word}#flyEr .erc small{display:block;color:#aaa;font-size:13px;margin-top:3px}
+#flyEr .erc{border:1px solid #444;border-radius:10px;padding:8px 10px;margin:6px 0;background:#1d1d1d;word-break:break-word}#flyEr .erc small{display:block;color:#aaa;font-size:13px;margin-top:3px}#flyEr .erc.eru{opacity:.55}#flyEr h4.eru{color:#9e9e9e}
 #flyEr .erb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 14px 14px}#flyEr .erb button{min-height:48px;border-radius:10px;border:1px solid #555;background:#2a2a2a;color:#fff;font:600 16px system-ui,sans-serif}#flyEr .erb button.d{color:#ff8a80}
 @media (max-width:600px){#flyM.flyw .fog{gap:6px;padding:8px}#flyM.flyw .fog button{min-height:64px;font-size:14px;padding:4px}}
 #map.fly #mpt,#map.fly #lbr{width:min(600px,calc(100% - var(--flyzw,80px) - 30px))!important;max-width:none;padding:8px 12px;border-radius:12px;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
@@ -6746,13 +6757,16 @@ function menuRender(){/* v4.7.9 b12: ลำดับตามผู้ใช้ 
  const h=`<div class="foh"><b>Menu</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="fog">`+t.map(a=>`<button type="button" data-fm="${a[0]}" class="${a[2]}">${a[1]}</button>`).join("")+`</div><div class="fom fdi">${esc(fitInfo())}</div><div class="fom fbt">${esc(bootTxt())}</div><div class="fom fpm">${esc(window.PERFM?PERFM.txt():"")}</div><button type="button" class="fom fer${erSum().bad?" bad":""}" data-fe="1">${esc(erSum().t)}</button>`;
  if(MN.innerHTML!==h)MN.innerHTML=h}
 /* v4.8.1 b17: บันทึกปัญหา (ข้อผิดพลาด + การปิดผิดปกติ) จาก window.CRASH (สคริปต์ crashlog ต้นไฟล์) */
-function erSum(){const C=window.CRASH;if(!C)return{t:"🩺 บันทึกปัญหา: —",bad:0};const nc=C.crash.length,ne=C.err.reduce((s,e)=>s+(e.n||1),0);
- return{t:"🩺 บันทึกปัญหา: ปิดผิดปกติ "+nc+" ครั้ง · ข้อผิดพลาด "+ne+(nc||ne?" — แตะเพื่อดู":""),bad:nc?2:ne?1:0}}
+function erK(c){const C=window.CRASH;return C&&C.kind?C.kind(c):"x"}/* v4.9.16 b5: x = ปิดผิดปกติ · u = ปิดไม่ทราบสาเหตุ */
+function erSum(){const C=window.CRASH;if(!C)return{t:"🩺 บันทึกปัญหา: —",bad:0};const nc=C.crash.filter(c=>erK(c)==="x").length,nu=C.crash.length-nc,ne=C.err.reduce((s,e)=>s+(e.n||1),0);
+ return{t:"🩺 บันทึกปัญหา: ปิดผิดปกติ "+nc+" ครั้ง · ข้อผิดพลาด "+ne+(nu?" · ปิดไม่ทราบสาเหตุ "+nu:"")+(nc||ne||nu?" — แตะเพื่อดู":""),bad:nc?2:ne?1:0}}
+const ERU="ปิดไม่ทราบสาเหตุ (ไม่มีข้อผิดพลาด — อาจปิดเบราว์เซอร์หรือระบบปิดแท็บ)";
+function erWhy(c){const a=[];if(c.bl)a.push("หน้าต่างไม่ได้โฟกัส");if(c.fz)a.push("ระบบพักหน้าเว็บ");return a.join(" · ")}
 function erTime(t){const d=new Date(t);return d.toLocaleDateString("th-TH",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
 function erSt(o){o=o||{};const a=[];if(o.fly)a.push("โหมดบิน");if(o.gps)a.push("GPS"+(o.kt!=null?" "+o.kt+" kt":""));if(o.nav)a.push("NAV");if(o.sim)a.push("SIM");if(o.taws)a.push("TAWS");
  if(o.z!=null)a.push("ซูม "+o.z);if(o.lay)a.push("แผนที่ "+o.lay);if(o.tiles!=null)a.push("แผ่นภาพ "+o.tiles);if(o.ov!=null)a.push("SVG "+o.ov);if(o.dom!=null)a.push("DOM "+o.dom);if(o.mb!=null)a.push(o.mb+" MB");if(o.bri!=null)a.push("ความสว่าง "+o.bri+"%");if(o.ter!=null)a.push("ความสูง "+o.ter+" แผ่น"+(o.tq?" คิว "+o.tq:""));if(o.lag!=null)a.push("หน่วงสูงสุด "+o.lag+" ms");a.push(o.on===0?"ออฟไลน์":"ออนไลน์");return a.join(" · ")}
 function erText(){const C=window.CRASH;if(!C)return"";const L=["TPAD "+(document.querySelector('meta[name="tpad-build"]')||{}).content+" · "+navigator.userAgent,""];
- C.crash.slice().reverse().forEach((c,i)=>{L.push("ปิดผิดปกติ #"+(i+1)+": เปิด "+erTime(c.start)+" · สัญญาณล่าสุด "+erTime(c.last)+" (เปิดอยู่ "+Math.max(1,Math.round((c.last-c.start)/60000))+" นาที) · ข้อผิดพลาดระหว่างนั้น "+c.ne);
+ const nk={x:0,u:0};C.crash.slice().reverse().forEach(c=>{const k=erK(c);nk[k]++;const w=erWhy(c);L.push((k==="x"?"ปิดผิดปกติ":ERU)+" #"+nk[k]+": เปิด "+erTime(c.start)+" · สัญญาณล่าสุด "+erTime(c.last)+" (เปิดอยู่ "+Math.max(1,Math.round((c.last-c.start)/60000))+" นาที) · ข้อผิดพลาดระหว่างนั้น "+c.ne+(w?" · "+w:""));
   L.push("  สถานะ: "+erSt(c.st));(c.act||[]).forEach(a=>L.push("  แตะ "+new Date(a[0]).toLocaleTimeString("th-TH")+" "+a[1]+" "+a[2]))});
  C.err.slice().reverse().forEach(e=>{L.push("ข้อผิดพลาด "+erTime(e.t)+(e.n>1?" ×"+e.n:"")+": "+e.m+(e.s?" @ "+e.s:""));if(e.st)L.push("  "+e.st.split("\n").slice(0,3).join(" | "))});
  return L.join("\n")}
@@ -6764,7 +6778,10 @@ RD.addEventListener("click",e=>{if(e.target.closest("[data-fx]"))RD.hidden=true}
 function erRender(){const C=window.CRASH;let h=`<div class="foh"><b>🩺 บันทึกปัญหา</b><button type="button" data-fx="1" aria-label="Close">✕</button></div><div class="erl">`;
  if(!C){h+=`<p>ไม่มีข้อมูล</p>`}else{
   h+=`<p class="ern">บันทึกเฉพาะในเครื่องนี้ ไม่ส่งไปที่ไหน · ถ้าแอปค้างหรือปิดเอง ให้แตะ “คัดลอก” แล้วส่งให้ผู้ดูแล</p>`;
-  h+=`<h4>แอปปิดผิดปกติ (${C.crash.length})</h4>`+(C.crash.length?C.crash.slice().reverse().map(c=>`<div class="erc"><b>${esc(erTime(c.start))} → ${esc(erTime(c.last))}</b> <small>เปิดอยู่ ${Math.max(1,Math.round((c.last-c.start)/60000))} นาที · ข้อผิดพลาด ${c.ne}</small><div>${esc(erSt(c.st))}</div>${(c.act||[]).length?`<small>แตะล่าสุด: ${esc(c.act.slice(-5).map(a=>a[2]||a[1]).join(" › "))}</small>`:""}</div>`).join(""):`<p>ไม่พบ</p>`);
+  const cx=C.crash.filter(c=>erK(c)==="x"),cu=C.crash.filter(c=>erK(c)!=="x");
+  const card=(c,u)=>{const w=erWhy(c);return `<div class="erc${u?" eru":""}"><b>${esc(erTime(c.start))} → ${esc(erTime(c.last))}</b> <small>เปิดอยู่ ${Math.max(1,Math.round((c.last-c.start)/60000))} นาที · ข้อผิดพลาด ${c.ne}${w?" · "+esc(w):""}</small><div>${esc(erSt(c.st))}</div>${(c.act||[]).length?`<small>แตะล่าสุด: ${esc(c.act.slice(-5).map(a=>a[2]||a[1]).join(" › "))}</small>`:""}</div>`};
+  h+=`<h4>แอปปิดผิดปกติ (${cx.length})</h4>`+(cx.length?cx.slice().reverse().map(c=>card(c,0)).join(""):`<p>ไม่พบ</p>`);
+  if(cu.length)h+=`<h4 class="eru">ปิดไม่ทราบสาเหตุ (${cu.length})</h4><p class="ern">ไม่มีข้อผิดพลาด — อาจปิดเบราว์เซอร์หรือระบบปิดแท็บ · ไม่นับเป็นปัญหาของแอป</p>`+cu.slice().reverse().map(c=>card(c,1)).join("");
   h+=`<h4>ข้อผิดพลาด (${C.err.length})</h4>`+(C.err.length?C.err.slice().reverse().map(e=>`<div class="erc"><b>${esc(erTime(e.t))}${e.n>1?" ×"+e.n:""}</b><div>${esc(e.m)}</div>${e.s?`<small>${esc(e.s)}</small>`:""}</div>`).join(""):`<p>ไม่พบ</p>`)}
  h+=`</div><div class="erb"><button type="button" data-ec="cp">📋 คัดลอก</button><button type="button" data-ec="cl" class="d">${ER.dataset.sure==="1"?"แตะอีกครั้งเพื่อล้าง":"🗑 ล้างบันทึก"}</button><button type="button" data-fx="1">ปิด</button></div>`;
  ER.innerHTML=h}
