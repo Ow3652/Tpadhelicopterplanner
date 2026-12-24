@@ -12,7 +12,7 @@ ELEV HGT OCA OCH TDZ ARP MSA VAR MAG GND FL TWR APP ATIS CAT RDH GP TA TL AND TH
 CHANGE HOLD HOLDING SCALE TURN LEFT RIGHT CLIMB TRACK UNTIL AFTER THEN PROCEED DIRECT MISSED APPROACH SPEED
 ONLY ABOVE BELOW AT TO OR VIA FROM AIP NOTE WITH AREA ZONE LIGHT LIGHTS PAPI ALS HIALS SALS REIL DATE NIL CTR TMA
 FIX ALTITUDE MINIMUM HEIGHTS RELATED INSTRUMENT AERODROME ANNUAL BARO VISUAL CIRCLING EAST WEST NORTH SOUTH ADDED
-TITLE UNIT SECTOR NOTES OCR WPT NEXT PAGE TABLE LIST POINT COORDINATES PRONUNCIATION""".split())
+TITLE UNIT SECTOR NOTES SHALL AHEAD OCR WPT NEXT PAGE TABLE LIST POINT COORDINATES PRONUNCIATION""".split())
 COMP = re.compile(r"(?<!\d)(\d{2})(\d{2})(\d{2}(?:\.\d+)?)\s?([NS])\s*[,/]?\s*(\d{3})(\d{2})(\d{2}(?:\.\d+)?)\s?([EW])")
 COORD = re.compile(r"(\d{1,3})\s*[°º]?\s*(\d{2})\s*['’′]?\s*(\d{2}(?:[.,]\d+)?)\s*(?:\"|''|’’|”|″)?\s*([NS])\s*[,/]?\s+(\d{2,3})\s*[°º]?\s*(\d{2})\s*['’′]?\s*(\d{2}(?:[.,]\d+)?)\s*(?:\"|''|’’|”|″)?\s*([EW])")
 SDT = re.compile(r'<span class="SD"[^>]*>([^<]*)</span>\s*<span class="sdParams"[^>]*>([^<]*)</span>')
@@ -334,6 +334,12 @@ def parse(out):
                         f["la"], f["lo"] = dest((pv["la"], pv["lo"]), f["crs"], f["d"]); f["dr"] = 1
                     elif nx and "la" in nx and nx.get("crs") is not None and nx.get("d") and nx.get("pt") in ("TF", "CF"):
                         f["la"], f["lo"] = dest((nx["la"], nx["lo"]), (nx["crs"] + 180) % 360, nx["d"]); f["dr"] = 1
+                known = {f["n"]: (f["la"], f["lo"]) for f in fixes if "la" in f}
+                for f in fixes:  # ชื่อเดียวกันในเส้นเดียวกัน (เช่น missed กลับมาจุดเดิม) ใช้พิกัดเดียวกัน
+                    if "la" not in f and f["n"] in known:
+                        f["la"], f["lo"] = known[f["n"]]
+            # คำ 3 ตัวอักษรที่ไม่ใช่เครื่องช่วยฯ ที่รู้จัก = คำจากข้อความ/OCR ไม่ใช่จุด → ตัดทิ้ง
+            fixes = [f for f in fixes if "la" in f or not re.fullmatch(r"[A-Z]{1,3}", f["n"])]
             unk = [f["n"] for f in fixes if "la" not in f]
             fixes = [f for f in fixes if "la" in f]
             if hm and hm.group(1) in STOP:
@@ -342,6 +348,10 @@ def parse(out):
                 hm = None
                 for h in TB[1]:
                     hc = next(((f["la"], f["lo"]) for f in fixes if f["n"] == h["n"]), None) or pick(F, h["n"], icao, ref)
+                    if not hc and len(h["n"]) >= 3:  # OCR ตัดท้ายชื่อ (PUKO → PUKOM)
+                        cand = [f for f in fixes if f["n"].startswith(h["n"])]
+                        if len(cand) == 1:
+                            h = dict(h, n=cand[0]["n"]); hc = (cand[0]["la"], cand[0]["lo"])
                     if not hc:
                         unk.append(h["n"] + "(hold)"); continue
                     hold.append({"n": h["n"], "la": hc[0], "lo": hc[1], "inb": h.get("crs"), "turn": h.get("turn", "R"),
@@ -350,6 +360,10 @@ def parse(out):
                     st["hold"] += 1
             if hm:
                 hn = hm.group(1); hc = pick(F, hn, icao, ref)
+                if not hc:
+                    cand = [f for f in fixes if f["n"].startswith(hn) or f["n"] == hn]
+                    if len(cand) == 1:
+                        hn = cand[0]["n"]; hc = (cand[0]["la"], cand[0]["lo"])
                 tm = re.search(r"HOLDING[\s\S]{0,400}?(\d(?:\.\d)?)\s*MIN", txt)
                 if hc:
                     # ขาเข้า: ถ้าจุดคอยอยู่ในลำดับเข้า → ทิศไปจุดถัดไป, ไม่เช่นนั้น → ทิศจากจุดก่อนหน้าในเส้น Missed
