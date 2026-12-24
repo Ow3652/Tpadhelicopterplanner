@@ -6,6 +6,15 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.19 (24 ธ.ค. 2569)
+ARC lead-in + กล่องสนามบิน (RWY บรรทัด 2, Dropdown) + Aerodrome chart + ลากเส้นทางไป fix approach + สีเส้น Approach (handoff\Approach-v4919.md)
+- **DME ARC lead-in (ทุก procedure)**: IAF นอกวง ARC (เช่น 17 D กับ ARC 15 D) = บินเข้าหา VOR ตาม radial ของ IAF ถึงวง + รัศมีเลี้ยว (≤ 1.5 NM) แล้วโค้งต่อเนื่องเข้าวง (ไม่หักมุม) · ออกจากวงเข้าแนว final ก็เป็นโค้งเช่นกัน (เมื่อชาร์ตไม่กำหนด lead radial) · VTPP ตรวจแล้วตรงชาร์ตรอบปัจจุบัน (DAMRI R-065 / VELDI R-097 / NIVUS R-279 / NOGEM R-181 ที่ 17.0D)
+- **กล่องสนามบิน**: บรรทัด 2 "Airport · VTPP · RWY 14/32" (RWY สีแดงอ่อน, เอาบรรทัด RWY แยกออก) · INSTRUMENT APPROACH และ VFR เป็น **dropdown** (สูง ≥ 40 px, "— เลือก approach —" = ล้างเส้น, รายการที่ข้อมูลไม่ครบ/ไม่มีเส้นมีวงเล็บ "ดูชาร์ต") · ปุ่ม **📄 Approach chart** / **🗺 Aerodrome chart** อยู่แถวเดียวกับ METAR/TAF
+- **Aerodrome chart** (ผู้ใช้เลือก 3 ชนิด): Aerodrome Chart + Aerodrome Ground Movement + Aircraft Parking/Docking (ไม่เอา Obstacle) — 38 สนามบิน 75 ชาร์ต 79 หน้า · ตัวดึง `aip_approaches.py` → `apr.json` `ad[ICAO].adc` → Tpadapc `build_charts.py` → `APR0[ICAO].a` · หน้าต่างลอยตัวเดิม (‹ › ทุกหน้า) · ออฟไลน์ในแคช `apr-charts` เดิม (สนามบินในเส้นทาง + Offline check)
+- **ลากเส้นทาง** (ลากเส้น/ย้ายจุด) ดูด fix ของ procedure ที่วาดอยู่ได้ (ชื่อ + พิกัดของ fix)
+- **สีเส้น Approach** ใน LAYER ต่อจาก Border (ตัวเลือกสีแบบเขตจังหวัด) ใช้กับทุก procedure + ป้ายลอย · ป้ายบนแผนที่โทนเข้มกว่า · missed คงเส้นประ · จำค่า `heliAprCol` · ค่าเริ่ม #d81b60
+- ทดสอบ: t4300 33 · t4301 44 · t4400 38 · t4410 13 · t4500 48 · t4600 57 · t4700 186 · t4911 20 · t4912 27 · t4913 39 · t4916 40 · t4917 22 · t4918 21 — ผ่านทั้งหมด — Playwright/Chromium จำลอง PC + iPad Pro 11 ไม่ใช่เครื่องจริง
+
 ## v4.9.18 (24 ธ.ค. 2569)
 DME ARC + ป้าย procedure เปิดกล่องสนามบิน + แตะ fix ของ approach (handoff\Approach-v4918.md)
 - **ขาโค้ง DME ARC / ขาออกตาม radial**: ข้อมูลจาก `tools/aip/apr_arcs.json` (อ่านจากภาพชาร์ต ตรวจทุกรอบ AIRAC — ข้อความ `chk` ต้องอยู่ในชาร์ต, fix ต้องมี, พิกัดจาก radial/DME คลาด ≤ 1.5 NM) → `apr.json` → `APR0` (ขา `a` = ARC, `d` = radial) · 19 procedures (รายชื่อท้าย handoff) · แอปวาดโค้งจริงรอบ VOR (ก้าว ≤ 2°) ถึง lead radial หรือจุดตัดแนว final · ขา radial = VOR → จุด DME → เลี้ยวเข้า IF ตามแนว final · ป้าย "ARC 15D PSL" / "R-152 PSL CAT A,B" · missed approach มี ARC ได้ (เช่น VTCC)

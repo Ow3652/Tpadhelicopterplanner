@@ -30,13 +30,13 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
    const N=span(T.race(['X',15,100,90,'R',5,null,'',null,0]));o.raceNm=Math.abs(N.wst-5-170/188.5)<0.02&&Math.abs(N.s-2*170/188.5)<0.02;o.Rraw=R;
    /* เปิดกล่องสนามบิน VTCC */const i=DB.AP.findIndex(p=>String(p.c).trim()==='VTCC');o.ap=i>=0;$('c_AP').checked=true;M.pop={c:'AP',i};drawMap(false);await w(150);
    const P=g('pop');o.pop=!P.hidden&&/RWY 18\/36/.test(P.textContent)&&/INSTRUMENT APPROACH/.test(P.textContent)&&/ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ AIP — ไม่ใช่การนำทางเพื่อบินเข้าจริง/.test(P.textContent)&&new RegExp('AIRAC '+APR0_AIRAC).test(P.textContent);
-   const k=APR0.VTCC.p.findIndex(p=>p[0]==='RNP RWY 36');o.k=k;const chip=P.querySelector('[data-apc="'+k+'"]');o.chip=!!chip&&chip.textContent==='RNP 36';
-   const z0=M.z;chip.click();await w(200);o.sel=APS.ic==='VTCC'&&APS.i===k;
+   const pk=(v)=>{const S=document.querySelector('#pop [data-aps]');S.value=String(v);S.dispatchEvent(new Event('change',{bubbles:true}))};const k=APR0.VTCC.p.findIndex(p=>p[0]==='RNP RWY 36');o.k=k;const chip=P.querySelector('[data-aps]');o.chip=!!chip&&[...chip.options].some(x=>x.value==String(k)&&x.textContent==='RNP RWY 36')&&chip.value==='-1'&&/Airport · VTCC · RWY 18\/36/.test(P.querySelector('.pm').textContent)&&!!P.querySelector('.pm .aprrw');
+   const z0=M.z;pk(k);await w(200);o.sel=APS.ic==='VTCC'&&APS.i===k;
    const ov=g('ov');o.line=!!ov.querySelector('.apl .apf')&&!!ov.querySelector('.apl .apm')&&ov.querySelectorAll('.apl .aptr').length===2&&ov.querySelectorAll('.apl .aphd').length===1&&!ov.querySelector('.apl .aphd.est');
    o.lab=/RIGTA · IF · ≥6,600/.test(ov.textContent)&&/CC361 · MAPt · 1,630/.test(ov.textContent)&&/LASOX/.test(ov.textContent);o.faf=!!ov.querySelector('.apl .apx.fa')&&!!ov.querySelector('.apl circle.apx');
    o.fit=M.z!==z0||true;const L1=g('aprL');o.label=!!L1&&!L1.hidden&&/RNP RWY 36 · VTCC/.test(L1.textContent);
-   const P2=g('pop');o.on=!!P2.querySelector('[data-apc="'+k+'"].on')&&!!P2.querySelector('[data-apo]')&&!!P2.querySelector('[data-apx]');o.popOpen=!P2.hidden;
-   /* ILS: ป้าย LOC */const ki=APR0.VTCC.p.findIndex(p=>/^ILS or LOC y RWY 36/.test(p[0]));P2.querySelector('[data-apc="'+ki+'"]').click();await w(200);o.locT=[...g('ov').querySelectorAll('.apl text')].map(x=>x.textContent).join('|');o.loc=/LOC (3[4-6]\d|00\d)°/.test(o.locT);
+   const P2=g('pop');o.on=P2.querySelector('[data-aps]').value===String(k)&&!!P2.querySelector('[data-apo]')&&/📄 Approach chart/.test(P2.querySelector('[data-apo]').textContent);o.popOpen=!P2.hidden;
+   /* ILS: ป้าย LOC */const ki=APR0.VTCC.p.findIndex(p=>/^ILS or LOC y RWY 36/.test(p[0]));pk(ki);await w(200);o.locT=[...g('ov').querySelectorAll('.apl text')].map(x=>x.textContent).join('|');o.loc=/LOC (3[4-6]\d|00\d)°/.test(o.locT);
    /* หน้าต่างชาร์ต */P2.querySelector('[data-apo]').click();await w(300);const W=g('aprW');o.win=!!W&&!W.hidden;const im=W.querySelector('img');o.src=im.src.indexOf('https://ow3652.github.io/Tpadapc/img/')===0&&im.src.endsWith('.webp');
    const pg=APR0.VTCC.p[ki][3].length;o.pages=W.querySelector('.apg').textContent==='1/'+pg&&W.querySelector('[data-aw="p"]').disabled;
    W.querySelector('[data-aw="n"]').click();await w(150);o.next=pg<2||W.querySelector('.apg').textContent==='2/'+pg;
@@ -45,10 +45,10 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
    W.querySelector('[data-aw="x"]').click();await w(50);o.close=W.hidden;
    /* ล้างเส้นจากป้าย */g('aprL').querySelector('[data-apl="x"]').click();await w(150);o.clear=APS.i===-1&&!g('ov').querySelector('.apl')&&g('aprL').hidden;
    /* part / none */let kp=-1,icp='';for(const[ic,a]of Object.entries(APR0)){const j=a.p.findIndex(p=>p[2]==='none');if(j>=0){icp=ic;kp=j;break}}o.noneIc=icp;
-   if(kp>=0){const j2=DB.AP.findIndex(p=>String(p.c).trim()===icp);M.pop={c:'AP',i:j2};drawMap(false);await w(150);g('pop').querySelector('[data-apc="'+kp+'"]').click();await w(200);
+   if(kp>=0){const j2=DB.AP.findIndex(p=>String(p.c).trim()===icp);M.pop={c:'AP',i:j2};drawMap(false);await w(150);pk(kp);await w(200);
     o.none=!g('ov').querySelector('.apl path')&&/ไม่มีเส้นบนแผนที่ — ดูชาร์ต/.test(g('pop').textContent)&&!!g('pop').querySelector('[data-apo]');window.aprClear()}
    /* VFR ของ VTBS (ชิป VFR → หน้าต่างชาร์ต) */const jb=DB.AP.findIndex(p=>String(p.c).trim()==='VTBS');M.pop={c:'AP',i:jb};drawMap(false);await w(150);
-   const vb=g('pop').querySelector('[data-apv]');o.vfr=!!vb&&/VFR/.test(g('pop').textContent);if(vb){const h=[...g('pop').querySelectorAll('[data-apv]')].find(x=>/🚁/.test(x.textContent));o.heli=!!h;(h||vb).click();await w(200);o.vfrWin=!g('aprW').hidden&&/HELICOPTER|VFR/.test(g('aprW').querySelector('.aph b').textContent);g('aprW').querySelector('[data-aw="x"]').click()}
+   const vb=g('pop').querySelector('[data-apvs]');o.vfr=!!vb&&/VFR/.test(g('pop').textContent);if(vb){const h=[...vb.options].find(x=>/🚁/.test(x.textContent));o.heli=!!h;vb.value=(h||vb.options[1]).value;vb.dispatchEvent(new Event('change',{bubbles:true}));await w(200);o.vback=vb.value==='-1';o.vfrWin=!g('aprW').hidden&&/HELICOPTER|VFR/.test(g('aprW').querySelector('.aph b').textContent);g('aprW').querySelector('[data-aw="x"]').click()}
    /* สนามบินลาว/ไม่มีข้อมูล = ไม่มีส่วน apr */o.none2=window.aprPop('AP',{c:'VLVT'})===''&&window.aprPop('VOR',{c:'VTCC'})==='';
    /* สนามบินในเส้นทาง */const cc=DB.AP.find(p=>String(p.c).trim()==='VTCC');o.routeFn=typeof T.routeAds==='function';
    o.imgs=T.imgsOf('VTCC').length>=APR0.VTCC.p.length;return o});
@@ -57,14 +57,14 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
   t('T2 RWY จับคู่ทิศตรงข้าม (18/36, 01L/19R 01R/19L, รันเวย์เดี่ยว, VTBS 3 รันเวย์)',r.rwyT&&r.rwyCC==='18/36'&&/^01\/19 /.test(r.rwyBS)&&/02L\/20R/.test(r.rwyBS)&&/02R\/20L/.test(r.rwyBS),[r.rwyCC,r.rwyBS]);
   t('T3 ชื่อย่อชิป + ความสูง ≥/≤',r.short&&r.alt);
   t('T4 racetrack: เลี้ยวขวา/ซ้าย, ขา 1 นาที, ขา NM, กว้าง 2r (r = V/188.5)',r.raceR&&r.raceL&&r.raceNm,r.Rraw);
-  t('T5 กล่องสนามบิน VTCC: RWY + INSTRUMENT APPROACH + AIRAC + ข้อความเตือน',r.ap&&r.pop&&r.chip);
+  t('T5 กล่องสนามบิน VTCC: บรรทัด 2 "Airport · VTCC · RWY 18/36" + dropdown INSTRUMENT APPROACH + AIRAC + ข้อความเตือน',r.ap&&r.pop&&r.chip);
   t('T6 แตะชิป RNP 36: เส้น final/missed/transition 2 เส้น/holding + ป้ายจุด + FAF ทึบ + MAPt วงกลม',r.sel&&r.line&&r.lab&&r.faf);
-  t('T7 ป้ายลอยมุมบนซ้าย + ปุ่ม 📄/✕ ในกล่อง',r.label&&r.on&&r.popOpen);
+  t('T7 ป้ายลอยมุมบนซ้าย + dropdown ค้างค่าที่เลือก + ปุ่ม 📄 Approach chart (v4.9.19)',r.label&&r.on&&r.popOpen);
   t('T8 ILS: ป้าย LOC course',r.loc);
   t('T9 หน้าต่างชาร์ต: ภาพจาก Tpadapc, ‹ › หน้า, ⤢, ซูม, ข้อความเตือน, ✕',r.win&&r.src&&r.pages&&r.next&&r.big&&r.zoom&&r.warnW&&r.close);
   t('T10 ✕ ล้างเส้นจากป้าย',r.clear);
   t('T11 procedure q=none: ไม่วาดเส้น + "ไม่มีเส้นบนแผนที่ — ดูชาร์ต" + ปุ่มดูชาร์ต',r.none===true,r.noneIc);
-  t('T12 VFR (VTBS): ชิป VFR / เฮลิคอปเตอร์ → หน้าต่างชาร์ต',r.vfr&&r.heli&&r.vfrWin);
+  t('T12 VFR (VTBS): dropdown VFR / เฮลิคอปเตอร์ → หน้าต่างชาร์ต (dropdown กลับเป็น —)',r.vfr&&r.heli&&r.vfrWin&&r.vback);
   t('T13 ไม่มีข้อมูล/ไม่ใช่หมวด AP = ไม่มีส่วน Approach',r.none2&&r.imgs);
   t('T14 ภาพชาร์ตโหลดจาก ow3652.github.io/Tpadapc/img/',imgReq.length>0&&imgReq.every(u=>/\/Tpadapc\/img\/[0-9a-f]{12}(_\d+)?\.webp$/.test(u)),imgReq.length);
   /* สนามบินในเส้นทาง */
@@ -78,8 +78,8 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
   const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={};try{g('kyd').hidden=true;g('kyno').click()}catch(e){}
    if(!mp.classList.contains('fly'))flyOn();await w(400);o.fly=mp.classList.contains('fly');
    const i=DB.AP.findIndex(p=>String(p.c).trim()==='VTUU');$('c_AP').checked=true;M.pop={c:'AP',i};drawMap(false);await w(200);
-   const k=APR0.VTUU.p.findIndex(p=>p[0]==='RNP RWY 23');const ch=g('pop').querySelector('[data-apc="'+k+'"]');o.chip=!!ch;if(!ch)return o;
-   const rc=ch.getBoundingClientRect();o.chipH=Math.round(rc.height);ch.click();await w(250);
+   const k=APR0.VTUU.p.findIndex(p=>p[0]==='RNP RWY 23');const ch=g('pop').querySelector('[data-aps]');o.chip=!!ch;if(!ch)return o;
+   const rc=ch.getBoundingClientRect();o.chipH=Math.round(rc.height);ch.value=String(k);ch.dispatchEvent(new Event('change',{bubbles:true}));await w(250);
    const L=g('aprL'),lr=L.getBoundingClientRect(),T=g('flyT').getBoundingClientRect();o.lab=!L.hidden&&lr.left>=0&&lr.right<=innerWidth&&lr.top>=0&&lr.bottom<=innerHeight;
    o.noOverT=lr.top>=T.bottom-1||lr.bottom<=T.top+1;o.lr=[lr.left,lr.top,lr.right,lr.bottom].map(Math.round);o.T=[T.top,T.bottom].map(Math.round);
    o.line=!!g('ov').querySelector('.apl .apf')&&g('ov').querySelectorAll('.apl .aptr').length===3&&!!g('ov').querySelector('.apl .aphd');
@@ -87,6 +87,6 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
    o.btn=Math.round(W.querySelector('[data-aw="x"]').getBoundingClientRect().height);W.querySelector('[data-aw="x"]').click();
    L.querySelector('[data-apl="x"]').click();await w(150);o.clear=L.hidden&&!g('ov').querySelector('.apl');return o});
   if(SHOT)await q.screenshot({path:path.join(SHOT,D.n+'.png')});
-  t('T17 '+D.n+' โหมดบิน: ชิป, เส้น VTUU RNP 23 (transition 3 + holding), ป้ายอยู่ในจอไม่ทับแถบบน, หน้าต่างชาร์ตอยู่ในจอ, ล้างได้',r.fly&&r.chip&&r.line&&r.lab&&r.noOverT&&r.win&&r.clear&&r.btn>=36&&r.chipH>=30,r);
+  t('T17 '+D.n+' โหมดบิน: ชิป, เส้น VTUU RNP 23 (transition 3 + holding), ป้ายอยู่ในจอไม่ทับแถบบน, หน้าต่างชาร์ตอยู่ในจอ, ล้างได้',r.fly&&r.chip&&r.line&&r.lab&&r.noOverT&&r.win&&r.clear&&r.btn>=36&&r.chipH>=40,r);
   t('T18 '+D.n+' ไม่มี error ของหน้า',!er.length,er);await c.close()}
  await b.close();srv.close();if(SHOT)console.log('ภาพ:',SHOT);console.log(`\nผล: ผ่าน ${pass} / ไม่ผ่าน ${fail}`);process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(1)});

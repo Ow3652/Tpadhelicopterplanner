@@ -1,4 +1,4 @@
-// ทดสอบ v4.9.18 (handoff\Approach-v4918.md): DME ARC + ขาออกตาม radial, ป้าย procedure เปิดกล่องสนามบิน, แตะ fix ของ approach
+// ทดสอบ v4.9.18–v4.9.19 (handoff\Approach-v4918.md, Approach-v4919.md): DME ARC + ขาออกตาม radial, ป้าย procedure เปิดกล่องสนามบิน, แตะ fix ของ approach
 // Playwright/Chromium จำลอง PC / iPad Pro 11 (ไม่ใช่เครื่องจริง) · ตัดเน็ตภายนอก
 // รัน: node tests/t4918.js (เปิดเซิร์ฟเวอร์ชั่วคราวพอร์ต 8798 เอง) · SHOT=1 บันทึกภาพไว้ในโฟลเดอร์ชั่วคราวของระบบ
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const http=require('http');const os=require('os');
@@ -29,9 +29,12 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
    /* ทิศ R (DAMRI = ตามเข็ม: radial เพิ่ม) / L (NIVUS = ทวนเข็ม) */
    const dirOf=nm=>{const s=p[5].find(x=>x[0]===nm);const P=G.legPath(p,FX,s,null,()=>{}).filter(q=>Math.abs(G.dNM(PSL,q)-15)<0.05);const a=bT(PSL,P[0]),b2=bT(PSL,P[Math.min(4,P.length-1)]);return((b2-a+540)%360)-180>0?'R':'L'};
    o.dirD=dirOf('DAMRI');o.dirN=dirOf('NIVUS');
-   /* ปลายโค้งอยู่บนแนว final ผ่าน PUGAN (ทิศ PUGAN→POSIL) */
-   {const s=p[5].find(x=>x[0]==='DAMRI'),P=G.legPath(p,FX,s,null,()=>{}),PU=FX.get('PUGAN'),PO=FX.get('POSIL');const A=P.filter(q=>Math.abs(G.dNM(PSL,q)-15)<0.05),E=A[A.length-1];
-    const fin=bT([PU[2],PU[3]],[PO[2],PO[3]]),back=bT(E,[PU[2],PU[3]]);o.join=+Math.abs(((back-fin+540)%360)-180).toFixed(1)}
+   /* v4.9.19 lead-in: IAF นอกวง (17 D) → เข้าตาม radial ของ IAF แล้วโค้งต่อเนื่องเข้าวง · ออกจากวงโค้งเข้าแนว final ผ่าน PUGAN · ไม่มีมุมหัก (> 25° ต่อจุด) */
+   {const PU=FX.get('PUGAN'),PO=FX.get('POSIL'),fin=bT([PU[2],PU[3]],[PO[2],PO[3]]);o.lead=[];o.turn=0;o.join=99;
+    ['DAMRI','VELDI','NIVUS','NOGEM'].forEach(nm=>{const s=p[5].find(x=>x[0]===nm),P=G.legPath(p,FX,s,null,()=>{}),f=FX.get(nm),rI=bT(PSL,[f[2],f[3]]),dI=G.dNM(PSL,[f[2],f[3]]);
+     const L1=P[1];o.lead.push([nm,+dI.toFixed(1),+G.dNM(PSL,L1).toFixed(2),+Math.abs(((bT(PSL,L1)-rI+540)%360)-180).toFixed(2)]);
+     let mt=0;const Q=P.filter((q,i)=>!i||G.dNM(q,P[i-1])>0.02);for(let i=1;i<Q.length-1;i++){const h1=bT(Q[i-1],Q[i]),h2=bT(Q[i],Q[i+1]);mt=Math.max(mt,Math.abs(((h2-h1+540)%360)-180))}o.turn=Math.max(o.turn,+mt.toFixed(1));
+     const E=P[P.length-2],back=bT(E,[PU[2],PU[3]]);o.join=Math.min(o.join,99)&&Math.max(o.join===99?0:o.join,+Math.abs(((back-fin+540)%360)-180).toFixed(1));o.endPU=G.dNM(P[P.length-1],[PU[2],PU[3]])<0.01})}
    /* T2: ขาออก radial R-152 (ทิศจริง 151) ถึง 13 DME แล้วเลี้ยวเข้า PUGAN */
    const rs=p[5].filter(s=>s.some(x=>x&&x.d));o.nRad=rs.length;o.rad=rs.map(s=>{const d=s.find(x=>x&&x.d).d,P=G.legPath(p,FX,s,null,()=>{});const D=G.dstLL(d[0],d[1],d[2],d[3]);
     const hasD=P.some(q=>G.dNM(q,D)<0.01),end=P[P.length-1],PU=FX.get('PUGAN');return{lab:d[4],start:G.dNM(P[0],PSL)<0.01,hasD,dme:+G.dNM(PSL,D).toFixed(2),end:G.dNM(end,[PU[2],PU[3]])<0.01,n:P.length}});
@@ -44,7 +47,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
    let n=0,bad=[];for(const[ic,a]of Object.entries(APR0))a.p.forEach((pp,j)=>{if(!JSON.stringify(pp[5]).match(/"[ad]":/)&&!JSON.stringify(pp[6]).match(/"[ad]":/))return;n++;try{window.aprSelect(ic,j);drawMap(false);if(!g('ov').querySelector('.apl .apf'))bad.push(ic+' '+pp[0])}catch(e){bad.push(ic+' '+e.message)}});
    o.nSpec=n;o.bad=bad;window.aprSelect('VTPP',k);await w(200);return o},'('+PREP.toString()+')');
   console.log(JSON.stringify(r));
-  t('T1 VTPP ILS y 32: ARC 15D PSL 4 ขา — จุดบนโค้งห่าง PSL 15 NM ก้าว ≤ 2°, DAMRI ตามเข็ม/NIVUS ทวนเข็ม, ปลายโค้งอยู่บนแนว final ผ่าน PUGAN',r.api&&r.nArc===4&&r.arcOk&&r.step<=2.01&&r.dirD==='R'&&r.dirN==='L'&&r.join<1.5,{nArc:r.nArc,step:r.step,dirD:r.dirD,dirN:r.dirN,join:r.join});
+  t('T1 VTPP ILS y 32: ARC 15D PSL 4 ขา — จุดบนโค้งห่าง PSL 15 NM ก้าว ≤ 2°, DAMRI ตามเข็ม/NIVUS ทวนเข็ม, lead-in จาก IAF 17 D ตาม radial แล้วโค้งต่อเนื่องเข้าวง/ออกเข้าแนว final ผ่าน PUGAN (ไม่มีมุมหัก > 25°) (v4.9.19)',r.api&&r.nArc===4&&r.arcOk&&r.step<=2.01&&r.dirD==='R'&&r.dirN==='L'&&r.join<1.5&&r.endPU&&r.turn<=25&&r.lead.every(x=>x[1]>16.5&&x[2]>15.3&&x[2]<x[1]&&x[3]<0.5),{nArc:r.nArc,step:r.step,dirD:r.dirD,dirN:r.dirN,join:r.join,turn:r.turn,lead:r.lead});
   t('T2 ขาออก PSL R-152 / R-165 ถึง 13 DME แล้วเลี้ยวเข้า PUGAN',r.nRad===2&&r.rad.every(x=>x.start&&x.hasD&&Math.abs(x.dme-13)<0.02&&x.end&&x.n>8)&&/CAT A,B/.test(r.rad[0].lab)&&/CAT C,D/.test(r.rad[1].lab),r.rad);
   t('T3 แผนที่: เส้น transition 6 เส้น + ป้าย ARC 15D PSL / R-152 / R-165',r.tr===6&&r.labs.includes('ARC 15D PSL')&&r.labs.some(x=>/^R-152 PSL/.test(x))&&r.labs.some(x=>/^R-165 PSL/.test(x)),{tr:r.tr,labs:r.labs});
   t('T4 VTCC missed: ARC 12D CMA สิ้นสุดที่ radial 120.1° (ทิศจริง)',r.ccArc&&r.ccEnd&&Math.abs(r.ccEnd[0]-12)<0.05&&Math.abs(r.ccEnd[1]-120.1)<0.6,r.ccEnd);
@@ -77,6 +80,21 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   await q.locator('#aprL [data-apl="x"]').dblclick();await q.waitForTimeout(400);
   const cl=await q.evaluate(()=>({pop:M.pop,sel:APS.i,lab:document.getElementById('aprL').hidden,ov:!!document.querySelector('#ov .apl'),af:(DB.AF||[]).length}));
   t('T10 ✕ ล้างเส้น/ปิดกล่อง fix และไม่นับเป็นดับเบิลคลิก',!cl.pop&&cl.sel===-1&&cl.lab&&!cl.ov&&cl.af===0,cl);
+  /* v4.9.19: ลากเส้นทางไปดูด fix ของ approach + สีเส้นใน LAYER */
+  await q.evaluate(async()=>{const k=APR0.VTPP.p.findIndex(p=>/^ILS or LOC y RWY 32/.test(p[0]));window.aprSelect('VTPP',k);await new Promise(z=>setTimeout(z,200));
+   const f=$('fmt').value,A=DB.AF.find(x=>x.n==='PUGAN'),B=DB.AF.find(x=>x.n==='POSIL');pts.length=0;pts.push({name:'XA',lat:fc(A.la+0.15,true,f),lon:fc(A.lo+0.15,false,f)},{name:'XB',lat:fc(B.la-0.15,true,f),lon:fc(B.lo+0.2,false,f)});drawPts();M.pop=null;M.fitPts=[{la:A.la+0.15,lo:A.lo+0.15},{la:B.la-0.15,lo:B.lo+0.2}];drawMap(true);/* กล่องกราฟความสูงบังกลางแผนที่ */document.querySelectorAll('#pfbx,#mprof').forEach(e=>e.style.display='none')});
+  await q.waitForTimeout(400);
+  const lg=await q.evaluate(()=>{const l=document.querySelector('#ov [data-leg="0"]');if(!l)return null;const r=mp.getBoundingClientRect(),z=M.z,ox=M.cx-mp.clientWidth/2,oy=M.cy-mp.clientHeight/2;const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1'),x2=+l.getAttribute('x2'),y2=+l.getAttribute('y2');
+   const B=DB.AF.find(x=>x.n==='POSIL'),qq=wp(B.la,B.lo,z);const o2=document.getElementById('ov').getBoundingClientRect(),sx=r.left+(x1+x2)/2,sy=r.top+(y1+y2)/2;const t0=document.elementFromPoint(sx,sy);return{top:t0&&(t0.tagName+'#'+t0.id+' in '+(t0.parentElement&&t0.parentElement.id)+' legs:'+document.querySelectorAll('#ov [data-leg]').length+' ovpe:'+getComputedStyle(document.querySelector('#ov [data-leg]')).pointerEvents),o2:[o2.left,o2.top],sx,sy,tx:r.left+qq[0]-ox+6,ty:r.top+qq[1]-oy+5}});
+  if(lg){await q.mouse.move(lg.sx,lg.sy);await q.mouse.down();for(let i=1;i<=8;i++){await q.mouse.move(lg.sx+(lg.tx-lg.sx)*i/8,lg.sy+(lg.ty-lg.sy)*i/8);await q.waitForTimeout(30)}await q.mouse.up();await q.waitForTimeout(300)}
+  const sn=await q.evaluate(()=>{const B=DB.AF.find(x=>x.n==='POSIL'),v=calcData.valid;const m=v.find(p=>p.name==='POSIL');return{names:v.map(p=>p.name),on:!!m&&Math.abs(m.la-B.la)<0.001&&Math.abs(m.lo-B.lo)<0.001}});
+  t('T19 ลากเส้นทางไปใกล้ fix POSIL = ดูดเป็นจุด POSIL (ชื่อ + พิกัดของ fix) (v4.9.19)',lg&&sn.on&&sn.names.length===3,{lg,sn});
+  const cl2=await q.evaluate(async()=>{const o={};const fp=document.getElementById('fapc');o.inp=!!fp;const lab=fp&&fp.closest('label'),prev=lab&&lab.previousElementSibling;o.afterBorder=!!prev&&/Border/.test(prev.textContent);
+   fp.value='#2e7d32';fp.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(z=>setTimeout(z,200));o.var=mp.style.getPropertyValue('--apc');o.ls=localStorage.getItem('heliAprCol');
+   const pth=document.querySelector('#ov .apl .apf');o.stroke=pth?getComputedStyle(pth).stroke:'';o.dash=getComputedStyle(document.querySelector('#ov .apl .apm')).strokeDasharray;return o});
+  t('T20 LAYER: สีเส้น Approach ต่อจาก Border → เส้นทุก procedure เปลี่ยนสี + จำค่า (missed คงเส้นประ)',cl2.inp&&cl2.afterBorder&&cl2.var==='#2e7d32'&&cl2.ls==='#2e7d32'&&/46, 125, 50/.test(cl2.stroke)&&cl2.dash&&cl2.dash!=='none',cl2);
+  await q.reload();await q.waitForTimeout(1500);const cl3=await q.evaluate(()=>({apc:window.APC,v:mp.style.getPropertyValue('--apc')}));
+  t('T21 สีเส้น Approach คงอยู่หลังโหลดหน้าใหม่',cl3.apc==='#2e7d32'&&cl3.v==='#2e7d32',cl3);
   t('T11 ไม่มี error ของหน้า (PC)',!er.length,er);await c.close()}
  /* ---------- iPad (โหมดบิน, สัมผัส) ---------- */
  {const c=await ctx({viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
@@ -103,6 +121,14 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   /* -D→ เมื่อมีตำแหน่ง */
   const dto=await q.evaluate(async()=>{MLP.on=true;MLP.la=16.9;MLP.lo=100.2;const P=document.getElementById('pop');P.dataset.k='';drawMap(false);await new Promise(z=>setTimeout(z,200));const b=P.querySelector('[data-dt^="P:AF:"]');if(!b)return{b:false};b.click();await new Promise(z=>setTimeout(z,300));return{b:true,dt:!!(window.DT||typeof DT!=='undefined'&&DT),n:typeof DT!=='undefined'&&DT&&DT.t&&DT.t.n}});
   t('T15 iPad: มีตำแหน่ง GPS → ปุ่ม Direct to ไปยัง fix',dto.b&&dto.n==='POSIL',dto);
+  /* v4.9.19: กล่องสนามบินบน iPad — dropdown สูง ≥ 40 px, เลือก "—" = ล้างเส้น, ปุ่ม Aerodrome chart */
+  const bx=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={};const i=DB.AP.findIndex(a=>String(a.c).trim()==='VTPP');M.pop={c:'AP',i};drawMap(false);await w(300);
+   const P=g('pop'),S=P.querySelector('[data-aps]'),V=P.querySelector('[data-apvs]');o.l2=P.querySelector('.pm').textContent;o.h=Math.round(S.getBoundingClientRect().height);o.hv=V?Math.round(V.getBoundingClientRect().height):0;o.val=S.value;o.n=S.options.length;
+   o.sel0=APS.i>=0;S.value='-1';S.dispatchEvent(new Event('change',{bubbles:true}));await w(250);o.cleared=APS.i===-1&&!g('ov').querySelector('.apl')&&g('aprL').hidden&&!P.hidden;o.noApo=!P.querySelector('[data-apo]');
+   const ab=P.querySelector('[data-apa]');o.adc=!!ab;o.nA=(APR0.VTPP.a||[]).length;if(ab){ab.click();await w(300);const W=g('aprW');o.win=!W.hidden&&/Aerodrome chart · VTPP/.test(W.querySelector('.aph b').textContent)&&/AD 2.24/.test(W.querySelector('.apf').textContent);o.pg=W.querySelector('.apg').textContent;o.popOpen=!P.hidden;W.querySelector('[data-aw="x"]').click()}
+   o.imgs=APRT.imgsOf('VTPP').length;o.pgN=(APR0.VTPP.a||[]).reduce((s,c)=>s+c[2].length,0);o.nP=APR0.VTPP.p.length;return o});
+  t('T17 iPad กล่องสนามบิน (v4.9.19): "Airport · VTPP · RWY 14/32" · dropdown INSTRUMENT/VFR สูง ≥ 40 px ค้างค่าที่เลือก · เลือก "—" = ล้างเส้น',/Airport · VTPP · RWY 14\/32/.test(bx.l2)&&bx.h>=40&&bx.hv>=40&&bx.val!=='-1'&&bx.n===bx.nP+1&&bx.sel0&&bx.cleared&&bx.noApo,bx);
+  t('T18 🗺 Aerodrome chart: หน้าต่างลอยตัวเดิม ‹ › ทุกหน้า + รวมในแคชออฟไลน์ของสนามบิน',bx.adc&&bx.nA>=1&&bx.win&&bx.pg==='1/'+bx.pgN&&bx.popOpen&&bx.imgs>=bx.nP+bx.nA,bx);
   if(SHOT)await q.screenshot({path:path.join(SHOT,'ipad.png')});
   t('T16 ไม่มี error ของหน้า (iPad)',!er.length,er);await c.close()}
  await b.close();srv.close();if(SHOT)console.log('ภาพ:',SHOT);console.log(`\nผล: ผ่าน ${pass} / ไม่ผ่าน ${fail}`);process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(1)});
