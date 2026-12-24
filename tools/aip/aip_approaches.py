@@ -134,7 +134,7 @@ def rwys(sec):
             r["brg"] = round((math.degrees(math.atan2(y, x)) + 360) % 360, 1); r["brgc"] = 1
     return out
 
-SUF = re.compile(r"\s*\((?:Tabular description[^)]*|Fix and point list table|Waypoint list table|Verso|Coding table[^)]*)\)\s*$", re.I)
+SUF = re.compile(r"\s*\((?:Tabular description[^)]*|Fix and point list table|Way?p[oi]{2}nt list table|Verso|Coding table[^)]*)\)\s*$", re.I)
 
 def charts(sec):
     """AD 2.24: แถว [ชื่อชาร์ต | ลิงก์ PDF] → กลุ่มตามชื่อหลัก (หน้า Tabular/Fix list/Verso ต่อท้ายกลุ่ม)"""

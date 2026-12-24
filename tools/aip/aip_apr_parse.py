@@ -14,12 +14,12 @@ ONLY ABOVE BELOW AT TO OR VIA FROM AIP NOTE WITH AREA ZONE LIGHT LIGHTS PAPI ALS
 FIX ALTITUDE MINIMUM HEIGHTS RELATED INSTRUMENT AERODROME ANNUAL BARO VISUAL CIRCLING EAST WEST NORTH SOUTH ADDED
 TITLE UNIT SECTOR NOTES OCR WPT NEXT PAGE TABLE LIST POINT COORDINATES PRONUNCIATION""".split())
 COMP = re.compile(r"(?<!\d)(\d{2})(\d{2})(\d{2}(?:\.\d+)?)\s?([NS])\s*[,/]?\s*(\d{3})(\d{2})(\d{2}(?:\.\d+)?)\s?([EW])")
-COORD = re.compile(r"(\d{1,3})\s*°?\s*(\d{2})\s*['’]?\s*(\d{2}(?:\.\d+)?)\s*\"?\s*([NS])\s+(\d{2,3})\s*°?\s*(\d{2})\s*['’]?\s*(\d{2}(?:\.\d+)?)\s*\"?\s*([EW])")
+COORD = re.compile(r"(\d{1,3})\s*[°º]?\s*(\d{2})\s*['’′]?\s*(\d{2}(?:[.,]\d+)?)\s*(?:\"|''|’’|”|″)?\s*([NS])\s*[,/]?\s+(\d{2,3})\s*[°º]?\s*(\d{2})\s*['’′]?\s*(\d{2}(?:[.,]\d+)?)\s*(?:\"|''|’’|”|″)?\s*([EW])")
 SDT = re.compile(r'<span class="SD"[^>]*>([^<]*)</span>\s*<span class="sdParams"[^>]*>([^<]*)</span>')
 
 
 def dms(d, m, s, h):
-    x = int(d) + int(m) / 60 + float(s) / 3600
+    x = int(d) + int(m) / 60 + float(s.replace(',', '.')) / 3600
     return round(-x if h in "SW" else x, 6)
 
 
@@ -183,7 +183,7 @@ def parse(out):
                     if (pick(F, w, icao, ref) or re.fullmatch(r"DE\d{2}[LRC]?", w)) and w not in [s["n"] for s in seq + miss]:
                         miss.append({"n": w, "r": "MA"})
             hold = []
-            hm = re.search(r"(?:proceed|direct|turn\s+\w+)\s+to\s+([A-Z]{2,5}\d{0,3})[^.]*?\bhold", mt, re.I) or \
+            hm = re.search(r"(?i:proceed|direct|turn\s+\w+)\s+(?i:to)\s+([A-Z]{2,5}\d{0,3})(?![a-z])[^.]*?\b(?i:hold)", mt) or \
                 re.search(r"([A-Z]{5}|[A-Z]{2}\d{3})\s+(?:at\s+[^.]*?)?and\s+hold", mt)
             fixes = []; unk = []
             for s in seq + miss:
@@ -194,6 +194,8 @@ def parse(out):
                     fixes.append({"n": s["n"], "r": s["r"], "la": c[0], "lo": c[1]})
                 else:
                     unk.append(s["n"])
+            if hm and hm.group(1) in STOP:
+                hm = None
             if hm:
                 hn = hm.group(1); hc = pick(F, hn, icao, ref)
                 tm = re.search(r"HOLDING[\s\S]{0,400}?(\d(?:\.\d)?)\s*MIN", txt)
