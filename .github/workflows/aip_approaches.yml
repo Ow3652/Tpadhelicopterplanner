@@ -44,6 +44,8 @@ jobs:
       - name: Parse eAIP AD 2
         if: steps.ac.outputs.go == '1'
         working-directory: tools/aip
+        env:
+          OMP_THREAD_LIMIT: "1"
         run: python3 aip_approaches.py "${{ steps.ac.outputs.a }}"
       - name: Publish to branch apr-data
         if: steps.ac.outputs.go == '1'
