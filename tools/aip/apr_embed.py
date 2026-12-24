@@ -10,6 +10,9 @@
       fixes = [[ชื่อ, บทบาท, lat, lon, ความสูง, dr(0/1), ทิศแม่เหล็กขาเข้า|null], ...]
       tr    = [[ชื่อ IAF, ..., ชื่อ IF], ...]       (เส้น transition)
       legs  = [[ชื่อ, บทบาท], ...]                 (final + missed ตามลำดับ, ชื่อซ้ำได้)
+      v4.9.18: ใน tr/legs มีขาพิเศษแทรกได้ (จาก tools/aip/apr_arcs.json ผ่าน aip_apr_parse.py)
+        {"a":[lat VOR, lon VOR, รัศมี NM, "R"|"L", radial เริ่มจริง|null, lead radial จริง|null, ป้าย]}  DME ARC (R = ตามเข็ม)
+        {"d":[lat VOR, lon VOR, radial จริง, DME, ป้าย]}   ขาออกจาก VOR ตาม radial ถึง DME แล้วเลี้ยวเข้าจุดถัดไป
       hold  = [[ชื่อ, lat, lon, ขาเข้าจริง, "L"|"R", ขา NM|null, นาที|null, ความสูง, ความเร็ว|null, est(0/1)], ...]
       thr   = [lat, lon] | null
   v : [[ชื่อชาร์ต VFR, heli(0/1), [ไฟล์ภาพ]], ...]
@@ -42,8 +45,14 @@ def build(J, IDX=None):
             fx = [[f["n"], f.get("r") or "", r6(f["la"]), r6(f["lo"]), f.get("alt") or "", 1 if f.get("dr") else 0,
                    f.get("mcrs")] for f in p.get("fixes", []) if "la" in f]
             names = {f[0] for f in fx}
-            tr = [t for t in (p.get("tr") or []) if len([n for n in t if n in names]) >= 2]
-            lg = [[l["n"], l.get("r") or ""] for l in (p.get("legs") or []) if l["n"] in names]
+
+            def sp(x):
+                if "arc" in x:
+                    a_ = x["arc"]; return {"a": [r6(a_["la"]), r6(a_["lo"]), a_["r"], a_["dir"], a_.get("f"), a_.get("t"), a_["lab"]]}
+                d_ = x["rad"]; return {"d": [r6(d_["la"]), r6(d_["lo"]), d_["t"], d_["d"], d_["lab"]]}
+            tr = [[n if isinstance(n, str) else sp(n) for n in t] for t in (p.get("tr") or [])
+                  if len([n for n in t if isinstance(n, str) and n in names]) >= 2 and all(n in names for n in t if isinstance(n, str))]
+            lg = [sp(l) if "n" not in l else [l["n"], l.get("r") or ""] for l in (p.get("legs") or []) if "n" not in l or l["n"] in names]
             hd = []
             for h in p.get("hold") or []:
                 if h.get("la") is None or h.get("inb") is None:

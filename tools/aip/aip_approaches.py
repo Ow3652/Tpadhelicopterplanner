@@ -330,6 +330,12 @@ try:
     for ic, a in J["ad"].items():
         for p in a["procedures"]:
             L.append(f"| {ic} | {p['name']} | {p.get('q')} | {' '.join(f['n'] for f in p['fixes'])} | {' '.join(p.get('miss', []))} |")
+    ar = J["meta"].get("arcs") or {"ok": [], "bad": []}
+    L += ["", f"## ขาโค้ง DME ARC / radial (tools/aip/apr_arcs.json) — ใช้ได้ {len(ar['ok'])} · ต้องตรวจ {len(ar['bad'])}", ""]
+    L += [f"- ✅ {k}" for k in ar["ok"]]
+    if ar["bad"]:
+        L += ["", "### ต้องตรวจ (ไม่ใช้ข้อมูลขาโค้งของ procedure นี้ — วาดเส้นตรงแบบเดิม จนกว่าจะอ่านชาร์ตใหม่แล้วแก้ apr_arcs.json)", ""]
+        L += [f"- ⚠ {k}: {why}" for k, why in ar["bad"]]
 except Exception as e:
     import traceback; L += ["", "parse ล้มเหลว: " + repr(e), "```", traceback.format_exc(), "```"]
 open(os.path.join(OUT, "apr_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")

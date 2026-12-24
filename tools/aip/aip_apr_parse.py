@@ -423,11 +423,127 @@ def parse(out):
         for v in a["vfr"].get("charts", []):
             v.pop("pages", None)
     J["meta"]["parse"] = st
+    try:
+        apply_arcs(J, F, out)
+    except Exception as e:
+        J["meta"]["arcs"] = {"ok": [], "bad": [["apr_arcs.json", repr(e)]]}
     J["meta"]["fixes"] = len(F)
     json.dump(J, open(os.path.join(out, "apr.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return J, F, st
 
 
+
+ARCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apr_arcs.json")
+
+
+def apply_arcs(J, F, out, path=ARCS):
+    """ขาโค้ง DME ARC / ขาออกตาม radial จาก apr_arcs.json (อ่านจากภาพชาร์ตด้วยตา) — ตรวจกับ AIP รอบนี้ก่อนใช้
+    ไม่ผ่าน = ไม่ใช้ทั้ง procedure (คงเส้นตรงเดิม) แล้วรายงานใน meta.arcs.bad"""
+    res = {"ok": [], "bad": []}
+    if not os.path.exists(path):
+        return res
+    A = json.load(open(path, encoding="utf-8"))
+    nz = lambda x: re.sub(r"\s+", "", str(x)).upper()
+    for key, o in A.items():
+        if key.startswith("_"):
+            continue
+        icao, name = key.split("|", 1)
+        a = J["ad"].get(icao)
+        p = next((q for q in (a or {}).get("procedures", []) if q["name"] == name), None)
+        if not p:
+            res["bad"].append([key, "ไม่พบ procedure ใน AIP รอบนี้"]); continue
+        txt = ""
+        for i in range(len(p.get("chart", []))):
+            fn = os.path.join(out, "raw", "txt", f"{icao}_{p['id']}_{i}.txt")
+            if os.path.exists(fn):
+                txt += open(fn, encoding="utf-8", errors="replace").read() + "\n"
+        T = nz(txt)
+        miss = [c for c in o.get("chk", []) if nz(c) not in T]
+        if miss:
+            res["bad"].append([key, "ข้อความในชาร์ตเปลี่ยน: ไม่พบ " + ", ".join(miss)]); continue
+        var = float(o.get("var", 0)); cn = o["c"]
+        TH = {r["id"]: (r["la"], r["lo"]) for r in a["rwy"] if "la" in r}
+        ref = next(iter(TH.values()), None)
+        FX = {f["n"]: f for f in p["fixes"]}
+        def llp(s_):
+            m = re.fullmatch(r"(\d{2})(\d{2})(\d{2}(?:\.\d+)?)([NS])(\d{3})(\d{2})(\d{2}(?:\.\d+)?)([EW])", s_)
+            return (dms(m.group(1), m.group(2), m.group(3), m.group(4)), dms(m.group(5), m.group(6), m.group(7), m.group(8)))
+        # cll = พิกัด VOR จากตาราง ENR 4.1 (ใช้เมื่อตัวอ่าน ENR 4.1 หาไม่เจอ)
+        cc = llp(o["cll"]) if o.get("cll") else (FX[cn]["la"], FX[cn]["lo"]) if cn in FX else pick(F, cn, icao, ref)
+        if not cc:
+            res["bad"].append([key, f"ไม่พบพิกัด VOR/DME {cn}"]); continue
+        cc = (cc[0], cc[1])
+        tru = lambda m: round((float(m) + var) % 360, 1)
+
+        def rdp(rd):
+            r_, d_ = rd.split("/")
+            return dest(cc, tru(r_), float(d_))
+        err = []; fixes = [dict(f) for f in p["fixes"]]; FX = {f["n"]: f for f in fixes}
+        for n, role, alt, rd, ll in o.get("fix", []):
+            f = FX.get(n)
+            q = rdp(rd) if rd else None
+            if role == "-":  # จุดที่อ่านผิด (ชื่อ/พิกัดของจุดอื่น) → เอาออก
+                fixes = [x for x in fixes if x["n"] != n]; FX.pop(n, None); continue
+            if f is not None and ll:  # พิกัดเดิมผิด (ตัวอ่านเลื่อนแถว) → ใช้พิกัดตามตารางชาร์ต / R-DME
+                c = q if ll == "rd" else llp(ll)
+                f["la"], f["lo"] = round(c[0], 6), round(c[1], 6)
+            if f is None:
+                c = (q if ll == "rd" else llp(ll)) if ll else (pick(F, n, icao, ref) or q)
+                if not c:
+                    err.append(f"{n}: ไม่พบพิกัด"); continue
+                f = {"n": n, "r": "", "la": round(c[0], 6), "lo": round(c[1], 6)}
+                if not ll and q is not None and c is not q and dist(c, q) <= 1.5:
+                    f["rd"] = 1
+                fixes.append(f); FX[n] = f
+            if q is not None and dist((f["la"], f["lo"]), q) > 1.5:
+                err.append(f"{n}: พิกัดไม่ตรง R/D {rd} {cn} ({dist((f['la'], f['lo']), q):.1f} NM)")
+            if role is not None:
+                f["r"] = role
+            if alt is not None:
+                f["alt"] = str(alt)
+
+        def leg(x):
+            if isinstance(x, str):
+                if x not in FX:
+                    err.append(f"{x}: ไม่มีในรายการจุด")
+                return x
+            if "arc" in x:
+                r_, d_, f_, t_ = x["arc"]
+                return {"arc": {"c": cn, "la": cc[0], "lo": cc[1], "r": r_, "dir": d_, "f": tru(f_) if f_ is not None else None,
+                                "t": tru(t_) if t_ is not None else None, "lab": f"ARC {r_:g}D {cn}"}}
+            b_, d_, cat = x["rad"]
+            return {"rad": {"c": cn, "la": cc[0], "lo": cc[1], "brg": b_, "t": tru(b_), "d": d_, "cat": cat,
+                            "lab": f"R-{int(b_):03d} {cn}" + (f" CAT {cat}" if cat else "")}}
+        NT = [[leg(x) for x in t] for t in o.get("tr", [])]
+        LG = None
+        if "legs" in o:
+            LG = [leg(x) if isinstance(x, dict) else (leg(x[0]) and {"n": x[0], "r": x[1]}) for x in o["legs"]]
+        if LG is not None:
+            LG = [x for x in LG if "n" not in x or x["n"] in FX]
+        HD = []
+        for n, inb, turn, mn, alt, spd in o.get("hold", []):
+            f = FX.get(n)
+            if not f:
+                err.append(f"{n}(hold): ไม่มีในรายการจุด"); continue
+            HD.append({"n": n, "la": f["la"], "lo": f["lo"], "inb": tru(inb), "turn": turn, "min": mn, "nm": None, "alt": str(alt), "spd": spd})
+        if err:
+            res["bad"].append([key, "; ".join(err)]); continue
+        first = {t[0] for t in NT}
+        p["fixes"] = fixes
+        p["tr"] = [t for t in p.get("tr", []) if t[0] not in first and all(x in FX for x in t if isinstance(x, str))] + NT
+        if LG is not None:
+            p["legs"] = LG
+        else:
+            p["legs"] = [x for x in p.get("legs", []) if "n" not in x or x["n"] in FX]
+        hn = {h["n"] for h in HD}
+        p["hold"] = [h for h in p.get("hold", []) if h["n"] not in hn] + HD
+        if o.get("q"):
+            p["q"] = o["q"]; p["miss"] = []
+        p["arcs"] = 1
+        res["ok"].append(key)
+    J["meta"]["arcs"] = res
+    return res
+
 if __name__ == "__main__":
     J, F, st = parse(sys.argv[1] if len(sys.argv) > 1 else "out")
-    print(len(F), st)
+    print(len(F), st, json.dumps(J["meta"].get("arcs"), ensure_ascii=False))
