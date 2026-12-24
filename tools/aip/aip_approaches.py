@@ -21,7 +21,18 @@ LOG = []
 def log(*a):
     s = " ".join(str(x) for x in a); print(s); LOG.append(s)
 
+LOCAL = os.environ.get("APR_LOCAL")  # ทดสอบในเครื่อง: โฟลเดอร์ที่มี VTxx.html
+
 def fetch(u, binary=False):
+    if LOCAL and not binary:
+        m = re.search(r"VT-AD-2\.(VT[A-Z]{2})-en-GB", u)
+        if m:
+            return open(os.path.join(LOCAL, m.group(1) + ".html"), encoding="utf-8").read()
+        if "menu" in u:
+            return " ".join(f"VT-AD-2.{f[:4]}-en-GB.html" for f in os.listdir(LOCAL) if f.endswith(".html"))
+        raise IOError("local")
+    if LOCAL:
+        raise IOError("local")
     req = urllib.request.Request(u, headers=UA)
     with urllib.request.urlopen(req, timeout=120) as r:
         b = r.read()
@@ -58,76 +69,115 @@ log("AD 2:", len(ICAOS), " ".join(ICAOS))
 # ---------- 2) อ่านแต่ละสนามบิน ----------
 def section(t, num):
     """ตัด HTML ของหัวข้อ AD 2.num (ถึงหัวข้อถัดไป)"""
-    m = re.search(rf'id="[^"]*AD-2\.{num}"|AD 2\.{num}\b', t)
+    m = re.search(rf'id="[^"]*AD-2\.{num}"', t)
     if not m:
         return ""
     rest = t[m.start():]
-    n = re.search(rf'id="[^"]*AD-2\.{num + 1}"|AD 2\.{num + 1}\b', rest[50:])
+    n = re.search(rf'id="[^"]*AD-2\.{num + 1}"', rest[50:])
     return rest[: (n.start() + 50) if n else len(rest)]
 
+SDT = re.compile(r'<span class="SD"[^>]*>([^<]*)</span>\s*<span class="sdParams"[^>]*>([^<]*)</span>')
+
 def rwys(sec):
-    """AD 2.12: แถว RWY designator + TRUE BRG + ขนาด + พิกัด THR"""
+    """AD 2.12 ทีละแถวของตาราง: เซลล์แรก = ชื่อทางวิ่ง, ค่าอื่นจาก token SD (สำรอง: ข้อความในเซลล์)"""
     out = []
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", sec, flags=re.S | re.I):
-        cells = [strip(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, flags=re.S | re.I)]
-        if not cells:
+    tb = re.search(r"<table.*?</table>", sec, flags=re.S | re.I)
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tb.group(0) if tb else "", flags=re.S | re.I):
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)
+        if len(tds) < 3:
             continue
-        m = re.fullmatch(r"(\d{2}[LRC]?)", cells[0].strip())
-        if not m:
+        c0 = re.sub(r"T[A-Z_]+;[A-Za-z_:.0-9]+;\d+|[;\s]+", " ", strip(tds[0])).split()
+        if not c0 or not re.fullmatch(r"\d{2}[LRC]?", c0[0]):
             continue
-        txt = " | ".join(cells)
-        r = {"id": m.group(1)}
-        b = re.search(r"(\d{3}(?:\.\d+)?)\s*°?\s*(?:T|GEO)?", cells[1] if len(cells) > 1 else "")
-        if b:
-            r["brg"] = float(b.group(1))
-        d = re.search(r"(\d{3,5})\s*x\s*(\d{2,3})", txt)
-        if d:
-            r["len"] = int(d.group(1)); r["wid"] = int(d.group(2))
-        c = re.search(r"(\d{6}(?:\.\d+)?[NS])\s*(\d{7}(?:\.\d+)?[EW])", txt.replace(" ", ""))
-        if c:
-            r["la"] = dd(c.group(1)); r["lo"] = dd(c.group(2))
-        el = re.search(r"THR\s*(?:ELEV)?\s*[:\-]?\s*(\d+(?:\.\d+)?)\s*FT", txt, flags=re.I)
-        if el:
-            r["el"] = float(el.group(1))
-        r["raw"] = txt[:300]
+        r = {"id": c0[0]}; last = None
+        for m in SDT.finditer(tr):
+            v = html.unescape(m.group(1)).strip(); par = m.group(2).strip()
+            if ";VAL_TRUE_BRG;" in par:
+                x = re.search(r"\d+(?:\.\d+)?", v)
+                if x: r["brg"] = float(x.group())
+            elif par.startswith("TRWY;VAL_LEN;") and "len" not in r and v.isdigit():
+                r["len"] = int(v)
+            elif par.startswith("TRWY;VAL_WID") and "wid" not in r and v.isdigit():
+                r["wid"] = int(v)
+            elif ";GEO_LAT;" in par and "la" not in r and re.fullmatch(r"[0-9.]+[NS]", v):
+                r["la"] = dd(v)
+            elif ";GEO_LONG;" in par and "lo" not in r and re.fullmatch(r"[0-9.]+[EW]", v):
+                r["lo"] = dd(v)
+            elif par.startswith("TRWY_CLINE_POINT;VAL_ELEV") and "el" not in r:
+                last = v
+            elif par.startswith("TRWY_CLINE_POINT;UOM_DIST_VER") and last is not None and "el" not in r:
+                try:
+                    r["el"] = round(float(last) * (3.28084 if v.upper() == "M" else 1))
+                except ValueError:
+                    pass
+        txt = re.sub(r"T[A-Z_]+;[A-Za-z_:.0-9]+;\d+", " ", " | ".join(strip(c) for c in tds))
+        if "brg" not in r:
+            b = re.search(r"(\d{3}(?:\.\d+)?)\s*°", strip(tds[1]))
+            if b: r["brg"] = float(b.group(1))
+        if "len" not in r:
+            d = re.search(r"(\d{3,5})\s*x\s*(\d{2,3})", txt)
+            if d: r["len"] = int(d.group(1)); r["wid"] = int(d.group(2))
+        if "la" not in r:
+            c = re.search(r"(\d{6}(?:\.\d+)?[NS])\s*(\d{7}(?:\.\d+)?[EW])", txt.replace(" ", ""))
+            if c: r["la"] = dd(c.group(1)); r["lo"] = dd(c.group(2))
         out.append(r)
+    # ไม่มีทิศจริง → คำนวณจาก THR ถึง THR ของทางวิ่งตรงข้าม
+    for r in out:
+        if "brg" in r or "la" not in r:
+            continue
+        n = int(r["id"][:2]); o = "%02d" % ((n + 18 - 1) % 36 + 1) + {"L": "R", "R": "L"}.get(r["id"][2:], r["id"][2:])
+        q = next((x for x in out if x["id"] == o and "la" in x), None)
+        if q:
+            import math
+            f1, f2 = math.radians(r["la"]), math.radians(q["la"]); dl = math.radians(q["lo"] - r["lo"])
+            y = math.sin(dl) * math.cos(f2); x = math.cos(f1) * math.sin(f2) - math.sin(f1) * math.cos(f2) * math.cos(dl)
+            r["brg"] = round((math.degrees(math.atan2(y, x)) + 360) % 360, 1); r["brgc"] = 1
     return out
 
-def charts(t, sec):
-    """AD 2.24: ชื่อชาร์ต + ลิงก์ PDF"""
-    out = []
-    src = sec or t
-    for m in re.finditer(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', src, flags=re.S | re.I):
-        href = m.group(1); name = strip(m.group(2))
-        # ชื่อชาร์ตอาจอยู่ในเซลล์ก่อนลิงก์
-        if not name or name.lower().endswith(".pdf") or len(name) < 6:
-            pre = strip(src[max(0, m.start() - 600): m.start()])
-            name = (pre.split("\n")[-1] if pre else "")[-160:].strip() or name
-        url = urllib.parse.urljoin(BASE, html.unescape(href))
-        out.append({"name": re.sub(r"\s+", " ", name), "url": url})
-    seen = set(); res = []
-    for c in out:
-        if c["url"] in seen:
+SUF = re.compile(r"\s*\((?:Tabular description[^)]*|Fix and point list table|Waypoint list table|Verso|Coding table[^)]*)\)\s*$", re.I)
+
+def charts(sec):
+    """AD 2.24: แถว [ชื่อชาร์ต | ลิงก์ PDF] → กลุ่มตามชื่อหลัก (หน้า Tabular/Fix list/Verso ต่อท้ายกลุ่ม)"""
+    G = []; idx = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", sec, flags=re.S | re.I):
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)
+        if len(tds) < 2:
             continue
-        seen.add(c["url"]); res.append(c)
-    return res
+        a = re.search(r'href="([^"]+\.pdf)"[^>]*>([^<]*)<', tds[1])
+        if not a:
+            continue
+        name = re.sub(r"\s+", " ", strip(tds[0])).replace("–", "-").strip()
+        url = urllib.parse.urljoin(BASE, html.unescape(a.group(1)))
+        sub = SUF.search(name)
+        base = SUF.sub("", name).strip()
+        key = re.sub(r"\s+", "", base.upper()).replace("ORLOC", "ORLOC")
+        page = {"url": url, "page": a.group(2).strip(), "kind": (sub.group(0).strip(" ()") if sub else "chart")}
+        if key in idx:
+            G[idx[key]]["pages"].append(page)
+        else:
+            idx[key] = len(G); G.append({"name": base, "pages": [page]})
+    return G
 
 def ptype(n):
     u = n.upper()
-    if "CAT II" in u or "CAT 2" in u:
+    if re.search(r"CAT\s*II\b|CAT\s*2\b", u):
         return "skip"
-    if re.search(r"\bVFR\b|VISUAL", u):
+    if u.startswith("VFR") or "VISUAL" in u:
         return "VFR"
+    if not u.startswith("INSTRUMENT APPROACH CHART"):
+        return None
     if re.search(r"\bILS\b|\bLOC\b", u):
         return "ILS"
     if re.search(r"\bRNP\b|\bRNAV\b|\bGNSS\b", u):
         return "RNP"
-    if re.search(r"\bVOR\b", u) and re.search(r"APPROACH|IAC|\bAPP\b|INSTRUMENT", u):
+    if re.search(r"\bVOR\b", u):
         return "VOR"
+    if re.search(r"\bNDB\b", u):
+        return "NDB"
     return None
 
 def rwy_of(n):
-    m = re.search(r"RWY\s*(\d{2}[LRC]?(?:\s*/\s*\d{2}[LRC]?)?)", n.upper())
+    m = re.search(r"RWY\s*(\d{2}[LRC]?(?:\s*/\s*\d{2}[LRC]?)*)", n.upper())
     return m.group(1).replace(" ", "") if m else ""
 
 AP = {}; REP = []
@@ -140,23 +190,28 @@ for icao in ICAOS:
     open(os.path.join(RAW, "ad2", icao + ".html"), "w", encoding="utf-8").write(t)
     s12 = section(t, 12); s24 = section(t, 24); s22 = section(t, 22)
     R = rwys(s12)
-    C = charts(t, s24)
+    C = charts(s24)
     procs = []; vfrc = []
     for c in C:
         k = ptype(c["name"])
         if k == "VFR":
-            vfrc.append(c)
-        elif k in ("ILS", "RNP", "VOR"):
-            procs.append({"id": hashlib.md5(c["url"].encode()).hexdigest()[:8], "type": k, "name": c["name"],
-                          "rwy": rwy_of(c["name"]), "chart": [c["url"]], "legs": [], "fixes": [], "hold": []})
-    if any(p["type"] in ("ILS", "RNP") for p in procs):
-        procs = [p for p in procs if p["type"] != "VOR"]
+            vfrc.append({"name": c["name"], "rwy": rwy_of(c["name"]), "heli": "HELICOPTER" in c["name"].upper(),
+                         "chart": [p["url"] for p in c["pages"]], "pages": c["pages"]})
+        elif k in ("ILS", "RNP", "VOR", "NDB"):
+            procs.append({"id": hashlib.md5(c["pages"][0]["url"].encode()).hexdigest()[:8], "type": k,
+                          "name": re.sub(r"^Instrument Approach Chart\s*-\s*ICAO\s*-\s*", "", c["name"]),
+                          "rwy": rwy_of(c["name"]), "chart": [p["url"] for p in c["pages"]], "pages": c["pages"],
+                          "legs": [], "fixes": [], "hold": []})
+    has = {p["type"] for p in procs}
+    if has & {"ILS", "RNP"}:
+        procs = [p for p in procs if p["type"] in ("ILS", "RNP")]
+    elif "VOR" in has:
+        procs = [p for p in procs if p["type"] == "VOR"]
     # จุดรายงาน VFR ในข้อความ AD 2.22 (ชื่อ + พิกัด)
     pts = []
     for m in re.finditer(r"([A-Z][A-Z0-9 \-']{2,30}?)\s*[\(:]?\s*(\d{6}(?:\.\d+)?[NS])\s*(\d{7}(?:\.\d+)?[EW])", strip(s22)):
         pts.append({"n": m.group(1).strip(), "la": dd(m.group(2)), "lo": dd(m.group(3))})
-    AP[icao] = {"rwy": R, "procedures": procs, "vfr": {"points": pts, "routes": [], "chart": [c["url"] for c in vfrc]},
-                "charts_all": C}
+    AP[icao] = {"rwy": R, "procedures": procs, "vfr": {"points": pts, "routes": [], "charts": vfrc}}
     why = []
     if not R: why.append("ไม่พบ RWY ใน AD 2.12")
     if not C: why.append("ไม่พบลิงก์ชาร์ตใน AD 2.24")
@@ -166,13 +221,16 @@ for icao in ICAOS:
 # ---------- 3) ข้อความ PDF ของชาร์ตที่เลือก (pdftotext) ----------
 NT = 0
 for icao, a in AP.items():
-    for p in a["procedures"] + [{"chart": a["vfr"]["chart"], "id": "vfr"}]:
+    for p in a["procedures"] + [dict(v, id="vfr%d" % j) for j, v in enumerate(a["vfr"]["charts"])]:
         for i, url in enumerate(p["chart"]):
             fn = f"{icao}_{p['id']}_{i}"
             pdf = os.path.join(PDFD, fn + ".pdf"); txt = os.path.join(RAW, "txt", fn + ".txt")
             try:
                 if not os.path.exists(pdf):
-                    open(pdf, "wb").write(fetch(url, True))
+                    b = fetch(url, True)
+                    if b[:4] != b"%PDF":
+                        raise IOError("ไม่ใช่ PDF")
+                    open(pdf, "wb").write(b)
                 subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=60)
                 NT += 1
             except Exception as e:
@@ -180,9 +238,7 @@ for icao, a in AP.items():
 log("pdftotext:", NT)
 
 # ---------- 4) ผลลัพธ์ ----------
-for a in AP.values():
-    a.pop("charts_all", None)
-meta = {"airac": AIRAC, "source": BASE, "built": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"),
+meta = {"airac": AIRAC, "source": BASE, "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "note": "ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ AIP — ไม่ใช่การนำทางเพื่อบินเข้าจริง"}
 json.dump({"meta": meta, "ad": AP}, open(os.path.join(OUT, "apr.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(meta, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
