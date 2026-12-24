@@ -1,0 +1,56 @@
+# ดึงข้อมูล Approach / RWY / VFR จาก eAIP Thailand AD 2 → กิ่ง apr-data (apr.json, apr_report.md, raw/) — แยกจาก aip-data
+# ขั้น 1 ของงาน Approach charts (handoff/Approach-charts.md) ยังไม่เข้าแอป · ภาพชาร์ตสร้างในรีโป Tpadapc (อ่าน apr.json จากกิ่งนี้)
+# ตรวจเองทุกวัน 07:57 น. (00:57 UTC): รอบ AIRAC ถัดไปมีผลแล้ว + eAIP เปิดได้ → สร้างใหม่
+name: AIP approaches
+on:
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "ตรวจรอบ AIRAC ใหม่ตอนนี้ (เหมือนการตรวจรายวัน)"
+        type: boolean
+        default: false
+  push:
+    paths: ["tools/aip/aip_approaches.py", ".github/workflows/aip_approaches.yml"]
+  schedule:
+    - cron: "57 0 * * *"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: เลือกรอบ AIRAC
+        id: ac
+        run: |
+          A=$(tr -d ' \r\n' < tools/aip/airac.txt); GO=1
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.check }}" = "true" ]; then
+            M=$(curl -sSfL "https://raw.githubusercontent.com/${{ github.repository }}/apr-data/meta.json" | python3 -c "import json,sys;print(json.load(sys.stdin).get('airac',''))" 2>/dev/null || true)
+            [ -n "$M" ] && [ "$M" \> "$A" ] && A=$M
+            T=$(date -u +%F); NEW=""
+            for k in 1 2 3; do
+              C=$(date -u -d "$A + $((28*k)) days" +%F)
+              [ "$C" \> "$T" ] && break
+              if curl -sSfL -o /dev/null -A "Mozilla/5.0 (TpadHelicopterPlanner AIRAC check)" "https://aip.caat.or.th/${C}-AIRAC/html/eAIP/VT-ENR-3.1-en-GB.html"; then NEW=$C; fi
+            done
+            # ยังไม่เคยสร้าง apr-data = สร้างรอบปัจจุบัน
+            if [ -n "$NEW" ]; then A=$NEW; elif [ -n "$M" ]; then GO=0; echo "ไม่มีรอบใหม่ (ล่าสุด $A) — ข้าม"; fi
+          fi
+          echo "a=$A" >> "$GITHUB_OUTPUT"; echo "go=$GO" >> "$GITHUB_OUTPUT"
+      - name: poppler-utils
+        if: steps.ac.outputs.go == '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Parse eAIP AD 2
+        if: steps.ac.outputs.go == '1'
+        working-directory: tools/aip
+        run: python3 aip_approaches.py "${{ steps.ac.outputs.a }}"
+      - name: Publish to branch apr-data
+        if: steps.ac.outputs.go == '1'
+        working-directory: tools/aip/out
+        run: |
+          git init -q . && git checkout -q -b apr-data
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf 'ที่มา: eAIP Thailand (CAAT) AD 2.12 / 2.22 / 2.24 — ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ AIP — ไม่ใช่การนำทางเพื่อบินเข้าจริง\n' > SOURCE.txt
+          git add -A && git commit -q -m "AIP approaches ${{ steps.ac.outputs.a }} ($(date -u +%F))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apr-data
