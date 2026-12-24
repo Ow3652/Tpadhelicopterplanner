@@ -67,8 +67,13 @@ def build(J, IDX=None):
             P.append([p["name"], p.get("type") or "", q, sum((img(u, IDX) for u in p.get("chart", [])), []), fx, tr, lg, hd, thr])
         V = [[c["name"], 1 if c.get("heli") else 0, sum((img(u, IDX) for u in c.get("chart", [])), [])]
              for c in (a.get("vfr") or {}).get("charts", [])]
-        if R or P or V:
+        # v4.9.19: ชาร์ตสนามบิน [ชื่อ, ชนิด A/G/P, [ภาพ]]
+        AD = [[c["name"], c.get("kind") or "A", sum((img(u, IDX) for u in c.get("chart", [])), [])] for c in a.get("adc") or []]
+        AD = [x for x in AD if x[2] or IDX is None]
+        if R or P or V or AD:
             out[ic] = {"r": R, "p": P, "v": V}
+            if AD:
+                out[ic]["a"] = AD
     return out
 
 

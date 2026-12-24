@@ -230,6 +230,19 @@ def ptype(n):
         return "NDB"
     return None
 
+def adkind(n):
+    """ชาร์ตสนามบิน: A = Aerodrome Chart, G = Aerodrome Ground Movement, P = Aircraft Parking/Docking (ไม่เอา Obstacle)"""
+    u = re.sub(r"\s+", " ", n.upper())
+    if "OBSTACLE" in u or "BIRD" in u:
+        return None
+    if u.startswith("AERODROME GROUND MOVEMENT"):
+        return "G"
+    if u.startswith("AIRCRAFT PARKING") or "DOCKING CHART" in u:
+        return "P"
+    if u.startswith("AERODROME CHART"):
+        return "A"
+    return None
+
 def rwy_of(n):
     m = re.search(r"RWY\s*(\d{2}[LRC]?(?:\s*/\s*\d{2}[LRC]?)*)", n.upper())
     return m.group(1).replace(" ", "") if m else ""
@@ -245,9 +258,14 @@ for icao in ICAOS:
     s12 = section(t, 12); s24 = section(t, 24); s22 = section(t, 22)
     R = rwys(s12)
     C = charts(s24)
-    procs = []; vfrc = []
+    procs = []; vfrc = []; adc = []
     for c in C:
         k = ptype(c["name"])
+        # v4.9.19: ชาร์ตสนามบิน (Aerodrome / Ground Movement / Parking-Docking — ผู้ใช้เลือก 3 ชนิด ไม่เอา Obstacle)
+        ak = adkind(c["name"])
+        if ak:
+            adc.append({"name": c["name"], "kind": ak, "chart": [p["url"] for p in c["pages"]]})
+            continue
         if k == "VFR":
             vfrc.append({"name": c["name"], "rwy": rwy_of(c["name"]), "heli": "HELICOPTER" in c["name"].upper(),
                          "chart": [p["url"] for p in c["pages"]], "pages": c["pages"]})
@@ -267,11 +285,12 @@ for icao in ICAOS:
         pts.append({"n": m.group(1).strip(), "la": dd(m.group(2)), "lo": dd(m.group(3))})
     WPL[icao] = [pg["url"] for c in C if not ptype(c["name"]) for pg in c["pages"]
                  if re.search(r"Waypoint list|Fix and point list", pg["kind"], re.I)]
-    AP[icao] = {"rwy": R, "procedures": procs, "vfr": {"points": pts, "routes": [], "charts": vfrc}}
+    adc.sort(key=lambda c: ("A", "G", "P").index(c["kind"]))
+    AP[icao] = {"rwy": R, "procedures": procs, "vfr": {"points": pts, "routes": [], "charts": vfrc}, "adc": adc}
     why = []
     if not R: why.append("ไม่พบ RWY ใน AD 2.12")
     if not C: why.append("ไม่พบลิงก์ชาร์ตใน AD 2.24")
-    REP.append((icao, len(R), len(procs), len(vfrc), "; ".join(why)))
+    REP.append((icao, len(R), len(procs), len(vfrc), "; ".join(why), len(adc)))
     log(f"{icao}: rwy {len(R)} proc {len(procs)} vfr {len(vfrc)} charts {len(C)}")
 
 # ---------- 3) ข้อความ PDF ของชาร์ตที่เลือก (pdftotext + OCR) — ทำขนาน 4 งาน ----------
@@ -316,9 +335,9 @@ meta = {"airac": AIRAC, "source": BASE, "built": datetime.datetime.now(datetime.
 json.dump({"meta": meta, "ad": AP}, open(os.path.join(OUT, "apr.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(meta, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 L = [f"# Approach data report — AIRAC {AIRAC}", "", meta["note"], "",
-     f"สนามบิน {len(ICAOS)} · procedures {sum(r[2] for r in REP)} · ชาร์ต VFR {sum(r[3] for r in REP)}", "",
-     "| ICAO | RWY | Procedures | VFR charts | หมายเหตุ |", "|---|---|---|---|---|"]
-L += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} |" for r in REP]
+     f"สนามบิน {len(ICAOS)} · procedures {sum(r[2] for r in REP)} · ชาร์ต VFR {sum(r[3] for r in REP)} · ชาร์ตสนามบิน {sum(r[5] for r in REP if len(r) > 5)}", "",
+     "| ICAO | RWY | Procedures | VFR charts | Aerodrome charts | หมายเหตุ |", "|---|---|---|---|---|---|"]
+L += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5] if len(r) > 5 else 0} | {r[4]} |" for r in REP]
 L += ["", "## log", "```"] + LOG + ["```"]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
