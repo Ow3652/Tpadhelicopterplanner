@@ -6,6 +6,15 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.18 (24 ธ.ค. 2569)
+DME ARC + ป้าย procedure เปิดกล่องสนามบิน + แตะ fix ของ approach (handoff\Approach-v4918.md)
+- **ขาโค้ง DME ARC / ขาออกตาม radial**: ข้อมูลจาก `tools/aip/apr_arcs.json` (อ่านจากภาพชาร์ต ตรวจทุกรอบ AIRAC — ข้อความ `chk` ต้องอยู่ในชาร์ต, fix ต้องมี, พิกัดจาก radial/DME คลาด ≤ 1.5 NM) → `apr.json` → `APR0` (ขา `a` = ARC, `d` = radial) · 19 procedures (รายชื่อท้าย handoff) · แอปวาดโค้งจริงรอบ VOR (ก้าว ≤ 2°) ถึง lead radial หรือจุดตัดแนว final · ขา radial = VOR → จุด DME → เลี้ยวเข้า IF ตามแนว final · ป้าย "ARC 15D PSL" / "R-152 PSL CAT A,B" · missed approach มี ARC ได้ (เช่น VTCC)
+- **VTPP ILS y RWY 32** (ตามชาร์ตและผู้ใช้): DAMRI/VELDI ARC 15D PSL ตามเข็ม · NOGEM/NIVUS ทวนเข็ม · PSL (IAF) ออก R-152 (CAT A,B) / R-165 (CAT C,D) ถึง 13 DME แล้วเลี้ยวเข้า PUGAN
+- แก้ข้อมูลฐานที่ตัวตรวจจับได้: TANYO (VTST), YACOB (VTUW), NTW VOR (VTSF), SC023 (VTSC), IAF ของ VTPB
+- **ป้ายลอย procedure**: PC ดับเบิลคลิก / iPad กดค้าง 0.5 วินาที หรือแตะ 2 ครั้ง = เปิดกล่องสนามบิน (เส้นยังอยู่) · แตะครั้งเดียว = ซูมพอดีเหมือนเดิม · ✕ ล้างเส้น (ไม่นับเป็นกดค้าง/ดับเบิล) · กัน callout/เลือกข้อความของ iOS
+- **แตะ fix ของ approach** = กล่องจุด: ชื่อ · บทบาท · procedure · สนามบิน · พิกัดตามรูปแบบที่เลือก · radial/DME (คำนวณจากพิกัด) · ALT/ทิศขาเข้า · holding · ปุ่ม + เพิ่มเข้าเส้นทาง / แทรกจุดก่อนหน้า / 📏 วัดระยะ / Direct to (มี GPS) / 📍 จุดของฉัน · แตะสัญลักษณ์ที่ทับจุดฐานข้อมูล (เช่น VOR PSL) = กล่องของ fix approach ทันที
+- ทดสอบ: t4300 33 · t4301 44 · t4400 38 · t4410 13 · t4500 48 · t4600 57 · t4700 186 · t4911 20 · t4912 27 · t4913 39 · t4916 40 · t4917 22 · t4918 16 (ใหม่) — ผ่านทั้งหมด (Playwright/Chromium จำลอง PC + iPad Pro 11 ไม่ใช่เครื่องจริง)
+
 ## v4.9.17 (24 ธ.ค. 2569)
 Approach charts + RWY + VFR (handoff\Approach-charts.md ขั้น 3, แบบ C ที่ผู้ใช้อนุมัติ · ข้อมูลผ่านการตรวจขั้น 2)
 - **ข้อมูลฝังในแอป** `APR0` / `APR0_AIRAC` (AIRAC 2026-12-24 · 48 สนามบิน · 120 procedures · ~84 KB) สร้างจาก `apr.json` (กิ่ง apr-data) ด้วย `tools/aip/apr_embed.py` — ใช้ออฟไลน์ได้ · ไม่มี ILS CAT II
