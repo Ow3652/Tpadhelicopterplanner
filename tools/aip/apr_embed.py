@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""ฝังข้อมูล Approach (apr.json จากกิ่ง apr-data) ลงไฟล์แอป — v4.9.17
+
+ใช้:  python apr_embed.py <apr.json> <ไฟล์แอป.html> [index.json ของ Tpadapc]
+แทนบรรทัด  var APR0_AIRAC=...;  และ  var APR0=...;  ในไฟล์แอป (ต้องมีอยู่แล้ว)
+
+รูปแบบย่อ (ต่อสนามบิน ICAO):
+  r : [[รันเวย์, ทิศจริง, lat THR, lon THR], ...]
+  p : [[ชื่อ, ชนิด, q, [ไฟล์ภาพ], fixes, tr, legs, hold, thr], ...]
+      fixes = [[ชื่อ, บทบาท, lat, lon, ความสูง, dr(0/1), ทิศแม่เหล็กขาเข้า|null], ...]
+      tr    = [[ชื่อ IAF, ..., ชื่อ IF], ...]       (เส้น transition)
+      legs  = [[ชื่อ, บทบาท], ...]                 (final + missed ตามลำดับ, ชื่อซ้ำได้)
+      hold  = [[ชื่อ, lat, lon, ขาเข้าจริง, "L"|"R", ขา NM|null, นาที|null, ความสูง, ความเร็ว|null, est(0/1)], ...]
+      thr   = [lat, lon] | null
+  v : [[ชื่อชาร์ต VFR, heli(0/1), [ไฟล์ภาพ]], ...]
+ไฟล์ภาพ = ชื่อไฟล์ WebP ใน https://ow3652.github.io/Tpadapc/img/ (md5(ลิงก์ PDF)[:12] ตามรีโป Tpadapc)
+"""
+import hashlib, json, re, sys
+
+
+def img(url, IDX):
+    if IDX and url in IDX:
+        return [f.split("/")[-1] for f in IDX[url]]
+    return [hashlib.md5(url.encode()).hexdigest()[:12] + ".webp"]
+
+
+def r6(x):
+    return round(x, 5)
+
+
+def build(J, IDX=None):
+    out = {}
+    for ic, a in sorted(J["ad"].items()):
+        if not ic.startswith("VT"):
+            continue
+        R = [[w["id"], round(w["brg"], 1) if w.get("brg") is not None else None, r6(w["la"]) if w.get("la") else None,
+              r6(w["lo"]) if w.get("lo") else None] for w in a.get("rwy", [])]
+        P = []
+        for p in a.get("procedures", []):
+            if "CAT II" in p["name"].upper():
+                continue
+            fx = [[f["n"], f.get("r") or "", r6(f["la"]), r6(f["lo"]), f.get("alt") or "", 1 if f.get("dr") else 0,
+                   f.get("mcrs")] for f in p.get("fixes", []) if "la" in f]
+            names = {f[0] for f in fx}
+            tr = [t for t in (p.get("tr") or []) if len([n for n in t if n in names]) >= 2]
+            lg = [[l["n"], l.get("r") or ""] for l in (p.get("legs") or []) if l["n"] in names]
+            hd = []
+            for h in p.get("hold") or []:
+                if h.get("la") is None or h.get("inb") is None:
+                    continue
+                hd.append([h["n"], r6(h["la"]), r6(h["lo"]), round(h["inb"], 1), h.get("turn") or "R",
+                           h.get("nm"), h.get("min"), h.get("alt") or "", h.get("spd"), 1 if h.get("est") else 0])
+            t = p.get("thr") or {}
+            thr = [r6(t["la"]), r6(t["lo"])] if t.get("la") else None
+            q = p.get("q") or "none"
+            if not fx:
+                q = "none"
+            P.append([p["name"], p.get("type") or "", q, sum((img(u, IDX) for u in p.get("chart", [])), []), fx, tr, lg, hd, thr])
+        V = [[c["name"], 1 if c.get("heli") else 0, sum((img(u, IDX) for u in c.get("chart", [])), [])]
+             for c in (a.get("vfr") or {}).get("charts", [])]
+        if R or P or V:
+            out[ic] = {"r": R, "p": P, "v": V}
+    return out
+
+
+def main():
+    J = json.load(open(sys.argv[1], encoding="utf-8"))
+    IDX = json.load(open(sys.argv[3], encoding="utf-8"))["img"] if len(sys.argv) > 3 else None
+    D = build(J, IDX)
+    s = json.dumps(D, ensure_ascii=False, separators=(",", ":"))
+    s = s.replace("</", "<\\/")
+    app = sys.argv[2]
+    t = open(app, encoding="utf-8").read()
+    ac = J["meta"]["airac"]
+    n1 = len(re.findall(r"^var APR0_AIRAC=.*$", t, re.M)); n2 = len(re.findall(r"^var APR0=.*$", t, re.M))
+    if n1 != 1 or n2 != 1:
+        sys.exit("ไม่พบบรรทัด var APR0_AIRAC= / var APR0= (ต้องมีอย่างละ 1 บรรทัด)")
+    t = re.sub(r"^var APR0_AIRAC=.*$", lambda m: f'var APR0_AIRAC="{ac}";', t, flags=re.M)
+    t = re.sub(r"^var APR0=.*$", lambda m: "var APR0=" + s + ";", t, flags=re.M)
+    open(app, "w", encoding="utf-8", newline="").write(t)
+    np = sum(len(v["p"]) for v in D.values())
+    print(f"APR0 AIRAC {ac}: {len(D)} สนามบิน, {np} procedures, {len(s):,} ไบต์")
+
+
+if __name__ == "__main__":
+    main()

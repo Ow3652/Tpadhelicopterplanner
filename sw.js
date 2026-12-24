@@ -2,13 +2,14 @@
  * ทุกครั้งที่ออกเวอร์ชันใหม่ ต้องแก้ VERSION ให้ตรงกับเลขเวอร์ชันของ index.html (และตั้ง BUILD กลับเป็น b1) ถ้าแก้ไฟล์แอปโดยใช้เลขเดิม ให้เพิ่ม BUILD (ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่รู้ว่ามีของใหม่)
  * หลักการ: เก็บไฟล์ของแอปไว้ในเครื่อง เปิดจากเครื่องก่อนเสมอ (ใช้ออฟไลน์ได้)
  * คำขอข้ามโดเมน: แคชเฉพาะ "ภาพแผนที่ (tile)" และข้อมูลความสูง AWS Terrain Tiles (v4.5.0) จากโดเมนที่กำหนดใน isTile() เท่านั้น
+ *   + v4.9.17: ภาพชาร์ต Approach ของรีโป Tpadapc (isApr, แคช apr-charts — ผู้ใช้อนุญาต 24 ธ.ค. 2569)
  *   (Apps Script, METAR, ADS-B, ฟอนต์, เรดาร์ฝน ห้ามแคช ปล่อยให้เบราว์เซอร์จัดการเอง)
  * แคชแผนที่แยกจากแคชของแอป (ชื่อไม่ขึ้นต้นด้วย tpad-) เพื่อไม่ถูกลบเมื่ออัปเดตเวอร์ชัน
  * เวอร์ชันใหม่จะรอ (ไม่สลับเอง) จนกว่าผู้ใช้กด "อัปเดตตอนนี้" ในแอป
  */
-const VERSION = '4.9.16';
+const VERSION = '4.9.17';
 // BUILD: เพิ่มทุกครั้งที่แก้ไฟล์แอปโดยไม่เปลี่ยนเลขเวอร์ชัน (เช่น b2, b3) ไม่เช่นนั้นเครื่องที่ติดตั้งแล้วจะไม่เห็นการอัปเดต
-const BUILD = 'b7';
+const BUILD = 'b1';
 const CACHE = 'tpad-' + VERSION + '-' + BUILD;
 const MYB = VERSION + '-' + BUILD;   // ต้องตรงกับ <meta name="tpad-build"> ในไฟล์แอป (t4300 P0)
 const TC_AUTO = 'tiles-auto', TC_AREA = 'tiles-area', TC_CFG = 'tiles-cfg';
@@ -45,6 +46,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   // ภาพแผนที่/ข้อมูลความสูง: ตรวจก่อน เพราะ Tpadterrain อาจอยู่โดเมนเดียวกับแอป (ow3652.github.io) แต่นอกขอบเขตของ service worker
   if (isTile(url)) { e.respondWith(tileFetch(e, url)); return; }
+  if (isApr(url)) { e.respondWith(aprFetch(e, url)); return; }
   if (url.origin !== self.location.origin) return;
   const scope = new URL(self.registration.scope);
   if (!url.pathname.startsWith(scope.pathname)) return;
@@ -65,6 +67,22 @@ self.addEventListener('fetch', (e) => {
     })
   );
 });
+
+/* ---------- v4.9.17: ภาพชาร์ต Approach (Tpadapc) — แคชก่อน แล้วเน็ต (15 วินาที) เก็บเมื่อได้ ----------
+ * แคช apr-charts ไม่ขึ้นต้น tpad- (ไม่ถูกลบตอนอัปเดตเวอร์ชัน) · หน้าแอปลบภาพรอบ AIRAC เก่าเอง (heliAprTrim) · index.json/meta.json ไม่แคช */
+const TC_APR = 'apr-charts';
+function isApr(u) { return u.hostname === 'ow3652.github.io' && u.pathname.indexOf('/Tpadapc/img/') === 0; }
+async function aprFetch(e, url) {
+  const key = url.origin + url.pathname;
+  try { const hit = await caches.match(key, { cacheName: TC_APR }); if (hit) return hit; } catch (err) {}
+  const a = new AbortController(), t = setTimeout(() => a.abort(), 15000);
+  try {
+    const r = await fetch(url.href, { mode: 'cors', credentials: 'omit', signal: a.signal });
+    clearTimeout(t);
+    if (r.ok) { const cp = r.clone(); e.waitUntil(caches.open(TC_APR).then((c) => c.put(key, cp)).catch(() => {})); }
+    return r;
+  } catch (err) { clearTimeout(t); return Response.error(); }
+}
 
 /* ---------- แคชภาพแผนที่ (tile) ---------- */
 const TILEHOST = /(^|\.)(tile\.opentopomap\.org|tile-cyclosm\.openstreetmap\.fr|tile\.openstreetmap\.org|tile\.openstreetmap\.fr)$/;
