@@ -1,4 +1,4 @@
-// ทดสอบ Bell 412EPI W&B + Performance (v4.9.16, handoff\Bell412EPI-WB.md)
+// ทดสอบ Bell 412EPI / 412EP W&B + Performance (v4.9.16, handoff\Bell412EPI-WB.md, b4: handoff\Bell412EP-WB.md)
 // Playwright/Chromium จำลอง iPad Pro 11 แนวตั้ง + PC (ไม่ใช่ iPad จริง) · ตัดเน็ตภายนอกทั้งหมด
 // รัน: node tests/t4916.js (เปิดเซิร์ฟเวอร์ชั่วคราวพอร์ต 8794 เอง) · ตั้ง SHOT=1 เพื่อบันทึกภาพหน้าต่างไว้ในโฟลเดอร์ชั่วคราวของระบบ
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const http=require('http');const os=require('os');
@@ -56,7 +56,7 @@ const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KH
    const pt=W.querySelector('.b4pf').textContent;o.caut=/CAUTION: OGE hover may result in violation of H-V limitations/.test(pt)&&/Area B: tail rotor\/cyclic margin/.test(pt)&&/อ่านค่าจากกราฟ RFM \(ค่าประมาณ\)/.test(pt)&&/ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM/.test(W.textContent);
    const c2=X.calc(),m=p=>p.ar[0].m;o.margin=Math.round(m(X.perf(c2)))===Math.round(11570-c2.to.w)&&/Margin available \d[\d,]* lb \(\d[\d,]* kg\)/.test(ar[0].textContent);
    /* เลื่อนแนวนอนไม่ได้ */const bb=W.querySelector('.b4b');o.noX=bb.scrollWidth<=bb.clientWidth+1;const rc=W.getBoundingClientRect();o.inView=rc.left>=-1&&rc.right<=innerWidth+1&&rc.top>=-1;
-   /* Flight log */const lg=logWB('Bell 412EPI');o.log=/BELL 412EPI/.test(lg)&&/<svg/.test(lg)&&/Area A/.test(lg)&&/Area B/.test(lg)&&/Most FWD/.test(lg)&&/fill="#000"/.test(lg)&&logWB('Bell 412EP')==='';
+   /* Flight log */const lg=logWB('Bell 412EPI');o.log=/BELL 412EPI/.test(lg)&&/<svg/.test(lg)&&/Area A/.test(lg)&&/Area B/.test(lg)&&/Most FWD/.test(lg)&&/fill="#000"/.test(lg)&&/BELL 412EP 412EP/.test(logWB('Bell 412EP'))&&logWB('H175')==='';
    o.sum=/TOW/.test(g('mtow412').textContent)&&/✓ ผ่าน|✗ นอกเกณฑ์/.test(g('mtow412').textContent);
    /* ปิด ✕ */W.querySelector('[data-bx]').click();await w(30);o.close=W.hidden;
    /* เปลี่ยนเป็น ฮ. อื่นซ่อนหน้าต่าง */X.open();await w(30);set('AW189');await w(120);o.hideOther=W.hidden&&g('mtow412').hidden;set('Bell 412EPI');await w(80);X.open();await w(80);
@@ -143,5 +143,56 @@ const UA='Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KH
   t('T16 iPad: Flight log ตาราง Multi-Route (A/B) · บันทึก/เปิดแผนคืนค่า 412EPI ต่อ leg · หน้าต่างอยู่ในจอ',r.log&&r.snap&&r.reopen&&r.inView,bad);
   t('T18 iPad: Leg 2 ติ๊ก "L/D fuel ก่อนหน้า" (ค่าเริ่ม) = L/D ก่อน + Add Fuel · เอาติ๊กออก = เลือกแถว T/O Fuel เอง (– = CHECK) · Leg 1 ไม่มีติ๊ก · บันทึก/เปิดแผนเก็บ ldp/to',r.b3def&&r.leg1No&&r.b3un&&r.b3sel&&r.b3snap&&r.b3reopen&&r.b3back,{def:r.b3def,leg1No:r.leg1No,un:r.b3un,sel:r.b3sel,snap:r.b3snap,reopen:r.b3reopen,back:r.b3back});
   t('T17 iPad: ไม่มี error (Multi-Route)',!er.length,er);
+  await c.close()}
+ /* ---- v4.9.16 b4 (handoff\Bell412EP-WB.md): Bell 412EP W&B + Performance (แม่แบบเดียวกับ 412EPI) · iPad + PC ---- */
+ for(const pc of [false,true]){const er=[];const c=await b.newContext(pc?{viewport:{width:1536,height:784}}:{viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8794/?start=auto'+(pc?'&pcfly=1':''));await q.waitForTimeout(1500);const L=pc?'PC':'iPad';
+  const r=await q.evaluate(async(pc)=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={},near=(a,b,e)=>Math.abs(a-b)<=(e==null?0.1:e);try{g('kyd').hidden=true;g('kyno').click()}catch(e){}
+   ['heliB412wb','heliB412ep','heliMulti','heliMultiPlans','heliMultiFold'].forEach(k=>localStorage.removeItem(k));if(!mp.classList.contains('fly'))flyOn();await w(300);
+   const E=window.B412EPWB,X=window.B412WB,h=g('heli'),set=n=>{h.value=String(HELIS.findIndex(x=>x.n===n));h.dispatchEvent(new Event('change',{bubbles:true}))};
+   o.api=!!E&&E.TYPE==='Bell 412EP'&&X.TYPE==='Bell 412EPI'&&E!==X;if(!o.api)return o;
+   /* T19 ข้อมูล */const a=E.AC[0];o.ac=E.AC.length===1&&a[3]===7000&&a[4]===143&&a[5]===1001000&&/ตัวอย่าง RFM/.test(a[6])&&E.OIL[1]===25&&E.OIL[3]===4146;
+   const ar=k=>E.SEATS[k][2];o.seat=Object.keys(E.SEATS).length===15&&ar('pr')===47&&ar('pl')===47&&['f1','f2','f3','f4'].every(k=>ar(k)===87)&&['m1','m2','m3','m4','m5'].every(k=>ar(k)===117)&&ar('o1')===139&&ar('o2')===139&&ar('o3')===156&&ar('o4')===156;
+   o.same=JSON.stringify(E.FUEL)===JSON.stringify(X.FUEL)&&JSON.stringify(E.BAG)===JSON.stringify(X.BAG)&&JSON.stringify(E.ENV)===JSON.stringify(X.ENV)&&E.MAXW===11900&&E.FCRIT===397&&E.TF==='5-5'&&E.TB===''&&X.TF==='5-6'&&X.TB==='5-5';
+   const P=E.PK;o.pk=Object.keys(P).join()==='igeT,ogeT,ogeM'&&P.igeT[3][""].length===11&&P.igeT[3][""][0].length===19&&P.igeT[3][""][0][18]===11800&&P.igeT[3][""][10][14]===null&&P.ogeT[3].A[0][7]===11880&&P.ogeT[3].B[3][5]===11710&&P.ogeM[3].B[10][6]===8790&&P.ogeM[3].A[7][4]===10080&&P.ogeT[2].length===11&&P.igeT[2][0]===-40;
+   /* T20 ตัวอย่าง Outbound flight ใน RFM */const s0={pr:190,f1:170,f2:170,f3:170,f4:170,m1:170,m2:170,m3:170,m4:170,m5:170};
+   const c0=E.calc({ac:'412EP',s:s0,bag:180,to:-1,ld:-1,pf:{k:'igeT',hp:0,oat:30}});o.rfmW=c0.zfw.w;o.rfmM=c0.zfw.m;o.rfm=near(c0.zfw.w,8925,1e-6)&&near(c0.zfw.m,1219666,1e-6)&&c0.zfw.cg.toFixed(2)==='136.66';
+   /* T21 สลับ ฮ. + ล็อก #tof + หน้าต่างแยก */
+   set('Bell 412EPI');await w(120);X.set({to:1020,ld:-1});set('Bell 412EP');await w(150);o.show=!g('mtow412e').hidden&&g('mtow412e').getClientRects().length>0&&g('mtow412').hidden&&g('tof').readOnly&&g('tof').value==='';
+   E.set({to:1360,ld:-1,s:{...s0},bag:180});await w(80);o.tof=g('tof').value==='1360'&&/TOW <b>10,285\.0<\/b>/.test(g('mtow412e').innerHTML);
+   set('Bell 412EPI');await w(150);o.toEpi=g('tof').readOnly&&g('tof').value==='1020'&&g('mtow412e').hidden&&!g('mtow412').hidden;
+   set('AW189');await w(150);o.free=!g('tof').readOnly;set('Bell 429');await w(150);o.lk429=g('tof').readOnly&&g('mtow412e').hidden;set('Bell 412EP');await w(150);o.back=g('tof').readOnly&&g('tof').value==='1360'&&localStorage.getItem('heliB412ep')&&JSON.parse(localStorage.getItem('heliB412wb')).to===1020;
+   g('b412ew').hidden=true;g('b412w').hidden=true;g('tof').click();await w(120);const W=g('b412ew');o.open=!W.hidden&&g('b412w').hidden;
+   const tx=W.textContent;o.win=/BELL 412EP W&B/.test(tx)&&!/412EPI/.test(tx)&&!!W.querySelector('.b12smp')&&/ค่าตัวอย่าง/.test(W.querySelector('.b12smp').textContent)&&/412EP \(ตัวอย่าง RFM\)/.test(tx)&&/\+ Engine oil 25 lb @ 165\.84 \(moment 4,146\)/.test(tx)&&/Table 5-5/.test(W.querySelector('[data-bf="to"]').closest('.b12rows').textContent)&&!/Table 5-5 · arm/.test(tx)&&!/FastFin/.test(tx);
+   const sv=W.querySelector('.b12map svg'),lab=[...sv.querySelectorAll('text')].map(t=>t.textContent);o.svg=sv.querySelectorAll('[data-seat]').length===15&&['FS 47','FS 87','FS 117','FS 139','FS 156'].every(x=>lab.includes(x))&&/412EP แตะ/.test(sv.getAttribute('aria-label'));
+   o.css=getComputedStyle(W.querySelector('.b12seat')).display==='grid'&&getComputedStyle(W).position==='fixed';
+   o.btn=[...W.querySelectorAll('[data-bpk]')].map(b=>b.textContent).join('|')==='IGE|OGE · Takeoff power|OGE · Max cont. power';
+   W.querySelector('[data-seat="o4"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));await w(60);o.tap=E.state().s.o4===169.8&&!X.state().s.o4;
+   const wr=W.getBoundingClientRect();o.inView=wr.left>=-1&&wr.right<=innerWidth+1&&wr.top>=-1;
+   /* T22 Performance + Flight log */
+   E.set({s:{...s0},bag:180,to:1360,pf:{k:'igeT',hp:0,oat:50}});await w(60);let pf=E.perf(E.calc());o.ige=pf.ar.length===1&&pf.ar[0].lim===11800&&near(pf.ar[0].m,11800-10285,1e-6)&&/density altitude limit/.test(W.querySelector('.b12ign').textContent);
+   W.querySelector('[data-bpk="ogeT"]').click();await w(60);const sh=W.querySelector('select[data-bp="hp"]');sh.value='4000';sh.dispatchEvent(new Event('change',{bubbles:true}));await w(40);const so=W.querySelector('select[data-bp="oat"]');so.value='30';so.dispatchEvent(new Event('change',{bubbles:true}));await w(60);
+   pf=E.perf(E.calc());o.oge=pf.oge&&pf.ar[0].lim===10890&&pf.ar[1].lim===10980&&W.querySelectorAll('.b12ar>div').length===2&&/Limit 10,890 lb/.test(W.querySelector('.b12ar .a').textContent);
+   o.out=E.perf(E.calc(),{k:'ogeM',hp:10000,oat:50}).ar.every(r=>r.st==='out');
+   const lg=logWB('Bell 412EP');o.log=/BELL 412EP 412EP \(ตัวอย่าง RFM\)/.test(lg)&&/อ่านค่าจากกราฟ RFM \(ค่าประมาณ\)/.test(lg)&&/ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM/.test(lg)&&/OGE · Takeoff power/.test(lg)&&/Bell 412EP · Longitudinal/.test(lg)&&/BELL 412EPI/.test(logWB('Bell 412EPI'));
+   if(pc)return o;
+   /* T23 Multi-Route Bell 412EP */
+   g('unit').value='lbs';g('ff').value='650';g('gs').value='120';g('res').value='30';g('fmt').value='dd';prevFmt='dd';pts.length=0;
+   [["VTBD","13.912","100.607"],["AAA","14.5","100.9"],["BBB","15.2","101.2"],["CCC","15.9","101.0"],["VTCC","18.77","98.96"]].forEach(x=>pts.push({name:x[0],lat:x[1],lon:x[2]}));drawPts();calc();
+   E.set({to:2040,ld:-2,pu:'lb',pv:170,s:{pr:170,pl:170,f1:170,m2:200},bag:100,pf:{k:'igeT',hp:0,oat:30}});W.hidden=true;await w(80);
+   const rr=MRT.rec(true);rr.land=[MRT.keys(calcData.valid)[2]];mrOpen();await w(250);let R=MRT.compute();const L0=R.legs[0];
+   const dn=v=>{let r=E.FL[0];for(const f of E.FL)if(f<=v+1e-9)r=f;return r},ex=E.calc(Object.assign({},E.state(),{s:L0.E.s,bag:L0.E.bag,to:dn(L0.toA),ld:dn(Math.max(0,L0.ldA)),pf:L0.pf}));
+   o.mr=R.k==='Bell 412EP'&&R.u==='lb'&&R.legs.length===2&&L0.toA===2040&&near(L0.tow,ex.to.w,1e-6)&&near(L0.cg,ex.to.cg,1e-6)&&!document.querySelector('#flyMr .mrnw');
+   MRT.MR.leg=1;MRT.render();await w(60);const F=g('flyMr'),B=MRT.compute().legs[1];o.mrLdp=!!F.querySelector('[data-mrldp]')&&B.ldp&&/ปัดลงแถว Table 5-5/.test(F.textContent)&&F.querySelectorAll('[data-seat]').length===15;
+   MRT.MR.leg=0;MRT.render();await w(30);const pk=g('flyMr').querySelector('select[data-mrs="pk"]');o.mrPk=!!pk&&pk.options.length===3;
+   const sp=MRT.plSnap('T412ep');o.mrSnap=!!sp.rec.L[L0.G.k].h['Bell 412EP']&&sp.rec.L[L0.G.k].h['Bell 412EP'].bag===100;
+   return o},pc);
+  const bad=Object.keys(r).filter(k=>r[k]===false);
+  t(`T19 ${L}: B412EPWB แยกจาก 412EPI · EW 7,000/143.0/1,001,000 (ค่าตัวอย่าง) · Oil 25/4,146 · arm 47/87/117/139/156 · Fuel/Baggage/envelope = 412EPI · Fuel Table 5-5 · 3 กราฟ`,r.api&&r.ac&&r.seat&&r.same&&r.pk,bad);
+  t(`T20 ${L}: ตัวอย่าง Outbound flight RFM = 8,925 lb · moment 1,219,666 · CG 136.66`,r.rfm,{w:r.rfmW,m:r.rfmM});
+  t(`T21 ${L}: Bell 412EP บรรทัดสรุป #mtow412e + ล็อก #tof แยกสถานะจาก 412EPI · สลับ ฮ. · หน้าต่าง #b412ew (ป้ายค่าตัวอย่าง, Oil, FS, Table 5-5, ไม่มี FastFin, 3 ปุ่มกราฟ) · แตะเบาะ`,r.show&&r.tof&&r.toEpi&&r.free&&r.lk429&&r.back&&r.open&&r.win&&r.svg&&r.css&&r.btn&&r.tap&&r.inView,bad);
+  t(`T22 ${L}: Performance IGE (หมายเหตุ density altitude) / OGE Area A+B / นอกกราฟ · Flight log Bell 412EP`,r.ige&&r.oge&&r.out&&r.log,bad);
+  if(!pc)t('T23 iPad: Multi-Route Bell 412EP (lb) · ผล = B412EPWB.calc · Leg 2 ติ๊ก L/D fuel ก่อนหน้า (Table 5-5) · 3 กราฟ · บันทึกแผนเก็บค่า Bell 412EP',r.mr&&r.mrLdp&&r.mrPk&&r.mrSnap,bad);
+  t(`T24 ${L}: ไม่มี error (Bell 412EP)`,!er.length,er);
   await c.close()}
  await b.close();srv.close();console.log(`\n${pass} PASS / ${fail} FAIL`);process.exit(fail?1:0)})();

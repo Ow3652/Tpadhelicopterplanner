@@ -674,9 +674,9 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    setH('H155');await w(150);Object.assign(H155CALC.state(),{bew:3077.4,bcg:4.09,kg:80,ss:{pl:80,pr:80,d1:80,d2:80,d3a:80,d3b:80,d3c:80,d4a:80,d4b:80},cg:50,fa:250,fb:250,hp:0,oat:30,wt:'oge'});h155Render();await w(100);buildLog();await w(300);
    t=pg().textContent;const sv=pg().querySelector('.wbch svg');o.h=/H155/.test(t)&&/4,347/.test(t)&&/3\.920 m/.test(t)&&/✓ CG OK/.test(t)&&/✓ Margin 443 kg/.test(t)&&!!sv&&sv.querySelector('polygon').getAttribute('fill')!==null&&!!sv.querySelector('circle')&&pg().scrollHeight<=pg().clientHeight+1;
    Object.assign(H155CALC.state(),{ss:{pl:80,pr:80},cg:300});closeLog();buildLog();await w(200);o.hBad=/✗ AFT limit exceed/.test(pg().textContent);Object.assign(H155CALC.state(),{ss:{pl:80,pr:80,d1:80,d2:80,d3a:80,d3b:80,d3c:80,d4a:80,d4b:80},cg:50});closeLog();
-   setH('Bell 429');await w(150);buildLog();await w(200);o.hide=/BELL 429/.test(pg().textContent);/* v4.9.7: Bell 429 มีกล่อง W&B */closeLog();setH('Bell 412EP');await w(150);buildLog();await w(200);o.hide=o.hide&&!pg().querySelector('.wb')&&!/WEIGHT & BALANCE/.test(pg().textContent);closeLog();
+   setH('Bell 429');await w(150);buildLog();await w(200);o.hide=/BELL 429/.test(pg().textContent);/* v4.9.7: Bell 429 มีกล่อง W&B */closeLog();setH('Bell 412EP');await w(150);buildLog();await w(200);o.hide=o.hide&&/BELL 412EP/.test(pg().textContent);/* v4.9.16 b4: Bell 412EP มีกล่อง W&B แล้ว */closeLog();setH('H175');await w(150);buildLog();await w(200);o.hide=o.hide&&!pg().querySelector('.wb')&&!/WEIGHT & BALANCE/.test(pg().textContent);closeLog();
    return o});await c.close();
-  t('T74 v4.8.4 b9 Flight Log: กล่อง WEIGHT & BALANCE + PERFORMANCE ใต้ FUEL PLAN/ACTUAL (ซ้ายของภาพเส้นทาง) · AW189 TOW 8,060 / CAT A + ลม 10 kt / ✓ Margin 343 · H155 TOW 4,347 / CG 3.920 ✓ / ✓ Margin 438 + กราฟ CG · CG เกิน = ✗ · Bell 412EP ไม่มีกล่อง (v4.9.7: Bell 429 มีกล่อง) · เส้นทาง 2 ขาพอดีหน้าเดียว',
+  t('T74 v4.8.4 b9 Flight Log: กล่อง WEIGHT & BALANCE + PERFORMANCE ใต้ FUEL PLAN/ACTUAL (ซ้ายของภาพเส้นทาง) · AW189 TOW 8,060 / CAT A + ลม 10 kt / ✓ Margin 343 · H155 TOW 4,347 / CG 3.920 ✓ / ✓ Margin 438 + กราฟ CG · CG เกิน = ✗ · H175 ไม่มีกล่อง (v4.9.7: Bell 429 มีกล่อง · v4.9.16 b4: Bell 412EP มีกล่อง) · เส้นทาง 2 ขาพอดีหน้าเดียว',
    Object.values(r).every(v=>v===true)&&er.length===0,{r,er})}
 // v4.8.5 (ผู้ใช้เลือกแบบ B): PC แผนที่เต็มจอ = โหมดบินกะทัดรัด (flypc) — 12 ปุ่มแถวเดียว ≤ 46 px · แถบ NAV ≤ 40 px ย่อได้ · Menu 4 คอลัมน์ + Fit route + Exit full screen · ออกโหมดบิน = ออกเต็มจอ · ⛶ เต็มจอ = เข้าโหมดบิน · iPad ไม่มี flypc
  {const c=await b.newContext({viewport:{width:1600,height:900}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
@@ -1347,7 +1347,7 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
    ts.value='1475';ts.dispatchEvent(new Event('change',{bubbles:true}));await w(30);o.tof=g('tof').value==='1475';
    o.chart=!!W.querySelector('.b4ch svg polygon')&&/RFM/.test(W.textContent);
    W.querySelector('[data-bx]').click();await w(30);o.close=W.hidden;
-   o.log=/BELL 429/.test(logWB('Bell 429'))&&/Performance/.test(logWB('Bell 429'))&&logWB('Bell 412EP')==='';
+   o.log=/BELL 429/.test(logWB('Bell 429'))&&/Performance/.test(logWB('Bell 429'))&&logWB('H175')==='';/* v4.9.16 b4: 412EP มี W&B แล้ว */
    /* v4.9.8 Performance: ตารางจากกราฟ RFM · ตัวอย่างในกราฟ OEI 2 min (1,750 ft ≈ 6,150 lb ที่ 10 °C) / CAT A (8,000 ft 0 °C ≈ 5,977 lb) */
    const PT=X.PT,ix=h=>h/500,io=t=>(t+40)/5;const mk0=to=>({to:{w:to}});
    o.ptab=['top','mcp','cata'].every(k=>PT[k].length===21&&PT[k].every(r=>r.length===19))&&Object.keys(X.PK).join()==='top,mcp,cata'&&!PT.o30&&!PT.o2&&Math.abs(PT.cata[ix(8000)][io(0)]-5990)<=40&&PT.top[ix(10000)][io(45)]===null&&X.PK.cata[2]===7500&&/FMS-15/.test(X.PK.cata[1])&&PT.cata[0][0]===7500&&PT.cata[ix(1000)][io(50)]===null&&PT.cata[ix(500)][io(50)]>6000;/* v4.9.10: CAT A = FMS-15 Fig 1A-1 (ตัวอย่าง Ⓐ 8,000 ft 0 °C ≈ 5,990 lb) · ไม่มี OEI OGE 30 s / 2 min */

@@ -129,7 +129,8 @@ const box=p=>p.evaluate(()=>{const pe=$("pop"),f=pe.querySelector('.pjf');if(!f)
  mode.v='on';const c4=await ctxOf(b,mode);const p4=await c4.newPage();p4.on('pageerror',e=>errs.push(String(e)));await p4.goto('http://localhost:8792/index.html');
  for(let k=0;k<40;k++){await W(250);if(await p4.evaluate(()=>!!(window.PJWT&&PJWT.PJ.j&&!PJWT.PJ.busy)))break}
 /* แตะที่กลางไอคอนด้วยนิ้ว (ไม่ใช้ locator.tap เพราะกล่อง Aircraft/Summary ทับได้) */
- const tapJet=async(pg,k)=>{const el=pg.locator(`#ov [data-jet="${k}"]`);await el.scrollIntoViewIfNeeded();const bb=await el.boundingBox();await pg.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height/2);
+ /* 24 ธ.ค. 2569: อ่านกรอบด้วย getBoundingClientRect (scrollIntoViewIfNeeded รอ "element is not stable" ไม่จบเมื่อแผนที่วาดซ้ำ) */
+ const tapJet=async(pg,k)=>{let bb=null;for(let n=0;n<20&&!bb;n++){bb=await pg.evaluate(k=>{const e=document.querySelector(`#ov [data-jet="${k}"]`);if(!e)return null;const r=e.getBoundingClientRect();return r.width>0?{x:r.left,y:r.top,width:r.width,height:r.height}:null},k);if(!bb)await W(150)}await pg.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height/2);
   /* v4.9.13 b7: หมวดอื่นยังแสดง — ถ้าไอคอนใกล้กันแอปแสดงรายการให้เลือก (พฤติกรรมเดิม) → เลือกจุดนี้ */
   await W(350);await pg.evaluate(k=>{const m=$("cmenu");if(!m||m.hidden)return;const[c,i]=k.split(":"),p=DB[c][+i],nm=p.c||p.n;const b=[...m.querySelectorAll("button")].find(x=>x.textContent.includes(" · "+nm));if(b)b.click()},k)};
  const view=pg=>pg.evaluate(()=>{M.pop=null;M.z=6;const q=wp(13.6,100.9,6);M.cx=q[0];M.cy=q[1];drawMap(false)});

@@ -124,12 +124,12 @@ const n0=v=>Math.round(v).toLocaleString("en-US");
  await p.evaluate(()=>closeLog());await p.evaluate(()=>buildLog());const r12b=await p.evaluate(()=>!!$("plog").querySelector('.mrlg'));await p.evaluate(()=>closeLog());
  t('T12 🖨 Flight Log: ใบ Flight Log มีตาราง MULTI-ROUTE 2 legs (CG/Perf/LDG W + "ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM") อยู่บนสุด · สร้าง Flight Log ตามปกติ = ไม่มีตารางนี้',
   r12.show&&r12.tb&&r12.rows===2&&/MULTI-ROUTE — 2 legs · H155/.test(r12.txt)&&/ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ RFM/.test(r12.txt)&&/CG T\/O/.test(r12.txt)&&r12.top&&!r12b,{r12:Object.assign({},r12,{txt:r12.txt.slice(0,200)}),r12b});
- /* T13 แบบ ฮ. ยังไม่มี W&B (H175 / Bell 412EP / กำหนดเอง) = ระยะ เวลา น้ำมันเท่านั้น */
+ /* T13 แบบ ฮ. ยังไม่มี W&B (H175 / กำหนดเอง) = ระยะ เวลา น้ำมันเท่านั้น */
  await setup(p,{heli:"H175",unit:"kg",ff:520,gs:140,tof:1800,rt:RT});await p.evaluate(()=>mrOpen());await W(300);const m13=await mr(p);
  const r13=await p.evaluate(()=>({nw:(document.querySelector('#flyMr .mrnw')||{}).textContent||'',c4:document.querySelectorAll('#flyMr .c4:not(.c3)').length,c3:[...document.querySelectorAll('#flyMr .c4.c3')].map(e=>[...e.querySelectorAll('small')].map(s=>s.textContent).join()),cards:document.querySelectorAll('#flyMr .mrc').length}));
  await legOf(p,1);const r13b=await p.evaluate(()=>({up:!!document.querySelector('#flyMr [data-mri="up"]'),seat:!!document.querySelector('#flyMr [data-seat]'),hp:!!document.querySelector('#flyMr [data-mri="hp"]')}));
- await setup(p,{heli:"Bell 412EP",unit:"lbs",ff:650,gs:120,tof:2400,rt:RT});await p.evaluate(()=>mrOpen());await W(300);const m13c=await mr(p);
- t('T13 H175: เฉพาะระยะ เวลา น้ำมัน (ไม่มีช่อง T/O W/CG) + "ยังไม่มีข้อมูล W&B ของ ฮ. แบบนี้" · Leg 1 = Take off fuel 1,800 · Uplift ใช้ได้ ไม่มีผังที่นั่ง/Hp · Bell 412EP หน่วย lb',
+ await setup(p,{heli:"(กำหนดเอง)",unit:"lbs",ff:650,gs:120,tof:2400,rt:RT});/* v4.9.16 b4: Bell 412EP มี W&B แล้ว → ใช้ ฮ. กำหนดเอง (lb) */await p.evaluate(()=>mrOpen());await W(300);const m13c=await mr(p);
+ t('T13 H175: เฉพาะระยะ เวลา น้ำมัน (ไม่มีช่อง T/O W/CG) + "ยังไม่มีข้อมูล W&B ของ ฮ. แบบนี้" · Leg 1 = Take off fuel 1,800 · Uplift ใช้ได้ ไม่มีผังที่นั่ง/Hp · กำหนดเอง หน่วย lb',
   m13.k===null&&m13.legs[0].toA===1800&&Math.abs(m13.legs[0].ldA-(1800-m13.legs[0].burn))<1e-6&&/ยังไม่มีข้อมูล W&B ของ ฮ\. แบบนี้/.test(r13.nw)&&r13.c4===0&&r13.c3.length===2&&r13.c3.every(x=>x==='Add Fuel,T/O Fuel,L/D Fuel')&&r13.cards===2&&r13b.up&&!r13b.seat&&!r13b.hp&&m13c.u==='lb'&&m13c.legs[0].toA===2400,{m13:{k:m13.k,to:m13.legs[0].toA},r13,r13b,u:m13c.u});
  /* T14 AW189: ผลตรง TOWCALC.calc (Leg 1 ใช้ #tof) · LDG W = ZFW + น้ำมันตอนลง · ไม่มี CG */
  await setup(p,{heli:"AW189",unit:"kg",ff:500,gs:140,rt:RT});await p.evaluate(()=>{$("tof").value="1500";$("tof").dispatchEvent(new Event("input",{bubbles:true}));const S=TOWCALC.state();S.ss={pl:80,pr:80,v1:90,"2A":75};S.cg=100;S.wt="cb";S.hp=2000;S.oat=30;towRender()});

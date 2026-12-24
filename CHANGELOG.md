@@ -6,6 +6,16 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.16 b4 (24 ธ.ค. 2569)
+Bell 412EP W&B + Performance (`handoff\Bell412EP-WB.md`, ผู้ใช้อนุมัติหน้าตาแล้ว)
+- กล่อง Aircraft เมื่อเลือก **Bell 412EP**: บรรทัดสรุป TOW/CG + ปุ่ม ⚖ W&B เปิดหน้าต่างลอยของ 412EP (แยกสถานะจาก 412EPI) · ช่อง Take off fuel ล็อก = T/O fuel ที่เลือก
+- เครื่อง "412EP (ตัวอย่าง RFM)" + ป้าย **ค่าตัวอย่าง**: EW 7,000 lb @ 143.0 (moment 1,001,000) · Engine oil 25 lb (moment 4,146) บวกทุกครั้ง — ใช้ไปก่อนจนกว่าจะได้ใบชั่งจริง
+- ผังที่นั่งแบบ 412EPI (เบาะ 34) · arm ตาม Table 5-2: นักบิน 47 / FWD 87 / MID 117 / O/B fwd 139 / O/B aft 156 · ไม่มี Internal cargo · ไม่คิด Lateral CG
+- สัมภาระ / น้ำมัน (Table 5-5 Jet A) / CG envelope / Max GW 11,900 เท่า 412EPI · ตรวจกับตัวอย่าง Outbound flight ใน RFM = 8,925 lb · CG 136.66 ✓
+- Performance 3 กราฟ (ไม่มี FastFin): IGE (Fig 4-3A, หมายเหตุเพดานตาม density altitude limit) / OGE Takeoff / OGE Max cont. — OGE แสดง Area A + Area B
+- ใบ Flight Log มีกล่อง W&B + กราฟ + Performance ของ Bell 412EP · 🧮 Multi-Route รองรับ Bell 412EP เหมือน 412EPI (รวมติ๊ก "L/D fuel ก่อนหน้า")
+- ทดสอบ: t4300 33 · t4301 44 · t4400 38 · t4410 13 · t4500 48 · t4600 57 · t4700 185 · t4911 20 · t4912 27 · t4913 39 · t4916 40 (+T19–T24) — ผ่านทั้งหมด · ชุดทดสอบเดิมที่ระบุ "Bell 412EP ไม่มี W&B" (t4700 T74/T97, t4913 T13) เปลี่ยนไปใช้ H175/ฮ. กำหนดเอง · t4912 `tapJet` อ่านกรอบไอคอนด้วย getBoundingClientRect (scrollIntoViewIfNeeded ค้าง "element is not stable" — เป็นกับ b3 ด้วย) (Playwright จำลอง iPad Pro 11 แนวตั้ง + PC ไม่ใช่เครื่องจริง)
+
 ## v4.9.16 b3 (24 ธ.ค. 2569)
 Bell 412EPI b3 (`handoff\Bell412EPI-b3.md`, หน้าตาแบบ H155 ที่อนุมัติแล้ว)
 - 🧮 Multi-Route Bell 412EPI: Leg ≥ 2 มีช่องติ๊ก **"L/D fuel ก่อนหน้า"** (ค่าเริ่ม = ติ๊ก) · ติ๊ก = T/O Fuel = L/D ก่อนหน้า + Add Fuel (CG ใช้แถว Table 5-6 ปัดลง) · เอาติ๊กออก = เลือกแถว T/O Fuel เอง ("–" = ยังไม่เลือก → CHECK) พร้อมยอดที่ควรเป็น
