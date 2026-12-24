@@ -7,7 +7,7 @@
 - legs/fixes/hold อ่านจากข้อความ PDF (pdftotext -layout) แบบพยายามเท่าที่ได้ — ที่อ่านไม่ได้บันทึกเหตุผลใน report
 ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ AIP — ไม่ใช่การนำทางเพื่อบินเข้าจริง
 """
-import re, json, sys, os, html, urllib.request, urllib.parse, datetime, subprocess, hashlib
+import re, json, sys, os, html, glob, urllib.request, urllib.parse, datetime, subprocess, hashlib
 
 AIRAC = (sys.argv[1] if len(sys.argv) > 1 else open(os.path.join(os.path.dirname(__file__), "airac.txt")).read()).strip()
 ROOT = f"https://aip.caat.or.th/{AIRAC}-AIRAC/"
@@ -158,6 +158,25 @@ def charts(sec):
             idx[key] = len(G); G.append({"name": base, "pages": [page]})
     return G
 
+def pdftext(pdf, txt):
+    """pdftotext -layout; หน้าที่เป็นภาพ (ข้อความ < 800 ไบต์) → OCR ด้วย tesseract ถ้ามี"""
+    subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=60)
+    if os.path.getsize(txt) >= 800:
+        return 0
+    try:
+        base = txt[:-4] + "_img"
+        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", pdf, base], check=True, timeout=120)
+        ocr = []
+        for png in sorted(glob.glob(base + "*.png")):
+            r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"], capture_output=True, text=True, timeout=180)
+            ocr.append(r.stdout); os.remove(png)
+        if any(o.strip() for o in ocr):
+            open(txt, "a", encoding="utf-8").write("\n#OCR\n" + "\n".join(ocr))
+            return 1
+    except Exception as e:
+        log(f"ocr {os.path.basename(txt)}: {e}")
+    return 0
+
 def ptype(n):
     u = n.upper()
     if re.search(r"CAT\s*II\b|CAT\s*2\b", u):
@@ -221,7 +240,7 @@ for icao in ICAOS:
     log(f"{icao}: rwy {len(R)} proc {len(procs)} vfr {len(vfrc)} charts {len(C)}")
 
 # ---------- 3) ข้อความ PDF ของชาร์ตที่เลือก (pdftotext) ----------
-NT = 0
+NT = 0; NO = 0
 for icao, a in AP.items():
     for p in a["procedures"] + [dict(v, id="vfr%d" % j) for j, v in enumerate(a["vfr"]["charts"])]:
         for i, url in enumerate(p["chart"]):
@@ -233,11 +252,11 @@ for icao, a in AP.items():
                     if b[:4] != b"%PDF":
                         raise IOError("ไม่ใช่ PDF")
                     open(pdf, "wb").write(b)
-                subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=60)
+                NO += pdftext(pdf, txt)
                 NT += 1
             except Exception as e:
                 log(f"pdf {fn}: {e}")
-log("pdftotext:", NT)
+log("pdftotext:", NT, "· OCR:", NO)
 # ตาราง Waypoint/Fix ของ SID/STAR (หาพิกัดจุดที่ชาร์ต Approach ไม่ได้ให้ไว้)
 os.makedirs(os.path.join(RAW, "wpl"), exist_ok=True); NW = 0
 for icao, L in WPL.items():
@@ -248,11 +267,11 @@ for icao, L in WPL.items():
             if b[:4] != b"%PDF":
                 raise IOError("ไม่ใช่ PDF")
             open(pdf, "wb").write(b)
-            subprocess.run(["pdftotext", "-layout", pdf, os.path.join(RAW, "wpl", f"{icao}_{i}.txt")], check=True, timeout=60)
+            NO += pdftext(pdf, os.path.join(RAW, "wpl", f"{icao}_{i}.txt"))
             NW += 1
         except Exception as e:
             log(f"wpl {icao}_{i}: {e}")
-log("waypoint tables:", NW)
+log("waypoint tables:", NW, "· OCR รวม:", NO)
 # ENR 4.1 (เครื่องช่วยเดินอากาศ) / ENR 4.4 (จุดชื่อ 5 ตัวอักษร) — พิกัดจุดอ้างอิง
 for pg in ("4.1", "4.4"):
     try:
@@ -270,4 +289,16 @@ L = [f"# Approach data report — AIRAC {AIRAC}", "", meta["note"], "",
      "| ICAO | RWY | Procedures | VFR charts | หมายเหตุ |", "|---|---|---|---|---|"]
 L += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} |" for r in REP]
 L += ["", "## log", "```"] + LOG + ["```"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import aip_apr_parse
+    J, F, st = aip_apr_parse.parse(OUT)
+    L += ["", f"## อ่านเส้นทางจากข้อความชาร์ต (จุดอ้างอิง {len(F)} ชื่อ)", "",
+          f"ครบ {st['ok']} · บางส่วน {st['part']} · ไม่ได้ {st['none']} · holding {st['hold']}", "",
+          "| ICAO | Procedure | ผล | จุดที่อ่านได้ | ไม่พบพิกัด |", "|---|---|---|---|---|"]
+    for ic, a in J["ad"].items():
+        for p in a["procedures"]:
+            L.append(f"| {ic} | {p['name']} | {p.get('q')} | {' '.join(f['n'] for f in p['fixes'])} | {' '.join(p.get('miss', []))} |")
+except Exception as e:
+    import traceback; L += ["", "parse ล้มเหลว: " + repr(e), "```", traceback.format_exc(), "```"]
 open(os.path.join(OUT, "apr_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")

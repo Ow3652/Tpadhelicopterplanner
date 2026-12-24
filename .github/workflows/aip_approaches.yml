@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
   push:
-    paths: ["tools/aip/aip_approaches.py", ".github/workflows/aip_approaches.yml"]
+    paths: ["tools/aip/aip_approaches.py", "tools/aip/aip_apr_parse.py", ".github/workflows/aip_approaches.yml"]
   schedule:
     - cron: "57 0 * * *"
 permissions:
@@ -38,9 +38,9 @@ jobs:
             if [ -n "$NEW" ]; then A=$NEW; elif [ -n "$M" ]; then GO=0; echo "ไม่มีรอบใหม่ (ล่าสุด $A) — ข้าม"; fi
           fi
           echo "a=$A" >> "$GITHUB_OUTPUT"; echo "go=$GO" >> "$GITHUB_OUTPUT"
-      - name: poppler-utils
+      - name: poppler-utils + tesseract
         if: steps.ac.outputs.go == '1'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr
       - name: Parse eAIP AD 2
         if: steps.ac.outputs.go == '1'
         working-directory: tools/aip
