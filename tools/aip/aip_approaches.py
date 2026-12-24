@@ -199,7 +199,7 @@ def pdftext(pdf, txt):
         for png in sorted(glob.glob(base + "*.png")):
             r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"], capture_output=True, text=True, timeout=180)
             ocr.append(r.stdout)
-            u = unline(png) if re.search(r"TABULAR|Serial|Path|Descriptor", r.stdout, re.I) else None
+            u = unline(png)
             if u:
                 r = subprocess.run(["tesseract", u, "stdout", "--psm", "6", "-c", "preserve_interword_spaces=1"],
                                    capture_output=True, text=True, timeout=180)
@@ -274,39 +274,35 @@ for icao in ICAOS:
     REP.append((icao, len(R), len(procs), len(vfrc), "; ".join(why)))
     log(f"{icao}: rwy {len(R)} proc {len(procs)} vfr {len(vfrc)} charts {len(C)}")
 
-# ---------- 3) ข้อความ PDF ของชาร์ตที่เลือก (pdftotext) ----------
-NT = 0; NO = 0
+# ---------- 3) ข้อความ PDF ของชาร์ตที่เลือก (pdftotext + OCR) — ทำขนาน 4 งาน ----------
+from concurrent.futures import ThreadPoolExecutor
+os.makedirs(os.path.join(RAW, "wpl"), exist_ok=True)
+JOBS = []
 for icao, a in AP.items():
     for p in a["procedures"] + [dict(v, id="vfr%d" % j) for j, v in enumerate(a["vfr"]["charts"])]:
         for i, url in enumerate(p["chart"]):
             fn = f"{icao}_{p['id']}_{i}"
-            pdf = os.path.join(PDFD, fn + ".pdf"); txt = os.path.join(RAW, "txt", fn + ".txt")
-            try:
-                if not os.path.exists(pdf):
-                    b = fetch(url, True)
-                    if b[:4] != b"%PDF":
-                        raise IOError("ไม่ใช่ PDF")
-                    open(pdf, "wb").write(b)
-                NO += pdftext(pdf, txt)
-                NT += 1
-            except Exception as e:
-                log(f"pdf {fn}: {e}")
-log("pdftotext:", NT, "· OCR:", NO)
-# ตาราง Waypoint/Fix ของ SID/STAR (หาพิกัดจุดที่ชาร์ต Approach ไม่ได้ให้ไว้)
-os.makedirs(os.path.join(RAW, "wpl"), exist_ok=True); NW = 0
-for icao, L in WPL.items():
+            JOBS.append(("c", fn, url, os.path.join(PDFD, fn + ".pdf"), os.path.join(RAW, "txt", fn + ".txt")))
+for icao, L in WPL.items():  # ตาราง Waypoint/Fix ของ SID/STAR (หาพิกัดจุดที่ชาร์ต Approach ไม่ได้ให้ไว้)
     for i, url in enumerate(L):
-        pdf = os.path.join(PDFD, f"w_{icao}_{i}.pdf")
-        try:
+        JOBS.append(("w", f"{icao}_{i}", url, os.path.join(PDFD, f"w_{icao}_{i}.pdf"), os.path.join(RAW, "wpl", f"{icao}_{i}.txt")))
+
+def job(j):
+    k, fn, url, pdf, txt = j
+    try:
+        if not os.path.exists(pdf):
             b = fetch(url, True)
             if b[:4] != b"%PDF":
                 raise IOError("ไม่ใช่ PDF")
             open(pdf, "wb").write(b)
-            NO += pdftext(pdf, os.path.join(RAW, "wpl", f"{icao}_{i}.txt"))
-            NW += 1
-        except Exception as e:
-            log(f"wpl {icao}_{i}: {e}")
-log("waypoint tables:", NW, "· OCR รวม:", NO)
+        return (k, 1, pdftext(pdf, txt))
+    except Exception as e:
+        log(f"{k} {fn}: {e}")
+        return (k, 0, 0)
+
+RES = list(ThreadPoolExecutor(4).map(job, JOBS))
+NT = sum(r[1] for r in RES if r[0] == "c"); NW = sum(r[1] for r in RES if r[0] == "w"); NO = sum(r[2] for r in RES)
+log("pdftotext:", NT, "· waypoint tables:", NW, "· OCR:", NO)
 # ENR 4.1 (เครื่องช่วยเดินอากาศ) / ENR 4.4 (จุดชื่อ 5 ตัวอักษร) — พิกัดจุดอ้างอิง
 for pg in ("4.1", "4.4"):
     try:
