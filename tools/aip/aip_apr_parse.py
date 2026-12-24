@@ -224,6 +224,13 @@ def from_tab(segs):
         return None
     seq = []; hold = []; seen = set(); ma = False
     tr = [g for g in segs if g is not fin]
+    # OCR รวมกลุ่ม transition ที่อยู่ท้ายตารางเข้ากับ final: แถว IAF หลัง MAPt = เริ่ม transition ใหม่
+    im = next((i for i, r in enumerate(fin) if r["r"] == "MAPt"), None)
+    if im is not None:
+        for i in range(im + 1, len(fin)):
+            if (fin[i]["r"] or "") in ("IAF", "IAF/IF", "IF/IAF"):
+                tr.append(fin[i:]); fin = fin[:i]
+                break
     for g in tr:  # transitions (IAF → IF)
         for r in g:
             if r["n"] and r["n"] not in seen and r["pt"] not in ("HM", "HA", "HF"):
