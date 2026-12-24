@@ -40,7 +40,7 @@ jobs:
           echo "a=$A" >> "$GITHUB_OUTPUT"; echo "go=$GO" >> "$GITHUB_OUTPUT"
       - name: poppler-utils + tesseract
         if: steps.ac.outputs.go == '1'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr && pip install -q pillow numpy
       - name: Parse eAIP AD 2
         if: steps.ac.outputs.go == '1'
         working-directory: tools/aip

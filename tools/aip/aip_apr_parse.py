@@ -57,13 +57,26 @@ def addf(F, n, la, lo, src):
         F[n].append((la, lo, src))
 
 
+def ocrfix(txt):
+    """ส่วนที่มาจาก OCR: ตัวพิมพ์ใหญ่, เครื่องหมายลิปดาที่อ่านผิด"""
+    i = txt.find("#OCR")
+    if i < 0:
+        return txt
+    o = txt[i:].upper().replace("!", "'").replace("‘", "'").replace("`", "'").replace("’", "'")
+    o = re.sub(r"(?<=\d)\s*[°º]\s*", "° ", o)
+    return txt[:i] + o
+
+
 def table_fixes(txt, F, src):
     """บรรทัดที่มีพิกัด → ชื่อจุดบนบรรทัดเดียวกัน (ซ้ายของพิกัด) หรือบรรทัดใกล้เคียงคอลัมน์เดียวกัน"""
-    L = txt.split("\n")
+    L = ocrfix(txt).split("\n")
+    ocr = False
     for i, ln in enumerate(L):
+        if ln.startswith("#OCR"):
+            ocr = True
         for m in list(COORD.finditer(ln)) + list(COMP.finditer(ln)):
             la = dms(*m.group(1, 2, 3, 4)); lo = dms(*m.group(5, 6, 7, 8))
-            if not (0 < la < 25 and 90 < lo < 110):
+            if not ((0 < la < 25 and 90 < lo < 110) or (ocr and 0 < la < 90 and 0 < lo < 180)):
                 continue
             left = ln[:m.start()]
             left = re.sub(r"R-\d+|\d+(?:\.\d+)?\s*D\s*[A-Z]{2,4}|[A-Z]{2,4}\s*$", " ", left) if re.search(r"\d+(?:\.\d+)?\s*D", left) else left
@@ -79,7 +92,7 @@ def table_fixes(txt, F, src):
                             cand = c; break
             if not cand:
                 continue
-            addf(F, cand[0], la, lo, src)
+            addf(F, cand[0], la, lo, src + ("~" if ocr else ""))
 
 
 def enr_fixes(path, F):
@@ -99,11 +112,24 @@ def enr_fixes(path, F):
 
 def pick(F, n, icao, ref, lim=80):
     """เลือกพิกัดของชื่อจุด: ตารางของสนามบินเดียวกันก่อน แล้วจุดใดๆ ที่อยู่ห่างสนามบิน ≤ lim NM"""
-    C = F.get(n) or []
+    C = list(F.get(n) or [])
     if ref:
-        C = [c for c in C if dist(ref, c) <= lim]
+        R = []
+        for c in C:
+            if dist(ref, c) <= lim:
+                R.append(c)
+            elif c[2].endswith("~"):  # OCR อ่านเลของศาผิด: ลององศาที่ต่างจากสนามบิน ≤ 1 และหลักหน่วยตรงกัน
+                la, lo = c[0], c[1]
+                for dla in (0, -1, 1):
+                    for dlo in (0, -1, 1):
+                        a = int(ref[0]) + dla; b = int(ref[1]) + dlo
+                        if a % 10 == int(la) % 10 and b % 10 == int(lo) % 10:
+                            x = (a + la - int(la), b + lo - int(lo), c[2])
+                            if dist(ref, x) <= lim:
+                                R.append(x)
+        C = R
     for c in C:
-        if c[2] == icao:
+        if c[2].rstrip("~") == icao:
             return c
     return C[0] if C else None
 
@@ -129,6 +155,96 @@ def roles(L):
             if best:
                 R.append((r, best, i))
     return R
+
+
+PT = "IF|TF|CF|DF|RF|HM|HA|HF|CA|FA|FC|FD|FM|VA|VD|VI|VM|VR|CD|CI|CR|AF|PI"
+ROW = re.compile(rf"^\s*(\d{{3}})\s+({PT})\b(.*)$")
+
+
+def dest(a, crs, d):
+    """จุดปลายจากจุดเริ่ม a, ทิศจริง crs, ระยะ d NM"""
+    R = 3440.065; f1 = math.radians(a[0]); l1 = math.radians(a[1]); t = math.radians(crs); q = d / R
+    f2 = math.asin(math.sin(f1) * math.cos(q) + math.cos(f1) * math.sin(q) * math.cos(t))
+    l2 = l1 + math.atan2(math.sin(t) * math.sin(q) * math.cos(f1), math.cos(q) - math.sin(f1) * math.sin(f2))
+    return (round(math.degrees(f2), 6), round(math.degrees(l2), 6))
+
+
+def tab_rows(L):
+    """แถว Tabular description (seq, path terminator, บทบาท, ชื่อจุด, ทิศจริง, ระยะ, เลี้ยว, ความสูง, ความเร็ว) → กลุ่มตามลำดับที่เริ่ม 010"""
+    segs = []; cur = None; last = 999
+    for ln in L:
+        m = ROW.match(ln)
+        if not m:
+            continue
+        sq = int(m.group(1)); pt = m.group(2); rest = m.group(3)
+        if cur is None or sq <= last:
+            cur = []; segs.append(cur)
+        last = sq
+        role = None
+        rm = re.search(r"\(\s*(IAF/IF|IF/IAF|IAF|IF|FAF/FAP|FAP/FAF|FAF|FAP|MAPt|MAPT|MAHF|SDF)[^)]*\)", rest)
+        if rm:
+            role = rm.group(1).replace("MAPT", "MAPt"); rest = rest[:rm.start()] + " " + rest[rm.end():]
+        cm = re.search(r"(\d{3})\s*°?\s*\(\s*(\d{3}(?:\.\d+)?)\s*°?\s*\)", rest)
+        head = rest[:cm.start()] if cm else rest[:40]
+        head = COORD.sub(" ", head)
+        nm = next((w for _, w in names_in(head) if w not in ("Y", "N")), None)
+        r = {"sq": sq, "pt": pt, "n": nm, "r": role}
+        tail = rest
+        if cm:
+            r["crs"] = float(cm.group(2)); r["mcrs"] = int(cm.group(1)); tail = rest[cm.end():]
+            mv = re.match(r"\s*[+-]?\s?\d+(?:\.\d+)?\s*°?", tail)
+            if mv:
+                tail = tail[mv.end():]
+        tm = re.search(r"(\d+(?:\.\d+)?)\s*(?i:min)", tail)
+        if tm:
+            r["min"] = float(tm.group(1)); tail = tail[tm.end():]
+        else:
+            dm = re.match(r"\s*(\d{1,2}(?:\.\d+)?)(?:\s*NM)?\b", tail)
+            if dm:
+                r["d"] = float(dm.group(1)); tail = tail[dm.end():]
+        tu = re.search(r"(?<![A-Za-z])([LR])(?![A-Za-z])", tail)
+        if tu:
+            r["turn"] = tu.group(1); tail = tail[tu.end():]
+        al = re.search(r"([+@-]?)\s?(\d{3,5})(?!\d)", tail)
+        if al and int(al.group(2)) >= 300:
+            r["alt"] = (al.group(1) or "@") + al.group(2); tail = tail[al.end():]
+            sp = re.search(r"-\s?(\d{3})(?!\d)", tail)
+            if sp:
+                r["spd"] = int(sp.group(1))
+        cur.append(r)
+    return [g for g in segs if g]
+
+
+def from_tab(segs):
+    """กลุ่มขา → ลำดับจุด approach (IAF…MAPt) + missed + holding"""
+    fin = next((g for g in segs if any(r["r"] == "MAPt" or r["pt"] in ("HM", "HA", "HF") and any(x["r"] == "FAF" or (x["r"] or "").startswith("FA") for x in g) for r in g)), None)
+    if fin is None:
+        fin = next((g for g in segs if any((r["r"] or "") in ("FAF", "FAP", "FAF/FAP", "FAP/FAF") for r in g)), None)
+    if fin is None:
+        return None
+    seq = []; hold = []; seen = set(); ma = False
+    tr = [g for g in segs if g is not fin]
+    for g in tr:  # transitions (IAF → IF)
+        for r in g:
+            if r["n"] and r["n"] not in seen and r["pt"] not in ("HM", "HA", "HF"):
+                seq.append(dict(r, r=r["r"] or "", ma=False, t=1)); seen.add(r["n"])
+    for r in fin:
+        if r["pt"] in ("HM", "HA", "HF"):
+            if r["n"]:
+                hold.append(r)
+            continue
+        if r["n"] and r["n"] not in seen:
+            seq.append(dict(r, r=r["r"] or ("MA" if ma else ""), ma=ma)); seen.add(r["n"])
+        elif r["n"] in seen and ma:
+            seq.append(dict(r, r="MA", ma=True, rep=True))
+        if r["r"] == "MAPt":
+            ma = True
+    for g in tr:
+        for r in g:
+            if r["pt"] in ("HM", "HA", "HF") and r["n"] and r["n"] not in [h["n"] for h in hold]:
+                hold.append(r)
+    trs = [[r["n"] for r in g if r["n"] and r["pt"] not in ("HM", "HA", "HF")] for g in tr]
+    return seq, hold, [t for t in trs if len(t) >= 2]
 
 
 def missed_text(L):
@@ -168,7 +284,7 @@ def parse(out):
                 fn = os.path.join(out, "raw", "txt", f"{icao}_{p['id']}_{i}.txt")
                 if os.path.exists(fn):
                     txt += open(fn, encoding="utf-8", errors="replace").read() + "\n"
-            L = txt.split("\n")
+            L = ocrfix(txt).split("\n")
             R = roles(L)
             seq = []
             for want in (("IAF",), ("IF/IAF", "IAF/IF", "IF"), ("FAF", "FAP", "FAP/FAF", "FAF/FAP"), ("SDF",), ("MAPt",)):
@@ -183,19 +299,55 @@ def parse(out):
                     if (pick(F, w, icao, ref) or re.fullmatch(r"DE\d{2}[LRC]?", w)) and w not in [s["n"] for s in seq + miss]:
                         miss.append({"n": w, "r": "MA"})
             hold = []
-            hm = re.search(r"(?i:proceed|direct|turn\s+\w+)\s+(?i:to)\s+([A-Z]{2,5}\d{0,3})(?![a-z])[^.]*?\b(?i:hold)", mt) or \
-                re.search(r"([A-Z]{5}|[A-Z]{2}\d{3})\s+(?:at\s+[^.]*?)?and\s+hold", mt)
+            hm = None
+            hp = re.search(r"\b(?i:and\s+hold|hold\b)", mt)
+            if hp:  # จุดคอย = ชื่อจุดสุดท้ายที่ตามหลัง "to" ก่อนคำว่า hold
+                for m in re.finditer(r"\b(?i:to)\s+([A-Z]{2,5}\d{0,3})(?![a-z])", mt[:hp.start()]):
+                    hm = m
+            TB = from_tab(tab_rows(L))
+            if TB and len([x for x in TB[0] if x["n"]]) >= 2:
+                seq = [x for x in TB[0] if not x.get("ma")]; miss = [x for x in TB[0] if x.get("ma")]
+                for x in miss:
+                    x["r"] = x["r"] if x["r"] and x["r"] != "MA" else "MA"
+                src = "tab"
+            else:
+                src = "chart"
             fixes = []; unk = []
             for s in seq + miss:
                 c = pick(F, s["n"], icao, ref)
                 if not c and s["n"].startswith("DE"):
                     c = TH.get(s["n"][2:]); c = (c[0], c[1], "THR") if c else None
+                f = {"n": s["n"], "r": s["r"] or ("MA" if s.get("ma") else "")}
+                for k in ("pt", "alt", "crs", "mcrs", "d", "spd", "turn"):
+                    if s.get(k) is not None:
+                        f[k] = s[k]
                 if c:
-                    fixes.append({"n": s["n"], "r": s["r"], "la": c[0], "lo": c[1]})
-                else:
-                    unk.append(s["n"])
+                    f["la"], f["lo"] = c[0], c[1]
+                fixes.append(f)
+            # จุดที่ไม่มีพิกัด: คำนวณจากทิศจริง + ระยะของขา (ไปข้างหน้าจากจุดก่อน / ถอยจากจุดถัดไป)
+            for _ in range(3):
+                for k, f in enumerate(fixes):
+                    if "la" in f:
+                        continue
+                    pv = fixes[k - 1] if k else None; nx = fixes[k + 1] if k + 1 < len(fixes) else None
+                    if pv and "la" in pv and f.get("crs") is not None and f.get("d") and f.get("pt") in ("TF", "CF"):
+                        f["la"], f["lo"] = dest((pv["la"], pv["lo"]), f["crs"], f["d"]); f["dr"] = 1
+                    elif nx and "la" in nx and nx.get("crs") is not None and nx.get("d") and nx.get("pt") in ("TF", "CF"):
+                        f["la"], f["lo"] = dest((nx["la"], nx["lo"]), (nx["crs"] + 180) % 360, nx["d"]); f["dr"] = 1
+            unk = [f["n"] for f in fixes if "la" not in f]
+            fixes = [f for f in fixes if "la" in f]
             if hm and hm.group(1) in STOP:
                 hm = None
+            if src == "tab" and TB[1]:
+                hm = None
+                for h in TB[1]:
+                    hc = next(((f["la"], f["lo"]) for f in fixes if f["n"] == h["n"]), None) or pick(F, h["n"], icao, ref)
+                    if not hc:
+                        unk.append(h["n"] + "(hold)"); continue
+                    hold.append({"n": h["n"], "la": hc[0], "lo": hc[1], "inb": h.get("crs"), "turn": h.get("turn", "R"),
+                                 "min": h.get("min"), "nm": h.get("d") if not h.get("min") else None,
+                                 "alt": h.get("alt"), "spd": h.get("spd")})
+                    st["hold"] += 1
             if hm:
                 hn = hm.group(1); hc = pick(F, hn, icao, ref)
                 tm = re.search(r"HOLDING[\s\S]{0,400}?(\d(?:\.\d)?)\s*MIN", txt)
@@ -220,7 +372,19 @@ def parse(out):
                     unk.append(hn + "(hold)")
             rw = p["rwy"].split("/")[0]
             thr = TH.get(rw)
-            p["legs"] = [{"f": f["n"], "r": f["r"]} for f in fixes]
+            for f in fixes:
+                f["la"] = round(f["la"], 6); f["lo"] = round(f["lo"], 6)
+            if src == "tab":
+                tr = TB[2]
+                tl = set(n for t in tr for n in t[:-1]) - set(x["n"] for x in seq if not x.get("t"))
+            else:
+                ifn = next((f["n"] for f in fixes if f["r"] in ("IF", "IF/IAF", "IAF/IF")), None)
+                tr = [[f["n"], ifn] for f in fixes if f["r"] == "IAF" and ifn]
+                tl = set(f["n"] for f in fixes if f["r"] == "IAF" and ifn)
+            p["tr"] = tr
+            p["legs"] = [{k: f[k] for k in ("n", "r", "pt", "alt", "mcrs", "d", "spd") if k in f} for f in fixes
+                         if not (f["n"] in tl and f["r"] != "MA")]
+            p["src"] = src
             p["fixes"] = fixes
             p["hold"] = hold
             if thr:

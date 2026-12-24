@@ -158,8 +158,36 @@ def charts(sec):
             idx[key] = len(G); G.append({"name": base, "pages": [page]})
     return G
 
+def unline(png):
+    """ลบเส้นตาราง (แถว/คอลัมน์ที่เข้มเกิน 50%) ก่อน OCR — ตาราง Tabular ที่มีเส้นทำให้ tesseract อ่านแถวหาย"""
+    try:
+        from PIL import Image
+        import numpy as np
+    except ImportError:
+        return None
+    a = np.array(Image.open(png).convert("L"))
+    d = a < 128
+    a[d.mean(axis=1) > 0.5, :] = 255
+    a[:, d.mean(axis=0) > 0.5] = 255
+    # เส้นยาวบางส่วน: ช่วงต่อเนื่อง > 150 px ในแถว/คอลัมน์
+    for axis in (0, 1):
+        m = d if axis == 0 else d.T
+        b = a if axis == 0 else a.T
+        for i in range(m.shape[0]):
+            r = m[i]
+            if r.sum() < 150:
+                continue
+            x = np.flatnonzero(np.diff(np.concatenate(([0], r.astype(np.int8), [0]))))
+            for s0, s1 in zip(x[::2], x[1::2]):
+                if s1 - s0 > 150:
+                    b[i, s0:s1] = 255
+    out = png[:-4] + "_u.png"
+    Image.fromarray(a).save(out)
+    return out
+
+
 def pdftext(pdf, txt):
-    """pdftotext -layout; หน้าที่เป็นภาพ (ข้อความ < 800 ไบต์) → OCR ด้วย tesseract ถ้ามี"""
+    """pdftotext -layout; หน้าที่เป็นภาพ (ข้อความ < 800 ไบต์) → OCR ด้วย tesseract ถ้ามี (ภาพเดิม + ภาพลบเส้นตาราง)"""
     subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=60)
     if os.path.getsize(txt) >= 800:
         return 0
@@ -169,7 +197,13 @@ def pdftext(pdf, txt):
         ocr = []
         for png in sorted(glob.glob(base + "*.png")):
             r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"], capture_output=True, text=True, timeout=180)
-            ocr.append(r.stdout); os.remove(png)
+            ocr.append(r.stdout)
+            u = unline(png)
+            if u:
+                r = subprocess.run(["tesseract", u, "stdout", "--psm", "6", "-c", "preserve_interword_spaces=1"],
+                                   capture_output=True, text=True, timeout=180)
+                ocr.append("#OCR2\n" + r.stdout); os.remove(u)
+            os.remove(png)
         if any(o.strip() for o in ocr):
             open(txt, "a", encoding="utf-8").write("\n#OCR\n" + "\n".join(ocr))
             return 1
