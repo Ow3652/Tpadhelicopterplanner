@@ -904,8 +904,9 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
 // v4.9.1 b2: ข้อมูล AIP ในแอป (AWY0/AREA0) เลยรอบ AIRAC → ป้ายเตือนในกล่อง LAYER (แถว NOTAM) + toast วันละครั้ง + กล่อง NOTAM + หน้าต่าง NOTAM ON ROUTE
 {const er=[];const c=await b.newContext({viewport:{width:1148,height:798},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.addInitScript(NTCLK);await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();q.on('pageerror',e=>er.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
  const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={};try{$('kyd').hidden=true}catch(e){}if(!$('map').classList.contains('fly'))flyOn();await w(300);
-  const A=NOTAMT.aipAge,D=(y,m,d,h)=>Date.UTC(y,m-1,d,h||0);const a0=A(D(2026,12,23,23)),a1=A(D(2026,12,24)),a2=A(D(2027,1,22));
-  o.calc=a0.base===AWY0_AIRAC&&a0.next==='2026-12-24'&&!a0.stale&&a1.stale&&a2.cur==='2027-01-21';
+  const A=NOTAMT.aipAge,D=(y,m,d,h)=>Date.UTC(y,m-1,d,h||0);/* อิงรอบที่ฝังในแอป (เดิมฝัง 2026-11-26 — ตกเมื่ออัปเดต AIRAC) */const B0=Date.parse(AWY0_AIRAC+'T00:00:00Z'),DY=864e5,iso=t=>new Date(t).toISOString().slice(0,10);void D;
+  const a0=A(B0+28*DY-36e5),a1=A(B0+28*DY),a2=A(B0+57*DY);
+  o.calc=a0.base===AWY0_AIRAC&&a0.next===iso(B0+28*DY)&&!a0.stale&&a1.stale&&a2.cur===iso(B0+56*DY);
   const N='(J7647/26 NOTAMN\nQ) VTBB/QRDCA/IV/BO/W/000/999/1532N10152E056\nA) VTBB B) 2612010100 C) 2612310400\nE) VT D30W AREA 1 ACT\nF) GND G) UNL)';NOTAMT.setData('<?xml version="1.0"?><NOTAMS><NOTAM-MSG>'+N+'</NOTAM-MSG></NOTAMS>',Date.now());
   NT.on=true;NT.mode='all';$('fp').hidden=false;NOTAMT.setData(NT.xml,Date.now());await w(100);const wv=()=>{const e=document.querySelector('#fp .ntaipw');return e&&!e.hidden&&e.getClientRects().length>0};
   o.fresh=!wv()&&!localStorage.getItem('heliAipWarn');
