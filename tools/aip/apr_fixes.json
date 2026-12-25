@@ -9602,25 +9602,15 @@
    "UV306",
    {
     "o": [
-     3.0,
-     2.0,
+     2.97,
+     2.5,
      "1500"
     ]
    },
    {
-    "bz": [
-     40,
-     3.0,
-     1.97,
-     3.0
-    ]
-   },
-   {
-    "rp": [
-     "ROT",
-     181.97,
-     3.0,
-     ""
+    "tn": [
+     "R",
+     1.4
     ]
    },
    "BEPSI"
@@ -9818,25 +9808,15 @@
    "UD304",
    {
     "o": [
-     297.1,
+     297.13,
      2.0,
      "1500"
     ]
    },
    {
-    "bz": [
-     337,
-     3.0,
-     295.13,
-     3.0
-    ]
-   },
-   {
-    "rp": [
-     "UDN",
-     115.13,
-     3.0,
-     ""
+    "tn": [
+     "R",
+     1.4
     ]
    },
    "MUNUR"
@@ -9848,6 +9828,14 @@
     "R",
     1,
     "3500",
+    230
+   ],
+   [
+    "MULVA",
+    359.13,
+    "L",
+    1,
+    "5000",
     230
    ]
   ],
@@ -9882,6 +9870,14 @@
     8.569072,
     99.947842,
     "",
+    ""
+   ],
+   [
+    "GIFBY",
+    "",
+    8.540075,
+    100.453989,
+    "4000",
     ""
    ]
   ],
@@ -9946,6 +9942,10 @@
      ]
     },
     "INKS 12.1D"
+   ],
+   [
+    "GIFBY",
+    "JELRY"
    ]
   ],
   "legs": [
@@ -10009,6 +10009,14 @@
     99.947842,
     "",
     ""
+   ],
+   [
+    "GIFBY",
+    "",
+    8.540075,
+    100.453989,
+    "4000",
+    ""
    ]
   ],
   "tr": [
@@ -10064,6 +10072,10 @@
      ]
     },
     "INKS 5.1D"
+   ],
+   [
+    "GIFBY",
+    "JELRY"
    ]
   ],
   "legs": [
@@ -10104,6 +10116,110 @@
    "JELRY",
    "MEZZI",
    "CHARY"
+  ]
+ },
+ "VTCC|ILS or LOC y RWY 36": {
+  "keep": [
+   "fix",
+   "hold"
+  ],
+  "fix": [
+   [
+    "RIGTA",
+    "IF",
+    null,
+    null,
+    "+6600",
+    ""
+   ],
+   [
+    "LASOX",
+    "",
+    18.584992,
+    98.962417,
+    "+3700",
+    ""
+   ],
+   [
+    "CC362",
+    "FAP/FAF",
+    null,
+    null,
+    "+3300",
+    ""
+   ],
+   [
+    "CMA",
+    "IAF",
+    null,
+    null,
+    "+8000",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "CMA",
+    "PUPIK",
+    {
+     "arc": [
+      "CMA",
+      22,
+      "R",
+      null,
+      null,
+      "ARC 22D CMA"
+     ]
+    },
+    "RIGTA"
+   ]
+  ],
+  "legs": [
+   "RIGTA",
+   "LASOX",
+   "CC362",
+   "CC361",
+   "CC180",
+   {
+    "fl": [
+     "R",
+     1.0,
+     9.08
+    ]
+   },
+   "DUMUX",
+   {
+    "arc": [
+     "CMA",
+     12,
+     "R",
+     null,
+     120.08,
+     "ARC 12D CMA"
+    ]
+   },
+   "PUPIK",
+   {
+    "arc": [
+     "CMA",
+     22,
+     "R",
+     null,
+     null,
+     "ARC 22D CMA"
+    ]
+   },
+   "RIGTA"
+  ],
+  "ma": "No turn before MAPt. MAX IAS 200 KT until after turn. Climb straight ahead to CC180, then turn right to intercept outbound R-010 CMA to DUMUX, follow ARC 12.0D CMA until intercept outbound R-121 CMA, then follow ARC 22.0D CMA to RIGTA at minimum 6600 FT and hold or as directed by ATC.",
+  "chk": [
+   "PUPIK",
+   "RIGTA",
+   "LASOX",
+   "CC362",
+   "CC361",
+   "CC180",
+   "DUMUX"
   ]
  }
 }

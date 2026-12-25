@@ -42,7 +42,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
    const ov=g('ov');o.labs=[...ov.querySelectorAll('.apl text.apa')].map(x=>x.textContent);o.tr=ov.querySelectorAll('.apl .aptr').length;
    /* T4: VTCC missed: ARC 12D CMA ถึง radial 120.1 */
    const kc=APR0.VTCC.p.findIndex(x=>/^ILS or LOC y RWY 36/.test(x[0]));if(kc>=0){const pc=APR0.VTCC.p[kc],FC=new Map(pc[4].map(f=>[f[0],f])),ar=pc[6].find(x=>x&&x.a);o.ccArc=!!ar;
-    if(ar){const C=[ar.a[0],ar.a[1]],i=pc[6].indexOf(ar),seq=pc[6].slice(Math.max(0,i-1));const P=G.legPath(pc,FC,seq,null,()=>{});const E=P[P.length-1];o.ccEnd=[+G.dNM(C,E).toFixed(2),+bT(C,E).toFixed(1)]}}
+    if(ar){const C=[ar.a[0],ar.a[1]],i=pc[6].indexOf(ar),seq=pc[6].slice(Math.max(0,i-1),i+1);/* b4: หลัง ARC 12D มีขาต่อ (R-121 → PUPIK → ARC 22D) */const P=G.legPath(pc,FC,seq,null,()=>{});const E=P[P.length-1];o.ccEnd=[+G.dNM(C,E).toFixed(2),+bT(C,E).toFixed(1)]}}
    /* T5: ทุก procedure ที่มีขาพิเศษวาดได้ */
    let n=0,bad=[];for(const[ic,a]of Object.entries(APR0))a.p.forEach((pp,j)=>{if(!JSON.stringify(pp[5]).match(/"[ad]":/)&&!JSON.stringify(pp[6]).match(/"[ad]":/))return;n++;try{window.aprSelect(ic,j);drawMap(false);if(!g('ov').querySelector('.apl .apf'))bad.push(ic+' '+pp[0])}catch(e){bad.push(ic+' '+e.message)}});
    o.nSpec=n;o.bad=bad;window.aprSelect('VTPP',k);await w(200);return o},'('+PREP.toString()+')');
@@ -172,6 +172,41 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   t(`T32 ${dev} ⤢ เต็มจอ (ซ่อนที่จับ) แล้วออก = กลับขนาดที่ลากไว้`,gb.w>o.viewport.width*0.9&&gb.hide==='none'&&eq(gx,g3),{gb,gx});
   t(`T33 ${dev} ดับเบิลแตะหัวหน้าต่าง = คืนขนาด/ตำแหน่งเริ่มต้น`,eq(gd,g0)&&!gd.st.apr,gd);
   t(`T34 ${dev} ไม่มี error ของหน้า (b3)`,!er.length,er);await c.close()}
+ /* ---------- v4.9.19 b4 (handoff\Approach-pending.md): VTCC PUPIK + MA VTUV/VTUD + ป้ายแบบชาร์ต + ป้ายไม่ทับกัน ---------- */
+ for(const dev of ['PC','iPad']){const o=dev==='PC'?{viewport:{width:1440,height:900}}:{viewport:{width:834,height:1194},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:UA};
+  const c=await ctx(o);const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8798/');await q.waitForTimeout(1500);
+  const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n));try{document.getElementById('kyd').hidden=true;document.getElementById('kyno').click()}catch(e){}
+   const sel=async(ic,re)=>{const k=APR0[ic].p.findIndex(p=>re.test(p[0]));window.aprSelect(ic,k);M.pop=null;await w(150);drawMap(false);await w(100);return APR0[ic].p[k]};
+   const o={};const P=await sel('VTCC',/ILS or LOC y RWY 36/);
+   /* ทรานสิชัน CMA → R-121 → ผ่านทับ PUPIK → โค้งเข้า ARC 22D: มุมหักระหว่างช่วงต่อเนื่อง */
+   const t=P[5][0],FX=new Map(P[4].map(f=>[f[0],f])),pts=APRGEO.legPath(P,FX,t,null,null,null,false);const pu=FX.get('PUPIK');
+   let dmin=1e9,kp=-1;pts.forEach((q,k)=>{const d=APRGEO.dNM?APRGEO.dNM(q,[pu[2],pu[3]]):Math.hypot(q[0]-pu[2],(q[1]-pu[3])*Math.cos(q[0]*Math.PI/180))*60;if(d<dmin){dmin=d;kp=k}});
+   let tmax=0;for(let k=Math.max(1,kp-1);k<Math.min(pts.length-1,kp+40);k++){const b1=APRGEO.brgT(pts[k-1],pts[k]),b2=APRGEO.brgT(pts[k],pts[k+1]);const d=Math.abs(((b2-b1+540)%360)-180);if(d>tmax)tmax=d}
+   o.pupik={dmin:+dmin.toFixed(3),tmax:+tmax.toFixed(1),n:pts.length,tr:JSON.stringify(t).slice(0,80)};
+   /* ป้ายแบบชาร์ต */
+   const G=[...document.querySelectorAll('#ov g.apL[data-k="f"]')].map(g=>[...g.querySelectorAll('text')].map(x=>x.textContent));o.cc362=G.find(L=>L.includes('CC362'));o.uline=!!document.querySelector('#ov g.apL tspan.apu.u');
+   o.nav=[...document.querySelectorAll('#ov g.apnvb')].map(g=>[...g.querySelectorAll('text')].map(x=>x.textContent).join('|')+'#'+g.querySelectorAll('.apmo rect').length);
+   o.hold=[...document.querySelectorAll('#ov g.apL[data-k="h"]')].map(g=>[...g.querySelectorAll('text')].map(x=>x.textContent).join('|'));
+   /* ไม่ทับกัน: กรอบจริงของป้ายที่แสดง (approach + จุดฐานข้อมูล) */
+   const R=[...document.querySelectorAll('#ov g.apL,#ov text[data-a]')].filter(e=>e.style.display!=='none').map(e=>{const b=e.getBoundingClientRect();return[b.left+1.5,b.top+1.5,b.right-1.5,b.bottom-1.5,e]});let ov=0,ex=[];
+   for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j];if(a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]){ov++;if(ex.length<4)ex.push((a[4].textContent||'').slice(0,20)+' × '+(b[4].textContent||'').slice(0,20))}}
+   o.ovl={n:R.length,ov,ex};o.lk=document.querySelectorAll('#ov g.lbk line').length;o.ms=+(lblDecl.ms||0).toFixed(1);
+   /* เส้นโยงเริ่มที่จุดจริง */
+   const L1=document.querySelector('#ov g.lbk line');o.lk1=L1?[L1.getAttribute('x1'),L1.getAttribute('y1')]:null;o.anc=[...document.querySelectorAll('#ov g.apL,#ov text[data-a]')].some(e=>{const d=e.dataset;const a=d.a?d.a.split(' '):[d.ax,d.ay];return L1&&Math.abs(+a[0]-+L1.getAttribute('x1'))<.2&&Math.abs(+a[1]-+L1.getAttribute('y1'))<.2});
+   /* ข้อ 4: MA VTUV/VTUD ตรงไปจุด hold (tn) ไม่ตาม radial + hold MULVA + GIFBY */
+   const V=APR0.VTUV.p.find(p=>/ILS or LOC y RWY 36/.test(p[0])),D=APR0.VTUD.p.find(p=>/ILS or LOC y RWY 30/.test(p[0])),F=APR0.VTSF.p.filter(p=>/^ILS or LOC [yz] RWY 19/.test(p[0]));
+   const ma=p=>JSON.stringify(p[6]);o.vtuv=ma(V);o.vtud=ma(D);o.mulva=D[7].find(h=>h[0]==='MULVA');o.gifby=F.map(p=>!!p[4].find(f=>f[0]==='GIFBY')&&p[5].some(t=>t[0]==='GIFBY'&&t[t.length-1]==='JELRY'));
+   /* หมุนแผนที่แล้วป้ายยังตั้งตรง (rotate ในกลุ่ม) */
+   try{setRot(40);drawMap(false);await w(100);const g=document.querySelector('#ov g.apL');o.rot=g&&/rotate\(-40/.test(g.getAttribute('transform'));setRot(0);drawMap(false)}catch(e){o.rot='err '+e.message}
+   return o});
+  console.log(dev,JSON.stringify(r));
+  t(`T35 ${dev} VTCC ILS y 36: R-121 ผ่านทับ PUPIK (≤ 0.05 NM) แล้วโค้งเรียบเข้า ARC 22D (ไม่มีมุมหัก > 25°)`,r.pupik.dmin<=0.05&&r.pupik.tmax<25,r.pupik);
+  t(`T36 ${dev} MA VTUV ILS y 36 / VTUD ILS y 30 = เลี้ยวขวาแล้วตรงไป BEPSI / MUNUR (ไม่ตาม radial) · hold MULVA 360° L · GIFBY → JELRY (VTSF y/z)`,/"tn":\["R"/.test(r.vtuv)&&!/rp|bz/.test(r.vtuv)&&/BEPSI"[^\]]*\]\]$/.test(r.vtuv)&&/"tn":\["R"/.test(r.vtud)&&!/rp|bz/.test(r.vtud)&&r.mulva&&r.mulva[4]==='L'&&Math.abs(r.mulva[3]-359.1)<0.2&&r.gifby.length===2&&r.gifby.every(Boolean),{vtuv:r.vtuv,vtud:r.vtud,mulva:r.mulva,gifby:r.gifby});
+  t(`T37 ${dev} ป้ายแบบชาร์ต: (FAP/FAF) / CC362 / 7.3D ICMA / ALT 3,300 ft (เส้นใต้ = ไม่ต่ำกว่า) · HOLDING MNM ALT 6,600 ft / 1 MIN / MAX IAS 210 KT`,JSON.stringify(r.cc362)===JSON.stringify(['(FAP/FAF)','CC362','7.3D ICMA','ALT 3,300 ft'])&&r.uline&&r.hold.some(h=>h==='HOLDING|MNM ALT 6,600 ft|1 MIN|MAX IAS 210 KT'),{cc362:r.cc362,hold:r.hold});
+  t(`T38 ${dev} กล่องเครื่องช่วยฯ: LOC 109.9 MHz ICMA · GP/DME 333.8 MHz CH 36X · VOR 116.9 MHz CMA + รหัสมอร์ส (ICMA 10 / CMA 8 ขีด-จุด)`,r.nav.includes('LOC|109.9 MHz|ICMA#10')&&r.nav.includes('GP/DME|333.8 MHz|CH 36X|ICMA#10')&&r.nav.includes('VOR|116.9 MHz|CMA#8'),r.nav);
+  t(`T39 ${dev} ป้ายไม่ทับกัน (approach + จุดฐานข้อมูล) + เส้นโยงจากจุดจริง · จัดป้าย ${r.ms} ms`,r.ovl.ov===0&&r.lk>0&&r.anc&&r.ms<40,{ovl:r.ovl,lk:r.lk,ms:r.ms});
+  t(`T40 ${dev} หมุนแผนที่: ป้ายตั้งตรง (rotate -RZ) · ไม่มี error ของหน้า (b4)`,r.rot===true&&!er.length,{rot:r.rot,er});await c.close()}
  /* ---------- iPad (โหมดบิน, สัมผัส) ---------- */
  {const c=await ctx({viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8798/?start=auto');await q.waitForTimeout(1500);

@@ -20,6 +20,7 @@
         {"fl":["L"|"R", r, ทิศจริง]} เลี้ยวเข้าแนวที่ผ่านจุดถัดไป · {"bz":[ทิศ1, NM1, ทิศ2, NM2]} โค้ง Bezier (คันบังคับจากจุดก่อน/จุดถัดไป)
         {"pt":[lat, lon, ป้าย]} จุดบนเส้น (ไม่ใช่ fix) · RF arc = {"a":...} ที่มี radial เริ่ม/จบ
         hold ช่องที่ 11 = ป้าย (เช่น RACETRACK) · p ช่องที่ 10 = {n: หมายเหตุ, m: ข้อความ missed, f: [[lat, lon, ทิศจริง, NM]] เส้นอ้างอิง, s: "ma"|"all" มุมหัก}
+      v4.9.19 b4: p ช่องที่ 10 เพิ่ม d: {ชื่อจุด: ข้อความ radial/DME} · v: [[ชนิด LOC|GP/DME|VOR…, ความถี่, CH, ident, lat, lon]] (ตาราง Fix / Point ของชาร์ต)
   v : [[ชื่อชาร์ต VFR, heli(0/1), [ไฟล์ภาพ]], ...]
 ไฟล์ภาพ = ชื่อไฟล์ WebP ใน https://ow3652.github.io/Tpadapc/img/ (md5(ลิงก์ PDF)[:12] ตามรีโป Tpadapc)
 """
@@ -44,6 +45,11 @@ def build(J, IDX=None):
         R = [[w["id"], round(w["brg"], 1) if w.get("brg") is not None else None, r6(w["la"]) if w.get("la") else None,
               r6(w["lo"]) if w.get("lo") else None] for w in a.get("rwy", [])]
         P = []
+        NVF = {}  # v4.9.19 b4: ความถี่/CH ของเครื่องช่วยฯ เดียวกันจากชาร์ตอื่นของสนามบินนี้
+        for p in a.get("procedures", []):
+            for x in p.get("nav") or []:
+                o_ = NVF.setdefault((x[0], x[3]), ["", ""])
+                o_[0] = o_[0] or x[1]; o_[1] = o_[1] or x[2]
         for p in a.get("procedures", []):
             if "CAT II" in p["name"].upper():
                 continue
@@ -76,10 +82,18 @@ def build(J, IDX=None):
                 q = "none"
             row = [p["name"], p.get("type") or "", q, sum((img(u, IDX) for u in p.get("chart", [])), []), fx, tr, lg, hd, thr]
             # v4.9.19 b2: ข้อมูลที่แก้ตามชาร์ต (apr_fixes.json) — หมายเหตุ / ข้อความ missed / เส้นอ้างอิง / มุมหัก
+            ex = {}
             if p.get("fix"):
                 ex = {k2: v2 for k2, v2 in (("n", p.get("note")), ("m", p.get("ma")), ("f", p.get("refs")), ("s", p.get("sharp"))) if v2}
-                if ex:
-                    row.append(ex)
+            # v4.9.19 b4: ป้ายแบบชาร์ต — d = {ชื่อจุด: "R-121 / 20.0D CMA"} · v = [[ชนิด, ความถี่, CH, ident, lat, lon]] เครื่องช่วยฯ (ตาราง Fix / Point)
+            dm = {k2: v2 for k2, v2 in (p.get("dme") or {}).items() if k2 in names}
+            if dm:
+                ex["d"] = dm
+            nv = [[x[0], x[1] or NVF.get((x[0], x[3]), ["", ""])[0], x[2] or NVF.get((x[0], x[3]), ["", ""])[1], x[3], r6(x[4]), r6(x[5])] for x in p.get("nav") or []]
+            if nv:
+                ex["v"] = nv
+            if ex:
+                row.append(ex)
             P.append(row)
         V = [[c["name"], 1 if c.get("heli") else 0, sum((img(u, IDX) for u in c.get("chart", [])), [])]
              for c in (a.get("vfr") or {}).get("charts", [])]

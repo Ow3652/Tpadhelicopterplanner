@@ -33,7 +33,7 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
    const pk=(v)=>{const S=document.querySelector('#pop [data-aps]');S.value=String(v);S.dispatchEvent(new Event('change',{bubbles:true}))};const k=APR0.VTCC.p.findIndex(p=>p[0]==='RNP RWY 36');o.k=k;const chip=P.querySelector('[data-aps]');o.chip=!!chip&&[...chip.options].some(x=>x.value==String(k)&&x.textContent==='RNP RWY 36')&&chip.value==='-1'&&/Airport · VTCC · RWY 18\/36/.test(P.querySelector('.pm').textContent)&&!!P.querySelector('.pm .aprrw');
    const z0=M.z;pk(k);await w(200);o.sel=APS.ic==='VTCC'&&APS.i===k;
    const ov=g('ov');o.line=!!ov.querySelector('.apl .apf')&&!!ov.querySelector('.apl .apm')&&ov.querySelectorAll('.apl .aptr').length===2&&ov.querySelectorAll('.apl .aphd').length===1&&!ov.querySelector('.apl .aphd.est');
-   o.lab=/RIGTA · IF · ≥6,600/.test(ov.textContent)&&/CC361 · MAPt · 1,630/.test(ov.textContent)&&/LASOX/.test(ov.textContent);o.faf=!!ov.querySelector('.apl .apx.fa')&&!!ov.querySelector('.apl circle.apx');
+   /* v4.9.19 b4: ป้ายหลายบรรทัดแบบชาร์ต (บทบาท) / ชื่อ / … / ALT n,nnn ft (ซูม ≥ 9) */const LB=[...ov.querySelectorAll('.apl g.apL')].map(x=>[...x.querySelectorAll('text')].map(y=>y.textContent).join('|')),hz=M.z>=9;o.labT=LB.filter(x=>/RIGTA|CC361/.test(x));o.lab=LB.some(x=>/^\(IF\)\|RIGTA/.test(x)&&(!hz||/ALT 6,600 ft/.test(x)))&&LB.some(x=>/^\(MAPt\)\|CC361/.test(x)&&(!hz||/ALT 1,630 ft/.test(x)))&&LB.some(x=>/LASOX/.test(x));o.faf=!!ov.querySelector('.apl .apx.fa')&&!!ov.querySelector('.apl circle.apx');
    o.fit=M.z!==z0||true;const L1=g('aprL');o.label=!!L1&&!L1.hidden&&/RNP RWY 36 · VTCC/.test(L1.textContent);
    const P2=g('pop');o.on=P2.querySelector('[data-aps]').value===String(k)&&!!P2.querySelector('[data-apo]')&&/📄 Approach chart/.test(P2.querySelector('[data-apo]').textContent);o.popOpen=!P2.hidden;
    /* ILS: ป้าย LOC */const ki=APR0.VTCC.p.findIndex(p=>/^ILS or LOC y RWY 36/.test(p[0]));pk(ki);await w(200);o.locT=[...g('ov').querySelectorAll('.apl text')].map(x=>x.textContent).join('|');o.loc=/LOC (3[4-6]\d|00\d)°/.test(o.locT);
@@ -59,7 +59,7 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
   t('T3 ชื่อย่อชิป + ความสูง ≥/≤',r.short&&r.alt);
   t('T4 racetrack: เลี้ยวขวา/ซ้าย, ขา 1 นาที, ขา NM, กว้าง 2r (r = V/188.5)',r.raceR&&r.raceL&&r.raceNm,r.Rraw);
   t('T5 กล่องสนามบิน VTCC: บรรทัด 2 "Airport · VTCC · RWY 18/36" + dropdown INSTRUMENT APPROACH + AIRAC + ข้อความเตือน',r.ap&&r.pop&&r.chip);
-  t('T6 แตะชิป RNP 36: เส้น final/missed/transition 2 เส้น/holding + ป้ายจุด + FAF ทึบ + MAPt วงกลม',r.sel&&r.line&&r.lab&&r.faf);
+  t('T6 แตะชิป RNP 36: เส้น final/missed/transition 2 เส้น/holding + ป้ายจุด + FAF ทึบ + MAPt วงกลม',r.sel&&r.line&&r.lab&&r.faf,r.labT);
   t('T7 ป้ายลอยมุมบนซ้าย + dropdown ค้างค่าที่เลือก + ปุ่ม 📄 Approach chart (v4.9.19)',r.label&&r.on&&r.popOpen);
   t('T8 ILS: ป้าย LOC course',r.loc);
   t('T9 หน้าต่างชาร์ต: ภาพจาก Tpadapc, ‹ › หน้า, ⤢, ซูม, ข้อความเตือน, ✕',r.win&&r.src&&r.pages&&r.next&&r.big&&r.zoom&&r.warnW&&r.close);

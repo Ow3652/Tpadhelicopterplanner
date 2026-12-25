@@ -95,6 +95,99 @@ def table_fixes(txt, F, src):
             addf(F, cand[0], la, lo, src + ("~" if ocr else ""))
 
 
+NAVT = re.compile(r"^(?:D?VOR/DME|D?VOR|VORTAC|TACAN|GP/DME|GP|LOC/DME|LOC|LLZ|NDB/DME|NDB|DME|L)$")
+DMET = re.compile(r"(?:R\s*-\s*(\d{3})\s*/\s*)?(\d{1,2}(?:\.\d)?)\s*D\s+([A-Z]{2,4})\b")
+
+
+def chart_info(txt):
+    """v4.9.19 b4: ข้อมูลจากตาราง Fix / Point ของชาร์ต ILS/VOR — ข้อความ radial/DME ต่อจุด + เครื่องช่วยฯ (ชนิด, ident, พิกัด, ความถี่, CH)
+    คืน ({ชื่อ: "R-121 / 20.0D CMA"}, [[ชนิด, ความถี่|"", CH|"", ident, lat, lon], ...])"""
+    L = ocrfix(txt).split("\n")
+    D = {}; NV = []
+    for i, ln in enumerate(L):
+        for m in list(COORD.finditer(ln))[:1]:
+            la = dms(*m.group(1, 2, 3, 4)); lo = dms(*m.group(5, 6, 7, 8))
+            if not (0 < la < 25 and 90 < lo < 110):
+                continue
+            left = ln[:m.start()]
+            ws = [(x.start(), x.group(0)) for x in re.finditer(r"\S+", left)]
+            # ชนิดเครื่องช่วยฯ บนบรรทัดเดียวกันหรือบรรทัดบน/ล่าง (คอลัมน์ชื่อ)
+            typ = None
+            for k in (0, 1, -1):
+                if 0 <= i + k < len(L):
+                    seg = L[i + k][:m.start()]
+                    if k and (COORD.search(L[i + k]) or COMP.search(L[i + k])):
+                        continue
+                    t = [w for w in seg.split() if NAVT.match(w.strip("()"))]
+                    if t:
+                        typ = t[0].strip("()"); break
+            dm = DMET.search(left)
+            if typ and not dm:
+                idt = [w for _, w in ws if re.fullmatch(r"[A-Z]{2,4}", w) and not NAVT.match(w) and w not in STOP]
+                if not idt:
+                    continue
+                typ = {"LLZ": "LOC", "L": "NDB"}.get(typ, typ)
+                if not any(n[0] == typ and n[3] == idt[-1] for n in NV):
+                    NV.append([typ, "", "", idt[-1], la, lo])
+                continue
+            if dm:
+                rd = (f"R-{dm.group(1)} / " if dm.group(1) else "") + f"{float(dm.group(2)):.1f}D {dm.group(3)}"
+                rest = left[:dm.start()] + " " * (dm.end() - dm.start()) + left[dm.end():]
+                cand = [w for _, w in names_in(rest)]
+                if not cand:
+                    for k in (1, -1, 2, -2):
+                        if 0 <= i + k < len(L) and not (COORD.search(L[i + k]) or COMP.search(L[i + k])):
+                            c = [w for _, w in names_in(L[i + k][:m.start()]) if not NAVT.match(w)]
+                            if c:
+                                cand = c; break
+                if cand and cand[0] not in D:
+                    D[cand[0]] = rd
+    if not NV:
+        return D, NV
+    # ความถี่: ตัวเลขในย่านของชนิดนั้นที่อยู่ใกล้ ident บนหน้าชาร์ต (กล่องเครื่องช่วยฯ)
+    tok = []
+    for i, ln in enumerate(L):
+        for x in re.finditer(r"(\d{3}\.\d{1,3})\s*MHz|(\d{3,4}(?:\.\d)?)\s*(?i:kHz)|CH\s*(\d{1,3}[XY])|\b([A-Z]{2,4})\b", ln):
+            tok.append((i, x.start(), x.group(1), x.group(2), x.group(3), x.group(4)))
+    def near(idt, ok, kind):
+        best = None
+        for a in tok:
+            if a[5] != idt:
+                continue
+            for b in tok:
+                v = b[{"m": 2, "k": 3, "c": 4}[kind]]
+                if not v or not ok(v):
+                    continue
+                dl = abs(b[0] - a[0]); dc = abs(b[1] - a[1])
+                if dl > 12 or dc > 45:
+                    continue
+                sc = dl + dc / 6
+                if best is None or sc < best[0]:
+                    best = (sc, v, b)
+        return best
+    def odd(v):
+        f = float(v); return 108 <= f < 112 and int(round(f * 10)) % 2 == 1
+    for n in NV:
+        t, idt = n[0], n[3]
+        if t in ("LOC", "LOC/DME"):
+            b = near(idt, odd, "m")
+        elif t.startswith("GP"):
+            b = near(idt, lambda v: 328.5 <= float(v) <= 335.5, "m")
+        elif "VOR" in t or t in ("TACAN", "VORTAC"):
+            b = near(idt, lambda v: 108 <= float(v) < 118 and not odd(v), "m")
+        elif t.startswith("NDB"):
+            b = near(idt, lambda v: 190 <= float(v) <= 1750, "k")
+        else:
+            b = None
+        if b:
+            n[1] = b[1] + (" kHz" if t.startswith("NDB") else " MHz")
+        if "DME" in t or t.startswith("GP"):
+            c = near(idt, lambda v: True, "c")
+            if c:
+                n[2] = "CH " + c[1]
+    return D, NV
+
+
 def enr_fixes(path, F):
     if not os.path.exists(path):
         return
@@ -434,6 +527,12 @@ def parse(out):
             if thr:
                 p["thr"] = {"rwy": rw, "la": thr[0], "lo": thr[1]}
             p["ma"] = mt[:400]
+            try:  # v4.9.19 b4: ป้ายแบบชาร์ต (radial/DME ต่อจุด) + กล่องเครื่องช่วยฯ
+                dm_, nv_ = chart_info(txt)
+                p["dme"] = dm_
+                p["nav"] = nv_
+            except Exception:
+                p["dme"] = {}; p["nav"] = []
             p["miss"] = unk
             p.pop("pages", None)
             app = [f for f in fixes if f["r"] != "MA"]
