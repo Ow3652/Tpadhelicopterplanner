@@ -15,6 +15,11 @@
         {"d":[lat VOR, lon VOR, radial จริง, DME, ป้าย]}   ขาออกจาก VOR ตาม radial ถึง DME แล้วเลี้ยวเข้าจุดถัดไป
       hold  = [[ชื่อ, lat, lon, ขาเข้าจริง, "L"|"R", ขา NM|null, นาที|null, ความสูง, ความเร็ว|null, est(0/1)], ...]
       thr   = [lat, lon] | null
+      v4.9.19 b2 (tools/aip/apr_fixes.json): fixes ช่องที่ 8 = 1 fly-over · legs ช่องที่ 3 = 1 มุมหัก (ไม่โค้ง fly-by) · tr ชื่อลงท้าย "!" = มุมหัก
+        ขาพิเศษเพิ่ม {"o":[ทิศจริง, NM, ป้าย]} ตรงตามทิศ · {"tn":["L"|"R", r]} เลี้ยวรัศมี r แล้วตรงไปจุดถัดไป
+        {"fl":["L"|"R", r, ทิศจริง]} เลี้ยวเข้าแนวที่ผ่านจุดถัดไป · {"bz":[ทิศ1, NM1, ทิศ2, NM2]} โค้ง Bezier (คันบังคับจากจุดก่อน/จุดถัดไป)
+        {"pt":[lat, lon, ป้าย]} จุดบนเส้น (ไม่ใช่ fix) · RF arc = {"a":...} ที่มี radial เริ่ม/จบ
+        hold ช่องที่ 11 = ป้าย (เช่น RACETRACK) · p ช่องที่ 10 = {n: หมายเหตุ, m: ข้อความ missed, f: [[lat, lon, ทิศจริง, NM]] เส้นอ้างอิง, s: "ma"|"all" มุมหัก}
   v : [[ชื่อชาร์ต VFR, heli(0/1), [ไฟล์ภาพ]], ...]
 ไฟล์ภาพ = ชื่อไฟล์ WebP ใน https://ow3652.github.io/Tpadapc/img/ (md5(ลิงก์ PDF)[:12] ตามรีโป Tpadapc)
 """
@@ -43,28 +48,39 @@ def build(J, IDX=None):
             if "CAT II" in p["name"].upper():
                 continue
             fx = [[f["n"], f.get("r") or "", r6(f["la"]), r6(f["lo"]), f.get("alt") or "", 1 if f.get("dr") else 0,
-                   f.get("mcrs")] for f in p.get("fixes", []) if "la" in f]
+                   f.get("mcrs")] + ([1] if f.get("fo") else []) for f in p.get("fixes", []) if "la" in f]
             names = {f[0] for f in fx}
 
             def sp(x):
                 if "arc" in x:
                     a_ = x["arc"]; return {"a": [r6(a_["la"]), r6(a_["lo"]), a_["r"], a_["dir"], a_.get("f"), a_.get("t"), a_["lab"]]}
-                d_ = x["rad"]; return {"d": [r6(d_["la"]), r6(d_["lo"]), d_["t"], d_["d"], d_["lab"]]}
+                if "rad" in x:
+                    d_ = x["rad"]; return {"d": [r6(d_["la"]), r6(d_["lo"]), d_["t"], d_["d"], d_["lab"]]}
+                if "pt" in x:
+                    return {"pt": [r6(x["pt"][0]), r6(x["pt"][1])] + x["pt"][2:]}
+                return dict(x)  # v4.9.19 b2: o / tn / fl / bz (apr_fixes.json)
+            sn = lambda n: n.rstrip("!")
             tr = [[n if isinstance(n, str) else sp(n) for n in t] for t in (p.get("tr") or [])
-                  if len([n for n in t if isinstance(n, str) and n in names]) >= 2 and all(n in names for n in t if isinstance(n, str))]
-            lg = [sp(l) if "n" not in l else [l["n"], l.get("r") or ""] for l in (p.get("legs") or []) if "n" not in l or l["n"] in names]
+                  if len([n for n in t if isinstance(n, str) and sn(n) in names]) >= (1 if p.get("fix") else 2) and all(sn(n) in names for n in t if isinstance(n, str))]
+            lg = [sp(l) if "n" not in l else [l["n"], l.get("r") or ""] + ([1] if l.get("sh") else []) for l in (p.get("legs") or []) if "n" not in l or l["n"] in names]
             hd = []
             for h in p.get("hold") or []:
                 if h.get("la") is None or h.get("inb") is None:
                     continue
                 hd.append([h["n"], r6(h["la"]), r6(h["lo"]), round(h["inb"], 1), h.get("turn") or "R",
-                           h.get("nm"), h.get("min"), h.get("alt") or "", h.get("spd"), 1 if h.get("est") else 0])
+                           h.get("nm"), h.get("min"), h.get("alt") or "", h.get("spd"), 1 if h.get("est") else 0] + ([h["lab"]] if h.get("lab") else []))
             t = p.get("thr") or {}
             thr = [r6(t["la"]), r6(t["lo"])] if t.get("la") else None
             q = p.get("q") or "none"
             if not fx:
                 q = "none"
-            P.append([p["name"], p.get("type") or "", q, sum((img(u, IDX) for u in p.get("chart", [])), []), fx, tr, lg, hd, thr])
+            row = [p["name"], p.get("type") or "", q, sum((img(u, IDX) for u in p.get("chart", [])), []), fx, tr, lg, hd, thr]
+            # v4.9.19 b2: ข้อมูลที่แก้ตามชาร์ต (apr_fixes.json) — หมายเหตุ / ข้อความ missed / เส้นอ้างอิง / มุมหัก
+            if p.get("fix"):
+                ex = {k2: v2 for k2, v2 in (("n", p.get("note")), ("m", p.get("ma")), ("f", p.get("refs")), ("s", p.get("sharp"))) if v2}
+                if ex:
+                    row.append(ex)
+            P.append(row)
         V = [[c["name"], 1 if c.get("heli") else 0, sum((img(u, IDX) for u in c.get("chart", [])), [])]
              for c in (a.get("vfr") or {}).get("charts", [])]
         # v4.9.19: ชาร์ตสนามบิน [ชื่อ, ชนิด A/G/P, [ภาพ]]

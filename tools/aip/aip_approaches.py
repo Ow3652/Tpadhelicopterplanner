@@ -355,6 +355,15 @@ try:
     if ar["bad"]:
         L += ["", "### ต้องตรวจ (ไม่ใช้ข้อมูลขาโค้งของ procedure นี้ — วาดเส้นตรงแบบเดิม จนกว่าจะอ่านชาร์ตใหม่แล้วแก้ apr_arcs.json)", ""]
         L += [f"- ⚠ {k}: {why}" for k, why in ar["bad"]]
+    fo = J["meta"].get("fixov") or {"ok": [], "bad": [], "nochk": []}
+    L += ["", f"## แก้ข้อมูลตามชาร์ต (tools/aip/apr_fixes.json) — ใช้ได้ {len(fo['ok'])} · ต้องตรวจ {len(fo['bad'])}", ""]
+    L += [f"- ✅ {k}" + (" (ชาร์ตไม่มีข้อความให้ตรวจอัตโนมัติ — ตรวจด้วยตาทุกรอบ AIRAC)" if k in fo.get("nochk", []) else "") for k in fo["ok"]]
+    if fo["bad"]:
+        L += ["", "### ต้องตรวจ (ไม่ใช้ข้อมูลที่แก้ของ procedure นี้ — ใช้ข้อมูลที่ตัวอ่านได้ จนกว่าจะตรวจชาร์ตใหม่แล้วแก้ apr_fixes.json)", ""]
+        L += [f"- ⚠ {k}: {why}" for k, why in fo["bad"]]
+    tw = [(ic, p) for ic, a in J["ad"].items() for p in a["procedures"] if p.get("tfw")]
+    L += ["", f"## ขา TF ที่ทิศ/ระยะในตารางไม่ตรงพิกัด (ตัวอ่านอาจจับพิกัดผิดแถว — q=part) — {len(tw)} procedure", ""]
+    L += [f"- ⚠ {ic} {p['name']}: " + " · ".join(p["tfw"][:6]) for ic, p in tw]
 except Exception as e:
     import traceback; L += ["", "parse ล้มเหลว: " + repr(e), "```", traceback.format_exc(), "```"]
 open(os.path.join(OUT, "apr_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")

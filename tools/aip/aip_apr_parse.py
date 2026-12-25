@@ -405,6 +405,29 @@ def parse(out):
             p["tr"] = tr
             p["legs"] = [{k: f[k] for k in ("n", "r", "pt", "alt", "mcrs", "d", "spd") if k in f} for f in fixes
                          if not (f["n"] in tl and f["r"] != "MA")]
+            # v4.9.19 b2: ขาหลัง MAPt ทั้งหมด = missed (เส้นประ) แม้ตัวอ่านไม่ได้ใส่บทบาท MA
+            mp_ = False
+            for lg_ in p["legs"]:
+                if mp_ and lg_.get("r") not in ("MA",):
+                    lg_["r"] = "MA"
+                if lg_.get("r") == "MAPt" or (thr and lg_["n"].startswith("RW") and lg_["n"][2:] == rw):
+                    mp_ = True
+            # v4.9.19 b2: ตรวจขา TF/CF — ทิศ/ระยะในตาราง Tabular ต้องตรงกับพิกัด (ตาราง 2 คอลัมน์ทำให้จับพิกัดผิดแถว)
+            tfw = []
+            for k_, f_ in enumerate(fixes):
+                if f_.get("pt") != "TF" or f_.get("crs") is None or not f_.get("d") or f_.get("dr") or not k_:
+                    continue
+                def okl(g_):
+                    b_ = brg((g_["la"], g_["lo"]), (f_["la"], f_["lo"])); d_ = dist((g_["la"], g_["lo"]), (f_["la"], f_["lo"]))
+                    return abs((b_ - f_["crs"] + 540) % 360 - 180) <= 1.5 and min(abs(d_ - f_["d"]), abs(d_ - f_["d"] / 10)) <= 0.35
+                # ต้นขาจริงอาจไม่ใช่จุดก่อนหน้าในรายการ (หลาย transition) → ผ่านถ้ามีจุดใดเป็นต้นขาที่ตรงตาราง
+                if not any(okl(g_) for g_ in fixes if g_ is not f_):
+                    pv_ = fixes[k_ - 1]
+                    b_ = brg((pv_["la"], pv_["lo"]), (f_["la"], f_["lo"])); d_ = dist((pv_["la"], pv_["lo"]), (f_["la"], f_["lo"]))
+                    tfw.append(f"{pv_['n']}→{f_['n']} ตาราง {f_['crs']}° {f_['d']} NM / พิกัด {b_:.1f}° {d_:.1f} NM")
+            p.pop("tfw", None)
+            if tfw:
+                p["tfw"] = tfw
             p["src"] = src
             p["fixes"] = fixes
             p["hold"] = hold
@@ -414,7 +437,7 @@ def parse(out):
             p["miss"] = unk
             p.pop("pages", None)
             app = [f for f in fixes if f["r"] != "MA"]
-            if len(app) >= 2 and not unk:
+            if len(app) >= 2 and not unk and not p.get("tfw"):
                 st["ok"] += 1; p["q"] = "ok"
             elif app:
                 st["part"] += 1; p["q"] = "part"
@@ -427,6 +450,10 @@ def parse(out):
         apply_arcs(J, F, out)
     except Exception as e:
         J["meta"]["arcs"] = {"ok": [], "bad": [["apr_arcs.json", repr(e)]]}
+    try:
+        apply_fixes(J, F, out)
+    except Exception as e:
+        J["meta"]["fixov"] = {"ok": [], "bad": [["apr_fixes.json", repr(e)]], "nochk": []}
     J["meta"]["fixes"] = len(F)
     json.dump(J, open(os.path.join(out, "apr.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return J, F, st
@@ -543,6 +570,168 @@ def apply_arcs(J, F, out, path=ARCS):
         res["ok"].append(key)
     J["meta"]["arcs"] = res
     return res
+
+FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apr_fixes.json")
+
+
+def apply_fixes(J, F, out, path=FIXES):
+    """v4.9.19 b2: แก้ข้อมูล procedure ทั้งชุดตามที่ผู้ใช้ตรวจกับชาร์ต (handoff/Approach-fixes.md) — tools/aip/apr_fixes.json
+    ตรวจก่อนใช้ทุกรอบ AIRAC: ข้อความ chk ต้องพบในข้อความชาร์ต (chk ว่าง = ชาร์ตอ่านข้อความไม่ได้ → รายงาน 'ตรวจด้วยตา')
+    ไม่ผ่าน = คงข้อมูลที่ตัวอ่านได้ + รายงานใน meta.fixov.bad"""
+    res = {"ok": [], "bad": [], "nochk": []}
+    if not os.path.exists(path):
+        J["meta"]["fixov"] = res
+        return res
+    A = json.load(open(path, encoding="utf-8"))
+    nz = lambda x: re.sub(r"\s+", "", str(x)).upper()
+
+    def get(key, depth=0):
+        o = A[key]
+        if "base" not in o or depth > 4:
+            return dict(o)
+        b = get(o["base"], depth + 1)
+        m = dict(b); m.update({k: v for k, v in o.items() if k != "base"})
+        m["role"] = dict(b.get("role", {}), **o.get("role", {}))
+        if "chk" not in o:
+            m["chk"] = b.get("chk", [])
+        return m
+    for key in A:
+        if key.startswith("_"):
+            continue
+        try:
+            o = get(key)
+        except KeyError as e:
+            res["bad"].append([key, f"ไม่พบ base {e}"]); continue
+        icao, name = key.split("|", 1)
+        a = J["ad"].get(icao)
+        p = next((q for q in (a or {}).get("procedures", []) if q["name"] == name), None)
+        if not p:
+            res["bad"].append([key, "ไม่พบ procedure ใน AIP รอบนี้"]); continue
+        txt = ""
+        for i in range(len(p.get("chart", []))):
+            fn = os.path.join(out, "raw", "txt", f"{icao}_{p['id']}_{i}.txt")
+            if os.path.exists(fn):
+                txt += open(fn, encoding="utf-8", errors="replace").read() + "\n"
+        T = nz(txt)
+        miss = [c for c in o.get("chk", []) if nz(c) not in T]
+        if miss:
+            res["bad"].append([key, "ข้อความในชาร์ตเปลี่ยน: ไม่พบ " + ", ".join(miss)]); continue
+        if not o.get("chk"):
+            res["nochk"].append(key)
+        TH = {r["id"]: (r["la"], r["lo"]) for r in a["rwy"] if "la" in r}
+        ref = next(iter(TH.values()), None)
+        old = {f["n"]: f for f in p.get("fixes", [])}
+        keep = set(o.get("keep", []))  # "fix" / "tr" / "hold" = ใช้ของที่ตัวอ่านได้ แล้วแก้/เพิ่มตาม override
+        err = []; fixes = []; FX = {}
+        if "fix" in keep:
+            for f in p.get("fixes", []):
+                if f["n"] not in FX:
+                    g = {k: f[k] for k in ("n", "r", "la", "lo", "alt") if k in f}; fixes.append(g); FX[f["n"]] = g
+        for row in o.get("fix", []):
+            n, role, la, lo, alt = row[:5]; fl = row[5] if len(row) > 5 else ""
+            if la is None:
+                c = (old[n]["la"], old[n]["lo"]) if n in old else pick(F, n, icao, ref)
+                if not c:
+                    err.append(f"{n}: ไม่พบพิกัด"); continue
+                la, lo = c[0], c[1]
+            f = {"n": n, "r": role or "", "la": round(la, 6), "lo": round(lo, 6)}
+            if alt not in (None, ""):
+                f["alt"] = str(alt)
+            if "o" in fl:
+                f["fo"] = 1
+            if n in FX:
+                FX[n].clear(); FX[n].update(f)
+            else:
+                fixes.append(f); FX[n] = f
+        for n, rl in o.get("role", {}).items():
+            if n in FX:
+                FX[n]["r"] = rl
+        for n in o.get("fo", []):
+            if n in FX:
+                FX[n]["fo"] = 1
+
+        def cen(c):
+            if isinstance(c, list):
+                return c[0], c[1], c[2] if len(c) > 2 else ""
+            f = FX.get(c)
+            if not f:
+                err.append(f"{c}: ไม่มีศูนย์กลาง"); return 0, 0, c
+            return f["la"], f["lo"], c
+
+        def seq(L, legs=False):
+            out_ = []
+            for k, x in enumerate(L):
+                if isinstance(x, str):
+                    n = x.rstrip("!")
+                    if n not in FX:
+                        err.append(f"{n}: ไม่มีในรายการจุด"); continue
+                    out_.append({"n": n, "r": FX[n]["r"], **({"sh": 1} if x.endswith("!") else {})} if legs else x)
+                    continue
+                (t, v), = x.items()
+                if t == "arc":
+                    la, lo, cn = cen(v[0])
+                    out_.append({"arc": {"c": cn, "la": la, "lo": lo, "r": v[1], "dir": v[2], "f": v[3], "t": v[4],
+                                         "lab": v[5] if len(v) > 5 else f"ARC {v[1]:g}D {cn}"}})
+                elif t == "rf":
+                    la, lo, cn = cen(v[0])
+                    pv = next((y for y in reversed(L[:k]) if isinstance(y, str)), None); nx = next((y for y in L[k + 1:] if isinstance(y, str)), None)
+                    if not pv or not nx or pv.rstrip("!") not in FX or nx.rstrip("!") not in FX:
+                        err.append(f"RF {cn}: ต้องอยู่ระหว่างจุดสองจุด"); continue
+                    P, N = FX[pv.rstrip("!")], FX[nx.rstrip("!")]
+                    r_ = round((dist((la, lo), (P["la"], P["lo"])) + dist((la, lo), (N["la"], N["lo"]))) / 2, 2)
+                    out_.append({"arc": {"c": cn, "la": la, "lo": lo, "r": r_, "dir": v[1], "f": brg((la, lo), (P["la"], P["lo"])),
+                                         "t": brg((la, lo), (N["la"], N["lo"])), "lab": v[2] if len(v) > 2 else ""}})
+                elif t == "rp":
+                    la, lo, cn = cen(v[0]); q = dest((la, lo), v[1], v[2])
+                    out_.append({"pt": [round(q[0], 6), round(q[1], 6), v[3] if len(v) > 3 else ""]})
+                elif t == "rad":
+                    la, lo, cn = cen(v[0])
+                    out_.append({"rad": {"c": cn, "la": la, "lo": lo, "t": v[1], "d": v[2], "lab": v[3] if len(v) > 3 else f"R-{v[1]:.0f} {cn}"}})
+                elif t in ("o", "tn", "fl", "bz", "pt"):
+                    out_.append({t: v})
+                else:
+                    err.append(f"ไม่รู้จักขา {t}")
+            return out_
+        tr = p.get("tr", []) if "tr" in keep and "tr" not in o else [seq(t) for t in o.get("tr", [])]
+        legs = seq(o.get("legs", []), True)
+        mp_ = False
+        for lg_ in legs:
+            if "n" not in lg_:
+                continue
+            if mp_:
+                lg_["r"] = "MA"
+            if lg_["r"] == "MAPt":
+                mp_ = True
+        HD = [h for h in p.get("hold", []) if "hold" in keep and h["n"] not in [x[0] for x in o.get("hold", [])]]
+        for h in o.get("hold", []):
+            n, inb, turn, mn, alt, spd = h[:6]
+            f = FX.get(n)
+            if not f:
+                err.append(f"{n}(hold): ไม่มีในรายการจุด"); continue
+            hd = {"n": n, "la": f["la"], "lo": f["lo"], "inb": inb, "turn": turn, "min": mn, "nm": h[6] if len(h) > 6 else None,
+                  "alt": str(alt) if alt is not None else "", "spd": spd}
+            if len(h) > 7 and h[7]:
+                hd["lab"] = h[7]
+            HD.append(hd)
+        refs = []
+        for r_ in o.get("refs", []):
+            la, lo, cn = cen(r_[0]); refs.append([round(la, 6), round(lo, 6), r_[1], r_[2]])
+        if err:
+            res["bad"].append([key, "; ".join(err)]); continue
+        p["fixes"] = fixes; p["tr"] = tr; p["legs"] = legs; p["hold"] = HD
+        p["q"] = o.get("q", "ok"); p["miss"] = []; p.pop("tfw", None)
+        for k in ("note", "sharp"):
+            if o.get(k):
+                p[k] = o[k]
+        if o.get("ma"):
+            p["ma"] = o["ma"]
+        if refs:
+            p["refs"] = refs
+        p["fix"] = 1
+        res["ok"].append(key)
+    J["meta"]["fixov"] = res
+    return res
+
 
 if __name__ == "__main__":
     J, F, st = parse(sys.argv[1] if len(sys.argv) > 1 else "out")

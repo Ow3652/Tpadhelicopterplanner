@@ -6,6 +6,18 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.19 b2 (25 ธ.ค. 2569)
+แถวปุ่มชาร์ต + ขนาดสัญลักษณ์ approach + หน้าต่างชาร์ตตาม dropdown (handoff\Approach-v4919-b2.md) + แก้ข้อมูล approach ตามชาร์ต 78 procedures (handoff\Approach-fixes.md)
+- **กล่องสนามบิน**: แถว 📄 Approach chart · 🗺 Aerodrome chart แยกเป็นแถวของตัวเอง ใต้ METAR/TAF เหนือ dropdown (ไม่มีชาร์ต = ไม่มีแถว) · กล่องแสดงหมายเหตุของ procedure (เช่น MILITARY USE ONLY) และข้อความ Missed approach
+- **ขนาดสัญลักษณ์/ป้าย approach** ตาม LAYER icon size (`IS`) และขนาดตัวอักษร (`--tf`) · ความหนาเส้นคงเดิม · พื้นที่แตะ fix ขยายตาม · วง fly-over รอบ fix ที่เป็น fly-over · ป้ายความสูง "ALT 2500" ขีดเส้นใต้
+- **หน้าต่าง Approach chart ตาม dropdown**: เปิดอยู่แล้วเปลี่ยน procedure = ภาพหน้า 1 ของ procedure ใหม่ หัว "ชื่อ · ICAO" (ตำแหน่ง/ขนาด/⤢ คงเดิม) · เลือก "—"/สนามบินอื่นไม่มีการเลือก = ปิดหน้าต่าง
+- **VTUN** (โคราช ทอ., จุดอยู่ในหมวด OSM Airport ไม่ใช่ Airport): กล่องจุดแสดงแถวปุ่มชาร์ต + dropdown approach ได้ (ข้อมูล ILS or LOC RWY 24 มีใน APR0 อยู่แล้ว ไม่ต้องเพิ่มภาพใน Tpadapc) · โหลดล่วงหน้า/Offline check นับ VTUN ด้วยเมื่ออยู่ในเส้นทาง
+- **แก้ข้อมูลตามชาร์ต** `tools/aip/apr_fixes.json` (ใหม่, ถาวร ใช้ทุกรอบ AIRAC): 78 procedures ใน 32 สนามบิน (รวมชุดเพิ่ม 12:34: VTUV ILS y 36, VTUK RNP 03, VTUD ILS y 30, VTSF ILS y/z 19 — ARC/teardrop เข้า final ก่อน FAF + missed approach) (VTCT VTCC VTPM VTPB VTPI VTBL VTBD VTPH VTBU VTUD VTUV VTUK VTUQ VTUN VTSE VTSB VTSP VTSG VTST VTSM VTSF VTSS VTSK VTSC VTSY VTSR VTUL VTCL VTCP VTCN) — จุด/transition/missed approach/holding ตามค่าที่ผู้ใช้ตรวจกับชาร์ต · ทุกรายการมี `chk` (ข้อความที่ต้องพบในชาร์ตรอบใหม่ ไม่พบ = ไม่ใช้และแจ้งใน apr_report.md) · 3 รายการชาร์ตอ่านข้อความไม่ได้ (VTBD ILS y 03L, VTUQ ILS/DME 06, VTSP ILS 27) = ตรวจด้วยตาทุกรอบ
+- **ขาใหม่ที่วาดได้**: ตรงตามทิศ (`o`), เลี้ยวแล้วตรงไปจุด (`tn`), เลี้ยวเข้าแนว (`fl`), โค้ง Bézier (`bz`), จุดบนเส้น (`pt`/`rp`), RF leg ของ RNP AR (`rf`) · fly-by = โค้งเรียบ ไม่หักมุม (ยกเว้น fly-over / ผู้ใช้กำหนดมุมหัก เช่น VTSS SS205, VTSY, VTCL) · ขาหลัง MAPt = missed (เส้นประ) ทุก procedure · เส้นอ้างอิงสีเทา (เช่น BRG-290 LB ของ VTBL)
+- ตัวอ่านข้อมูล (`aip_apr_parse.py`): ขาหลัง MAPt = MA อัตโนมัติ · ตรวจขา TF ว่าทิศ/ระยะในตารางตรงพิกัด (ไม่ตรง = q=part + รายงาน — เหลือ 2: VTBS RNP 02L, VTCH RNP a 11) · สถานะรวม ok 116 / part 4 / none 0 (เดิม ok 102 / part 10 / none 8)
+- ค่าประมาณที่ควรรู้: ความยาวขาตรงก่อนเลี้ยวใน missed approach (CA/"climb to … ft") วัดจากรูปชาร์ต · VTSG ROSIC ARC → MUNIA ใช้โค้ง Bézier · VTSP ILS 27 / VTSG ILS-LOC 32 / VTSC ILS y 02 / VTSC RNP 20 / VTSR ILS y 02 / VTCL LOC y 36 missed วาดตามรูปชาร์ต (ดูข้อความในชาร์ต)
+- ทดสอบ: t4300 33 · t4301 44 · t4400 38 · t4410 13 · t4500 48 · t4600 57 · t4700 186 · t4911 20 · t4912 27 · t4913 39 · t4916 40 · t4917 22 (T11 ใช้ procedure จำลอง q=none) · t4918 29 (+T22–T29: แถวปุ่ม, หน้าต่างตาม dropdown, ขนาดตาม icon size, ทุก procedure วาดได้ไม่มี NaN, หมายเหตุ/missed/fly-over, VTUN, ความต่อเนื่อง) — ผ่านทั้งหมด — Playwright/Chromium จำลอง PC + iPad Pro 11 ไม่ใช่เครื่องจริง
+
 ## v4.9.19 (24 ธ.ค. 2569)
 ARC lead-in + กล่องสนามบิน (RWY บรรทัด 2, Dropdown) + Aerodrome chart + ลากเส้นทางไป fix approach + สีเส้น Approach (handoff\Approach-v4919.md)
 - **DME ARC lead-in (ทุก procedure)**: IAF นอกวง ARC (เช่น 17 D กับ ARC 15 D) = บินเข้าหา VOR ตาม radial ของ IAF ถึงวง + รัศมีเลี้ยว (≤ 1.5 NM) แล้วโค้งต่อเนื่องเข้าวง (ไม่หักมุม) · ออกจากวงเข้าแนว final ก็เป็นโค้งเช่นกัน (เมื่อชาร์ตไม่กำหนด lead radial) · VTPP ตรวจแล้วตรงชาร์ตรอบปัจจุบัน (DAMRI R-065 / VELDI R-097 / NIVUS R-279 / NOGEM R-181 ที่ 17.0D)

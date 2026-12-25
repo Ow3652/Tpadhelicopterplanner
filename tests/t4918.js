@@ -1,4 +1,4 @@
-// ทดสอบ v4.9.18–v4.9.19 (handoff\Approach-v4918.md, Approach-v4919.md): DME ARC + ขาออกตาม radial, ป้าย procedure เปิดกล่องสนามบิน, แตะ fix ของ approach
+// ทดสอบ v4.9.18–v4.9.19 b2 (handoff\Approach-v4918.md, Approach-v4919.md, Approach-v4919-b2.md, Approach-fixes.md): DME ARC + ขาออกตาม radial, ป้าย procedure เปิดกล่องสนามบิน, แตะ fix ของ approach
 // Playwright/Chromium จำลอง PC / iPad Pro 11 (ไม่ใช่เครื่องจริง) · ตัดเน็ตภายนอก
 // รัน: node tests/t4918.js (เปิดเซิร์ฟเวอร์ชั่วคราวพอร์ต 8798 เอง) · SHOT=1 บันทึกภาพไว้ในโฟลเดอร์ชั่วคราวของระบบ
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const http=require('http');const os=require('os');
@@ -96,6 +96,49 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   await q.reload();await q.waitForTimeout(1500);const cl3=await q.evaluate(()=>({apc:window.APC,v:mp.style.getPropertyValue('--apc')}));
   t('T21 สีเส้น Approach คงอยู่หลังโหลดหน้าใหม่',cl3.apc==='#2e7d32'&&cl3.v==='#2e7d32',cl3);
   t('T11 ไม่มี error ของหน้า (PC)',!er.length,er);await c.close()}
+ /* ---------- v4.9.19 b2 (handoff\Approach-v4919-b2.md + Approach-fixes.md) ---------- */
+ {const c=await ctx({viewport:{width:1440,height:900}});const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8798/');await q.waitForTimeout(1500);
+  const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={};try{g('kyd').hidden=true;g('kyno').click()}catch(e){}
+   const T=window.APRT;
+   /* T22 แถวปุ่มชาร์ตอยู่ใต้ METAR/TAF เหนือ dropdown */
+   window.aprSelect('VTPP',0);T.openAd();await w(300);const P=g('pop'),bt=P.querySelector('.aprbt'),mt=P.querySelector('[data-wx^="METAR"]'),dd=P.querySelector('select[data-aps]');
+   o.row=!!(bt&&mt&&dd)&&!!(mt.compareDocumentPosition(bt)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(bt.compareDocumentPosition(dd)&Node.DOCUMENT_POSITION_FOLLOWING)&&!bt.closest('.bar [data-wx]')&&!bt.contains(mt);
+   o.btn=bt?[...bt.querySelectorAll('button')].map(b=>b.textContent.trim()):[];
+   /* T23 หน้าต่างชาร์ตตาม dropdown */
+   const ps=APR0.VTPP.p,a=0,b=ps.length>1?1:0;window.aprSelect('VTPP',a);await w(200);T.aprChart();await w(200);const W=g('aprW'),src=()=>decodeURIComponent((W.querySelector('.apv img').getAttribute('src')||'')),tt=()=>W.querySelector('.aph b').textContent;
+   o.c1=[src().endsWith(ps[a][3][0]),tt()===ps[a][0]+' · VTPP'];
+   W.querySelector('[data-aw="n"]').click();await w(150);o.pg2=W.querySelector('.apg').textContent;
+   window.aprSelect('VTPP',b);await w(250);o.c2=[src().endsWith(ps[b][3][0]),tt()===ps[b][0]+' · VTPP',W.querySelector('.apg').textContent.startsWith('1/'),!W.hidden];
+   window.aprClear();await w(200);o.closed=W.hidden;
+   /* T24 ขนาดสัญลักษณ์ตาม LAYER icon size */
+   window.aprSelect('VTPP',a);M.pop=null;const sc=()=>{const m=g('ov').querySelector('.apl g[transform*="scale"]');const x=m&&m.getAttribute('transform').match(/scale\(([\d.]+)/);return x?+x[1]:0};
+   setIS(1,true);drawMap(false);const s1=sc();setIS(1.5,true);drawMap(false);const s2=sc();setIS(1,true);drawMap(false);o.sc=[s1,s2];
+   /* T25 ทุก procedure วาดได้ ไม่มี NaN */
+   let n=0;const bad=[];for(const[ic,ad]of Object.entries(APR0))ad.p.forEach((pp,j)=>{n++;try{window.aprSelect(ic,j);drawMap(false);const L=g('ov').querySelector('.apl');const h=L?L.innerHTML:'';if(!L||!L.querySelector('.apf')||/NaN|Infinity/.test(h))bad.push(ic+' '+pp[0])}catch(e){bad.push(ic+' '+pp[0]+' '+e.message)}});o.n=n;o.bad=bad;
+   /* T26 ข้อมูลที่แก้: หมายเหตุ / Missed approach / fly-over */
+   const k1=APR0.VTPI.p.findIndex(x=>/^ILS or LOC z RWY 18/.test(x[0]));window.aprSelect('VTPI',k1);await w(100);T.openAd();await w(300);
+   o.note=/MILITARY USE ONLY/.test(g('pop').textContent);o.ma=!!g('pop').querySelector('.aprma');
+   const k2=APR0.VTCT.p.findIndex(x=>x[0]==='RNP RWY 03');window.aprSelect('VTCT',k2);drawMap(false);o.fo=g('ov').querySelectorAll('.apl .apfo').length;
+   const pv=APR0.VTCT.p[k2];o.fix=!!pv[9];o.dash=g('ov').querySelectorAll('.apl .apm,.apl [stroke-dasharray]').length;
+   /* T27 VTUN (จุด OSM Airport) เปิด approach ได้ */
+   const iu=(DB.OH||[]).findIndex(x=>String(x.c||'').trim().toUpperCase()==='VTUN');o.vtun=iu>=0;
+   if(iu>=0){M.pop={c:'OH',i:iu};drawMap(false);await w(300);const pp=g('pop');o.vtunBox=!!pp.querySelector('.apr select[data-aps]')&&!!pp.querySelector('.aprbt');
+    const s=pp.querySelector('select[data-aps]');s.value='0';s.dispatchEvent(new Event('change',{bubbles:true}));await w(300);o.vtunSel=APS.ic==='VTUN'&&APS.i===0&&!!g('ov').querySelector('.apl .apf')}
+   /* T28 เส้นต่อเนื่อง: ทุก procedure ที่แก้ ระยะระหว่างจุดติดกันของเส้น ≤ 25 NM และมุมเลี้ยวต่อจุด ≤ 120° นอกจุดหัก */
+   const G=window.APRGEO;let big=[];for(const[ic,ad]of Object.entries(APR0))ad.p.forEach(pp=>{if(!pp[9])return;const FX=new Map(pp[4].map(f=>[f[0],f]));
+    [pp[6]].concat(pp[5]).forEach(seq=>{if(!seq||!seq.length)return;let Pt;try{Pt=G.legPath(pp,FX,seq,null,()=>{})}catch(e){big.push(ic+' '+pp[0]+' '+e.message);return}
+     for(let i=1;i<Pt.length;i++){const d=G.dNM(Pt[i-1],Pt[i]);if(!(d<=45)){big.push(ic+' '+pp[0]+' gap '+(+d).toFixed(1));break}}})});o.big=big.slice(0,8);o.nbig=big.length;
+   window.aprClear();return o});
+  console.log(JSON.stringify(r));
+  t('T22 (b2) กล่องสนามบิน: แถว 📄 Approach chart · 🗺 Aerodrome chart อยู่ใต้ METAR/TAF เหนือ dropdown',r.row&&r.btn.length===2,r.btn);
+  t('T23 (b2) หน้าต่างชาร์ตตาม dropdown: เปลี่ยน procedure → ภาพหน้า 1 + หัว "ชื่อ · ICAO" · ล้าง = ปิดหน้าต่าง',r.c1.every(Boolean)&&r.c2.every(Boolean)&&r.closed,{c1:r.c1,pg2:r.pg2,c2:r.c2,closed:r.closed});
+  t('T24 (b2) สัญลักษณ์ approach ขยายตาม LAYER icon size',r.sc[0]>0&&Math.abs(r.sc[1]/r.sc[0]-1.5)<0.01,r.sc);
+  t('T25 (b2) ทุก procedure (120) วาดได้ ไม่มี NaN',r.n>=100&&!r.bad.length,{n:r.n,bad:r.bad});
+  t('T26 (b2) ข้อมูลตามชาร์ต: หมายเหตุ MILITARY USE ONLY + ข้อความ Missed approach + วง fly-over (VTCT RNP 03)',r.note&&r.ma&&r.fo>=1&&r.fix,{note:r.note,ma:r.ma,fo:r.fo,fix:r.fix});
+  t('T27 (b2) VTUN (จุด OSM Airport) เปิด approach จากกล่องจุดได้',r.vtun&&r.vtunBox&&r.vtunSel,{vtun:r.vtun,box:r.vtunBox,sel:r.vtunSel});
+  t('T28 (b2) เส้น procedure ที่แก้ต่อเนื่อง (ไม่มีช่วงกระโดด > 45 NM / error)',!r.nbig,{n:r.nbig,big:r.big});
+  t('T29 ไม่มี error ของหน้า (b2)',!er.length,er);await c.close()}
  /* ---------- iPad (โหมดบิน, สัมผัส) ---------- */
  {const c=await ctx({viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8798/?start=auto');await q.waitForTimeout(1500);

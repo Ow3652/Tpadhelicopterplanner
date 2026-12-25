@@ -44,9 +44,10 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
    /* ซูมภาพด้วยล้อเมาส์ */await w(200);const s0=getComputedStyle(im).transform;const v=W.querySelector('.apv').getBoundingClientRect();W.querySelector('.apv').dispatchEvent(new WheelEvent('wheel',{deltaY:-100,clientX:v.left+50,clientY:v.top+50,bubbles:true,cancelable:true}));await w(50);o.zoom=getComputedStyle(im).transform!==s0;
    W.querySelector('[data-aw="x"]').click();await w(50);o.close=W.hidden;
    /* ล้างเส้นจากป้าย */g('aprL').querySelector('[data-apl="x"]').click();await w(150);o.clear=APS.i===-1&&!g('ov').querySelector('.apl')&&g('aprL').hidden;
-   /* part / none */let kp=-1,icp='';for(const[ic,a]of Object.entries(APR0)){const j=a.p.findIndex(p=>p[2]==='none');if(j>=0){icp=ic;kp=j;break}}o.noneIc=icp;
+   /* part / none (v4.9.19 b2: ข้อมูลจริงไม่มี q=none แล้ว → ตั้ง procedure หนึ่งเป็น none ชั่วคราวในหน้า) */let kp=-1,icp='',q0=null;for(const[ic,a]of Object.entries(APR0)){const j=a.p.findIndex(p=>p[2]==='none');if(j>=0){icp=ic;kp=j;break}}
+   if(kp<0){icp='VTBS';kp=0;q0=APR0.VTBS.p[0][2];APR0.VTBS.p[0][2]='none'}o.noneIc=icp;
    if(kp>=0){const j2=DB.AP.findIndex(p=>String(p.c).trim()===icp);M.pop={c:'AP',i:j2};drawMap(false);await w(150);pk(kp);await w(200);
-    o.none=!g('ov').querySelector('.apl path')&&/ไม่มีเส้นบนแผนที่ — ดูชาร์ต/.test(g('pop').textContent)&&!!g('pop').querySelector('[data-apo]');window.aprClear()}
+    o.none=!g('ov').querySelector('.apl path')&&/ไม่มีเส้นบนแผนที่ — ดูชาร์ต/.test(g('pop').textContent)&&!!g('pop').querySelector('[data-apo]');window.aprClear();if(q0!=null)APR0.VTBS.p[0][2]=q0}
    /* VFR ของ VTBS (ชิป VFR → หน้าต่างชาร์ต) */const jb=DB.AP.findIndex(p=>String(p.c).trim()==='VTBS');M.pop={c:'AP',i:jb};drawMap(false);await w(150);
    const vb=g('pop').querySelector('[data-apvs]');o.vfr=!!vb&&/VFR/.test(g('pop').textContent);if(vb){const h=[...vb.options].find(x=>/🚁/.test(x.textContent));o.heli=!!h;vb.value=(h||vb.options[1]).value;vb.dispatchEvent(new Event('change',{bubbles:true}));await w(200);o.vback=vb.value==='-1';o.vfrWin=!g('aprW').hidden&&/HELICOPTER|VFR/.test(g('aprW').querySelector('.aph b').textContent);g('aprW').querySelector('[data-aw="x"]').click()}
    /* สนามบินลาว/ไม่มีข้อมูล = ไม่มีส่วน apr */o.none2=window.aprPop('AP',{c:'VLVT'})===''&&window.aprPop('VOR',{c:'VTCC'})==='';
