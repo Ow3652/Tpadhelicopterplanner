@@ -1,4 +1,4 @@
-// ทดสอบ v4.9.18–v4.9.19 b2 (handoff\Approach-v4918.md, Approach-v4919.md, Approach-v4919-b2.md, Approach-fixes.md): DME ARC + ขาออกตาม radial, ป้าย procedure เปิดกล่องสนามบิน, แตะ fix ของ approach
+// ทดสอบ v4.9.18–v4.9.19 b2 (handoff\Approach-v4918.md, Approach-v4919.md, Approach-v4919-b2.md, Approach-fixes.md, Chart-window-resize.md): DME ARC + ขาออกตาม radial, ป้าย procedure เปิดกล่องสนามบิน, แตะ fix ของ approach
 // Playwright/Chromium จำลอง PC / iPad Pro 11 (ไม่ใช่เครื่องจริง) · ตัดเน็ตภายนอก
 // รัน: node tests/t4918.js (เปิดเซิร์ฟเวอร์ชั่วคราวพอร์ต 8798 เอง) · SHOT=1 บันทึกภาพไว้ในโฟลเดอร์ชั่วคราวของระบบ
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const http=require('http');const os=require('os');
@@ -139,6 +139,39 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   t('T27 (b2) VTUN (จุด OSM Airport) เปิด approach จากกล่องจุดได้',r.vtun&&r.vtunBox&&r.vtunSel,{vtun:r.vtun,box:r.vtunBox,sel:r.vtunSel});
   t('T28 (b2) เส้น procedure ที่แก้ต่อเนื่อง (ไม่มีช่วงกระโดด > 45 NM / error)',!r.nbig,{n:r.nbig,big:r.big});
   t('T29 ไม่มี error ของหน้า (b2)',!er.length,er);await c.close()}
+ /* ---------- v4.9.19 b3 (handoff\Chart-window-resize.md): หน้าต่างชาร์ตปรับขนาดได้ ---------- */
+ for(const dev of ['PC','iPad']){const o=dev==='PC'?{viewport:{width:1440,height:900}}:{viewport:{width:834,height:1194},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:UA};
+  const c=await ctx(o);const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8798/');await q.waitForTimeout(1500);
+  const open=async kind=>q.evaluate(async kind=>{const w=n=>new Promise(z=>setTimeout(z,n));try{document.getElementById('kyd').hidden=true;document.getElementById('kyno').click()}catch(e){}
+   if(kind==='apr'){window.aprSelect('VTPP',0);await w(100);APRT.aprChart()}else APRT.adcOpen('VTPP');await w(300);const W=document.getElementById('aprW');const r=W.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height,vis:!W.hidden}},kind);
+  const se=async()=>q.evaluate(()=>{const h=document.querySelector('#aprW .aprz-se').getBoundingClientRect();return{x:h.left+h.width/2,y:h.top+h.height/2,w:h.width,h:h.height}});
+  const drag=async(x0,y0,x1,y1)=>{if(dev==='PC'){await q.mouse.move(x0,y0);await q.mouse.down();await q.mouse.move((x0+x1)/2,(y0+y1)/2,{steps:4});await q.mouse.move(x1,y1,{steps:4});await q.mouse.up()}
+   else{await q.evaluate(([x0,y0,x1,y1])=>{const t=document.elementFromPoint(x0,y0);const ev=(ty,x,y)=>t.dispatchEvent(new PointerEvent(ty,{bubbles:true,pointerId:7,pointerType:'touch',clientX:x,clientY:y,isPrimary:true}));ev('pointerdown',x0,y0);for(let i=1;i<=6;i++)ev('pointermove',x0+(x1-x0)*i/6,y0+(y1-y0)*i/6);ev('pointerup',x1,y1)},[x0,y0,x1,y1])}await q.waitForTimeout(250)};
+  const g0=await open('apr');const h=await se();
+  /* T30 ลากมุม ◢ */
+  await drag(h.x,h.y,h.x-160,h.y-200);const g1=await q.evaluate(()=>{const r=document.getElementById('aprW').getBoundingClientRect(),im=document.querySelector('#aprW img'),v=document.querySelector('#aprW .apv').getBoundingClientRect(),b=im.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height,fitW:(()=>{const WV=APRT.WV(),iw=im.naturalWidth||1000,ih=im.naturalHeight||1400,f=Math.min(v.width/iw,v.height/ih);return Math.abs(WV.f-f)<1e-3&&Math.abs(WV.s-f)<1e-3})()}});
+  /* ขอบซ้าย */
+  await drag(g1.x+1,g1.y+g1.h/2,g1.x-60,g1.y+g1.h/2);const g2=await q.evaluate(()=>{const r=document.getElementById('aprW').getBoundingClientRect();return{x:r.left,w:r.width}});
+  /* ต่ำสุด 320×260 */
+  const h2=await se();await drag(h2.x,h2.y,h2.x-2000,h2.y-2000);const g3=await q.evaluate(()=>{const r=document.getElementById('aprW').getBoundingClientRect();return{w:r.width,h:r.height}});
+  const st=await q.evaluate(()=>JSON.parse(localStorage.getItem('heliChartWin')||'{}'));
+  /* T31 จำหลังเปิดใหม่ + แยก Aerodrome */
+  await q.evaluate(()=>{document.querySelector('#aprW [data-aw="x"]').click()});const ga=await open('adc');const gr=await open('apr');
+  await q.reload();await q.waitForTimeout(1500);const gr2=await open('apr');
+  /* T32 เต็มจอแล้วออก */
+  await q.evaluate(()=>document.querySelector('#aprW [data-aw="b"]').click());await q.waitForTimeout(200);const gb=await q.evaluate(()=>{const r=document.getElementById('aprW').getBoundingClientRect();return{w:r.width,h:r.height,hide:getComputedStyle(document.querySelector('#aprW .aprz-se')).display}});
+  await q.evaluate(()=>document.querySelector('#aprW [data-aw="b"]').click());await q.waitForTimeout(200);const gx=await open('apr');
+  /* T33 ดับเบิลแตะหัว = ค่าเริ่มต้น */
+  await q.evaluate(()=>{const b=document.querySelector('#aprW .aph b');b.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))});await q.waitForTimeout(200);
+  const gd=await q.evaluate(()=>{const r=document.getElementById('aprW').getBoundingClientRect();return{w:r.width,h:r.height,st:JSON.parse(localStorage.getItem('heliChartWin')||'{}')}});
+  const eq=(a,b)=>Math.abs(a.w-b.w)<2&&Math.abs(a.h-b.h)<2;
+  console.log(dev,JSON.stringify({g0,h,g1,g2,g3,st,ga,gr,gr2,gb,gx,gd}));
+  t(`T30 ${dev} ลากมุม ◢ (ที่จับ ≥ ${dev==='PC'?26:36} px) และขอบซ้าย = ปรับขนาด · ภาพชาร์ตพอดีกล่อง · เล็กสุด 320×260`,h.w>=(dev==='PC'?26:36)&&g1.w<g0.w-150&&g1.h<g0.h-190&&g1.fitW&&g2.w>g1.w+50&&g2.x<g1.x-50&&Math.abs(g3.w-Math.min(320,o.viewport.width))<2&&Math.abs(g3.h-260)<2,{g0,g1,g2,g3});
+  t(`T31 ${dev} จำขนาดแยก Approach / Aerodrome (heliChartWin) + คงอยู่หลังโหลดหน้าใหม่`,st.apr&&!st.adc&&eq(gr,g3)&&eq(gr2,g3)&&!eq(ga,g3),{st,ga,gr,gr2});
+  t(`T32 ${dev} ⤢ เต็มจอ (ซ่อนที่จับ) แล้วออก = กลับขนาดที่ลากไว้`,gb.w>o.viewport.width*0.9&&gb.hide==='none'&&eq(gx,g3),{gb,gx});
+  t(`T33 ${dev} ดับเบิลแตะหัวหน้าต่าง = คืนขนาด/ตำแหน่งเริ่มต้น`,eq(gd,g0)&&!gd.st.apr,gd);
+  t(`T34 ${dev} ไม่มี error ของหน้า (b3)`,!er.length,er);await c.close()}
  /* ---------- iPad (โหมดบิน, สัมผัส) ---------- */
  {const c=await ctx({viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8798/?start=auto');await q.waitForTimeout(1500);

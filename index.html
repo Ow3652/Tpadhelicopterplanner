@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.19-b2"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.19-b3"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -8997,7 +8997,7 @@ hook();setInterval(hook,800);window.numAlign=()=>{hook();["awW","h5W","b4w","b41
 
 #aprL span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 #aprL button{flex:none;width:30px;height:28px;border-radius:14px;border:0;background:rgba(255,255,255,.2);color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
-#aprW{position:fixed;z-index:100000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,96vw);height:min(82vh,760px);display:flex;flex-direction:column;background:#111;color:#eee;border:1px solid #666;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);font:14px system-ui,sans-serif;color-scheme:dark;overflow:hidden}
+#aprW{position:fixed;z-index:100005;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,96vw);height:min(82vh,760px);display:flex;flex-direction:column;background:#111;color:#eee;border:1px solid #666;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);font:14px system-ui,sans-serif;color-scheme:dark;overflow:hidden}
 #aprW[hidden]{display:none!important}
 #aprW.big{width:98vw;height:96vh}
 #aprW .aph{flex:none;display:flex;align-items:center;gap:6px;background:#1d1d1d;padding:6px 8px 6px 12px;border-bottom:1px solid #444;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -9009,7 +9009,15 @@ hook();setInterval(hook,800);window.numAlign=()=>{hook();["awW","h5W","b4w","b41
 #aprW .apv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #aprW .ape{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#333;font-size:15px}
 #aprW .ape[hidden]{display:none}
-#aprW .apf{flex:none;padding:6px 10px;font-size:11.5px;color:#bbb;border-top:1px solid #444;background:#1a1a1a;line-height:1.35}
+#aprW .aprz{position:absolute;z-index:3;touch-action:none}
+#aprW .aprz-n,#aprW .aprz-s{left:18px;right:18px;height:8px;cursor:ns-resize}#aprW .aprz-n{top:-4px}#aprW .aprz-s{bottom:-4px}
+#aprW .aprz-e,#aprW .aprz-w{top:18px;bottom:18px;width:8px;cursor:ew-resize}#aprW .aprz-e{right:-4px}#aprW .aprz-w{left:-4px}
+#aprW .aprz-ne,#aprW .aprz-nw,#aprW .aprz-sw{width:18px;height:18px}#aprW .aprz-ne{top:-4px;right:-4px;cursor:nesw-resize}#aprW .aprz-nw{top:-4px;left:-4px;cursor:nwse-resize}#aprW .aprz-sw{bottom:-4px;left:-4px;cursor:nesw-resize}
+#aprW .aprz-se{right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;border-bottom-right-radius:13px;background:linear-gradient(135deg,transparent 0 46%,#ffd54f 46% 54%,transparent 54% 64%,#ffd54f 64% 72%,transparent 72% 82%,#ffd54f 82% 90%,transparent 90%)}
+#aprW.big .aprz{display:none}
+#aprW.rzing{border-color:#ffd54f;user-select:none;-webkit-user-select:none}
+@media (pointer:coarse){#aprW .aprz-n,#aprW .aprz-s{height:18px;left:36px;right:36px}#aprW .aprz-n{top:-9px}#aprW .aprz-s{bottom:-9px}#aprW .aprz-e,#aprW .aprz-w{width:18px;top:36px;bottom:36px}#aprW .aprz-e{right:-9px}#aprW .aprz-w{left:-9px}#aprW .aprz-ne,#aprW .aprz-nw,#aprW .aprz-sw{width:36px;height:36px}#aprW .aprz-se{width:36px;height:36px;border-bottom-right-radius:13px}}
+#aprW .apf{flex:none;padding:6px 34px 6px 10px;font-size:11.5px;color:#bbb;border-top:1px solid #444;background:#1a1a1a;line-height:1.35}
 .aprrd{margin-top:10px;padding-top:8px;border-top:1px solid var(--line,#ccc)}
 .aprrd button{min-height:40px;padding:4px 12px;border-radius:8px;border:1px solid var(--line,#999);background:var(--field,#fff);color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer}
 
@@ -9077,13 +9085,13 @@ function popOff(){try{if(M.pop&&M.pop.c==="AF")M.pop=null}catch(e){}}
 function select(ic,i){ic=ic.toUpperCase();const a=ad(ic);if(!a||!a.p[i])return;popOff();A.ic=ic;A.i=i;A.v=-1;labUpd();chSync();const p=a.p[i];if(!(p[2]!=="none"&&fitTo(p)))try{drawMap(false)}catch(e){}}
 function clear(){popOff();A.ic=null;A.i=-1;A.v=-1;labUpd();chSync();try{drawMap(false)}catch(e){}}
 /* v4.9.19 b2: หน้าต่าง Approach chart ที่เปิดอยู่ = ชาร์ตของ procedure ที่เลือกตอนนี้ (ตำแหน่ง/ขนาด/⤢ คงเดิม, ภาพเริ่มหน้า 1 พอดีหน้าต่าง) · ไม่มี procedure = ปิด */
-function aprChart(){const c=cur();if(!c)return;openChart(c.p[0]+" · "+A.ic,c.p[3]);WV.kind="apr"}
+function aprChart(){const c=cur();if(!c)return;WV.kind="apr";openChart(c.p[0]+" · "+A.ic,c.p[3]);WV.kind="apr"}
 function chSync(){try{const w=$a("aprW");if(!w||w.hidden||WV.kind!=="apr")return;if(cur())aprChart();else w.hidden=true}catch(e){}}
 window.aprSelect=select;window.aprClear=clear;
 document.addEventListener("click",e=>{const pop=$a("pop");if(!pop||!e.target.closest||!pop.contains(e.target))return;const b=e.target.closest("[data-apc],[data-apv],[data-apo],[data-apx],[data-apa]");if(!b)return;const box=b.closest(".apr,.aprbt");if(!box)return;
  e.stopPropagation();e.preventDefault();const ic=box.dataset.apic;if(b.dataset.apa){adcOpen(ic);return}
  if(b.dataset.apc!=null){const i=+b.dataset.apc;if(A.ic===ic&&A.i===i)clear();else select(ic,i)}
- else if(b.dataset.apv!=null){const a=ad(ic),j=+b.dataset.apv;A.v=j;openChart(a.v[j][0],a.v[j][2]);WV.kind="vfr"}
+ else if(b.dataset.apv!=null){const a=ad(ic),j=+b.dataset.apv;A.v=j;WV.kind="vfr";openChart(a.v[j][0],a.v[j][2]);WV.kind="vfr"}
  else if(b.dataset.apo)aprChart();
  else if(b.dataset.apx)clear();
  repaint()},true);
@@ -9270,7 +9278,7 @@ document.addEventListener("click",e=>{const pop=$a("pop");if(!pop||!e.target.clo
 /* ---------- หน้าต่างชาร์ต ---------- */
 const WV={imgs:[],k:0,s:1,x:0,y:0,pt:new Map(),p0:null};
 function win(){let w=$a("aprW");if(w)return w;w=document.createElement("div");w.id="aprW";w.hidden=true;w.setAttribute("role","dialog");w.setAttribute("aria-label","ชาร์ต AIP");
- w.innerHTML='<div class="aph"><b></b><button type="button" data-aw="p" aria-label="หน้าก่อน">‹</button><span class="apg"></span><button type="button" data-aw="n" aria-label="หน้าถัดไป">›</button><button type="button" data-aw="b" aria-label="ขยาย/ย่อหน้าต่าง">⤢</button><button type="button" data-aw="x" aria-label="ปิด">✕</button></div><div class="apv"><img alt="ชาร์ต AIP" draggable="false"><div class="ape" hidden></div></div><div class="apf"></div>';
+ w.innerHTML='<div class="aph"><b></b><button type="button" data-aw="p" aria-label="หน้าก่อน">‹</button><span class="apg"></span><button type="button" data-aw="n" aria-label="หน้าถัดไป">›</button><button type="button" data-aw="b" aria-label="ขยาย/ย่อหน้าต่าง">⤢</button><button type="button" data-aw="x" aria-label="ปิด">✕</button></div><div class="apv"><img alt="ชาร์ต AIP" draggable="false"><div class="ape" hidden></div></div><div class="apf"></div>'+["n","s","e","w","ne","nw","sw","se"].map(d=>'<div class="aprz aprz-'+d+'" data-rz="'+d+'"'+(d==="se"?' aria-label="ลากเพื่อปรับขนาดหน้าต่าง" title="ลากเพื่อปรับขนาด"':'')+'></div>').join("");
  document.body.appendChild(w);
  ["pointerdown","pointerup","click","wheel","touchstart","touchend","contextmenu","dblclick"].forEach(ev=>w.addEventListener(ev,e=>e.stopPropagation()));
  try{if(window.hwDrag)hwDrag(w,".aph")}catch(e){}
@@ -9285,7 +9293,33 @@ function win(){let w=$a("aprW");if(w)return w;w=document.createElement("div");w.
  const up=e=>{WV.pt.delete(e.pointerId);WV.p0=pinch()};v.addEventListener("pointerup",up);v.addEventListener("pointercancel",up);
  v.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY);tf()},{passive:false});
  v.addEventListener("dblclick",e=>{if(WV.s>WV.f*1.05)fitImg();else{zoomAt(2.5,e.clientX,e.clientY);tf()}});
- addEventListener("resize",()=>{if(!w.hidden)fitImg()});return w}
+ addEventListener("resize",()=>{if(!w.hidden){geoClamp();fitImg()}});cwInit(w);return w}
+/* v4.9.19 b3 (handoff\Chart-window-resize.md): หน้าต่างชาร์ตปรับขนาดได้ — ที่จับ 8 จุด (◢ มุมล่างขวา) pointer events + rAF · จำขนาด/ตำแหน่งแยก Approach / Aerodrome (heliChartWin) · ดับเบิลแตะหัว = ค่าเริ่มต้น · ⤢ เต็มจอแล้วกลับขนาดที่ลากไว้ */
+const CWK="heliChartWin",CWMIN=[320,260];let CW={};try{CW=JSON.parse(localStorage.getItem(CWK)||"{}")||{}}catch(e){CW={}}
+function cwKind(){return WV.kind==="adc"?"adc":"apr"}
+function cwSave(){try{localStorage.setItem(CWK,JSON.stringify(CW))}catch(e){}}
+function cwBox(){return[innerWidth,innerHeight]}
+function cwSet(w,g){const st=w.style;st.setProperty("transform","none","important");["left","top","width","height"].forEach((k,i)=>st.setProperty(k,Math.round([g.x,g.y,g.w,g.h][i])+"px","important"));w.dataset.mv="1"}
+function cwFit(g){const[W,H]=cwBox(),mw=Math.min(CWMIN[0],W),mh=Math.min(CWMIN[1],H);g.w=Math.min(Math.max(g.w,mw),W);g.h=Math.min(Math.max(g.h,mh),H);g.x=Math.min(Math.max(g.x,0),W-g.w);g.y=Math.min(Math.max(g.y,0),H-g.h);return g}
+function cwClear(w){["left","top","width","height","transform"].forEach(k=>w.style.removeProperty(k));delete w.dataset.mv}
+function geoApply(){const w=$a("aprW");if(!w||w.classList.contains("big"))return;const g=CW[cwKind()];if(g&&g.w>0){cwSet(w,cwFit(Object.assign({},g)))}else cwClear(w)}
+function geoClamp(){const w=$a("aprW");if(!w||w.hidden||w.classList.contains("big")||w.dataset.mv!=="1")return;const r=w.getBoundingClientRect(),g=cwFit({x:r.left,y:r.top,w:r.width,h:r.height});cwSet(w,g);if(CW[cwKind()]){CW[cwKind()]=g;cwSave()}}
+function cwStore(w){if(w.hidden||w.classList.contains("big")||w.dataset.mv!=="1")return;const r=w.getBoundingClientRect();CW[cwKind()]={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)};cwSave()}
+function cwInit(w){let R=null,raf=0,nx=null;
+ const draw=()=>{raf=0;if(!R||!nx)return;const[W,H]=cwBox(),d=R.d,dx=nx[0]-R.x0,dy=nx[1]-R.y0,mw=Math.min(CWMIN[0],W),mh=Math.min(CWMIN[1],H);let{l,t,r,b}=R.r;
+  if(/e/.test(d))r=Math.min(Math.max(R.r.r+dx,l+mw),W);if(/w/.test(d))l=Math.max(Math.min(R.r.l+dx,r-mw),0);
+  if(/s/.test(d))b=Math.min(Math.max(R.r.b+dy,t+mh),H);if(/n/.test(d))t=Math.max(Math.min(R.r.t+dy,b-mh),0);
+  cwSet(w,{x:l,y:t,w:r-l,h:b-t});fitImg()};
+ w.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest("[data-rz]");if(!h||w.classList.contains("big"))return;e.preventDefault();e.stopPropagation();
+  const q=w.getBoundingClientRect();R={d:h.dataset.rz,x0:e.clientX,y0:e.clientY,r:{l:q.left,t:q.top,r:q.right,b:q.bottom}};cwSet(w,{x:q.left,y:q.top,w:q.width,h:q.height});w.classList.add("rzing");try{h.setPointerCapture(e.pointerId)}catch(_){}});
+ w.addEventListener("pointermove",e=>{if(!R)return;nx=[e.clientX,e.clientY];if(!raf)raf=requestAnimationFrame(draw)});
+ const end=()=>{if(!R)return;if(raf){cancelAnimationFrame(raf);draw()}R=null;nx=null;w.classList.remove("rzing");cwStore(w);fitImg()};
+ w.addEventListener("pointerup",end);w.addEventListener("pointercancel",end);
+ /* ลากหัว (hwDrag) จบ → จำตำแหน่งของชนิดนี้ · ดับเบิลแตะหัว → คืนค่าเริ่มต้น */
+ w.addEventListener("pointerup",e=>{if(!R&&e.target.closest&&e.target.closest(".aph"))setTimeout(()=>{geoClamp();cwStore(w)},0)});
+ w.addEventListener("dblclick",e=>{if(e.target.closest(".aph")&&!e.target.closest("button")){delete CW[cwKind()];cwSave();w.classList.remove("big");cwClear(w);requestAnimationFrame(fitImg)}});
+ w.querySelector(".aph").addEventListener("click",e=>{const b=e.target.closest('[data-aw="b"]');if(!b)return;if(w.classList.contains("big")){["left","top","width","height","transform"].forEach(k=>w.style.removeProperty(k))}else geoApply();requestAnimationFrame(fitImg)})}
+window.aprCW={get:()=>CW,kind:cwKind,reset:()=>{CW={};cwSave()}};
 function pinch(){if(WV.pt.size<2)return null;const[a,b]=[...WV.pt.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2}}
 function zoomAt(k,cx,cy){const v=$a("aprW").querySelector(".apv").getBoundingClientRect(),s1=Math.min(Math.max(WV.s*k,WV.f*.5),WV.f*8),r=s1/WV.s,px=cx-v.left,py=cy-v.top;WV.x=px-(px-WV.x)*r;WV.y=py-(py-WV.y)*r;WV.s=s1}
 function tf(){const im=$a("aprW").querySelector("img");im.style.transform=`translate(${WV.x.toFixed(1)}px,${WV.y.toFixed(1)}px) scale(${WV.s.toFixed(4)})`}
@@ -9296,7 +9330,7 @@ function page(k){const w=win();if(!WV.imgs.length)return;WV.k=Math.max(0,Math.mi
  w.querySelector(".apg").textContent=(WV.k+1)+"/"+WV.imgs.length;w.querySelector('[data-aw="p"]').disabled=WV.k<=0;w.querySelector('[data-aw="n"]').disabled=WV.k>=WV.imgs.length-1}
 function openChart(title,imgs,note){const w=win();WV.imgs=(imgs||[]).slice();w.querySelector(".aph b").textContent=title;
  w.querySelector(".apf").textContent=note||"AIP AIRAC "+APR0_AIRAC+" · หน้า 1 = ชาร์ต · หน้าถัดไป = ตาราง (Tabular / Fix list) · "+WARN;
- w.hidden=false;WV.k=-1;page(0)}
+ w.hidden=false;geoApply();WV.k=-1;page(0)}
 window.aprOpenChart=openChart;
 /* v4.9.19: สีเส้น Approach (LAYER ต่อจาก Border) — localStorage heliAprCol · ป้าย/ข้อความใช้โทนเข้มกว่า */
 function dark(c){const n=parseInt(c.slice(1),16),f=x=>Math.round(x*.62).toString(16).padStart(2,"0");return"#"+f(n>>16&255)+f(n>>8&255)+f(n&255)}
