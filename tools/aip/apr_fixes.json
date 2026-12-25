@@ -1,5 +1,5 @@
 {
- "_doc": "v4.9.19 b2: แก้ข้อมูล approach ตามชาร์ตที่ผู้ใช้ตรวจ (handoff/Approach-fixes.md 25 ธ.ค. 2569) — apply_fixes() ใน aip_apr_parse.py · คีย์ 'ICAO|procedure' · chk = ข้อความที่ต้องพบในชาร์ตรอบใหม่ (ว่าง = ชาร์ตอ่านข้อความไม่ได้ ตรวจด้วยตา) · fix [ชื่อ, บทบาท, lat|null, lon|null, alt, 'o'=fly-over] · keep = ใช้ fix/tr/hold ที่ตัวอ่านได้แล้วแก้/เพิ่ม · tr/legs: ชื่อ ('!' = มุมหัก) หรือขาพิเศษ (ทิศจริงทุกค่า) o [ทิศ, NM, ป้าย] ตรงตามทิศ · tn [L|R, r] เลี้ยวแล้วตรงไปจุดถัดไป · fl [L|R, r, ทิศ] เลี้ยวเข้าแนวที่ผ่านจุดถัดไป · bz [ทิศ1, NM1, ทิศ2, NM2] โค้ง · arc [ศูนย์, r, L|R, radial เริ่ม|null, radial จบ|null, ป้าย] · rf [ศูนย์, L|R] RF leg · rp [ศูนย์, ทิศ, NM, ป้าย] / pt [lat, lon, ป้าย] จุดบนเส้น · rad [ศูนย์, ทิศ, DME, ป้าย] · ศูนย์ = ชื่อ fix หรือ [lat, lon, ชื่อ] · hold [fix, ขาเข้า, L|R, นาที, alt, kt, NM, ป้าย] · ขาหลัง MAPt = missed (เส้นประ) · ma ข้อความ missed · note หมายเหตุ · refs [[ศูนย์, ทิศ, NM]] เส้นอ้างอิงสีเทา · sharp 'ma'|'all' ไม่โค้ง fly-by · AIRAC ใหม่ชาร์ตเปลี่ยน → apr_report.md หัวข้อ 'แก้ข้อมูลตามชาร์ต' แจ้งต้องตรวจ แล้วแก้ไฟล์นี้",
+ "_doc": "v4.9.19 b2: แก้ข้อมูล approach ตามชาร์ตที่ผู้ใช้ตรวจ (handoff/Approach-fixes.md 25 ธ.ค. 2569) — apply_fixes() ใน aip_apr_parse.py · คีย์ 'ICAO|procedure' · chk = ข้อความที่ต้องพบในชาร์ตรอบใหม่ (ว่าง = ชาร์ตอ่านข้อความไม่ได้ ตรวจด้วยตา) · fix [ชื่อ, บทบาท, lat|null, lon|null, alt, 'o'=fly-over] · keep = ใช้ fix/tr/hold ที่ตัวอ่านได้แล้วแก้/เพิ่ม · tr/legs: ชื่อ ('!' = มุมหัก) หรือขาพิเศษ (ทิศจริงทุกค่า) o [ทิศ, NM, ป้าย] ตรงตามทิศ · tn [L|R, r] เลี้ยวแล้วตรงไปจุดถัดไป · fl [L|R, r, ทิศ] เลี้ยวเข้าแนวที่ผ่านจุดถัดไป · bz [ทิศ1, NM1, ทิศ2, NM2] โค้ง · arc [ศูนย์, r, L|R, radial เริ่ม|null, radial จบ|null, ป้าย] · rf [ศูนย์, L|R] RF leg · rp [ศูนย์, ทิศ, NM, ป้าย] / pt [lat, lon, ป้าย] จุดบนเส้น · rad [ศูนย์, ทิศ, DME, ป้าย] · ศูนย์ = ชื่อ fix หรือ [lat, lon, ชื่อ] · hold [fix, ขาเข้า, L|R, นาที, alt, kt, NM, ป้าย] · ขาหลัง MAPt = missed (เส้นประ) · ma ข้อความ missed · note หมายเหตุ · refs [[ศูนย์, ทิศ, NM]] เส้นอ้างอิงสีเทา · sharp 'ma'|'all' ไม่โค้ง fly-by · AIRAC ใหม่ชาร์ตเปลี่ยน → apr_report.md หัวข้อ 'แก้ข้อมูลตามชาร์ต' แจ้งต้องตรวจ แล้วแก้ไฟล์นี้ · nav [[ชนิด, ความถี่, CH, ident]] = แก้ความถี่/CH กล่องเครื่องช่วยฯ ตามภาพชาร์ต (b5)",
  "VTCT|ILS or LOC z RWY 03": {
   "fix": [
    [
@@ -10220,6 +10220,198 @@
    "CC361",
    "CC180",
    "DUMUX"
+  ]
+ },
+ "VTBU|ILS or LOC y RWY18": {
+  "keep": [
+   "fix",
+   "hold"
+  ],
+  "fix": [
+   [
+    "KIDIT",
+    "IF",
+    null,
+    null,
+    "+2500",
+    ""
+   ],
+   [
+    "BU182",
+    "FAP/FAF",
+    null,
+    null,
+    "+1700",
+    ""
+   ],
+   [
+    "PIWAT",
+    "IAF",
+    null,
+    null,
+    "+4000",
+    ""
+   ],
+   [
+    "EKOBA",
+    "IAF",
+    null,
+    null,
+    "+4000",
+    ""
+   ],
+   [
+    "VEPDA",
+    "IAF",
+    null,
+    null,
+    "+10000",
+    ""
+   ],
+   [
+    "BUT",
+    "IAF",
+    null,
+    null,
+    "",
+    ""
+   ],
+   [
+    "BUSNO",
+    "MA",
+    null,
+    null,
+    "+1500",
+    "o"
+   ]
+  ],
+  "role": {
+   "BU181": "MAPt"
+  },
+  "fo": [
+   "BU181"
+  ],
+  "tr": [
+   [
+    "PIWAT",
+    {
+     "arc": [
+      "BUT",
+      14,
+      "R",
+      342.37,
+      null,
+      "ARC 14D BUT"
+     ]
+    },
+    "KIDIT"
+   ],
+   [
+    "VEPDA",
+    {
+     "arc": [
+      "BUT",
+      14,
+      "R",
+      null,
+      null,
+      "ARC 14D BUT"
+     ]
+    },
+    "KIDIT"
+   ],
+   [
+    "EKOBA",
+    {
+     "arc": [
+      "BUT",
+      14,
+      "L",
+      null,
+      null,
+      "ARC 14D BUT"
+     ]
+    },
+    "KIDIT"
+   ],
+   [
+    "BUT",
+    {
+     "rad": [
+      "BUT",
+      355.37,
+      12,
+      "R-356 BUT CAT A,B"
+     ]
+    },
+    "KIDIT"
+   ],
+   [
+    "BUT",
+    {
+     "rad": [
+      "BUT",
+      347.37,
+      12,
+      "R-348 BUT CAT C,D"
+     ]
+    },
+    "KIDIT"
+   ]
+  ],
+  "legs": [
+   "KIDIT",
+   "BU182",
+   "BU181",
+   "BUSNO",
+   {
+    "fl": [
+     "L",
+     1.5,
+     69.37
+    ]
+   },
+   "EKOBA"
+  ],
+  "hold": [
+   [
+    "BUT",
+    343.37,
+    "R",
+    1,
+    "6000",
+    230
+   ]
+  ],
+  "ma": "No turn before MAPt (for LOC only). Speed restricted to MAX IAS 200 KT until after turn. Climb to intercept outbound R-183 BUT VOR to BUSNO at or above 1500 FT. After BUSNO turn left to intercept outbound R-070 BUT VOR, then proceed to EKOBA at ALT 4000FT or above and hold or as directed by ATC.",
+  "chk": [
+   "PIWAT",
+   "KIDIT",
+   "EKOBA",
+   "VEPDA",
+   "BUSNO",
+   "BU182",
+   "BU181"
+  ],
+  "nav": [
+   [
+    "LOC",
+    "111.9 MHz",
+    "",
+    "IBUT"
+   ],
+   [
+    "GP/DME",
+    "331.1 MHz",
+    "CH 56X",
+    "IBUT"
+   ],
+   [
+    "VOR/DME",
+    "110.8 MHz",
+    "CH 45X",
+    "BUT"
+   ]
   ]
  }
 }

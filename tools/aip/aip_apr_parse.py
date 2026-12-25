@@ -817,6 +817,14 @@ def apply_fixes(J, F, out, path=FIXES):
             la, lo, cn = cen(r_[0]); refs.append([round(la, 6), round(lo, 6), r_[1], r_[2]])
         if err:
             res["bad"].append([key, "; ".join(err)]); continue
+        # b5: ความถี่/CH เครื่องช่วยฯ ที่อ่านจากภาพชาร์ตเอง (ข้อความ OCR ผิด) — nav [[ชนิด, ความถี่, CH, ident]] แทนค่าของชนิด+ident เดียวกัน
+        for row in o.get("nav", []):
+            ty, fq, ch, idt = row[:4]
+            hitn = [n for n in p.get("nav", []) if n[3] == idt and (n[0] == ty or n[0].split("/")[0] == ty.split("/")[0])]
+            if not hitn:
+                err.append(f"nav {ty} {idt}: ไม่มีในตาราง Fix / Point"); continue
+            for n in hitn:
+                n[0], n[1], n[2] = ty, fq, ch
         p["fixes"] = fixes; p["tr"] = tr; p["legs"] = legs; p["hold"] = HD
         p["q"] = o.get("q", "ok"); p["miss"] = []; p.pop("tfw", None)
         for k in ("note", "sharp"):

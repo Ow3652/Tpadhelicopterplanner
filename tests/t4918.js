@@ -204,9 +204,51 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   t(`T35 ${dev} VTCC ILS y 36: R-121 ผ่านทับ PUPIK (≤ 0.05 NM) แล้วโค้งเรียบเข้า ARC 22D (ไม่มีมุมหัก > 25°)`,r.pupik.dmin<=0.05&&r.pupik.tmax<25,r.pupik);
   t(`T36 ${dev} MA VTUV ILS y 36 / VTUD ILS y 30 = เลี้ยวขวาแล้วตรงไป BEPSI / MUNUR (ไม่ตาม radial) · hold MULVA 360° L · GIFBY → JELRY (VTSF y/z)`,/"tn":\["R"/.test(r.vtuv)&&!/rp|bz/.test(r.vtuv)&&/BEPSI"[^\]]*\]\]$/.test(r.vtuv)&&/"tn":\["R"/.test(r.vtud)&&!/rp|bz/.test(r.vtud)&&r.mulva&&r.mulva[4]==='L'&&Math.abs(r.mulva[3]-359.1)<0.2&&r.gifby.length===2&&r.gifby.every(Boolean),{vtuv:r.vtuv,vtud:r.vtud,mulva:r.mulva,gifby:r.gifby});
   t(`T37 ${dev} ป้ายแบบชาร์ต: (FAP/FAF) / CC362 / 7.3D ICMA / ALT 3,300 ft (เส้นใต้ = ไม่ต่ำกว่า) · HOLDING MNM ALT 6,600 ft / 1 MIN / MAX IAS 210 KT`,JSON.stringify(r.cc362)===JSON.stringify(['(FAP/FAF)','CC362','7.3D ICMA','ALT 3,300 ft'])&&r.uline&&r.hold.some(h=>h==='HOLDING|MNM ALT 6,600 ft|1 MIN|MAX IAS 210 KT'),{cc362:r.cc362,hold:r.hold});
-  t(`T38 ${dev} กล่องเครื่องช่วยฯ: LOC 109.9 MHz ICMA · GP/DME 333.8 MHz CH 36X · VOR 116.9 MHz CMA + รหัสมอร์ส (ICMA 10 / CMA 8 ขีด-จุด)`,r.nav.includes('LOC|109.9 MHz|ICMA#10')&&r.nav.includes('GP/DME|333.8 MHz|CH 36X|ICMA#10')&&r.nav.includes('VOR|116.9 MHz|CMA#8'),r.nav);
+  t(`T38 ${dev} กล่องเครื่องช่วยฯ: LOC 109.9 MHz ICMA · GP/DME 333.8 MHz CH 36X · VOR 116.9 MHz CMA (b5: ไม่มีรหัสมอร์ส)`,r.nav.includes('LOC|109.9 MHz|ICMA#0')&&r.nav.includes('GP/DME|333.8 MHz|CH 36X|ICMA#0')&&r.nav.includes('VOR|116.9 MHz|CMA#0'),r.nav);
   t(`T39 ${dev} ป้ายไม่ทับกัน (approach + จุดฐานข้อมูล) + เส้นโยงจากจุดจริง · จัดป้าย ${r.ms} ms`,r.ovl.ov===0&&r.lk>0&&r.anc&&r.ms<40,{ovl:r.ovl,lk:r.lk,ms:r.ms});
   t(`T40 ${dev} หมุนแผนที่: ป้ายตั้งตรง (rotate -RZ) · ไม่มี error ของหน้า (b4)`,r.rot===true&&!er.length,{rot:r.rot,er});await c.close()}
+
+ /* ---------- v4.9.19 b5 (handoff\Approach-pending-2.md): VTBU ILS y 18 + กล่องไม่มีมอร์ส + ป้าย approach แถวเดียวกับป้ายผู้ใช้ + ป้ายเส้นทาง Active ด้านนอกมุม ---------- */
+ for(const dev of ['PC','iPad','iPhone']){const o=dev==='PC'?{viewport:{width:1440,height:900}}:dev==='iPad'?{viewport:{width:834,height:1194},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:UA}:{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:UA.replace('iPad','iPhone')};
+  const c=await ctx(o);const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
+  await q.goto('http://localhost:8798/'+(dev==='PC'?'':'?start=auto'));await q.waitForTimeout(2000);
+  const r=await q.evaluate(async(dev)=>{const w=n=>new Promise(z=>setTimeout(z,n));try{document.getElementById('kyd').hidden=true;document.getElementById('kyno').click()}catch(e){}
+   const o={};const k=APR0.VTBU.p.findIndex(p=>/y RWY ?18/.test(p[0])),P=APR0.VTBU.p[k];
+   o.hold=P[7].map(h=>[h[0],Math.round(h[3]*10)/10,h[4],h[7]]);o.piwat=JSON.stringify(P[5].find(t=>t[0]==='PIWAT'));o.ma=JSON.stringify(P[6].slice(-3));
+   if(dev==='PC'){/* ทาง PIWAT: มุมหักสูงสุดของเส้นที่วาด (โค้งเรียบ) */const FX=new Map(P[4].map(f=>[f[0],f])),pts=APRGEO.legPath(P,FX,P[5].find(t=>t[0]==='PIWAT'),null,null,null,false);let tm=0;for(let i=1;i<pts.length-1;i++){const d=Math.abs(((APRGEO.brgT(pts[i],pts[i+1])-APRGEO.brgT(pts[i-1],pts[i])+540)%360)-180);if(d>tm)tm=d}o.ptm=+tm.toFixed(1);
+    const E=pts[pts.length-1],K=FX.get('KIDIT');o.pend=+APRGEO.dNM(E,[K[2],K[3]]).toFixed(2);const BC=[12.666667,101.000556];o.parc=pts.filter(q=>Math.abs(APRGEO.dNM(q,BC)-14)<.1&&((APRGEO.brgT(BC,q)+10)%360)<15).length;}
+   if(!document.getElementById('map').classList.contains('fly')&&dev!=='PC')flyOn();await w(400);
+   aprSelect('VTBU',k);M.pop=null;M.z=10;const c0=wp(12.75,101.0,10);M.cx=c0[0];M.cy=c0[1];drawMap(false);await w(700);drawMap(false);await w(150);
+   o.nav=[...document.querySelectorAll('#ov g.apnvb')].map(g=>[...g.querySelectorAll('text')].map(x=>x.textContent).join('|'));o.mo=document.querySelectorAll('#ov .apmo').length;
+   /* ป้าย approach */try{window.ubUpd&&window.ubUpd()}catch(e){}await w(100);
+   const R=id=>{const e=document.getElementById(id);if(!e||!e.offsetHeight||getComputedStyle(e).display==='none')return null;const b=e.getBoundingClientRect();return{l:b.left,t:b.top,r:b.right,b:b.bottom,h:b.height}};
+   o.ub=R('ubadge');o.wk=R('flyWk');o.al=R('aprL');o.full=document.getElementById('map').classList.contains('full');
+   const sp=document.querySelector('#aprL span');o.ell=sp?getComputedStyle(sp).textOverflow:'';
+   const ZR=document.getElementById('flyZ')?document.getElementById('flyZ').getBoundingClientRect():null;o.zl=ZR&&ZR.width?ZR.left:innerWidth;o.iw=innerWidth;
+   /* เส้นทาง Active 6 จุดซิกแซก */
+   aprClear();const PT=[["Tpad",13.70,100.60],["BPP 117",13.95,100.95],["VTBU",13.85,101.25],["X5704",14.15,101.55],["ทุ่งสง",14.05,101.85],["VTSF",14.45,102.10]];
+   load({name:"T",fmt:"dd",pts:PT.map(p=>({name:p[0],lat:p[1].toFixed(4),lon:p[2].toFixed(4)}))},"route");await w(200);M.z=9;const c1=wp(14.05,101.35,9);M.cx=c1[0];M.cy=c1[1];drawMap(false);await w(500);drawMap(false);await w(150);
+   const L=[...document.querySelectorAll('#ov text.plr')].filter(e=>e.style.display!=='none'),LK=document.querySelectorAll('#ov g.lbk line.r').length;
+   const box=e=>{const b=e.getBoundingClientRect();return[b.left+1,b.top+1,b.right-1,b.bottom-1]};let ov=0,seg=0,out=0,far=[];
+   const sv=[...document.querySelectorAll('#ov circle.rp')].map(e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]});
+   const B=L.map(box);for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1])ov++}
+   const cr=(r,a,b)=>{for(let t=0;t<=1;t+=.02){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])return true}return false};
+   B.forEach(r=>{for(let i=1;i<sv.length;i++)if(cr(r,sv[i-1],sv[i]))seg++});
+   /* ด้านนอกมุม: ศูนย์กลางป้ายอยู่ฝั่งตรงข้ามแนวแบ่งครึ่งมุมด้านใน */
+   L.forEach((e,i)=>{if(i===0||i===sv.length-1)return;const b=box(e),C=[(b[0]+b[2])/2,(b[1]+b[3])/2],P=sv[i],u=(a,c)=>{const dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy);return[dx/l,dy/l]},a=u(P,sv[i-1]),c=u(P,sv[i+1]),s=[a[0]+c[0],a[1]+c[1]];if((C[0]-P[0])*s[0]+(C[1]-P[1])*s[1]>0)out++;const d=Math.hypot(C[0]-P[0],C[1]-P[1]);if(d>100)far.push(d)});
+   o.rt={n:L.length,lk:LK,ov,seg,out,far,ms:+(lblDecl.ms||0).toFixed(1),col:L[0]?getComputedStyle(L[0]).fill:''};
+   /* ขณะลากจุด = แบบเดิม */M.mdrag=true;drawMap(false);o.drag=document.querySelectorAll('#ov text.plr').length;M.mdrag=false;drawMap(false);
+   return o},dev);
+  console.log(dev,JSON.stringify(r));
+  if(dev==='PC'){
+   t(`T41 VTBU ILS y 18: hold BUT ขาเข้า 344° (จริง 343.4) เลี้ยวขวา MNM 6,000 · PIWAT เข้า R-343 แล้วโค้งเข้า ARC 14D BUT (ไม่มีมุมหัก) ถึง KIDIT`,r.hold.some(h=>h[0]==='BUT'&&Math.abs(h[1]-343.4)<.2&&h[2]==='R'&&h[3]==='6000')&&/"a":\[12\.66667,101\.00056,14,"R",342\.37/.test(r.piwat)&&r.ptm<30&&r.pend<.05&&r.parc>=3,{hold:r.hold,piwat:r.piwat,ptm:r.ptm,pend:r.pend,parc:r.parc});
+   t(`T42 VTBU MA: BUSNO → เลี้ยวซ้ายเข้า R-070 → EKOBA (ไม่จบที่ BUSNO)`,/"BUSNO"/.test(r.ma)&&/"fl":\["L",1\.5,69\.37\]/.test(r.ma)&&/"EKOBA"/.test(r.ma),r.ma)}
+  t(`T43 ${dev} กล่องเครื่องช่วยฯ ไม่มีรหัสมอร์ส: LOC 111.9 MHz IBUT · GP/DME 331.1 MHz CH 56X · VOR/DME 110.8 MHz CH 45X BUT`,r.mo===0&&r.nav.includes('LOC|111.9 MHz|IBUT')&&r.nav.includes('GP/DME|331.1 MHz|CH 56X|IBUT')&&r.nav.includes('VOR/DME|110.8 MHz|CH 45X|BUT'),{nav:r.nav,mo:r.mo});
+  if(dev!=='PC'){const a=r.al,u=r.ub,k=r.wk,ref=k||u;
+   t(`T44 ${dev} ป้าย approach แถวเดียวกับป้ายผู้ใช้ ต่อขวา (หลัง Wake Lock) · กึ่งกลางตรงกัน · ไม่ทับ · ไม่เกินคอลัมน์ขวา · ชื่อยาวย่อ …`,!!a&&!!ref&&Math.abs((a.t+a.b)/2-(ref.t+ref.b)/2)<=2&&a.l>=ref.r+4&&a.l<=ref.r+14&&a.h<=36&&a.r<=r.zl&&r.ell==='ellipsis',{al:a,ub:u,wk:k,zl:r.zl})}
+  else t('T44 PC (หน้าจอปกติ) ป้าย approach คงตำแหน่งเดิม (ไม่ทับปุ่ม + −)',!!r.al&&r.al.t>=40,r.al);
+  t(`T45 ${dev} เส้นทาง Active: ป้าย 6 จุด ด้านนอกมุม + เส้นชี้ทุกป้าย · ไม่ทับกัน/ไม่ทับเส้นทาง · ตัวขาว · ขณะลากจุดใช้แบบเดิม · ไม่มี error`,r.rt.n===6&&r.rt.lk===6&&r.rt.ov===0&&r.rt.seg===0&&r.rt.out===0&&!r.rt.far.length&&/255, 255, 255/.test(r.rt.col)&&r.drag===0&&r.rt.ms<40&&!er.length,{rt:r.rt,drag:r.drag,er});
+  await c.close()}
  /* ---------- iPad (โหมดบิน, สัมผัส) ---------- */
  {const c=await ctx({viewport:{width:834,height:1194},isMobile:true,hasTouch:true,userAgent:UA});const q=await c.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));
   await q.goto('http://localhost:8798/?start=auto');await q.waitForTimeout(1500);
