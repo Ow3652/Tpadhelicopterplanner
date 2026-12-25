@@ -122,8 +122,8 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
    const k2=APR0.VTCT.p.findIndex(x=>x[0]==='RNP RWY 03');window.aprSelect('VTCT',k2);drawMap(false);o.fo=g('ov').querySelectorAll('.apl .apfo').length;
    const pv=APR0.VTCT.p[k2];o.fix=!!pv[9];o.dash=g('ov').querySelectorAll('.apl .apm,.apl [stroke-dasharray]').length;
    /* T27 VTUN (จุด OSM Airport) เปิด approach ได้ */
-   const iu=(DB.OH||[]).findIndex(x=>String(x.c||'').trim().toUpperCase()==='VTUN');o.vtun=iu>=0;
-   if(iu>=0){M.pop={c:'OH',i:iu};drawMap(false);await w(300);const pp=g('pop');o.vtunBox=!!pp.querySelector('.apr select[data-aps]')&&!!pp.querySelector('.aprbt');
+   /* v4.9.19 b6: VTUN อยู่หมวด Airport แล้ว (RAW.AP) — เปิดจากกล่อง AP · ไม่มีจุด OSM ซ้ำ */const iu=(DB.AP||[]).findIndex(x=>String(x.c||'').trim().toUpperCase()==='VTUN');o.vtun=iu>=0&&!(DB.OH||[]).some(x=>String(x.c||'').trim().toUpperCase()==='VTUN');
+   if(iu>=0){M.pop={c:'AP',i:iu};drawMap(false);await w(300);const pp=g('pop');o.vtunBox=!!pp.querySelector('.apr select[data-aps]')&&!!pp.querySelector('.aprbt');
     const s=pp.querySelector('select[data-aps]');s.value='0';s.dispatchEvent(new Event('change',{bubbles:true}));await w(300);o.vtunSel=APS.ic==='VTUN'&&APS.i===0&&!!g('ov').querySelector('.apl .apf')}
    /* T28 เส้นต่อเนื่อง: ทุก procedure ที่แก้ ระยะระหว่างจุดติดกันของเส้น ≤ 25 NM และมุมเลี้ยวต่อจุด ≤ 120° นอกจุดหัก */
    const G=window.APRGEO;let big=[];for(const[ic,ad]of Object.entries(APR0))ad.p.forEach(pp=>{if(!pp[9])return;const FX=new Map(pp[4].map(f=>[f[0],f]));
@@ -136,7 +136,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   t('T24 (b2) สัญลักษณ์ approach ขยายตาม LAYER icon size',r.sc[0]>0&&Math.abs(r.sc[1]/r.sc[0]-1.5)<0.01,r.sc);
   t('T25 (b2) ทุก procedure (120) วาดได้ ไม่มี NaN',r.n>=100&&!r.bad.length,{n:r.n,bad:r.bad});
   t('T26 (b2) ข้อมูลตามชาร์ต: หมายเหตุ MILITARY USE ONLY + ข้อความ Missed approach + วง fly-over (VTCT RNP 03)',r.note&&r.ma&&r.fo>=1&&r.fix,{note:r.note,ma:r.ma,fo:r.fo,fix:r.fix});
-  t('T27 (b2) VTUN (จุด OSM Airport) เปิด approach จากกล่องจุดได้',r.vtun&&r.vtunBox&&r.vtunSel,{vtun:r.vtun,box:r.vtunBox,sel:r.vtunSel});
+  t('T27 (b2→b6) VTUN (หมวด Airport, ไม่มีจุด OSM ซ้ำ) เปิด approach จากกล่องจุดได้',r.vtun&&r.vtunBox&&r.vtunSel,{vtun:r.vtun,box:r.vtunBox,sel:r.vtunSel});
   t('T28 (b2) เส้น procedure ที่แก้ต่อเนื่อง (ไม่มีช่วงกระโดด > 45 NM / error)',!r.nbig,{n:r.nbig,big:r.big});
   t('T29 ไม่มี error ของหน้า (b2)',!er.length,er);await c.close()}
  /* ---------- v4.9.19 b3 (handoff\Chart-window-resize.md): หน้าต่างชาร์ตปรับขนาดได้ ---------- */
