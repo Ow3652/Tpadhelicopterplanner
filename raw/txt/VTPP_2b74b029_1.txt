@@ -1,0 +1,96 @@
+INSTRUMENT                 AERODROME ELEV 148 FT                                                             PHITSANULOK / Phitsanulok (VTPP)
+APPROACH                     HEIGHT RELATED TO
+CHART - ICAO               THR RWY14 - ELEV 148 FT                                                                                         RNP RWY14
+
+
+
+  TABULAR DESCRIPTION
+
+  RNP RWY14
+
+   Serial     Path                                          Course        Magnetic    Distance     Turn       Altitude   Speed   VPA/       Navigation
+                          Waypoint Identifier   Flyover
+  Number    Descriptor                                      ° M (° T)     Variation    (NM)      Direction      (FT)      (KT)    TCH      Specification
+
+    010         IF           (IAF) GOKON           -            -           +1.1         -           -         +9000       -        -       RNP APCH
+
+    020        TF               PP145              -      311° (309.9°)     +1.1        24.2         -         +9000       -        -       RNP APCH
+
+    030        TF               RITPA              -      311° (309.8)      +1.1        10.0         -         -6000       -        -       RNP APCH
+
+    040        TF            (IF) OMBAR            -      235° (233.9°)     +1.1        14.0         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IAF) REMER           -            -           +1.1         -           -         +9000       -        -       RNP APCH
+
+    020        TF               PP146              -      284° (283.1°)     +1.1        14.0         -         +9000       -        -       RNP APCH
+
+    030        TF               RITPA              -      284° (283.0°)     +1.1        10.0         -         -6000       -        -       RNP APCH
+
+    040        TF            (IF) OMBAR            -      235° (233.9°)     +1.1        14.0         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IAF) GOSTA           -            -           +1.1         -           -         -8000       -        -       RNP APCH
+
+    020        TF            (IF) OMBAR            -      214° (213.3°)     +1.1        22.9         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IAF) NIROP           -            -           +1.1         -           -         -8000       -        -       RNP APCH
+
+    020        TF            (IF) OMBAR            -      196° (194.9°)     +1.1        20.1         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IAF) POLOB           -            -           +1.1         -           -         -8000       -        -       RNP APCH
+
+    020        TF            (IF) OMBAR            -      162° (160.9°)     +1.1        17.3         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF            (IAF) PIBIK          -            -           +1.1         -           -         -8000       -        -       RNP APCH
+
+    020        TF            (IF) OMBAR            -      151° (149.9°)     +1.1        17.0         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IAF) IGPOP           -            -           +1.1         -           -         -8000       -        -       RNP APCH
+
+    020        TF            (IF) OMBAR            -      074° (072.6°)     +1.1        22.3         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IAF) PEBLI           -            -           +1.1         -           -         +10000      -        -       RNP APCH
+
+    020        TF               PP144              -      330° (329.2°)     +1.1        27.5         -         -8000       -        -       RNP APCH
+
+    030        TF               ESNIR              -      330° (329.1°)     +1.1        10.0         -         -6000       -        -       RNP APCH
+
+    040        TF            (IF) OMBAR            -      055° (053.8°)     +1.1        14.0         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IAF) PIBAN           -            -           +1.1         -           -         +9000       -        -       RNP APCH
+
+    020        TF               PP143              -      002° (000.6°)     +1.1        15.1         -         -8000       -        -       RNP APCH
+
+    030        TF               ESNIR              -      002° (000.6°)     +1.1        10.0         -         -6000       -        -       RNP APCH
+
+    040        TF            (IF) OMBAR            -      055° (053.8°)     +1.1        14.0         -         +3200       -        -       RNP APCH
+
+
+
+    010         IF           (IF) OMBAR            -            -           +1.1         -           -         +3200       -        -       RNP APCH
+
+    020        TF           (FAF) PULUM            -      145° (143.9°)     +1.1        5.2          -         @2100       -        -       RNP APCH
+
+    030        TF        (MAPt@THR14) PP142       Y       145° (143.9°)     +1.1        6.0          -         @198        -     -3.0/50    RNP APCH
+
+    040        CA                  -               -      145° (143.9°)     +1.1         -           -         +3000       -        -       RNP APCH
+
+    050        DF            (IF) OMBAR            -            -           +1.1         -          R          +3200       -        -       RNP APCH
+
+    060        HM            (IF) OMBAR           Y       145° (143.9°)     +1.1      1 minute      R          +3200      -230      -       RNP APCH
+

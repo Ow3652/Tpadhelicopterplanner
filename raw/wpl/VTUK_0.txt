@@ -1,0 +1,98 @@
+                                 STANDARD DEPARTURE CHART -                KHON KAEN /
+                                 INSTRUMENT (SID) - ICAO               Khon Kaen (VTUK)
+                                                                           RNAV RWY03
+                                                               AKRET1A ALGIT1A EMRUT1A
+                                                              NEMTE1A ONUVI1A SEDNO1C
+
+
+
+                                     WAYPOINT LIST
+
+
+
+
+CHANGE: DER RWY03 COORDINATES.
+
+#OCR
+STANDARD DEPARTURE CHART - KHON KAEN /
+INSTRUMENT (SID) - ICAO Khon Kaen (VTUK)
+RNAV RWY03
+AKRET1A ALGIT1A EMRUT1A
+NEMTE1A ONUVI1A SEDNO1C
+WAYPOINT LIST
+RNAV RWY03
+DER RWY03 16° 28' 37.40" N 102° 47' 26.35" E
+AKRET 16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT 16° 52' 59.94" N 102° 46' 54.83" E
+EMRUT 16° 00' 19.64" N 102° 35' 33.26" E
+IPMAX 16° 23' 15.12" N 103° 01' 48.22" E
+LETVI 16° 34' 57.96" N 102° 43' 00.52" E
+LIPKU 16° 08' 34.73" N 102° 51' 59.03" E
+METAV 16° 20' 22.00" N 103° 09' 34.14" E
+NEMTE 16° 03' 44.79" N 102° 29' 12.78" E
+ONUVI 16° 32' 28.21" N 102° 26' 55.02" E
+SEDNO 16° 17' 33.31" N 103° 17' 07.18" E
+o
+lu
+=
+xt
+Zz
+fa)
+[ag
+e)
+e)
+Oo
+3
+:
+jag
+lu
+ja)
+Wi
+O
+Zz
+xt
+x=
+Oo
+
+#OCR2
+STANDARD DEPARTURE CHART -                                                                         KHON KAEN /
+INSTRUMENT (SID) - ICAO                                                                       Khon Kaen (VTUK)
+RNAV RWY03
+AKRET1A ALGIT1A EMRUT1A
+NEMTE1A ONUVI1A SEDNO1C
+WAYPOINT LIST
+RNAV RWY03
+Waypoint Identifier                         Coordinates
+DER RWY03                16° 28' 37.40" N 102° 47' 26.35" E
+AKRET            |     16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT                   16° 52' 59.94" N 102° 46' 54.83" E
+EMRUT            |     16° 00' 19.64" N 102° 35' 33.26" E
+ENPIR                   16° 31' 09.32" N 102° 49' 07.92" E
+IPMAX                 16° 23' 15.12" N 103° 01' 48.22" E
+|              LETVI              |      16° 34' 57.96" N 102° 43' 00.52" E
+LIPKU                   16° 08' 34.73" N 102° 51' 59.03" E
+METAV                  16° 20' 22.00" N 103° 09' 34.14" E
+NEMTE                 16° 03' 44.79" N 102° 29' 12.78" E
+|             ONUVI                   16° 32' 28.21" N 102° 26' 55.02" E
+|           SEDNO                16° 17' 33.31" N 103° 17' 07.18" E
+7)
+Ww
+=
+xt
+Zz
+ra
+a
+e)
+‘e)
+e)
+S
+z
+oc
+uw
+Q
+Ww
+o)
+Zz
+tf
+x=
+re)

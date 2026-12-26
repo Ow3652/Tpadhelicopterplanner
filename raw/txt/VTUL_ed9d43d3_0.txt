@@ -1,0 +1,153 @@
+                                                   INSTRUMENT                                      AERODROME ELEV 860 FT                                                                                   APP : 122.55
+                                                                                                                                                                                                                                                                                           LOEI / Loei (VTUL)
+                                                   APPROACH                                          HEIGHT RELATED TO                                                                                     TWR : 118.35 , 236.6
+                                                   CHART - ICAO                                       AERODROME ELEV                                                                                       ATIS : 126.25                                                                                 RNP RWY19
+
+
+
+                                                                                             2529
+
+
+                                                                                                                                                                                                      2060
+                                                                                   ELEV, ALT AND HGT IN FEET
+                                                                         FIR       DIST IN NM
+                                                                     E
+                                                               TI  AN                                                                           (IAF)
+                                                                                   BRG ARE MAG                                                                                              AL T
+                                                             EN                                                                                                                                  39                                                                                   2280
+                                                           VI                      VAR 0.82° W (2016)                                         TOMUG                                       1 MIN 00                                                                                                                    18
+                                                                                   ANNUAL CHANGE 0.0° E                                       ALT 6400                                   IAS                                  (IF)                                                                                  B2
+                                                                                                                                                                                             210
+    17°                                                                                                                               MAX IAS 210 KT                        018°    MNM
+                                                                                                                                                                                                  KT         198°           MAKEP
+    40'                                                              FIR                                                                                                                          MA X                      ALT 3900
+                                                               K
+     N                                                      KO                                                                                                                                                        MAX IAS 210 KT
+                                                         ANG                                                                                                                        2602                                                                          2838            )
+                                                       B                                                   VTD63                                                  (106                                                                                                          °T
+                                                                                                                                                                          .8° T                                                                                           2.7                       NOGAD
+                                                                                                           Area 1                                                              )                                            (286                                    (24        °
+                                                                           RNP APCH                                                                                108                                °T
+                                                                                                                                                                                                                                       .9° T                                44
+                                                                                                                                                                                                                                                                          2 NM                      ALT 7000
+                                                                                                                                                                7.0 N °
+                                                                                                            UNL                                                                                                                                )
+                                                                                                                                                                                                  198° )   M                 288                                           .0
+                                                                                                           GND                                                       M                      (196          .1 N              7.0 N °                                        7
+                                                                                                                                                                                                4.9                              M                                               (IAF)
+                                                            3668
+                                                                                                                                                                                                                                                                                TERUP
+                                                                                                     2379
+                                                                                                                                                            (FAF)                                                                2766                                          ALT 6400
+                                                                                                                                                            UL006                  .9° T
+                                                                                                                                                                                        )                  UL007                                                          MAX IAS 210 KT
+                                                                                                                                 (016
+                                                                                                                                                                                                      M
+                                                                                                                                                           ALT 2500              (196            .5 N     ALT 2800
+                                                                                                                                                  NM
+                                                                                                                                     .8° T
+                                                                                                                                        018°                                                    M 2
+    17°                                                4478
+                                                                                                                                          )   14.2
+                                                                                                                                                            1617                                                                                                           (33
+    30'                                                                                                                                                                                     1.9 N                                                                   10   1          T
+                                                                                                                                                                                                                                                                            3°
+                                                                                                          2572
+                                                                                                                                                                                                                                                                     .6         .9°
+                                                                                                                                                                                                 (SDF)                                                                    33 NM
+     N                                                                                                                                                            1170                                                                                                               )
+                                                                                     3960                                                                         (310)                     M                                                                2028
+                                                                                                          SUPVO                                                                                  UL005
+                                                                                                                                                                                        2.4 N                                     )
+                                                                                                         ALT 9000                                           (MAPt)                              ALT 1800                     .9° T
+                                                                                                                                                                                                                                           18.0 °
+                                                                     UPMEN                                                             2517
+                                                                                                     T)
+                                                                                                                                                            UL004
+                                                                                                                                                                                                                            (016     018
+                                                                    ALT 9000                 (082.2°                                                                                                                                           NM                                                         W15
+                                                                                                  083°                                                                                                     1722
+                                                                                                                                                                                                                                                                                 SWENI
+                                                                                               7.4 NM 4341
+                                                                 W15                                                                                                                                                                                     10 N                   ALT 8000
+                                                                                                         )                           2842                                       1451                                                                          M
+                                                                                                     °T
+                                                                                                  7.0 °                                                                                                                                                                                             2178
+                                                                                                 4
+                                                                                               (0 04 NM
+                                                                                                       8
+                                                                                    4947
+    17°                                                                                                .1
+                                                                                                     8           ° T)
+    20'                                                                                                                      M
+     N                                                                                                       (012.4   013°
+                                                                                                                        16.1 N
+                                                                                                                                                       Missed Approach
+                                                                                                                                                       MAX IAS 200 KT
+                                                                               7
+                                                                                    RIBDO                                                                                                                                       ATNIG
+                                                      4288               W2        ALT 9000                                                                2113
+                                                                                                         5329                                                                                                                  ALT 8000
+                                                                                                                                                                                                          B21
+                                                                                                                             39                                                                             8
+                                                                                                                             W
+                                                                                   3176                                                                                                                                      1896                                                            13
+                                                                                                                                                                                                                                                                                               0°
+                                                                                                                                                                                                                                                                                                         3900
+
+
+                                                                                                                                                                                                                  10.4 NM
+                                                                                                                                                                                                                        354°   (353.4° T
+                                                                                                    5154                                                                                                                                                                                     6400
+    17°                                                                                                                                                                                                                                                                                                    0°
+                                                                                                                                                                                                                                  )                                                                      33
+    10'                                                                                                                                                SCALE              1 : 500 000
+                                                                                      2812
+     N                                                                                                                                                 0              5                 10 KM                                                                                                 MSA 25 NM
+                                                    2379                                                    DUBOL                                                                                                                             BOVGO
+                                                                                                                                                                                                                                                                                                ARP
+                                                                                                           ALT 9000                                                                                                                           ALT 8000
+                                                                                                                                                       0    1     2   3      4      5           NM
+
+                                                                                                                                               3701
+
+
+
+                                                                                          101° 30' E                                               101° 40' E                                                         101° 50' E                                                           102° 00' E
+                                                       Descent Gradient not coincident with PAPI (3.0°)                                                               (MAPt)                                     (SDF)                 (FAF)                                                  (IF)
+                                                                                                                                                                      UL004                                      UL005                 UL006                      UL007                      MAKEP
+                                                      MISSED APPROACH :
+
+
+
+
+CHANGE : DUBOL, RIBDO, SUPVO AND UPMEN ALTITUDE.
+                                                      No turn before MAPt.                                                                                                                                                                                                     2800                      3900
+                                                      Speed restricted to MAX IAS 200 KT
+                                                      until after turn.
+                                                                                                                                                                                                                            1800                     2500
+                                                                                                                                                                                                                                                                                      198°
+                                                      Climb on track 198° to 2000 FT, then                                                                                                                                                                198°
+                                                                                                                                                                                                            (3.5°)
+                                                      turn left direct to MAKEP at minimum 3900 FT                                                          198°                                6.1%                         198°
+                                                                                                                                                                                                                                                                                 2800                           TA 11000
+                                                      and hold or as directed by ATC.                                                                                                                                                                2300
+                                                                                                                                                                                                                            1800
+                                                                                                                                                                                            OCA                                                                                                               ELEV 860 FT
+                                                                                                                                                                                                                                                                                                           (THR RWY19)
+                                                                                                                                                                                   1.4                     1.0               1.9                         2.5                         4.1
+                                                                                                                             NM FM THR                                      0                   1.4               2.4                        4.3                    6.8                           10.9
+
+
+                                                                OCA/H                         A                  B                            C                   D                     NM to NEXT WPT                                         1.4 NM               2 NM              3 NM               4D         FAF
+
+                                                                                                                                                                                                                                                   1430             1650               2020          2395           2500
+                                                                                                                                                                                            Altitude (Height)
+                                                                                                                                                                                                                                                   (570)            (790)             (1160)        (1535)         (1640)
+                                                                LNAV                                               1430 (570)
+                                                                                                                                                                                   Ground Speed                             knot                    70            90            100           120          140       160
+
+                                                                                                                                                                                 Rate of descent
+                                                     Circling (OCH AAL)                                           2400 (1540)                                                                                               ft/min                 432            556           618           741          865       988
+                                                                                                                                                                                      6.1%
+

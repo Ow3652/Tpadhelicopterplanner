@@ -1,0 +1,58 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 693 FT TAK / Mae Sot (VTPM)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY27 - ELEV 681 FT RNP RWY27
+TABULAR DESCRIPTION
+RNP RWY27
+Serial Path . - Course Magnetic} Distance] Turn Altitude | Speed | VPA/ Navigation
+Number |Descriptor| “Waypoint identifier |Flyover) = oyy (ot) | Variation} (NM) | Direction] (FT) | (KT) | TCH | Specification
+WAYPOINT LIST
+RNP RWY27
+TORAN 16 35.41.37N 0985218.94E ENRAD 1649 15.30N 09849 24.50E
+URGUM 16 4154.09N 098 53 22.31E PM202 1642 06.08N 098 4022.17E
+LARAK 16 5359.25N 09845 19.90E PM201 1642 04.14N 09838 04.65E
+NUDSI 16.42 13.62N 098 49 30.56 E PM200 164201.72N 09835 15.89E
+ENLON 16 53 51.38N 098 3605.93 E OBKED 1645 26.75N 0985152.46E
+KADAV 16.47 54.24N 0985340.89E ENDOB 16 48 57.93N 0983355.61E
+RIDGU 1642 07.39N 098 4155.93 E
+
+#OCR2
+INSTRUMENT              AERODROME ELEV 693 FT                                               TAK / Mae Sot (VTPM)
+APPROACH                   HEIGHTS RELATED TO
+CHART - ICAO             THR RWY27 - ELEV 681 FT                                                             RNP RWY27
+TABULAR DESCRIPTION
+RNP RWY27
+Serial       Path              .        -                    Course       Magnetic Distance Turn     Altitude Speed \VPA/     Navigation
+Number Descriptor Waypoint identifier Flyover = sy 7) variation (NM) Direction (FT) (KT) | TCH Specification
+010           IF            (IAF) KADAV           -               -              +14          -            -        @7000      -240         -        RNP APCH
+020          TF              OBKED              -        216°(215.3°) +4.         3.0          -        @6000        -           -        RNP APCH
+030          TF             (IF) NUDSI            -        216°(215.3°) +4.         3.9          -         +5700 —--200         -        RNP APCH
+010           IF               LARAK               -               -              +14          -            -         +5700         -           -        RNP APCH
+020          TF           (IAF) ENRAD           -        141°(140.3°)       +11         6.1           -         +5700         -           -        RNP APCH
+030          TF             (IF) NUDSI            -        180°(179.2°)       +11         7.0           -         +5700      -200         -        RNP APCH
+010    |     IF     |     (IAF) URGUM     |    .    |         .         |   4    |     .     |     .     |  +7000  |     -     |     -     |  RNP APCH
+020    |    TF    |       (IF) NUDSI       |    -    |  276°(275.0°)  |   +14    |    3.7    |     -     |  +5700  |   -200   |     -     |  RNP APCH
+010    |     IF     |      (IAF) TORAN     |    .    |         .         |   4    |     .     |     .     |  +7000  |     -     |     -     |  RNP APCH
+020    |    TF    |       (IF) NUDSI       |    .    |  339°(337.5°)   |   4    |    7.0    |     .     |  +5700  |   -200   |     -     |  RNP APCH
+010           IF             (IF) NUDSI            -               -              +14          -            -         +5700 ~—--200         -        RNP APCH
+020          TF           (FAF) RIDGU           -        270°(269.2°) -#4.1         73           -        @3600        -           -        RNP APCH
+030          TF           (SDF) PM202           -        270°(269.2°) -#4.1         15           -        @3060        -           -        RNP APCH
+040          TF           (SDF) PM201           -        270°(269.2°) #1.1         2.2          -        @2270        -           -        RNP APCH
+050          TF          (MAPt) PM200          Y       270°(269.2°) -#4.1         27          -        @1300 -180 -3.4/50 RNP APCH
+060          DF              ENDOB              -               -              +14          -           R           -          -200         -        RNP APCH
+070          TF               ENLON              -        024°(023.1°)       +14         5.3          -            -          -200         -        RNP APCH
+080          TF               LARAK               -        090°(089.1°)       +11         8.9          -            -            -           -        RNP APCH
+090          TF               ENRAD              -        141°(140.3°)       +14         6.1           -         +5700         -           -        RNP APCH
+100          TF               NUDSI               -        180°(179.2°)       +14         7.0           -         +5700         -           -        RNP APCH
+110          HM               NUDSI              Y       270°(269.2°) -#4.1          -           R        +5700 —--200         -        RNP APCH
+WAYPOINT LIST
+RNP RWY27
+Waypoint Identifier                     Coordinates                     Waypoint Identifier                     Coordinates
+TORAN                16 35 41.37N 09852 18.94E                ENRAD                1649 15.30N 098 49 24.50E
+URGUM                16 4154.09N 098 53 22.31E                 PM202                 1642 06.08N 098 40 22.17E
+LARAK                1653 59.25N 098 45 19.90 E                 PM201                 16 42 04.14N 098 38 04.65E
+NUDSI                 16 42 13.62N 098 49 30.56E                 PM200                 1642 01.72N 098 35 15.89E
+ENLON                16 53 51.38N 098 36 05.93 E                OBKED                16 45 26.75N 0985152.46E
+KADAV                16 47 54.24N 09853 40.89 E                ENDOB                16 48 57.93N 098 3355.61E
+RIDGU                16 42 07.39N 098 4155.93E

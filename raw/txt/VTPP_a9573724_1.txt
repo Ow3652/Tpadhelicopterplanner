@@ -1,0 +1,46 @@
+INSTRUMENT          AERODROME ELEV 148 FT                               PHITSANULOK / Phitsanulok (VTPP)
+APPROACH              HEIGHT RELATED TO
+CHART - ICAO        THR RWY32 - ELEV 148 FT                                          ILS or LOC y RWY32
+
+
+
+
+                         Fix/Point                                 Coordinates
+
+               (IAF)
+                                 R-097 / 17.0D PSL   16° 44' 24.79" N          100° 35' 05.73" E
+               VELDI
+
+                (IAF)
+                                 R-065 / 17.0D PSL   16° 53' 47.82" N          100° 33' 21.71" E
+               DAMRI
+
+                (IAF)
+                                 R-181 / 17.0D PSL   16° 29' 09.16" N          100° 17' 32.96" E
+               NOGEM
+
+                (IAF)
+                                 R-279 / 17.0D PSL   16° 48' 26.33" N          099° 59' 54.50" E
+               NIVUS
+
+                (IF)
+                                     13.4D IPSL      16° 35' 35.86" N          100° 25' 21.12" E
+               PUGAN
+
+           (FAP/FAF)
+                                     6.2D IPSL       16° 41' 28.38" N          100° 20' 54.79" E
+             POSIL
+
+         (MAPt@THR32)
+                                     0.2D IPSL       16° 46' 19.13" N          100° 17' 14.75" E
+            PP321
+
+                LOC                    IPSL          16° 47' 46.21" N          100° 16' 08.80" E
+
+
+               GP/DME                    -           16° 46' 29.85" N          100° 17' 11.66" E
+
+                (IAF)
+                                        PSL          16° 46' 13.27" N          100° 17' 28.95" E
+                VOR
+

@@ -1,0 +1,39 @@
+                                                                                                                                              RNP RWY08
+
+
+
+
+Serial    Path                                    WGS-84 Coordinates                        Course       Magnetic Distance     Turn      Altitude   Speed VPA/    Navigation
+                    Waypoint Identifier                                        Flyover
+Number Descriptor                           Latitude          Longtitude                   ° M (° T)     Variation   (NM)    Direction    (FT)       (KT)   TCH Specification
+
+ 001       IF            NAKAR            074846.92     N   0994311.39     E      -      247°(246.00°)     0.5       25.0        -        8000        -      -    RNP APCH
+
+ 002       IF            SULEZ            074848.38     N   0993200.75     E      -      230°(229.05°)     0.5       15.6        -        8000        -      -    RNP APCH
+
+ 003       IF            RICOH            074737.10     N   0991903.65     E      -      174°(173.12°)     0.5       9.1         -        7000        -      -    RNP APCH
+
+ 004       IF            NECON            074102.31     N   0991441.55     E      -      115°(114.60°)     0.5       6.0         -        7000        -      -    RNP APCH
+
+ 005      IF/TF        PIONY (IAF)        073832.46     N   0992009.54     E             167°(166.64°)     0.5       10.6      L, R       5500        -      -    RNP APCH
+
+ 006       IF            HUNNY            071903.37     N   0995250.50     E      -      268°(267.28°)     0.5       15.2        -        7000        -      -    RNP APCH
+
+ 007       TF            GUZZO            071819.69     N   0993733.80     E      -      268°(267.23°)     0.5       13.9        -        5500        -      -    RNP APCH
+
+ 008      IF/TF       LAMNA (IAF)         071738.99     N   0992334.45     E      -      355°(354.81°)     0.5       10.6       R         3000        -      -    RNP APCH
+
+ 009       TF          TANYO (IF)         072813.64     N   0992236.74     E      -      081°(080.90°)     0.5       5.3       L, R       3000       230     -    RNP APCH
+
+ 010       TF            TSTW1            072904.14     N   0992752.85     E      -      081°(080.90°)     0.5       3.8         -        2600        -      -    RNP APCH
+
+ 011       TF         TSTWF (FAF)         072940.34     N   0993139.50     E      -      081°(080.90°)     0.5       4.8         -        1900        -      -    RNP APCH
+
+ 012        -        MAPt (THR08)         073026.07     N   0993625.80     E     Y       081°(080.90°)     0.5        -          -        710         -      -    RNP APCH
+
+ 013      CA                 -                -                  -                -            -           0.5        -         R         1000       230     -    RNP APCH
+
+ 014       DF            ZCUBA            071126.73     N   0993733.87     E      -            -           0.5        -          -        3000        -      -    RNP APCH
+
+ 015      HM             ZCUBA            071126.73     N   0993733.87     E     Y       001°(359.99°)     0.5        -         R         3000        -      -    RNP APCH
+

@@ -1,0 +1,137 @@
+                               INSTRUMENT                         AERODROME ELEV 681 FT                                                               APP : 123.4 , 240.0                                                   KHON KAEN /
+                               APPROACH                            HEIGHTS RELATED TO                                                                 TWR : 122.25 , 236.6                                              Khon Kaen (VTUK)
+                               CHART - ICAO                                                                                                           GND : 121.9
+                                                                  THR RWY21 - ELEV 671 FT
+                                                                                                                                                      ATIS : 126.85                                                               RNP RWY21
+
+                                               1716
+                                 VT D63
+                                  Area 2
+                                                     ELEV, ALT AND HGT IN FEET
+                                                                                                                                (IAF)
+                                ALT 10000
+                                  GND                DIST IN NM                                                                ALGIT
+                                                                                                                                                                                                                       1644
+                                1627                 BRG ARE MAG                                                              ALT 7000
+                         16°                         VAR 0° 59' W (2025)                                                                                        1506
+                         50'                         ANNUAL CHANGE 0° 1' E
+                                                                                                                 W5/Y22
+                                                                                                                                                       HOLDING
+                          N                                                                                                       1
+                                                                                                                              (1 5
+                                                                                                                                                     MNM ALT 3400                (IF)
+                                                                                                                            .5       3°
+                                                                                                                                   15 NM
+                                                                                                                                       .8°               1 MIN
+                                                                                                                          15                         MAX IAS 230 KT             ELGEV
+                                                            UBON                                                                         T)
+                                                           RATTANA                                 ONIBU                                                                       ALT 3400                      VT D65
+                                                             DAM                                                                                                                                             FL 150
+                                                                                                  ALT 5000                                      03
+                                                                                                                                                   °                                                          GND
+                                                                                                                                     (1 2          4                           VT R68                                                 3
+                                                                                                                                         2.9                                                                                       /Y2
+                                                                                                                                                                                                                                W6
+                                                                                                                                                                 °
+                                                                                                                                  12 ° T                       21              FL 150
+                                                                                                                                7. 4 ° )                          4             GND
+                         16°                                                             T)                                       0N
+                                                                                                                                                                                       (265.8° T)
+                         40'                                      1850         2   .9°                                              M
+                                                                                                                                                                                                                           (IAF)
+                                                                            (06   °                                                                                                      267°
+                          N               MAKVO                                064   M                                                                                (3 0              13.8 NM                           AKRET
+                                                                                   2N
+                                                                               1 6.                                                                                       2.9
+                                                                                                                                               °T
+                                          ALT 8000                                                        (FAF)                                  )
+                                                                                                                                                                      3         °T                                       ALT 7000
+                                                                                                                                       (2 1
+                                                                                                                                           2.9 7.0 14°           7.0 04°          )
+                                                                                                          UK621                                2   NM               NM                      SUSMI
+                                                     T)                                       (212.9° T) ALT 2500
+                                           2   .9°                                                                                                                                         ALT 5000
+                                        (06    °
+                                            064                                                214°                                                                                                                      RNP APCH
+                                                     NM                                        5.6 NM
+                                               7.0
+                                                                                                                                                                    0 3 9° T
+                                                                                                                                                                                                       )
+                                         (IAF)                                                                                                                                                     °T
+                                                                                                                                                                                                 .4 °
+                                                                                                                                                                 8.7 4° )
+                         16°                                W16                                                                                                 .
+                                                                                                                                                           (03            NM                  18
+                                        ONUVI                                                         818                                                      2                            (3 319 NM
+                         30'                                                                         (148)                     (MAPt)                                                                 .0
+                                       ALT 9000                                                                                                                                                    12
+                          N                                                                                                                                                                                             EGISO
+                                                                                                       774                     UK721
+                                        VT D75                                                        (104)
+                                                                                                                                                                 AGIMI                                                 ALT 6000
+                                       ALT 6000
+                                         GND                                                                                                                    ALT 8000
+                                                                    10
+                                                                                                                                                                                                                                     )
+                                        2264                         NM                                                                                                                  W5
+                                                                                                                                                                                            /Y2                                  °T
+                                                                                                                                                                                                2                              .4 °
+                                                                                                                                                                                                                            18
+                         16°                                                                      W6                                                                                                                      (3 319 NM
+                                                                                                                             0 1°
+                               1617
+                                                                                                     /Y2                                                                                                                            .8
+                                                                                                                                                                                                                                 11
+                                                                                                                          33 36 T)
+                         20'                                                                            3           (0               NM
+                                                                                                                      35
+                                                                                                                            .8 °
+                          N                                                                                              .
+
+
+                                                3400                                                                                                                                  Baro-VNAV not authorized                  (IAF)
+                               1781
+                                                                     NOT TO SCALE                                                                                                           below +10° c                       SEDNO
+                                                                                                   W6
+                                                                                                      /Y2
+                                                                       (IAF)                             3                                                                                                                    ALT 7000
+                                                                                                                                                                                                  SCALE 1 : 600 000
+                                          MSA 25 NM                   EMRUT                                                                                 VT D76                                                                         VT D77
+                                            ARP                                                                                                            ALT 6000                           0          5       10     KM                ALT 6000
+                         16°                                         ALT 11000                                                                               GND                                                                            GND
+                         10'                                                                                                                                                                  0 1 2 3 4 5               NM
+                          N
+
+                                        102° 30' E                        102° 40' E                                      102° 50' E                                      103° 00' E                             103° 10' E
+                                                                                                               (MAPt)                                          (FAF)                                            (IF)
+                                                                                                              LNAV only                                        UK621                                           ELGEV
+                                  MISSED APPROACH :                                                            UK721                                                                                                          3400
+                                  No turn before MAPt.                                                                                                                            2500
+                                  Climb on track 214° to 1500 FT,                                                                                                                                    °
+                                  then turn left direct to ELGEV                                                                                                                                  214
+                                  at minimum 3400 FT and hold or                                                                                           °)
+                                  as directed by ATC.
+                                                                                                            21 4                                       (3.0
+                                                                                                                °                              5. 2%       °
+                                                                                                                                                     214
+                                                                                                                                                                                          1400                                   TA 11000
+                                                                                                                                           OCA
+                                                                                                                               1.2                   4.4                                           7.0                         ELEV 671 FT
+                                                                                         NM FM THR                        0          1.2                           5.6                                            12.6
+
+
+
+
+CHANGE: REVISED CHART.
+                                                                                                                                                                                                                              (THR RWY21)
+
+
+                                       OCA/H                   A           B                  C              D                NM to NEXT WPT                              1.2 NM          2 NM           3 NM         4 NM      5 NM       FAF
+
+                                 LNAV / VNAV                               1000 (329)                                                  Altitude                           1100            1350           1665          1985   2300         2500
+                                                                                                                                       (Height)                           (429)           (679)          (994)        (1314) (1629)       (1829)
+                                        LNAV                               1100 (429)                                         Ground Speed                             knot              70          90        100        120      140     160
+                                                                                                                              Rate of Descent
+                               Circling (OCH AAL)                          1600 (919)                                                                                 ft/min            369          474       527        632       737     843
+                                                                                                                                   5.2%
+

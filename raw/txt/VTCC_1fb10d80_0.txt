@@ -1,0 +1,148 @@
+               INSTRUMENT                 AERODROME ELEV 1036 FT                                                                 APP : 129.6 , 305.4                               CHIANG MAI / Chiang Mai Intl (VTCC)
+                                                                                                                                 TWR : 118.1 , 236.6
+               APPROACH                     HEIGHTS RELATED TO
+                                                                                                                                 GND : 121.9 , 275.8
+               CHART - ICAO               THR RWY36 - ELEV 1007 FT                                                               ATIS : 127.425 , 301.5                                                              ILS or LOC y RWY36
+
+      19°                                                                                                                                 VT D41A
+      00'                                                                                                                                  FL 460          20                                                                                          0°
+                                                07
+                                                   /                     DUMUX                                                                       A5              ELEV, ALT AND HGT IN FEET                                       8000             22
+       N                                      R2                                                                                            GND         81
+                                                   36               R-010 / 10.0D CMA                                                                      /W        DIST IN NM                                            100°
+                                                  W                                                                                                                                                                                                    8800
+                                                                          MAX IAS 200 KT                                                                             BRG ARE MAG                                                            7600            280°
+                                                       4748                                                                     Missed Approach                      VAR 0°55' W (2025)                                    10600       10          A
+                                                                                                                                                                                                                                            NM CM
+                                                                      LOC                                                                                            ANNUAL CHANGE 0°2' E
+                                                                                                 CMA                            MAX IAS 200 KT                                                                                    0°
+                               W9       VT R5                      109.9 MHz                                                                                     A
+                                                                                                                                                                  R
+                                                                                                                                                                                                                                04
+                                                                                                                                                                                                                                                6600
+                                                                                               R-010
+                                                                                                                                                                     C
+                                      ALT 12000                                                                       CC180
+                                                                  ICMA                                                                                                   .
+                                        GND                                                                                                                           12
+                                                                                                               R-007 / 0.9D CMA                                                                                                      MSA 25 NM
+                                         4505
+                                                                                            1274                                                                          0D
+                                                                                                                                 (IAF)                                                                                               CMA VOR
+                                                                                                                                                                            CM
+      18°                         HOLDING                          5568                     (267)
+                                                                                                                               ALT 8000                                                                Y36
+      50'                       MNM ALT 8000                                                                                                                                   A
+                                    1 MIN                                                                                   CHIANG MAI
+       N                                                                     12         1398                    1180
+                                MAX IAS 230 KT                                   1°                                           VOR/DME
+                                                                                                                (173)
+                                                                                                                             116.9 MHz                                                                R207/W12
+                                                           3111                                                                CH116X                                                                                                       4128
+
+                4597                       GP/DME                                                                            CMA
+                                                                                                                                                                                                                                    VOR, DME
+                                          333.8 MHz                            30                                                                                                                             3189
+                                                                                                                                                                                                                                    REQUIRED
+                                                                                       1°                       1130
+                                           CH 36X                                                               (123)
+                                 3586
+                                         ICMA
+                                                                                               001°
+      18°                                                                                                                                                                                                                         3226
+      40'                                                            (FAP/FAF)                                                                                                                        3344
+                                                                                                                                                                                     R-
+       N                                                               CC362                                                                                                             12
+                                                                                                                                                                                            1   CM
+                                                                     7.3D ICMA                                                                                                                    A                                                3540
+                                                                                                                                                                                                                      PUPIK
+                                                                                                               2.9 NM
+                  3327
+                                                                                                      001°
+                                                                      ALT 3300                                                                                                                                   R-121 / 20.0D CMA
+                               3639
+                                                                       LASOX
+                                                                     10.2D ICMA                                                                  W                                                                                         3937
+                                                                                                                                                     9
+                                                                      ALT 3700                                                                                                                                                       W1
+                                                                                                                                  A46
+                                                                                                                                                                                     3511                                              5
+                                                                                                                         Y26        4
+      18°                                                                       7
+                                                                              A581/W
+                                                                                               001°   9.3 NM
+      30'
+       N
+                                      VT D41B
+                                       FL 460                                                                                                                                            A                            4528
+                                        GND
+                                                                    (IF)                                                                                                         C
+                                                                                                                                                                                     M
+                                                                 RIGTA                                                                                                       D
+                                                                                                                                                                          .0
+                                                                                                                                                                     22
+
+
+                                                                                                                    R-176 CMA
+                                                               19.5D ICMA                                                                                        C
+                                                                                                                                                            AR
+                                                                                                                                 181°
+                                                            R-181 / 20.1D CMA
+                                                                ALT 6600
+                                                                  MAX IAS 210 KT                                                                                                 3189
+                                                                                               001°
+                                                                                                                                              3596
+      18°
+      20'                                                                                                                                  HOLDING                                                                   SCALE 1 : 500 000
+       N                                                                                                                                 MNM ALT 6600                                                            0            5              10       KM
+                                                                                                                                             1 MIN
+                                                                                                                                         MAX IAS 210 KT
+                                                                                                                                                                                                                 0   1    2     3      4    5     6
+
+
+
+
+               098° 40' E                          098° 50' E                                  099° 00' E                                                099° 10' E                                      099° 20' E                             099° 30' E
+
+                                                                                                                                  (MAPt)
+                MISSED APPROACH :
+                                                                                                                                 LOC only (FAP/FAF)                                                                   (IF)
+                No turn before MAPt.
+                                                                                   CC180                                          CC361     CC362 LASOX                                                              RIGTA
+                Speed restricted to
+                MAX IAS 200 KT until after turn.                                                                                                                                                                                       6600
+                Climb straight ahead to CC180,                                                                                                                                    3700
+                                                                                                GP/DME
+                then turn right to intercept outbound                                                                                                           3300
+                R-010 CMA VOR to DUMUX,
+                                                                                                                                                                                                     001°
+                                                                                                                                                                         °
+                then follow ARC 12.0D CMA VOR until                                                                                              °                   001
+                intercept outbound R-121 CMA VOR and                                                                                         3.0
+                                                                                                                                          GP 2%)                                                                                       RDH 54 ft
+                proceed to PUPIK,                                                                                       R-0                (5.     °
+                                                                                                                           10                  001
+                then follow ARC 22.0D CMA VOR to RIGTA                                                                                                                                                                                 TA 11000
+                at minimum 6600 FT and hold or                                                                                                                  3100                                 3100
+                as directed by ATC.                                                                                                           OCA                                                                                   ELEV 1007 FT
+                                                                                                                                                                                                                                    (THR RWY36)
+                                                                     DME FM GP/DME                             0 0.2                    2.0              7.3             10.2                                            19.5
+
+                                                                            NM FM THR                                   0               1.8              7.1             10.0                                            19.3
+
+                       OCA/H                           A           B           C               D                        Distance (ICMA)                         2.0 D            3D              4D          5D           6D               7D          FAF
+                 Straight-in
+                                      CAT I                        1420 (413)                                                                                   1630           1945 2260 2575 2895 3210 3300
+
+
+
+
+CHANGE: PDR.
+                 Approach                                                                                               Altitude (Height)
+                                                                                                                                                                (623)          (938) (1253) (1568) (1888) (2203) (2293)
+                     LOC only                                      1630 (623)
+                                                           2030              2220   2420                                    Ground Speed                        knot              70             90          100          120              140             160
+               Circling* (OCH AAL)
+                                                           (994)            (1184) (1384)                               Rate of Descent
+               * FOR CIRCLING RESTRICTION SEE VERSO                                                                          5.2%                               ft/min           369             474         527          632              737             843
+

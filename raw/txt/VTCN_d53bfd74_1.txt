@@ -1,0 +1,109 @@
+            RNP RWY02
+
+
+
+
+RNP RWY02
+
+
+
+
+RNP RWY02
+
+#OCR
+INSTRUMENT AERODROME ELEV 685 FT NAN/Nan Nakhon (VTCN)
+APPROACH HEIGHTS RELATED TO RNP RWY02
+CHART-ICAO THR RWY02 - ELEV 679 FT
+RNP RWY02
+Serial Path Course Magnetic Turn Altitude Speed VPAI Navigation
+Waypoint Identifier | Flyover
+Number | Descriptor °M(°T) Variation Direction (FT) (KT) TCH Specification
+oo |e | omen) fof | vm | | | mace]
+en [| asim | = [orwsen] seas | oo | | mo | a0 | | awaron|
+em [| sve | [eevee] sess [ez | | vom | aw | | mann]
+we fe | wecom | fmf | me [| aon
+i a ed
+Tom [ | swim | [weomry| sess [soo | | vom | aw | | manor]
+Zod
+em [| em | [amen] sess [ame | + | vom | | | maron|
+om [| cman | fecrmmry| sess [ao | | en | | mvraron|
+oo || owemry | y fozmmry| sess [29 | | are | | seis | mira]
+i ed
+i
+oo | | asim |v eameara| oes [rm | ¢ | vom | eo |_| nearer
+RNP RWY02
+wee
+INVAR 18° 58' 02.05" N 100° 39' 31.36" E
+MIBOB 18° 48' 08.12" N 100° 26' 03.27" E
+EKWVI 18° 38' 22.25" N 100° 31' 44.36" E
+OGENO 18° 33' 27.22" N 100° 33' 07.59" E
+DUGEL 18° 28' 53.32" N 100° 40' 57.94" E
+ASUBI 18° 34' 49.75" N 100° 41' 36.01" E
+CNO01 18° 39' 31.54" N 100° 43' 27.52" E
+CNO02 18° 45' 14.84" N 100° 45' 43.49" E
+CNO004 (THRO2) 18° 48' 00.52" N 100° 46'49.21"E
+Q
+a
+ie)
+Oo
+oO
+a
+-
+=
+uu
+0)
+Zz
+<
+L
+S)
+
+#OCR2
+INSTRUMENT AERODROME ELEV 685 FT                                                                                        NAN/Nan Nakhon (VTCN)
+APPROACH    HEIGHTS RELATED TO                                                 RNP RWY02Z
+CHART-ICAO THR RWY02 - ELEV 679 FT
+RNP RWY02
+Serial            Path                                                           Course       Magnetic Distance       Turn        Altitude      Speed         VPAI       Navigation
+Waypoint Identifier Flyover
+Number Descriptor                                                    °M(°T)      Variation       (NM)      Direction       (FT)          (KT)          TCH      Specification
+010          IF          DUGEL (IAF)         -           -         +0.85        -          -       +7000       -          -       RNP APCH
+020          TF           ASUBI (IF)          -     007°(005.8°)    +0.85       6.0         -       +5000      -210        -       RNP APCH
+010          IF          OGENO (IAF)         -           -         +0.85        -          -       +7000       -          -       RNP APCH
+020          TF           ASUBI (IF)          -     081°(080.4°)    +0.85       8.2         -       +5000      -210        -       RNP APCH
+010          IF          MIBOB (IAF)         -           -         +0.85        -          -       +7600       -          -       RNP APCH
+020          TF             EKNVI            -      152°(151.0°)    +0.85      11.1        L       +7000       -          -       RNP APCH
+030          TF           ASUBI (IF)          -      112°(110.7°)    +0.85      10.0        -       +5000      -210        -       RNP APCH
+010          IF           INVAR (IAF)         -           -         +0.85        -          -       +7600       -          -       RNP APCH
+020          TF             EKNVI            -     202°(200.6°)    +0.85      20.9        L       +7000       -          -       RNP APCH
+030          TF           ASUBI (IF)          -      112°(110.7°)    +0.85      10.0        -       +5000      -210        -       RNP APCH
+010          IF           ASUBI (IF)          -           -         +0.85        -          -       +5000      -210        -       RNP APCH
+020              TF              CNO01 (FAF)             -        022°(020.7°)      +0.85          5.0             -          @4000           -               -          RNP APCH
+030               TF               CNO02 (SDF)             -         022°(020.7°)      +0.85           61               -           @1800           -                -          RNP APCH
+040          TF         CNO04 (MAPt)        Y     022°(020.7°)    +0.85       29         -        @729        -       -3.4/50 © RNP APCH
+050         CA               -              -     022°(020.7°)    +0.85        -          -       +1600       -          -       RNP APCH
+060          DF           ASUBI (IF)          -           -         +0.85        -          R       +5000      -210        -       RNP APCH
+070              HM                ASUBI (IF)               Y        022°(020.7°)      +0.85       1 minute          L           +5000         -230            -          RNP APCH
+RNP RWY02
+Waypoint Identifier                                  Coordinates
+INVAR                   18° 58' 02.05" N           100° 39' 31.36" E
+MIBOB             18° 48' 08.12" N       100° 26' 03.27" E
+EKWVI                   18° 38' 22.25" N          100° 31' 44.36" E
+OGENO                       18° 33' 27.22" N              100° 33' 07.59" E
+DUGEL                      18° 28' 53.32" N             100° 40' 57.94" E
+ASUBI             18° 34' 49.75" N       100° 41' 36.01" E
+CNO01             18° 39' 31.54" N       100° 43' 27.52" E
+CNO02                      18° 45' 14.84" N            100° 45' 43.49" E
+CNO004 (THRO2)                18° 48' 00.52" N             100° 46'49.21"E
+Q
+a
+ie)
+Oo
+oO
+a
+-
+=
+uu
+0)
+Zz
+<
+L
+(S)

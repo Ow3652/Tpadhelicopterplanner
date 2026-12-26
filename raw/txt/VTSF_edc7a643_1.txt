@@ -1,0 +1,48 @@
+                                 NAKHON SI THAMMARAT /
+                                 Nakhon Si Thammarat (VTSF)
+                                 RNAV {GNSS) RWY 01
+
+
+
+
+                        Fi>< dentfer       WGS-84 Coordilates             Path                      Course            Turn                        Speed        Magnetic   Navgatbn
+          ----                                                          -�---------   Ff.fever                               -· ·•·-   Attude   ---··----- -                        ·-
+              (Waypont name)             Lattude       Longttude        descriptor                 , M ( 0 T)        di"ecton                       imt        variaton performance
+
+                          TAWIT        085042.75 N    1000521.15 E         TF            -       187°( 186.02°)         L              +5000                     0.5        RNPl
+
+                          FAGAS        084214.54 N    100042'7.26 1 E      TF            -       187°( 186.02° )        -              +5000          -          0.5        RNPl
+
+                          TENYO        083452.22 N    1000340.40 E          IF                   187° (186.01° )                       +5000          -          0.5        RNPl
+
+                          PUYOL        084505.88 N    0993926.35 E          IF                   127°(126.08°)          -              +9000          -          0.5        RNPl
+
+                          BUZKE        083559.67 N    0995159.33 E          TF                   187°(185.98°)          R              +7000          -          0.5        RNPl
+
+                           GIFBY       083224.27 N    1002714.36 E          IF            -      271°(270.22°)          R              +4000                      0.5       RNPl
+
+                           ALBAR       083227.64 N    1001043.05 E          IF            -      219°(218. 78 °)         L             +4000          -           0.5       RNPl
+
+                        NAM FA (!AF}   082202.72 N    1000219.01 E        IF,TF           -      277° (276.02°)         R              +4000        210           0.5       RNPl
+
+                        MEZZI (IAF)    081457.53 N    0995120.98 E        IF,TF                  029 °(028.91 °)         R             +4500        230           0.5       RNPl
+
+                        CHARY (!AF)    081456.10 N    1000138.50 �         IF,TF          -      323° (322.70 °)         L              +4500       230           0.5       RNPl
+
+                        ZARBY (IAF)    082315.93 N    0995038. 95 :        IF,TF             -   097°(095.96 °)          L              +4000        210          0.5       RNPl
+
+                         NSTSl (IF)     082244.59 N    0995540.04 c         TF                   007°(006.00 °)         L, R            +2300        190          0.5       RNPl
+
+                        NSTSF (FAF)     082757.39 N   0995613.05 :           TF              -    007 °(006.00°)            -           1300              -       0.5       RNP0.3
+
+                            MApt        083036.52 N    0995629.84 t:         TF           y       007° (006.00 ° )          L            450              -       0.5       RNP0.3
+
+                                                                             CA                   007° (006.00 °)           L           +2000        230          0.5        RNPl
+
+                        ALBAR (MAHF)    083227.64 N    1001043.05 f.         DF                                             -           +4000                     0.5        RNPl
+
+
+
+
+CHANGE : CHART TITLE.
+

@@ -1,0 +1,58 @@
+STANDARD DEPARTURE CHART -                         LAMPANG / Lampang (VTCL)
+INSTRUMENT (SID) - ICAO                                        RNAV RWY18
+                                                         IGNAX1D KABMU1D
+                                                         OMDIL1D OTBAD1D
+                                                         PANTA1D VENAG1D
+
+
+
+
+        WAYPOINT LIST
+
+
+
+
+                                     NO CIRCLING
+
+
+                             177°
+
+
+
+
+                              357°
+
+#OCR
+STANDARD DEPARTURE CHART - LAMPANG / Lampang (VTCL)
+INSTRUMENT (SID) - ICAO RNAV RWY18
+IGNAX1D KABMU1D
+OMDIL1D OTBAD1D
+PANTA1D VENAG1D
+WAYPOINT LIST
+ee
+D NO CIRCLING
+. J
+
+#OCR2
+STANDARD DEPARTURE CHART -                                                                                      LAMPANG / Lampang (VTCL)
+INSTRUMENT (SID) - ICAO                                                                                                                   RNAV RWY18
+IGNAX1D KABMU1D
+OMDIL1D OTBAD1D
+PANTA1D VENAG1D
+WAYPOINT LIST
+RNAV RWY18
+Waypoint Identifier                        Coordinates
+DER RWY18       18° 15' 47.65" N 099° 30' 17.35" E
+CL172       18° 20' 47.64" N 099° 45' 49.49" E
+IGNAX         17° 51' 43.51" N 099° 33' 39.45" E
+KABMU      18° 27' 38.58" N 099° 32! 47.05" E
+KAGNU         18° 06' 59.82" N 099° 46' 57.51" E
+OMDIL      18° 1106.76" N 099° 55! 46.23" E
+OTBAD      18° 15'14.17"N 099° 56! 22.32" E
+PANTA      18° 13'51.17"N 099° 19' 17.05" E
+RUSKU            18° 02' 52.16" N 099° 26' 18.07" E
+UNVOT         18° 05' 47.12" N 099° 31' 07.54" E
+VEPUT         17° 59'05.22"N 099° 31' 41.11" E
+VENAG         17° 54' 11.39" N 099° 41' 57.78" E
+D           NO CIRCLING
+7 J

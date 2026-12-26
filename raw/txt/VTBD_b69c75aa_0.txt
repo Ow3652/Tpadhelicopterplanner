@@ -1,0 +1,99 @@
+               INSTRUMENT             AERODROME ELEV 9 FT                                                                  BANGKOK/ Don Mueang Intl (VTBD)
+               APPROACH               H EIG HTS RELATED TO
+               CHART-ICAO            THRRWY0 3L- ELEV 7 FT                                                                                                          RNP RWY03L
+
+
+
+
+14 °                                                      VTD72
+10'                                                        Area1
+  N                                  VT D8F               LT5 00
+                                                               VT D6A
+                                      6000                        5000
+                                      GND                         GND
+
+
+
+
+                                                                                              BD312
+                                                            BD324                            ALT 3000
+                                                           ALT 3000                        MAS IAS 200 KT
+
+                                                                                                                                                     MSA25 NM
+14 °                                                                                                                                                   ARP
+00'
+  N                                                                            VT R81
+                             VT D6B                                             3000                                                                 RNPAPCH
+                              5000                                              GND
+                              GND
+                                                                                                                                           Baro-VNAV not authorized
+                                        BD325                                                                                                   below +15 ° C
+                                                                                                                           VT R1
+                                       ALT 4000
+                                                                                                                           3000
+                                                                                                                           GND
+
+
+
+
+  N                                                               ALT 1900
+
+                                                                      VT R83
+                                                                       6000
+                                                                       GND
+                                                                         VT R82
+                                                     ALT 4000             6000
+                                                                          GND
+                                                   MAX IAS 230 KT
+                            VT D47                                         VT R2     VT R80
+                             UNL                                            6000      6000_
+                                                                            GND       GND
+                            FL 120
+                                                                                                                                      SCALE                    1: 500 000
+13 °
+40'                                                                                                                                        10             5        10 KM
+  N                                                                                                                                     1•1
+                                                                                                                                           1,1 r I I I I I I I
+                                                                                                                                                I I I I       I I I I
+
+                                                                                                                                       1 0 1         2 3 4 5 6NM
+
+
+
+
+                                     100 ° 20' E                             100 ° 30' E                           100 ° 40' E                                  100 ° 50' E
+
+                                                                                              (MAP!)
+                                       (IF)                    (FAF)                         LNAVonly
+                                   LURPO                       B0310                           RW03L                   MISSED APPROACH
+                                                                                                                       No turn before MAPt.
+                               1900                       1100                                                         Speed restricted to
+                              (1893)
+                                                         (1093)                                                        MAX IAS200 KT until B0312
+                                                                                                                       Climb and maintain 3000 ft. Track 029 ° to B0311,
+                  IRDH 50 FTI                                                                                         then turn left direct to B0312, then to B0324.
+                                                                                                                      At B0324 proceed to B0325 climbing up to 4000ft,
+                  I TA 11000 I                                                                                        then to GOLIV and hold or as directed by AT C.
+                   ELEV 7 FT
+                 (THR RWY03L)
+                                      6.3                       3.3                                              NM FMTHR
+
+                        OCA/H                  A           B             C           D         NM to N EXTWPT                    FAF                 2NM                1.7 NM
+
+                   L              A                 90 83)                                                                        1100                6 90                 590
+                           _I _ N_ V
+               1--- N_ _A_VV        _ _-----t _____4 _ _{ 4_ _ _ --------t                       Alt i t u de (He ight )
+                                                                                                                                 (109 3)             (6 83)               (583)
+      �                  LN AV                             590 (583)
+
+
+CHANGE: PDR.
+      zt---------+----------�-----<                         Ground speed                        knot         70 90 100 12 0 1 4 0 16 0
+      w                                            1100
+      �<C        C ircling (OC H AA L) 800 ( 791 )         Rate
+                                                            Rate ooff descent
+                                                                       descent
+                                                   1091 )                                            in 36 9 7 5 7 6 3 7 37 8 3
+               .________ _._ ________'-{_ _ _ _ _.__      FA_F _-_M_A _ _t _._(5 _
+                                                           FAF-MAPt          (5.2%)_o/c_o._)_.__f_U_m_ ___.._ _ _._4 _ 4_ ...... _2 _ _._ _ _2_,_ _ -'- -4___.
+

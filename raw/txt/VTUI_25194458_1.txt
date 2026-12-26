@@ -1,0 +1,143 @@
+VTUI AD 2-14                                                                                                        AIP
+20 JUL 17                                                                                                     THAILAND
+
+
+
+
+                                                    15.4D ISKN
+
+
+
+
+                                                                 17 11 07.70 N      104 06 30.91 E
+
+
+                                                                 17 12 50.84 N      104 08 12.39 E
+
+
+
+
+ CHANGE: VOR AND LOC COORDIANTES. TARAE DISTANCE.
+
+
+
+
+AIP AMDT 25/17                                                                   The Civil Aviation Authority of Thailand
+
+#OCR
+VTUI AD 2-14 AIP
+20 JUL 17 THAILAND
+INSTRUMENT AERODROME ELEV 529 FT SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO AERODROME ELEV LOC RWY23
+FIX/POINT COORDINATES
+(IAF) R-279 / 17.0D SKN 17 15 05.96 N 103 50 35.93 E
+NAKEE , : :
+(IAF) R-241 /17.0D SKN 17 04 24.70 N 103 52 46.34 E
+PAYON ; , ,
+(IAF) R-071 /17.0D SKN 17 18 38.93 N 104 24 52.65 E
+VANON ; , ,
+BEERA R-320 / 15.0D SKN 17 24 13.04 N 103 57 55.37 E
+(IF)
+TARAE 15.4D ISKN 17 22 01.55 N 104 17 52.00 E
+(FAF) 6.0D ISKN 17 15 24.01 N 104 10 57.83 E
+MAPt 2.3D ISKN 17 12 45.68 N 104 08 12.83 E
+LOC/DME ISKN 17 1107.70 N 104 06 30.91E
+VOR SKN 17 12 50.84 N 104 08 12.39 E
+mm
+iS)
+Zz
+<x
+bE
+n
+a
+WwW
+<x
+a
+x
+FE
+7)
+Ww
+E
+Zz
+<x
+a
+a
+ie)
+ie)
+iS)
+iS)
+ie}
+aa
+a
+Zz
+=z
+a
+ie)
+>
+wi
+o)
+Zz
+zd
+an
+Ss)
+AIP AMDT 25/17 The Civil Aviation Authority of Thailand
+
+#OCR2
+VTUI AD 2-14                                                                                                                               AIP
+20 JUL 17                                                                                                                     THAILAND
+INSTRUMENT AERODROME ELEV 529 FT                              SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH         HEIGHTS RELATED TO
+CHART - ICAO        AERODROME ELEV                                                                    LOC RWY23
+FIX/POINT                             COORDINATES
+(IAF)       R-279 / 17.0D SKN      17 15 05.96 N        103 50 35.93 E
+NAKEE                 ,                        :                        :
+(IAF)       R-241 / 17.0D SKN      17 04 24.70 N        103 52 46.34 E
+PAYON                 ,                        :                        :
+(IAF)      R-071 / 17.0D SKN     17 18 38.93 N       104 24 52.65 E
+VANON                 ,                        ‘                        ‘
+BEERA     R-320 / 15.0D SKN     17 24 13.04N        103 57 55.37 E
+(IF)
+TARAE          15.4D ISKN          17 22 01.55 N        104 17 52.00 E
+(FAF)          6.0D ISKN         17 15 24.01 N       104 10 57.83 E
+MAPt          2.3D ISKN         17 12 45.68 N       104 08 12.83 E
+LOC/DME            ISKN             17 1107.70N        104 06 30.91 E
+VOR               SKN              17 12 50.84 N        104 08 12.39 E
+ui
+(S)
+Zz
+z
+E
+2)
+a
+Ww
+<
+x“
+xt
+FE
+7p)
+wi
+E
+Zz
+<
+Qa
+ina
+{e)
+{e)
+oO
+oO
+(e)
+4
+ia)
+Zz
+z
+ina
+e)
+S
+wi
+oO
+Zz
+z
+=
+(S)
+AIP AMDT 25/17                                                                         The Civil Aviation Authority of Thailand

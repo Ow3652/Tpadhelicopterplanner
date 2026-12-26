@@ -1,0 +1,54 @@
+STANDARD ARRIVAL CHART -                                                                  UDON THANI / Udon Thani (VTUD)
+INSTRUMENT (STAR) - ICAO                                                                                   RNAV RWY12
+
+
+                                                                                       ANPUS1A ELNET1A ESGIB1A
+                                                                              GULNO1A MUGNO1A POVEX1A SURGU1A
+
+
+
+
+                           WAYPOINT LIST
+
+                           RNAV RWY12
+
+
+                             Waypoint Identifier               Coordinates
+
+
+                                  ANPUS            16° 57' 59.70" N   102° 46' 51.15" E
+
+                                  BEGOL            17° 15' 38.05" N   102° 46' 36.32" E
+
+                                  DOXUR            17° 28' 09.28" N   102° 53' 15.54" E
+
+                                   ELNET           17° 46' 25.01" N   102° 37' 45.95" E
+
+                                   ESGIB           17° 24' 58.25" N   102° 15' 13.93" E
+
+                                  GULNO            17° 19' 14.93" N   103° 17' 35.08" E
+
+                                  LEBOG            17° 31' 40.01" N   102° 29' 56.44" E
+
+                                  MOPSA            17° 12' 50.14" N   102° 25' 50.63" E
+
+                                  MUGNO            17° 51' 07.17" N   102° 57' 53.39" E
+
+                                  NUPDU            17° 07' 41.39" N   102° 46' 43.01" E
+
+                                  OLPES            17° 48' 02.71" N   102° 44' 42.91" E
+
+                                  POVEX            16° 59' 05.19" N   103° 05' 29.66" E
+
+                                   RIRMI           17° 23' 07.60" N   102° 31' 17.15" E
+
+                                  RUGBU            17° 35' 39.33" N   102° 37' 55.60" E
+
+                                  SURGU            17° 01' 57.87" N   102° 24' 08.06" E
+
+                                   TELUG           17° 29' 23.50" N   102° 34' 36.26" E
+
+                                   UD125           17° 25' 19.76" N   103° 00' 59.71" E
+
+                                   UD126           17° 10' 17.20" N   102° 52' 43.16" E
+

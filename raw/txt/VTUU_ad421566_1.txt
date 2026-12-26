@@ -1,0 +1,47 @@
+                      INSTRUMENT      AERODROME ELEV 411 FT                                            UBON RATCHATHANI /
+                      APPROACH          HEIGHT RELATED TO                                            Ubon Ratchathani (VTUU)
+                      CHART - ICAO    THR RWY23 - ELEV 397 FT                                            ILS or LOC y RWY23
+
+
+
+
+                                                 )L[3RLQW                         &RRUGLQDWHV
+
+                                       (IAF)
+                                                      R-311 / 15.0D UBL   15° 24' 18.31'' N   104° 39' 59.24'' E
+                                      PEGBI
+                                       (IAF)
+                                                      R-298 / 15.0D UBL   15° 21' 31.40'' N   104° 38' 06.75'' E
+                                      BINEK
+                                       (IAF)
+                                                      R-266 / 15.0D UBL   15° 13' 26.61'' N   104° 36' 29.71'' E
+                                      POVIV
+                                       (IAF)
+                                                      R-256 / 15.0D UBL   15° 10' 44.34'' N   104° 36' 59.46'' E
+                                      NOGEK
+                                       (IAF)
+                                                      R-077 / 15.0D UBL   15° 18' 18.14'' N   105° 07' 01.54'' E
+                                      GUNEP
+                                       (IF)
+                                                         10.3D IUBL       15° 21' 54.45'' N   105° 01' 03.74'' E
+                                      SUNIN
+                                     (FAP/FAF)
+                                                         5.1D IUBL        15° 18' 38.04'' N   104° 56' 49.18'' E
+                                      UBNON
+                                      (MAPt)
+                                                         0.2D IUBL        15° 15' 34.99'' N   104° 52' 52.24'' E
+                                      UU230
+
+                                       LOC                  IUBL          15° 14' 24.09'' N   104° 51' 20.50'' E
+
+                                     GP/DME                 IUBL          15° 15' 26.05'' N   104° 52' 47.24'' E
+
+                                       (IAF)
+                                                               UBL        15° 14' 42.68'' N   104° 51' 57.24'' E
+                                       VOR
+
+
+
+
+CHANGE : NEW CHART.
+

@@ -1,0 +1,53 @@
+MILITARY USE ONLY
+
+#OCR
+INSTRUMENT AERODROME ELEV 729 FT NAKHON RATCHASIMA /
+APPROACH HEIGHTS RELATED TO Khorat (VTUN)
+CHART - ICAO THR RWY24 - ELEV 686 FT ILS or LOC RWY24
+Fix / Point Coordinates
+(IAF) ° rE " ° ng "
+PIMAI KRT 14° 55' 02.35" N 102° 08' 23.32" E
+(IAF) R-023 / oan " oar "
+SEEMA 49.1DKRT 15° 12' 50.38" N 102° 15' 45.08" E
+(IAF) R-082 / ° ror " 0 a0! "
+SURAA 20.7D KRT 14° 58'09.11" N 102° 29' 32.61" E
+(IF) fo} ' " ° ' "
+YARMO 12.3D IKRT 15° 02' 06.14" N 102° 16' 30.61" E
+(FAP/FAF) 7.3D IKRT 14° 59' 46.16" N 102° 11' 56.50" E
+MAPt (LOC only) ° ' " ° ' "
+@ THR RWY24 0.2D IKRT 14° 56' 27.20" N 102° 05' 27.42" E
+LOC IKRT 14° 55' 35.31" N 102° 03' 46.04" E
+GP/DME IKRT 14° 56' 20.02" N 102° 05' 22.05" E
+VOR KRT 14° 55' 02.35" N 102° 08' 23.32" E
+$
+t
+o
+Z
+5
+MILITARY USE ONLY
+
+#OCR2
+INSTRUMENT                    AERODROME ELEV 729 FT                    NAKHON RATCHASIMA /
+APPROACH                       HEIGHTS RELATED TO                                   Khorat (VTUN)
+CHART - ICAO                     THR RWY24 - ELEV 686 FT                              ILS or LOC RWY24
+Fix / Point                               Coordinates
+(IAF)                              ° rE       "           ° ng       "
+PIMAI            KRT         14° 55' 02.35" N     102° 08' 23.32" E
+(IAF)           R-023 /           oan       "           oar       "
+SEEMA     49.1DKRT    15° 12' 50.38" N   102° 15' 45.08" E
+(IAF)            R-082 /          ° ror       "           0 a0!       "
+SURAA        20.7D KRT      14° 58'09.11" N     102° 29' 32.61" E
+(IF)                              fo}    '       "            °    '       "
+YARMO       12.3D IKRT      15° 02' 06.14" N     102° 16' 30.61" E
+(FAP/FAF)       7.3D IKRT      14° 59' 46.16" N     102° 11' 56.50" E
+MAPt (LOC only)                                 °     '          "               °     '          "
+@ THR RWY24    0.2D IKRT    14° 56' 27.20" N   102° 05' 27.42" E
+LOC            IKRT         14° 55' 35.31" N     102° 03' 46.04" E
+GP/DME          IKRT         14° 56' 20.02" N     102° 05' 22.05" E
+VOR             KRT         14° 55' 02.35" N     102° 08' 23.32" E
+$
+t
+o
+Z
+5
+MILITARY USE ONLY

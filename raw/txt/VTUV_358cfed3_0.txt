@@ -1,0 +1,138 @@
+                                         INSTRUMENT                             AERODROME ELEV 451 FT                                                           APP : 125.4                                                        ROI ET / Roi Et (VTUV)
+                                         APPROACH                                HEIGHTS RELATED TO                                                             TWR : 119.75 , 236.6
+                                         CHART - ICAO                           THR RWY36 - ELEV 451 FT                                                         ATIS : 128.275
+                                                                                                                                                                                                                                       ILS or LOC y RWY36
+
+
+
+
+                                                                                                                        ELEV, ALT AND HGT IN FEET
+                                                                                                                        DIST IN NM                                                          VOR, DME
+    16°                                              VT D77                                                  21         BRG ARE MAG                                                         REQUIRED                                  (IAF)
+    20'                                             ALT 6000                                             4/Y            VAR 1° 2' W (2025)
+                                                                                                                                                                                                                                    ATKER
+                                                      GND                                              /W               ANNUAL CHANGE 0° 1' E
+     N                                                                                               70                                                                                     568                                R-066 / 15.0D ROT
+                                                                                                   R4                                                          10 N M
+                                                                                                                                                                                                                                   ALT 3500
+                                                                             (IAF)
+                                                                           NOPIG
+                                                                      R-292 / 15.0D ROT                                                                                                                                                             °
+                                                                                                                                                                                                                                                 246 500
+                                                                                                                                                                                                       676
+                                                                          ALT 3500
+                                                                 112                                                                                                                  Missed Approach                                             LT
+                                                                                                                                                                                                                                                     3
+                                                           MN            °                                       (IAF)                                                                                                                       M A MIN
+                                                              M  ALT                                                                                                                  MAX IAS 200 KT                                       MN             KT
+                                                                                                               ALT 3500                                                                                                                         1     230
+                                                         MA 1 MIN 3500                     W5                                                                                                                                                  X I AS
+                                                           X IA                                    /Y2
+                                                                S2                                       2         ROI ET                                                                                                                   MA         6°
+    16°                                                            30 K
+                                                                        T                                         VOR/DME                                                                     B4
+                                                                                                                                                                                                  60                                                  06
+                                                            292
+    10'                                                              °                                            111.2 MHz
+     N                                                                                                             CH 49X                                                             LOC/DME
+                                                                                                                        R                                                             109.5 MHz
+                                                                                                                  ROT O
+                                                                                                                                                                                                              10 N M
+                                                                                                                        T                                                             CH 32X
+                                                                                                                                                                                                                            ROT
+                                                         535                                                                                                      617
+                                                                              637                                                                                (166)                      i
+                                                                                        A RC                                                                                      IROT R
+                                                                                                                        (FAP/FAF)
+                                                                                                                                                                                                                        C1
+                                                                                                                                                                                       O
+                                                                                                                                                                                                                          3 .0 D
+                                                                                                                          UV305                                                             T
+                                                                                         13 . 0
+                                                                                                                                                                              C,D
+                                                                    584                                                 5.4D IROT
+                                                                                                                                                                          CAT
+                                                                                                                                                                                                                       AR                       640
+                                                                                           DR                           ALT 1800                                                          Turn Initiation
+                                                                                                                                                                       OT
+                                                                                                                                                                   60 R
+                                                                      (IAF)                       OT                                                                                    within 11.0D ROT                                        UV313
+                                                                                                                                                               R-1
+    16°                                                             MOSNU                                              (IF)                                                                                                                R-122 / 13.0D ROT
+                                                                                                                                                                                A,B
+                                                                                                                                               004°   6.3 NM            OT CAT
+    00'                                                        R-234 / 15.0D ROT                                    BEPSI                                                                                                                      ALT 3500
+                                                                   ALT 3500                                       11.7D IROT                                    R-171 R
+     N
+                                                                                                               R-183 / 11.0D ROT
+                                                                                                   657
+                                                                 554                                               ALT 3000
+                                                                                                                                                                                                       742
+                                                                                     UV312
+                                                                      60        R-216 / 13.0D ROT                                                                                                                  (IAF)    R4
+                                                                    B4
+                                                                                                                                               004°                            184°
+                                                                                                                                                                                                                               70
+                                                                                    ALT 3500                                       ROT
+                                                                                                                                                                                                                 TEDOT            /W
+
+                                                                                                                                                                   R-174 ROT
+                                                                                                                                                                                                            R-130 / 15.0D ROT        4/
+                                                                                                                                                                                                                                       W
+                                                                                                                                 R-192                                                                          ALT 3500                 5/
+                                                                                                                                                                                                                                           Y                     21
+                                                                                                                                                                                                                                                                   /Y
+                                                                                                                (IAF)                                                                                                                                                22
+                                                                                                              BIMON
+                                              0°                                                   8
+                                            15                                                 W3        R-211 / 15.0D ROT
+                                                      2400
+                                                                                                             ALT 3500
+                                                                                                                                                            HOLDING
+                                                                                                                                                                                                                                   SCALE              1 :       500 000
+                                             1800          30                                                                                                                                      VT D44                          0             5          10      KM
+                                                               0°                                                                                         MNM ALT 3000
+                                                                                                                                                              1 MIN                                 FL 200
+                                                                                                                                                          MAX IAS 230 KT                             GND                           0   1    2     3    4    5       NM
+                                             MSA 25 NM
+                                             ROT VOR
+
+                                                               103° 30' E                                    103° 40' E                                               103° 50' E                                            104° 00' E
+                                                                          (IF)                         (FAP/FAF)                                       (MAPt)                                                MISSED APPROACH :
+                                                                         BEPSI                           UV305                                        LOC only                                               No turn before MAPt (for LOC only).
+                                                                                                                                                       UV306                                                 Speed restricted to
+                                                             3000                                    1800
+                                                                                                                                                                                      LOC/DME                MAX IAS 200 KT until after turn.
+                                                            (2549)                                  (1349)
+                                                                                                                                 970                                                                         Climb on track 004° to 1500 FT,
+                                              RDH 50 FT                                    4                       GP 3         (519)                                                                        then turn right to intercept
+                                                                                                                       .0° (5
+                                                                                                                             .2%)                                                                            outbound R-183 ROT VOR and
+                                                                                                                                                                                        4
+
+
+
+
+CHANGE: MAG VAR. COURSE BEPSI TO MAPt.
+                                               TA 11000                                                                  4                                                                                   proceed to BEPSI at minimum 3000 FT
+                                                                                        1200                                                                                                                 and hold or as directed by ATC.
+                                             ELEV 451 FT                                                                        970
+                                             (THR RWY36)
+                                                                             11.7                            5.4                         2.8                     1.3                    0          DME FM LOC/DME
+
+                                                                             10.4                            4.1                         1.5                       0                               NM FM THR
+
+
+
+
+                                                                                                                                                GS OUT
+                                                    OCA/H                           A                  B            C              D                             Distance (IROT)                       FAF               5D                4D           3D          2.8D
+                                         Straight - in                                                                                                                                              1800   1670                        1355            1040          970
+                                                                CAT I                                    660 (209)                                                Altitude (Height)
+                                          Approach                                                                                                                                                 (1349) (1219)                       (904)           (589)        (519)
+
+                                                   LOC only                                              970 (519)                             Ground Speed                              knot          70              90          100          120         140         160
+                                                                                                                                               Rate of Descent
+                                           Circling (OCH AAL)                                          1200 (749)                                              ft/min                               369           474              527          632         737         843
+                                                                                                                                                    5.2%
+

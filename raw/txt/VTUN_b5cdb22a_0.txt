@@ -1,0 +1,142 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 729 FT APP: 129.75, 349.0 NAKHON RATCHASIMA /
+APPROACH HEIGHTS RELATED TO TWR : 122.2, 240.5 Khorat (VTUN)
+CHART -ICAO THR RWY24 - ELEV 686 FT ANS : 0 1 257.8 ILS or LOC RWY24
+ELEV, ALT, AND HGT IN FEET ly
+DIST IN NM
+= BRG ARE MAG
+VAR 0° 49' W (2015)
+3800 | 2400 ANNUAL CHANGE 2' W VT D30
+\ EAST
+8 (AF) oe
+MSA 25 NM SEEMA GND
+KRTVOR R-023 / 19.1D KRT
+° ALT 7000 =
+‘5 en
+10 sK ,
+N VOR, DME z =
+REQUIRED _
+VT D30 7 5 —_
+WEST S
+fe) po &
+Area‘ 6> A
+ie (FAPIFAF) 7 A) osha
+GND 73D IKRT ver J
+so ALT 3000 : were apd
+14 59 46.16 N :
+102 11 56.50. E Sg
+ape \y Not to scale _
+45° 59 288° | Not to scale
+Loc | ‘ (IF) 13.2 ny) |
+0 2 | 109.9MHZ | 955 2 « YARMO "| 7 -
+N IKRT mtr lw (269) Q'S) 12.3D IKRT ; wd
+ee by "R.049/10.6DKRT | (IAF)
+B40 5 . ALT 4000 |
+@ (Ge (IAF).... ml: Ss, SURAA
+Te, ir cone | R-082 / 20.7D KRT
+Yo PIMAI | ALT 7000
+a, _ ALT 5000 Do
+e / — KHORAT
+(ee 4 VOR/DME
+oo.) UYf 113.7 MHZ
+° \ a
+14: Tes CH 84X_
+30 \ g37_ RT a 693
+‘) @* .
+= VT D32
+i ALT 5500
+-* SCALE 1 : 400,000 925 SnD
+012345678910 KM Ad
+a os Sap es 869
+012 3 4 5 NM @
+102° OO'E 102° 10°E 102° 20°E
+Missed Approach : (MAPt)
+No turn before MAPt (for LOC only). GP/DME LOC only (FAF) (IF)
+Climb straight ahead to 2600 FT, then 3000 4000
+turn left to intercept R-049 KRT VOR (2314) (3314)
+and proceed to YARMO at 4000 FT and > a \ °. TA 11000
+hold or as directed by ATC. an 990 | 2%) 243
+( (304) | gp 30° ©,
+Se __ NN Oye)
+po 990 990 | LEV 686 FT
+DME FM GP/DME 0.0.2 1.0 73 12.3 (THR RWY24)
+a
+NM FM THR 0 08 7.1 12.1
+a -| Distance
+B | cca | | 8 | c| 0 [51 “xen | 1 | 20 | 20 | 40 | 50 | 60 | Far
+a Straightin CAT | 900 (214) ©} (Height) | (304) | (619) | (934) | (1249) | (1569) | (1884) | (2314)
+ze Feist [st [7 | 9 | 10] | |
+oF
+Zz Rate tet | fumin | 372 | 478 | 531 | 637 | 743 | 849
+MILITARY USE ONLY
+
+#OCR2
+INSTRUMENT AERODROME ELEV 729 FT           APP : 129.75, 349.0         NAKHON RATCHASIMA |
+APPROACH     HEIGHTS RELATED TO               TWR : 122.2, 240.5                      Khorat (VTUN}
+CHART - ICAO THR RWY24 - ELEV 686 FT           ANS : 0 1 257.8                 ILS or LOC RWY24
+ELEV, ALT, AND HGT IN FEET
+                                          DIST IN NM
+=                                                 BRG ARE MAG
+                                                 VAR 0° 49' W (2015)
+3800 | 2400                                         ANNUAL CHANGE 2' W                        VT D30
+\                                                                                      EAST
+%                                    (IAF)                                        Aread
+MSA 25 NM                                       SEEMA                                           GND
+KRT VOR                            R-023 / 19.1D KRT
+15°                                                                   ALT 7000     3  ae
+10!                                                   25
+N                                    VOR, DME                   Z                                      =
+REQUIRED                                      _
+VT D30                                        .                   5            a
+WEST                       W
+fe)            po             &
+Area‘                                                       fe)         AS
+i                     (FAPIFAF) 7 A) osha
+GND                       7.3D IKRT                      por J
+so ALT 3000          :                 aye   aN
+14 59 46.16 N       :
+102 11 56.50 E     Sg
+Ng yh                                 TN ttn ecale.
+°                                                         ow                      2890| Not to scale
+15         Loc)       .     (IF) e8*
+00                        109.9MHZ |) 955                9» YARMO —  | -
+N                         IKRT Str | y (269)              Q'S) 12.3D IKRT           | we
+Z            —__=—  XK              \ R-049 / 10.6D KRT     |      (IAF)
+640 7                      ALT 4000        |
+@ (Ge       (IAF).... ml: Ss, SURAA
+Te,     ve             | R-082 / 20.7D KRT
+Yo                            PIMAI                                        | ALT 7000
+a,         _    ALT 5000                 re
+e' 7        _             KHORAT
+( Se    4      VOR/DME
+Vo. Y%           113.7 MHZ
+°                 \  a
+14:                   Se              CH 84X_
+50               \e  837                 KRT ems                          693
+NU @ ss              e    .
+.                                                                                              VT D32
+-° SCALE 1 : 400,000                                  925                    ares
+I   |   I   l   |   l                                                             869
+0 1 2 3 4 =5    NM                                                       6
+102° OO'E                      102° 10°E                       102° 20'E
+Missed Approach :                                       (MAPt)
+No turn before MAPt (for LOC only).          GP/DME LOC only               (FAF)                     (IF)
+Climb straight ahead to 2600 FT, then                                      3000                   4000        | RDH50FT |
+turn left to intercept R-049 KRT VOR                                      (2314)                  (3314)
+and proceed to YARMO at 4000 FT and       a                            \                         °           TA 11000
+hold or as directed by ATC.              aa                G04)        y omy at 243 —|      |                 |
+{                        14) gp
+Sass,      alle 24°
+'          "990                990               ELEV 686 FT
+DME FMGPIDME 00.2        1.0               73                           12.3 (THR RWY24)
+                                                NM FM THR           0        08             11                       12.1
+4      OCA/H     A | B | Cc | dD 5  “URRT)   1D 2D 3D 4D 5D 6D FAF
+if                                                     m Altitude 990 1305 1620 1935 2255 2570 3000
+i      Straight   CAT |            900 (214)         © (Height) (304) (619) (934) (1249) (1569) (1884) (2314)
+2       pp                                               Ground Speed _ knot      70 90 100 120 140 160
+7
+oO              LOC only                  990 (304)
+Zz                                                       Rate toon fumin 372478 «531-637 «743849
+5      Circling (OCH AAL) 1400 (671)  |  1700 (971)
+MILITARY USE ONLY

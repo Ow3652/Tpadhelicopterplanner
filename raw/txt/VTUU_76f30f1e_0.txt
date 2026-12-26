@@ -1,0 +1,110 @@
+                          INSTRUMENT                  AERODROME ELEV 411 FT                                 APP : 123.5, 257.8                             UBON RATCHATHANI /
+                          APPROACH                      HEIGHT RELATED TO                                   TWR : 119.9, 274.5                           Ubon Ratchathani (VTUU)
+                                                                                                            GND : 121.9, 275.8
+                          CHART - ICAO                THR RWY23 - ELEV 397 FT                                                                                        RNP RWY23
+                                                                                                            ATIS : 128.2
+
+
+15°
+40’                         ELEV , ALT AND HGT IN FEET                                                                                                        Baro-VNAV not authorized
+ N                          DIST IN NM               VT D54                                                                     VT D55                              below +10°C
+                            BRG ARE MAG                UNL                                                                       UNL
+                            VAR 1.11° W (2022)         GND                                                                       GND                                               RNP APCH
+                            ANNUAL CHANGE 0.05° W
+
+                                                                                                                              (IF)
+15°                                                                                                                          SUNIN
+30’                                                                        (IAF)                                            ALT 3000                      HOLDING
+ N                                                                        RUSTU                                       MAX IAS 230 KT                    MNM ALT 3000 FT
+                                                                                                                                                            1 MIN
+                                                                         ALT 5000
+                                                                                                        °T
+                                                                                                            )                                           MAX IAS 230 KT
+                                                                                                      .5 °
+                                                                                                    41
+                                                                                                  (1 143 NM
+                                                                     10 NM                                                               3°
+                                                                                                        7. 0
+                                                                                                                                     23
+
+                                                                                                                                                       (270.7° T)
+                                                                                                                                                                       (IAF)
+                                                                                                                    )
+                                                                                                                                                         272°         OSNID
+                                                                                                               °T                                       9.7 NM
+                                                                                                             .5 °                                                    ALT 6000
+15°                                                                                                     (23
+                                                                                                            1
+                                                                                                                 3
+                                                                                                             23 NM                       53
+                                                                                                                                            °
+                                                                                 918                                                 0
+20’                                 VT D44                                                                     5.
+                                                                                                                  2
+                                                                         487                  )
+ N                                  FL 200                                                 °T
+                                                                         (89)             .5 °
+                                                                                       31
+                                                                                                                                           (3
+                                     GND                                             (2 233 M
+                                                                                                 N
+                                                                                                      (FAF)                              . °
+                                                                                                                                                21
+                                                                                                                                                 5°
+                                                                                               9                                     10
+                                                                                            4.       UBNON                                  3
+                                                                                                                                          32 2 NM
+                                                                                                                                                 T)
+                                                                                                                                         .
+
+                                                                                                     ALT 2000
+                                                                                (MAPt)
+                                                                                UU230                             VT R15                           (IAF)
+                                                                                                                 ALT 8000                         OPTAD
+15°                                                                                                                GND
+                                                                                                                                                 ALT 6000
+10’
+ N
+                                Missed Approach
+                                MAX IAS 210 KT
+                                                                                                                                                                                   2000
+
+
+                            SCALE       1 : 500 000
+
+15°                         0       5       10 KM                                                  VT D45                                                                    MSA 25 NM
+                                                                                                    UNL                                                                        ARP
+00’                         0 1 2 3 4 5         NM                                                ALT 3000
+ N
+                                           104° 40’ E              104° 50’ E                               105° 00’ E                                  105° 10’ E                   105° 20’ E
+                                                                              (MAPt)                                              (FAF)                                    (IF)
+                           MISSED APPROACH:                                  LNAV only                                           UBNON                                    SUNIN
+                           No turn before MAPt.                               UU230                                                        2000                                     3000
+                           Speed restricted to                                                                                            (1603)                                   (2603)
+                           MAX IAS 210 KT until after turn.                                                                                            233°
+                           Climb on track 233° to 1500 FT,                                                               0°)
+                                                                                                                      (3.                                                          RDH 50 FT
+                           then turn right direct          233°                                                 .2%         °
+                                                                                                                   233
+                                                                                                            5
+                           to SUNIN at minimum
+                           3000 FT and hold                                                                                                                                         TA 11000
+                           or as directed by ATC.                                                     OCA                                              1100
+                                                                                                                                                                                ELEV 397 FT
+                                                                                                                                                                               (THR RWY 23)
+                                                                                       1.3                        3.6                                   5.2
+                                                              NM FM THR          0                1.3                              4.9                                      10.1
+
+
+
+
+CHANGE : REVISED CHART.
+                                    OCA/H                 A    B         C           D            NM to NEXT WPT                   1.3 NM             2 NM          3 NM       4 NM          FAF
+
+                                                               760 (363)                                                             860              1075          1395       1710          2000
+                                LNAV / VNAV                                                       Altitude (Height)
+                                                                                                                                    (463)             (678)         (998)     (1313)        (1603)
+                                    LNAV                       860 (463)                          Ground speed                     knot          70       90        100      120     140      160
+                                                                                                     Rate of descent
+                            Circling (OCH AAL)                 1400 (989)                            FAF-MAPt 5.2%                 ft/min 369            474        527      632     737      843
+

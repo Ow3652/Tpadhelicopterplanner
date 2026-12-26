@@ -1,0 +1,38 @@
+VFR ENTRY AND EXIT AERODROME ELEV 9 FT                                   BANGKOK/Don Mueang Intl (VTBD)
+PROCEDURE           HEIGHTS RELATED TO                                                   RWY 03L/03R
+FOR LIGHT AIRCRAFT   AERODROME ELEV
+CHART
+
+
+
+
+                                                                                     Coordinates
+     Reporting points                                    Radial / DME
+                                  Landmark
+                                                        from BKK VOR                             Longitude
+                                                                             Latitude
+
+  EKACHAI               Ekachai Golf and Country Club    R-223 / 21.7D    13° 37' 37.00'' N   100° 20' 38.00'' E
+
+                        Devahastin Bridge,
+  BANG PAKONG           Bangna-Chonburi Expressway       R-136 / 33.9D    13° 29' 13.20'' N   101° 00' 07.80'' E
+                        Crossing Bang Pakong River
+
+  BANG NAM PRIAO        Bang Nam Priao Intersection      R-095 / 26.6D    13° 51' 05.00'' N   101° 02' 58.00'' E
+
+
+  BANG LUK SUA          Pradhana Vanalai Studio          R-070 / 28.3D    14° 03' 26.00'' N   101° 03' 05.00'' E
+
+
+  SAMUT SAKHON          Thachalom Roundabout             R-222 / 28.4D    13° 32' 17.00'' N   100° 16' 20.00'' E
+
+
+  KOH SICHANG           Koh Sichang                      R-165 / 47.4D    13° 07' 45.00'' N   100° 48' 40.00'' E
+
+
+  KOH LAN               Koh Lan                          R-170 / 59.5D    12° 54' 53.00'' N   100° 46' 49.00'' E
+
+                        Bangkok Western Outer Ring
+  LAT LUM KAEO          Rd. Crossing                     R-319 / 12.3D    14° 02' 58.18'' N   100° 27' 35.85'' E
+                        Pathumthani-Ladlumkaew Rd.
+

@@ -1,0 +1,120 @@
+               INSTRUMENT                               AERODROME ELEV 184 FT                                                                                                    SUKHOTHAI / Sukhothai (VTPO)
+               APPROACH                                  HEIGHTS RELATED TO                                              APP : 120.7
+                                                                                                                         TWR : 122.9                                                                                          RNP RWY18
+               CHART - ICAO                             THR RWY18 - ELEV 184 FT
+
+
+                       ELEV, ALT, AND HGT IN FEET
+                       DIST IN NM 3396     1985
+  17°                                                                            HOLDING                                                                                                        (IAF)
+  40'                  BRG ARE MAG
+                       VAR 0° 53' W (2025)                                     MNM ALT 3500                                                                                                    OPELO
+   N                                                                                                                                                                                      2208
+                       ANNUAL CHANGE 0° 2' E                                       1 MIN                             1365                                                                       9000
+                                                                               MAX IAS 230 KT                                   (IF)
+                                                                                                                              UGEKO                                 2 5° T
+                                                                                                                                                                 18 15° )
+                            4216                                                                                                                             (21           NM
+                                                                                                                                                                4.
+                                                                                                                               3500
+                                                                  1614                                                                                             .2
+
+                                                                                                1073
+  17°                                                                                                                                  182°
+  30'                                                                                    1404
+   N                                                                      (IAF)                            002°
+                                    2605                                                                                                                        (271.2° T)
+                                                                         AKTIK                                                                                     272°                           IGEMU
+                                                                1496
+                                                                          5200                (091.1° T)
+                                                                                                                                                                 8.0 NM                            5200
+                                                                                                092°
+
+                                                                                                                          (181.1° T)
+                                           2283                                                8.0 NM
+                                                                                                                                       182°   6.0 NM
+                                                                                                           1066
+                                                                                       1234
+                                                                                                  (FAF)
+  17°                                     1906
+
+                                                                                                                                                                                                 (350.5°
+                                                                                                  PO201
+                                                                                                                                                                                 15.9 N
+                                                                                                                         (181.1° T)
+  20'
+                                                                                                                                                                                          351°
+                                                                                                                                                              479
+                                                                                                                                              6.5 NM
+                                                                                                 ALT 2300
+   N                                                                                                                                   182°                  (295)
+                                                                                                                                                                                                   T)
+                                                                                                                                                                                   M
+
+                                                         1398                                                                                          (MAPt)
+                              2319                                             10 NM                                                                   PO202
+
+                                    2402                                                                                                                 331
+                                                                                                                                                        (147)                                                PIBIK
+  17°                                                                                                                                                                                                        7000
+  10'
+   N            1388                        1332
+
+
+                        SCALE 1 : 600 000
+                        0          5         10 KM
+
+               1594     0 1 2 3 4 5                NM
+                                                                                                                                                         03 ° T)
+                                                                                                                                                        .8
+  17°                                                                                                                                            (0
+                                                                                                                                                       34  6°         NM
+  00'                                                                                                                                                            .8
+                              5°                                                                                                                               26
+   N                        14
+                                          3700
+                                                                             2179                                                                                                     Baro-VNAV
+                         5200                    290
+                                                    °                                                                                                                         not authorized below +10° C
+                                          2700
+                                   005°
+
+  16°                       MSA 25 NM                                                                               (IAF)
+                                                                  VT D461              3888                                                                                                            RNP APCH
+  50'                         ARP                                  6500                                            KIMET
+   N                                                               GND                                              7000
+                                                                                                 Y32
+
+
+
+                                            099° 30' E                         099° 40' E                                    099° 50' E                                                   100° 00' E                             100° 10' E
+                                                                                                (MAPt)                                                                                          RDH 50 FT                     TA 11000
+                  MISSED APPROACH :                                                            LNAV only                                                                                                                          (IF)
+                                                                                                                                                                           (FAF)
+                  No turn before MAPt.                                                          PO202                                                                      PO201                                                 UGEKO
+                  Climb on track 182° to 1700 FT,                                                                                                                                                                         3500
+                  then turn right direct to UGEKO at                                                                                                                  2300
+                                                                                                                                                                                                             182°
+                  3500 FT and hold or as directed by ATC.                                                                                                        .0°)
+                                                                                                                                                       5.2  % (3
+                                                                                                                                                                  °
+                                                                                                                                                             182
+                                                                                              182°                                                                                                          1700
+                   ELEV 184 FT                                                                                                          OCA
+                  (THR RWY18)                                                                                1.6                                         4.9                                                     6.0
+                                                                             NM FM THR                 0           1.6                                                        6.5                                                  12.5
+
+                         OCA/H                           A        B        C            D       NM to NEXT WPT 1.6 NM                                                 2 NM         3 NM                4 NM            5 NM   6 NM         FAF
+
+
+
+
+CHANGE: PDR.
+                                                                                                                                                   730                 865        1180               1495           1810       2125        2300
+                       LNAV/VNAV                                 470 (286)                       Altitude (Height)
+                                                                                                                                                  (546)               (681)       (996)             (1311)         (1626)     (1941)      (2116)
+
+                            LNAV                                 730 (546)                           Ground Speed                                       knot               70             90               100          120      140       160
+                                                                                                 Rate of descent
+                   Circling (OCH AAL)                    800 (616)         910 (726)                  5.2%                                             ft/min              369            474              527          632      737       843
+

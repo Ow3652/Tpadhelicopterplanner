@@ -1,0 +1,117 @@
+                    +0.4
+
+                    +0.4
+
+
+
+                    +0.4
+
+                    +0.4
+
+
+
+                    +0.4
+
+                    +0.4
+
+
+
+                    +0.4
+
+                    +0.4
+
+                    +0.4
+
+                    +0.4
+
+                    +0.4
+
+                    +0.4
+
+
+
+
+CHANGE : MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 84FT PHUKET / Phuket INTL (VTSP)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY09 - ELEV 22 FT RNP z RWY09
+TABULAR DESCRIPTION
+RNP z RWY09
+Serial Path Waypoint | Fly- | Course | Magnetic | Distance | Turn Altitude Hag VPA/ Navigation
+Number | Descriptor | Indentifier | Over °M(°T) Variation (NM) Direction (ft) inte TCH Specification
+Poo [| amo [=f = [a [= [ - | eee [2m | —_[rnarcn
+[eee [re [tea [= freacazo os [38 [eee [aw [fan aren]
+Pwo [ * [ mm [-[ - [| - | - | ow] am] - [meson
+[cao [ae _[ taza |= Jowsza] soa [se [| amo [am | _[rnraron
+Pwo * [row] - [| - | - [emo] am | - [mracn
+[cao [ae [taza |= Jowteansal soa [ve [| smo [am | _[rnraron
+Poo [Tw [=] [es] - [ - [eno] 0] - [rrwor
+[oo [re [wwe [= fossoacsn| soa [se | - [evo] - | - | rnparcn|
+TAD
+[ome [fae] Y fossoncso] soa aa | - | ase | - | soso [ramarcn|
+MAPT
+[eo [fon] — [ossoeeso] soa [= [| asm [- [= _[rwraron
+Foo [or [cenoa [=] = [oe | - | ® | camo | - | | rnrarcn|
+[ono [vor eenon [= farserase] soa [© | amo [ae | - _[rnarn]
+WAYPOINT LIST
+RNP z RWY09
+265° ____ 085
+4
+Yj
+MAP one "| oat * NO CIRCLING
+ind
+<
+>
+1)
+<x
+=
+Ww
+1)
+Zz
+<x
+Ir
+O
+
+#OCR2
+INSTRUMENT AERODROME ELEV 84 FT                                 PHUKET / Phuket INTL (VTSP)
+APPROACH                HEIGHTS RELATED TO
+CHART - ICAO        THR RWY09 - ELEV 22 FT                                                                 RNP z RWY09
+      TABULAR DESCRIPTION
+RNPARWOO CSS
+es A |
+|   | Serial | Path | Waypoint ES | Course | Magnetic | Distance Tum | Altitude ! eg | VPA/ | Navigation |  |
+Number Descriptor | Indentifier | Saver |  °M(°T)  Variation  (NM)  Direction   (ft)   (knots)   TCH  Specification
+| [om ato toe | tooo | zo = RPaPCH|
+|  | 020  TF   LAZAM |= 123(122.49) +0.4  5.9   -  @3000  -200   -  RNP APCH |  |
+| |                                                        | |
+oo | or [ wm [-f  - [we | - | - | +4000 | 200 | -  [RNPAPCH)
+|  | 020 | TF | LAZAM | = | 085(084.42)| 40.4 | 5.0 | = | @3000 | -200 | = | RNP APCH |  |
+as nn |
+|   | 010 |  | Romaa | - |  -  | +04 |  f  | - | @4o0o | -220 | = | RNPAPCH |  |
+|  | 020 | TF | LAZAM | i | 021(020.52)| 40.4 | 78 |  z  | @3000 | -200 |  E  | RNP APCH |  |
+| |                                                        | |
+|   | 010   IF   LAZAM [ + |  3    +0.4   5    - | @3000 | -200    :   RNP APCH |  |
+[020 TF HKTWr == s(08457) +04 = 69 =| @t700 | = RNPAPCH |
+|  | 030  TF bcoiree th oo) Y  085(084.59) +0.4  4A   - | @390   =  -3.0/50 RNP APCH |  |
+|  | 040  FA  ieee os ~ _ 085(084.59)  +0.4   .   +2500   :    -  RNP APCH |  |
+| | 050 OF GENOA te | 4000 | = RNP ARCH |
+|  | 060  HM  GENOA | - | 315(314.38)|  +0.4   -   L  +4000  -230   -  RNP APCH |  |
+      WAYPOINT LIST
+{renee                                   |
+|       Waypoint Indentifier                                     Coordinates                              |
+| tazio   08° 08'45.91"N 098° 01' 08.14°E   |           4   77,
+|     KALIM        08° 05'06.26"N 098° 01' 08.02"E            Uf     Y |
+|    ROMAA       07° 58'13.45"N 098° 03' 23.46°E   |
+|    LAZAM    i    08° 05' 35.53"N 098° 06' 09.12"E
+|    HKTWE       08° 06' 14.08"N 098° 13' 04.76"E
+| wonmrurima, — |= 08" 08137.96"N Over 1711.68" |                           L___NOGIRCHING
+GENOA       07° 52'47.77"N 098° 32' 34.83°E
+ind
+S$
+oe)
+$
+f
+Z
+i

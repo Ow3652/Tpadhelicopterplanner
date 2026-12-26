@@ -1,0 +1,163 @@
+
+#OCR
+VFR EXIT AERODROME ELEV 62 FT A on 70, 236.60 PRACHUAP KHIRI KHAN /
+PROCEDURE HEIGHTS RELATED TO GND. 12190. Hua Hin (VTPH)
+FOR HELICOPTER AERODROME ELEV ATIS : 126.8 RWY34
+CHART
+ELEV, ALT AND HGT IN FEET
+\ AN BRG ARE MAG 4
+VAR 0.56° W (2016)
+VT D16 Khao Wang ANNUAL CHANGE 0.01° E
+Area 2 R-358 / 28.3D HHN Af
+UNL
+1962 cup 1818
+1683 ™ VT D19
+Cy ‘ NUNL
+13° TA GND
+00'
+y
+NA 1532
+VT D20
+ALT 11000 N POINT
+GND R-353 / 14.7D HHN
+1460
+e A
+i376 ae 3) p
+42° 1063 North :
+50" °
+N : =
+1965 °
+e ®) S = /
+oO :
+2136 ° 2
+1299 “ :
+® e
+KPOINT ° HUA HIN,
+R-326/5.5D HHN & Xo, VORIDME |
+1952 iN. 113.3 MHZ |
+ty ®) cHeox |
+40 °* i ——— ecco |
+N 2119 1936 aK Huai Sai Tai Temple | HHN eeee |
+@ e , 1473: \ by id
+Boe ae) © eee rrr VT R8
+e Le MH Palm Pavilion Condo arm
+2264 e
+r) 1129 A C) VT R3 a
+© =X POINT “? ‘att 6000
+aoe R-235/6.0D HHN e GND
+2287 ‘
+e 1512 e 1027 SCALE 1 : 450000
+12° e e\o ®
+30' 1890 ree ® 5 la 0 5 10 KM
+N e oO
+z °
+2 a 012345 NM
+@ 1014 : A
+wt
+1716 :
+r) : +«(R)-- Visual flight path
+ae e compulsory with radio
+P POINT. communication requirement
+R-196/15.0D HHN & ® A a
+1804 : South Compulsory VFR reporting point
+1368 : ) A On request VFR reporting point
+12° r) r) ‘ 4 poring P
+20' = 2136 a 1549 ° ——- Aerodrome traffic circuit
+NE® ° S
+a] Z Railroad
+@2|2
+. ; fo) Road
+{92746} 2392 . ~
+< e e ® Abandoned Aerodrome
+; 1991
+> e @ fi Temple
+Z A H Buildings
+Ww .
+O 49° Sam Roi Yot Parachute Jumping Area
+2 10 R-190 / 25.5D HHN '@- ¥
+oN = Za
+099° 40'E 099° 50°'E 100° OO'E 100° 10°E
+
+#OCR2
+VER EXIT               AERODROME ELEV 62 FT       A on 70, 236.60        PRACHUAP KHIRI KHAN /
+PROCEDURE            HEIGHTS RELATED TO         GND: 12190                      Hua Hin (VTPH)
+FOR HELICOPTER       AERODROME ELEV         ATIS : 126.8                                RWY34
+CHART
+=      ,                                                                                                           ELEV, ALT AND HGT IN FEET
+E   |  NOTE: Parachute Jumping Area Notified by NOTAM   |                                                             DIST IN NM
+ZN                                            BRG ARE MAG     4
+q                                                                                                                      VAR 0.56° W (2016)
+AN                              VT D16                                  Khao Wang                                      ANNUAL CHANGE 0.01° E
+iS                         Area 2                        R-358 / 28.3D HHN                                         W/,
+UNL
+- 962                   cup 1818
+- 1683                                                                                                   ™                             VT D19
+3° ®                                                                                                                                            *\UNL
+GND
+00' VZ SSC -« VELLELLLELLLSPLLS EEE L LAL ELSE oy “7 Ve he a a he a ha                   —
+N                    1532                                                                                              7
+E                                                                                                                   7
+-                                                                                                                   7
+5                                                                                                                   A
+VT D20                                                                                        7
+-                     ALT 11000                       N POINT                                      Y
+_                           GND                      R-353 / 14.7D HHN                                    WA
+iH                           1460                                                                                    7
+1516             ®          ®                      A                                                7
+-1378       r)                                                    e                                                 7
+19° -¥                     1063              North                       °                                                     A
+ry                                         °                                                  7
+50' —                                                               e                                                  Y                         —
+N -                                                                 °        =                                        7
+:                                                      -     (®) Bs 2                                         7
+[o)
+o;|*.                                         7
+F                                                     2136       ‘        2                                         7
+E                                                               e                                                   7
+.                                                   KPOINT °                                              HUA HIN
+P                                      R-326/5.5D HHN & Xo,                                     VOR/DME
+i 1952                                                  iN.                             113.3 MHZ
+12°                                                                        ()   Xd 4                                   CH 80X
+40' =                                                                 °* i      ———                      ecco                    =
+N   2119             1936                                               aK      Huai Sai Tai Temple | HHN eece
+=e             ~                                 1473 \ 'o                                me
+a                                                          ©    e          ——
+a8                                                    ao         .                                                                   VT R8       y,
+-/@                                                 v         °                      ili                         Y,            ALT 7000
+4)       — Palm Pavilion Condo            y)              LE   Al
+"2264                                                   °                                                        Z
+— @                 1129          A       C)   VTR3                 7    LLL/S7
+£                                    e       X POINT “}                     att 6000                           4
+5            ee                 R-235/6.0D HHN                          GND                            |
+S g987                                                ‘                                                           J
+e                   1512              e         1027                            SCALE 1 : 450000
+12°7                                     e                       eo \ os          e
+N  —                 e@                                                o1                                         v   v   v   v   v   v
+z     °
+:      i                                                a                                              012345      NM
+e                                  1014           ;                                                         A
+E                                            @            :                                                    LEGEND
+i                       1716                                ;
+r)                                 :                                   +«(R)-- Visual flight path
+=                                          ae                e                                                compulsory with radio
+-                                              P POINT.                                            communication requirement
+i                  R-196/15.0D HHN &       ®           A               a
+5                                         1804                     :             South                             Compulsory VFR reporting point
+1368             :              °                         A   On request VFR reporting point
+12° 5                r                      )                    °                                                    4             poming P
+20' —2136                         1827      1549                     °                                         ——-=— Aerodrome traffic circuit               =
+N= @                          e                             e        s
+41880                                 an] Ze                                  Railroad
+i;                     e                       (R) SYN
+.      L                                                           ;         ro)                                  Road
+ 2746]         2392                                        °         ~
+<                        ®                                             e                                        ®     Abandoned Aerodrome
+-                                                          z         1991
+>      ‘                                                           e           e                         fa Temple
+Ww                                                                 e
+<      -  2342                                                   A                                     i |     Buildings
+O 42°                                                  Sam Roi Yot     Parachute Jumping Area
+2 ot              £               R-190 / 25.5D HHN ‘@>                   ¥.
+x=      —                                                                                                                                            —
+oO   N    !   !   !   1    |   !  @,   !   !    |      Xovt    !   |   1   1    !   !   |   !   !    !   !   |   1    1   !   !   |   ly  Len   |   !   !   1    1   |   1   1   1
+099° 40'E                        099° 50°'E                        100° OO'E                         100° 10°E

@@ -1,0 +1,153 @@
+                      INSTRUMENT                            AERODROME ELEV 90 FT                                             APP : 126.7, 301.5                                           SONGKHLA / Hat Yai Intl (VTSS)
+                      APPROACH                               HEIGHTS RELATED TO                                              TWR : 118.1, 275.8
+                                                                                                                             GND : 121.9, 257.8
+                      CHART - ICAO                          THR RWY26 - ELEV 58 FT                                                                                                                                 ILS or LOC y RWY26
+                                                                                                                             ATIS : 128.8
+
+
+
+                                                                                                                                                                                                       ELEV, ALT AND HGT IN FEET
+                                                                              (IAF)                            (IAF)                                                                                   DIST IN NM
+                                                                           UBDOG                             OLDEV                                                                                     BRG ARE MAG
+                                                                                                                                                                                                       VAR 0° 18' W (2025)
+                                                                       R-345 / 16.0D HTY                R-003 / 16.0D HTY                                                                              ANNUAL CHANGE 0° 2' E
+                                                   (IAF)                   ALT 5000                         ALT 5000                            (IAF)
+                                                 UGOMI                                                                                       MOSPO
+                                            R-331 / 16.0D HTY                                                                            R-015 / 16.0D HTY                                                                  VOR, DME
+07°                                             ALT 5000                                                                                     ALT 5000                                                                       REQUIRED
+10'                                                                                                                                      SONGKHLA
+ N                                                                                                                                         LAKEMANAN
+                                                                                                                                       R-040 / 14.0D HTY
+                                                                                                                A464
+                                  W                                                                                                                                                                                         GULF OF THAILAND
+                                                                                                                              AR
+                                                                                           W28
+                      1814            14                                                                                     Y10              ALT 5000
+                                                                                                                                 C
+                                                                                                                                   14
+                                                                                   7                                                  .0                   (IF)
+                               1417                                              W1                                                      D
+                                                                                                                        10                               RISRO                                                                             VT D56
+                                                                                                                           NM                                      H                                                                       FL460
+                                                                                                                                   909                 11.0D IHTY      T
+                                    (IAF)                                                                                                                                  Y                                                                GND
+                                  ESBIG                                                                                                            R-084 / 12.0D HTY
+                             R-307 / 16.0D HTY
+                                                                                  981                                      SS203                        ALT 3000
+                                 ALT 5000                                                                     (FAP/FAF) 7.8D IHTY 1523                 084º                                                                            HOLDING
+                                                                         (IAF)                                  SS202
+                                                                                                                                         (1465)
+                                                                                                                                                                6 HT
+                                                                                                                                                                     Y
+07°                                                       2694                                                           ALT 2400                 1001     R-07                                                                      MNM ALT 3000
+                                                                       ALT 5000                               4.6D IHTY
+00'                              1699
+                                                                         HAT YAI
+                                                                                                                                                                                                                                         1 MIN
+ N                                                                                                             ALT 1500                                                                                                              MAX IAS 230 KT
+                                                   2723                  VOR/DME
+                                                                         115.3 MHz
+                                                                          CH 100X
+                                                                                                         256                                                                                       264º
+                                                          3058
+                                                                          H                             (198)
+                                                                                                                                               263°                    263°
+                                                                      HTY T
+                                                                          Y                                                       263°         3.2 NM
+                                                                                                                                                                       3.2 NM
+                                                                                                                                                                                                     R-092 HTY
+                                                                                                                                                                                                                                   (IAF)
+                                                                                                                                      R-094 HTY                                           1873
+                                                                                                                                     R-10        CAT A, B                                                                        PIMUV
+                                                                                                                                         3 HT
+                                                                            LOC                                                               Y CA
+                                                                                                                                                  T C,
+                                                                                                                                                                                                            30              R-101 / 18.5D HTY
+                                                                         109.9 MHz                                                                     D                                               7.         8°
+                                                                                                                                                                                                          9
+                                                                                                                                                                                                              NM                ALT 5000
+                              VT TRA 56B                                   I
+                                FL460
+                                                                           H
+                                                                      IHTY T
+                                                                           Y                                       GP/DME                                                                                                                           Y38
+                                 GND 2129
+06°                                                                                                               333.8 MHz
+                                                                   1568                                                                                                                                   (IAF)
+50'                                                                        Missed Approach
+                                                                                                                   CH 36X
+                                                                                                                        932                   Turn Initiation
+                                                                                                                       I                                                                                MERIV
+ N                                                                         MAX IAS 200 KT                     IHTY T
+                                                                                                                       H                    within 12.0D HTY
+                                                                                                                       Y                                                                           R-112 / 16.0D HTY
+                                                     1870
+                                                                         1519                                                                                              1522                        ALT 5000      A33
+                                                                                                                                                                                                                         4
+                                                          2480                              10 N                                                                       Y
+                                                                                                   M                                                               T
+                                                                                                                                                           D
+                                                                                                                                                               H              (IAF)
+                                                                                                                                                        .0                  ENTAM        Y1                                              VT TRA 56A
+                          15                                                                                                                       14
+                                                                                                              A457
+                                                          2428                                                                                                                              8
+                             0°                                                                                                                C                                                                                           FL460
+                                                             BAN
+                                                                 GKO                                                                      AR                           R-124 / 16.0D HTY                                                    GND
+                        4400               3000                      KF     IR
+                                                                                     (IAF)                                                                                 ALT 5000
+                                                                                                                                                                                                              SCALE                 1 : 500 000
+                            0°
+                                            31
+                                              0°
+                                                                                   RUXUB
+                          05      3700                                   1677                                                                                                                                 0             5              10 KM
+                                                          KUA
+                                                              LA L            R-179 / 16.0D HTY
+                                                                   UMP
+                                                                       UR F
+                                                                            IR
+                                                                                  ALT 5000
+                                                                                                                                                                                                              0    1    2       3    4    5   NM
+                             MSA 25 NM
+                              HTY VOR
+                                                                                        100° 20' E                                       100° 30' E                                                 100° 40' E
+                        MISSED APPROACH :                                                               (MAPt)
+                        No turn before MAPt.                                                           LOC only                            (FAP/FAF)                                                                    (IF)
+                        Speed restricted to                                                             SS201                                SS202                                      SS203                          RISRO
+                                                                                                                                                                                                                                       3000
+                        MAX IAS 200 KT until after turn.                                    GP/DME                                                              1500                              2400                                (2942)
+                        Climb straight ahead to 1000 FT,                                     IHTY                                                              (1442)                            (2342)
+                                                                                                                      520                                                                                2263°°
+                        then turn left to intercept outbound
+                                                                                                                     (462)
+                        R-084 HTY VOR and proceed                                                                                              %)                            263°                                                         RDH 50 FT
+                                                                                         263°                                             (5.2
+                                                                                                                                     3.0°
+                        to RISRO at minimum 3000 FT                                                                                GP 263°
+                                                                                                                                                                                                       2100                               TA 11000
+                        and hold or as directed by ATC.                                                                                                                    1500
+                                                                                                                                  OCA                                                                                                    ELEV 58 FT
+                                                                                                                                                                                                                                         (THR RWY26)
+                                                                      DME FM GP/DME                0      0.2                1.5                    4.6                                    7.8                          11.0
+
+                                                                            NM FM THR                     0                  1.3                    4.4                                    7.6                          10.8
+
+
+
+
+                                                                                                                         GS OUT
+                                  OCA/H                           A              B           C                D                    Distance (IHTY)                                1.5D            2D                   3D             4D            FAF
+
+
+
+
+CHANGE : Y38 ADDED.
+                       Straight - in                              290            300        310            320                                                                     520            680              995               1310        1500
+                                                 CAT I                                                                             Altitude (Height)
+                        Approach                                 (232)          (242)      (252)          (262)                                                                   (462)          (622)            (937)             (1252)      (1442)
+                               LOC only                                           520 (462)                              Ground Speed                      knot                   70         90             100             120           140       160
+                                                                                                                         Rate of Descent
+                       Circling (OCH AAL)                          900 (810)                1500 (1410)                       5.2%       ft/min                                   369       474             527             632           737       843
+

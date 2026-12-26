@@ -1,0 +1,39 @@
+VFR ENTRY AND EXIT AERODROME ELEV 5 FT                                   BANGKOK/Suvarnabhumi Intl (VTBS)
+PROCEDURE           HEIGHTS RELATED TO                                         RWY 19/20L/20R 01/02L/02R
+FOR HELICOPTER       AERODROME ELEV
+CHART
+
+
+
+
+                                                                                       Coordinates
+     Reporting points                                    Radial / DME
+                                  Landmark
+                                                        from BKK VOR                               Longitude
+                                                                               Latitude
+
+  EKACHAI               Ekachai Golf and Country Club    R-223 / 21.7D      13° 37' 37.00'' N   100° 20' 38.00'' E
+
+
+  PAKNAM                Samuthprakarn Learning Park
+                                                         R-179 / 17.6D      13° 35' 53.82'' N   100° 35' 56.21'' E
+                        and Tower
+
+
+  BANGPU                Sukta Bridge                     R-170 / 23.1D      13° 30' 44.00'' N   100° 39' 44.00'' E
+
+                        Assumption University
+  BANG SAO THONG        Suvarnabhumi Campus,             R-141 / 22.0D      13° 36' 44.00'' N   100° 50' 17.00'' E
+                        Bang Sao Thong
+                        Devahastin Bridge,
+  BANG PAKONG           Bangna-Chonburi Expressway       R-136 / 33.9D      13° 29' 13.20'' N   101° 00' 07.80'' E
+                        Crossing Bang Pakong River
+
+  BANG NAM PRIAO        Bang Nam Priao Intersection      R-095 / 26.6D      13° 51' 05.00'' N   101° 02' 58.00'' E
+
+
+  BANG LUK SUA          Pradhana Vanalai Studio          R-070 / 28.3D      14° 03' 26.00'' N   101° 03' 05.00'' E
+
+
+  KOH SICHANG           Koh Sichang                      R-165 / 47.4D      13° 07' 45.00'' N   100° 48' 40.00'' E
+

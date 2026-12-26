@@ -1,0 +1,124 @@
+                   INSTRUMENT                               AERODROME ELEV 18 FT                                                     APP : 122.6                                  CHUMPHON / Chumphon (VTSE)
+                   APPROACH                                  HEIGHTS RELATED TO                                                      TWR : 122.15 , 236.6
+                   CHART - ICAO                               AERODROME ELEV                                                         ATIS : 128.45                                                                          RNP RWY06
+  11°
+  00'                                   R
+                                      FI
+   N                              N                                                              1243                                                                                                                  LERBU
+                              O             R    2598
+                         NG            FI                                                                                                                                                                               (IAF)
+                       YA       K               2592
+                              BK                                                                         1129                                                                                                         ALT 8000
+
+                                                                                            ELEV, ALT AND HGT IN FEET                                                  °T)
+                                                                                            DIST IN NM                                                             1.7
+                                                                          1394              BRG ARE MAG                                                         (24 242° M
+                                                                                                                                                                         N
+                                                                                            VAR 0° 30' W (2025)                                                       .4
+                                                                                                                                                                   19
+                                                                                            ANNUAL CHANGE 0° 2' E
+
+ 10°                                                                                                                                                                     W34                                                °
+ 50'                                                                                                                                                                                                                   2 00
+  N
+                                                                                                                            SE065
+                                                                                                                                                                                                       3700
+                                                                                             °T
+                                                                                                )                          ALT 8000                                                                                         2000
+                                                                                                                                                                                                             °
+                                                                                        40. 1 °                                                                                                       0 70
+                                                                                      (2 241 M                                                                                                         3200
+                                                                                                                                                                                                                     360°
+                                                                                               N
+                                                                                            .0
+                                        SE064                                            15
+                                                                                                                                198
+                                                                                                                               (180)
+                                                                                                              725
+                                       ALT 5000                                                              (707)                                                                                           MSA 25 NM
+                                                                                                                                               158
+                                                                                             (060.1°T)                                        (140)
+                                                                                                                                                                                                               ARP
+                                                                                               061°                         )
+                                                                                                                         °T
+                                                                                              2.2 NM                0. 1                SE061
+                    1818                                                                                         (06 061° M             (MAPt)
+ 10°                                                                                                                      N
+                                                                                                                     3 .6                                                                                    RNP APCH
+ 40'                                                   °T )                                                          SE062
+                                                   0. 1                                                                                                                                                      REQUIRED
+  N
+                                                (15 151° M                                                 1123 (SDF)
+                                                        N                                  °T)                    ALT 1200
+                                                    7.0                              6 0 .1 °      SE063
+                        NUDSO                                                      0
+                                                                                  ( 06 M   1       (FAF)
+                                                                                                                                                                             NM
+                                                                                             N
+                                                                                       7.4
+                                                                                                                                                                           10
+                          (IF)                                                                    ALT 1900
+                                                                                                                                                                                                 VT D58
+                        ALT 3200                                                                                                                                                                 FL 390
+                                                                                                                                                                                                  GND
+                                                                                              W
+
+                                                                      (354.4°T)
+                                                                                               34
+
+                                                          7.0 NM   355°
+
+                                                                                                                                                                               Baro-VNAV not authorized
+ 10°
+ 30'
+                                                                                                                                                                                     below +15° C
+                       Holding                                                     MAGMI                                   VT D59
+  N                  MNM ALT 3200                                                                                           Area1
+                                                                                    (IAF)
+                        1 MIN                                                                                               UNL                                              SCALE                    1 : 500 000
+                    MAX IAS 230 KT
+                                                                                  ALT 5000                                  GND
+                                                     0 9.7
+                                                                                                                                                                                 1 0             5               10 KM
+                                                  6. 40 °T)
+                      VEMLO                     (0  4 °
+                                                   3  NM                                                                                                                     1    0     1    2    3    4         5   6 NM
+                     ALT 7000
+
+
+                                                          099° 10' E                                                 099° 20' E                                          099° 30' E                                             099° 40' E
+                                       NUDSO                                                             SE063             SE062                    SE061
+                                                                                                                                                                                       MISSED APPROACH :
+                                         IF                                                               FAF               SDF                     MAPt
+                                   3200                                                                                                           LNAV only
+                                                                                                   1900                                 1200                                           No turn before MAPt.
+                                  (3182)                                                          (1882)                               (1182)                                          Climb on track 061° to 1500 FT,
+                                                                                  061°                        5.2%
+                                                                                                                       (3.0
+                                                                                                                           °)
+                                                                                                                                                                                       then turn right direct to IF
+                      RDH 50 FT                                                                                   061
+                                                                                                                           °     5.2%                                                  at 3200 FT and hold or
+                                                                                                                                     061 (3.0°)                                        as directed by ATC.
+                       TA 11000                                                                                                         °
+                                                                                      1200                       1200                                             061°
+                     ELEV 18 FT                                                                                                         OCA
+                    (THR RWY06)                                                       7.4                            2.2                2.0           1.6
+                                                                                                                                                                             NM FM THR
+                                                   13.2                                                    5.8                 3.6            1.6           0
+
+
+
+
+CHANGE: MAG VAR.
+                              OCA/H                                               A          B      C            D             NM to NEXT WPT                       FAF          5 NM        SDF             3 NM           2 NM 1.6 NM
+
+                                                                                                                                                                    1900 1650 1200 1015                                      700       570
+                       LNAV/VNAV                                                            430 (412)                          Altitude (Height)
+                                                                                                                                                                   (1882) (1632) (1182) (997)                               (682)     (552)
+
+                              LNAV                                                          570 (552)                            Ground speed                            knot               70        90 100 120 140 160
+                                                                                                                                Rate of descent
+                     Circling (OCH AAL)                                                 1500 (1482)                                                                      ft/min             369 474 527 632 737 843
+                                                                                                                                          (5.2%)
+

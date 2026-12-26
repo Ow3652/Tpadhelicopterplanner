@@ -1,0 +1,165 @@
+                            AERODROME ELEV 681 FT
+                             HEIGHTS RELATED TO
+                               AERODROME ELEV
+
+
+
+
+                                                    ELEV, ALT AND HGT IN FEET
+                                                    DIST IN NM
+                                                    BRG ARE MAG
+                                                    VAR 0° 59' W (2025)
+                                                    ANNUAL CHANGE 0° 1' E
+
+
+
+
+CHANGE: MAG VAR, AD ELEV.
+
+#OCR
+VFREXIT = AERODROME ELEV 681 FT | APP : 123.4, 240.0 KHON KAEN /
+PROCEDURE HEIGHTS RELATEDTO | TWR: 122.25, 236.6 Khon Kaen (VTUK)
+CHART AERODROME ELEV GND: 121.9 RWY03
+ATIS: 126.85 (SOUTH)
+16° l
+, Z
+40 Z
+N eZ © ELEV, ALT AND HGT IN FEET
+DIST IN NM
+VT R68 NAMPHONG BRG ARE MAG
+FL 150 AERODROME VAR 0° 59' W (2025)
+“END ANNUAL CHANGE 0° 1'E
+VT D65
+ VORDME. FL 150
+114.9 MHZ GND
+CH 96X
+16 KKN =:= 1 |
+30' PrP
+N N
+VT D75 jo) os 725
+ALT 6000 . °
+a ®
+KHON KAEN CITY M 9
+° °. D POINT
+A®'* /11.0D KKN
+16° S fee, .
+20' e ce Z
+7B
+4 71. ° °e e.
+Wi <x IS) oe q ve, )
+ENS J POINT
+e R-118 / 30.0D KKN
+A P POINT
+16° .2 R-156/17.7D KKN
+10' apt e e
+N VAS Ye VT D76
+oN ALT 6000
+®) me
+aX O POINT
+e R-190 / 25.0D KKN
+16° Py 1)
+00' J
+N ° VTD77 |
+° . ALT 6000
+S/S. GND
+©
+2)
+% SCALE 1 : 500000
+ra 0 5 10 KM
+° Pees
+15° xe 012345 NM
+50' °
+NE
+Zw point v7 Dao
+> R-196 / 40.7D KKN Area 2 -(®)- Visual flight path
+Ww compulsory with radio
+id UNL communication requirement
+a GND A
+z Compulsory VFR reporting point
+ae A On request VFR reporting point
+> ——= Aerodrome traffic circuit
+1o) °
+<= 15 Railroad
+= 40
+wi | / Road
+Oo N V
+Zz
+2 b
+<=
+oe)
+102° 40'E 102° 50° E 103° OO'E 103° 10°E
+
+#OCR2
+|
+VFREXIT AERODROME ELEV 681 FT APP : 123.4, 240.0                  KHON KAEN /
+PROCEDURE HEIGHTSRELATEDTO ~— IWR: 122.25, 236.6           Khon Kaen (VTUK)
+CHART             AERODROME ELEV         GND: 121.9                                 RWY03
+ATIS: 126.85                                    (SOUTH)
+1 — rasa]!                               |                               |                               |               —
+40"
+N                                                                     ne      ©                         ELEV, ALT AND HGT IN FEET
+-                                                                                                        DIST IN NM
+a                                                              VT R68 NAMPHONG                BRG ARE MAG
+FL 150 AERODROME              VAR 0° 59' W (2025)
+7                                                              “GND                                  ANNUAL CHANGE 0° 1' E
+~~                                                                                  VT D65
+'                       VORDME.                                            FL 150
+-                         114.9 MHZ                                                  GND                                              y
+CH 96X
+bp _                    KKN =3=
+N 2                                         oN
+-        VT D75                      jo)        os        %,
+ALT 6000                                      e          .
+OS       ®
+—_                                          KHON KAEN CITY         M 9
+-                                                                  ° °.            D POINT
+~                                                                       A®'* /11.0D KKN
+16°-                                                              tte,
+20'—                                                                e                @e   Z                                    —
+-     7B
+-                                                      Sf                            Ig Me
+“5@)     Tae
+—                                    y,       SIS                                   y point SS
+~                                                7             e                                         R-118 / 30.0D KKN
+-                                                7
+-                                   J        A P POINT
+16°-                                  7    .2 R-156/17.7D KKN
+10'—                                      of        “.°                                                                            T
+N -                                     VAs   (n°                                     VT D76                            y
+-                                         Cy                                        ALT 6000                             Y
+-                                         (R)  Y                                        GND
+c                                         .°        “A
+e           7
+—                                   e e              vA
+_                              .°                44
+ma     ;
+-                           .      O POINT        Z
+~                   e R-190 / 25.0D KKN
+1  o—                       i
+oy          é              SLLALALA ALL LLSL LS LA
+N-                 of                                                                              VT D77
+-         ©           *                                                                                                      ALT 6000
+y         e
+- §/s.                                                                                                    GND
+-           ©
+—  ¥e)
+-         %                                                                   SCALE 1 : 500000
+7    s                                   o..,,9,,,,10 KM
+15°-  q                    012345 NM >
+50'— /e                                                                                                                      —_
+New                                                                                            LEGEND
+“LX w pdint          v7 Dao
+>       =< R-196/ 40.7D KKN                              Area 2                         -(®)- Visual flight path
+Ww                                                                                                             compulsory with radio
+id        7                                                          UNL                                     communication requirement
+z        _                                                                                                    Compulsory VFR reporting point
+ae        _                                                                                                  A    On request VFR reporting point
+>          -                                                                                                                     ——= Aerodrome traffic circuit
+1o)      °
+$   15°r                                                                                             Railroad
+~.  40'                                                                                               Road                            —
+3)    N                                                                                                 Oa
+Zz
+$2
+O          |   1   1   1   1   |   1   1   1   1   |   1   1   i}   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |
+102° 40'E                   102° 50° E                  103° OO'E                   103° 10°E

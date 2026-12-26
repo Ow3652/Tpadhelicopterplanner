@@ -1,0 +1,77 @@
+                       INSTRUMENT                AERODROME ELEV 929 FT                                                             MAE HONG SON / Mae Hong Son (VTCH)
+                       APPROACH                   HEIGHTS RELATED TO
+                                                    AERODROME ELEV                                                                                                RNP a RWY11
+                       CHART-ICAO
+
+
+
+
+                         TABULAR DESCRIPTION
+
+                         RNP a RWY11
+
+
+                           Serial       Path                                                 Course        Magnetic    Distance    Turn   Altitude Speed   VPAJ    Navigation
+                                                    Waypoint Identifier         Flyover
+                          Number      Descriptor                                             OM (OT)       Variation     (NM)   Direction   (FT)    (KT)   TCH    Specification
+                           010              IF           BOKIB(IAF)                                           +0.71                       @9000                    RNPAPCH
+                           020              TF             DANPU                          332 °(331.4 °)      +0.71     29.0        L     +7600    -200            RNPAPCH
+                           030              TF            EMT UG( IF)                     270 °(269.1 °)      +0.71      6.0              +5400    -200            RNPAPCH
+
+
+                           010              IF           DOMKA(IAF)                                           +0.71                       @9000                    RNPAPCH
+                           020              TF             DANPU                          313 °(312.3 °)      +0.71     23.3        L     +7600    -200            RNPAPCH
+                           030              TF            EMT UG( IF)                     270 °(269.1 °)      +0.71      6.0              +5400    -200            RNPAPCH
+
+
+                           010              IF           DANPU (IAF)                                          +0.71                       +7600    -200            RNPAPCH
+                           020              TF            EMT UG( IF)                     270 °(269.1 °)      +0.71      6.0              +5400    -200            RNPAPCH
+
+
+                           010              IF            EMT UG( IF)                                         +0.71                       +5400    -200            RNPAPCH
+                           020              TF              VESON                         219 °(218.5 °)      +0.71      3.2              +4500                    RNPAPCH
+                           030              TF           G UPNA(FAF)                      219 °(218.5 °)      +0.71      4.8        L     @3500                    RNPAPCH
+                           040              TF           ADMOX(MAPt)              y       197 °(196.5 °)      +0.71      4.7        L     @1998                    RNPAPCH
+                           050              CF              PEGSI                 y       179 °(178.4 °)      +0.71      21.0             +5500    -200            RNPAPCH
+                           060              DF              ADPEN                                             +0.71                R      +6000                    RNPAPCH
+                           070              TF              VEVID                         056 °(054.9 °)      +0.71      9.8              +7000                    RNPAPCH
+                           080              TF           DANPU (IAF)                      360 °(359.1 °)      +0.71      18.2             +7600    -200            RNPAPCH
+                           090              HM           DANPU (IAF)              y       270 °(269.1 °)      +0.71    1 minute    R      +7600    -230            RNPAPCH
+
+
+
+
+                          WAYPOINT LIST
+
+                          RNP a RWY11
+
+
+
+                           Waypoint Identifier                  Coordinates                     Pronunciation
+
+                                                     °                      °
+                                 ADMOX             19 19'10.73" N       097 54'43.50"E            ADD-MOX
+                                 ADPEN             19 ° 06'08.78"N      097 ° 59'37.25" E         ADD-PEN
+                                 BOKIB             19 ° 04'33.60" N     098 ° 22'25.20" E          BO - KIB
+                                                     °                      °
+                                 DANPU             19 30'04.72" N       098 07'45.48"E             DAN-PU
+                                 DOMKA             19 ° 14'19.38"N      098 ° 26'01.88" E          DOM-KA
+                                 EMTUG             19 ° 29'59.22" N     098 ° 01' 24.44" E         EM-TUK
+                                                     °                      °
+                                 GUPNA             19 23'42.15"N        097 56'08.21"E             GUP- NA
+                                 PEGSI             18 ° 58'06.16" N     097 ° 55'19.99" E          PEG- SI
+                                                     °                      °
+                                 VESON             19 27'28.72" N       097 59'18.17"E             VE- SON
+                                                     °                      °
+                                    VEVID          19 11'46.96" N       098 08'03.48"E              VE-VID
+
+
+
+
+                                                                                          NO CIRCLING
+
+
+
+
+CHANGE: CHART TITLE.
+

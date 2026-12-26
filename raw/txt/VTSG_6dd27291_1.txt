@@ -1,0 +1,30 @@
+                                   KRABI/Krabl (VTSG)
+                                   LOC RWY32
+
+
+
+
+                                                 Fix/ Point                      Coordinates
+
+                                         ZIGKO
+                                          (IAF)               KBI      08 06 27.19 N     098 58 39.07 E
+
+                                        ROSIC             R - 187/
+                                         (IAF)                         07 48 17.81 N     098 56 45.33 E
+                                                         18.2 D KBI
+                                         MUNIA
+                                          (IF)           12.8 D IKBI   07 56 35.16 N     099 06 52.74 E
+
+                                          FAF            7.8 D IKBI    08 00 28.05 N     099 03 41.02 E
+
+                                         MAPt            3.2 D IKBI    08 04 02.48 N     099 00 44.43 E
+
+                                      LOC/DME                 IKBI     08 06 30.59 N     098 58 42.39 E
+
+                                          VOR                 KBI      08 06 26.99 N     098 58 39.0 2 E
+
+
+
+
+CHANGE: VOR, LOC/DME COORDINATE.
+

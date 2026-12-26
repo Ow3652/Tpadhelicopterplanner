@@ -1,0 +1,128 @@
+                                     STANDARD DEPARTURE CHART-   BANGKOK/Don Mueang Intl (VTBD)
+                                     INSTRUMENT (SID) - ICAO                    RNAV RWY21L
+
+                                                                   ALBOS3C BONVO3C NOBER4C
+                                                                    NUNLI3C OLVUK3C PASTO3C
+                                                                   ROBKA3C SEMBO4C TARED3C
+                                                                            UPKUP3C UGUVO3C
+
+
+
+
+CHANGE : CHART TITLE. UGUVO ADDED.
+
+#OCR
+STANDARD DEPARTURE CHART- BANGKOK/Don sea RH on
+INSTRUMENT (SID) - ICAO wy
+ALBOS3C BONVO3C NOBER4C
+NUNLI3C OLVUK3C PASTO3C
+ROBKA3C SEMBO4C TARED3C
+UPKUP3C UGUVO3C
+WAYPOINT LIST
+RNAV RWY21L
+_
+DER RWY21L 13° 53' 58.45" N 100° 36' 05.50" E
+ALBOS 14° 44'41.70"N 101° 01'41.90"E
+BD201 13° 50' 25.66" N 100° 28' 55.88" E
+BD202 13° 46' 50.22"N 100° 25' 03.03" E
+BD203 13° 38'14.77"N 100° 25' 51.67" E
+BD204 13° 40' 09.08" N 100° 57' 55.50" E
+BD205 13° 54'05.08"N 101° 15' 49.64" E
+BD207 14° 09'04.22"N 100° 18' 31.77"E
+BD208 14° 32' 34.87"N 100° 21' 58.82" E
+BD209 14° 38'57.06"N 100° 42' 51.47"E
+BONVO 13° 44'10.47"N 099° 46' 06.72" E
+DISCO 14° 28' 15.59" N 100° 16'17.24"E
+INTOS 13° 58'18.55"N 100° 19' 47.12" E
+MATLO 13° 36' 43.58" N 100° 34' 25.09" E
+NOBER 15° 16' 35.60" N 100° 40' 06.00" E
+NUNLI 14° 51' 27.45"N 099° 23' 03.60" E
+13° 58 53,52"N 100° 03' 54.64" E
+OLVUK 14° 39' 28.38" N 100° 12' 40.23" E
+PASTO 14° 00' 04.50" N 099° 30' 06.94" E
+14° 423667"N 100° 20' 18.57" E
+ROBKA 14° 10'42.95"N 101° 25' 07.95" E
+SEMBO 14° 53'59.16"N 100° 15' 47.92" E
+TARED 14° 26'19.52"N 099° 31' 28.87" E
+G TEMPO 14° 11'00.89"N 099° 55' 11.97"E
+Ww
+a UPKUP 14° 03' 52.65"N 101° 26' 54.84" E
+a
+Oo UGUVO 15° 08' 34.84" N 100° 11' 40.60" E
+S
+2
+oO
+=)
+ui
+a
+=
+=
+lt
+a
+=
+L
+oO
+Ww
+oO
+Zz
+a
+L
+oO
+
+#OCR2
+STANDARD DEPARTURE CHART-                                                            BANGKOK/Don sea RH on
+INSTRUMENT (SID) - ICAO                                                                                                              wy
+ALBOS3C BONVO3C NOBER4C
+NUNLI3C OLVUK3C PASTO3C
+ROBKA3C SEMBO4C TARED3C
+UPKUP3C _UGUVO3C
+WAYPOINT LIST
+RNAV RWY21L
+Waypoint Identifier                                 Coordinates
+DER RWY21L                 13° 53' 58.45" N 100° 36' 05.50" E
+ALBOS                      14° 44'41.70"N 101° 01'41.90"E
+BD201                      13° 50' 25.66" N 100° 28' 55.88" E
+BD202                      13° 46' 50.22"N 100° 25' 03.03" E
+BD203                     13° 38'14.77"N 100° 25' 51.67" E
+BD204                      13° 40' 09.08" N 100° 57' 55.50" E
+BD205                      13° 54'05.08"N 101° 15' 49.64" E
+BD207                     14° 09'04.22"N 100° 18' 31.77"E
+BD208                      14° 32' 34.87"N 100° 21' 58.82" E
+BD209                     14° 38'57.06"N 100° 42' 51.47"E
+BONVO                     13° 44'10.47"N 099° 46' 06.72" E
+DISCO                    14° 28' 15.59" N 100° 16'17.24"E
+INTOS                     13° 58'18.55"N 100° 19' 47.12" E
+MATLO                      13° 36' 43.58" N 100° 34' 25.09" E
+NOBER                     15° 16' 35.60" N 100° 40' 06.00" E
+NUNLI                      14° 51' 27.45"N 099° 23' 03.60" E
+OBMAR                     13° 58' 53.52" N 100° 03' 54.64" E
+OLVUK                    14° 39' 28.38" N 100° 12' 40.23" E
+PASTO                     14° 00' 04.50" N 099° 30' 06.94" E
+RIVDU                     14° 42' 35.67" N 100° 20' 18.57" E
+ROBKA                     14° 10'42.95"N 101° 25' 07.95" E
+SEMBO                     14° 53'59.16"N 100° 15' 47.92" E
+TARED                    14° 26'19.52"N 099° 31' 28.87" E
+G                                TEMPO                    14° 11'00.89"N 099° 55' 11.97"E
+uw
+a                                  UPKUP                      14° 03' 52.65"N 101° 26' 54.84" E
+a
+Oo                                 UGUVO                     15° 08' 34.84" N 100° 11' 40.60" E
+S
+2
+oO
+=)
+ui
+a
+=
+=
+lt
+a
+=
+L
+oO
+uw
+oO
+Zz
+a
+L
+(6)

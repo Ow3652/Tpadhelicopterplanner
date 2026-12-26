@@ -1,0 +1,82 @@
+                                                                                                                                                                 RNP RWY23
+
+
+
+
+                    RNP RWY23
+
+
+                     Serial           Path                                      Course         Magnetic    Distance     Turn      Altitude   Speed   VPA/       Navigation
+                                              Waypoint Identifier   Flyover
+                     Number      Descriptor                                     ° M (° T)      Variation    (NM)      Direction    (FT)       (KT)    TCH      Specification
+
+                      010              IF        MASIO (IAF)           -            -           +1.1          -           -       @7000        -        -       RNP APCH
+
+                      020              TF        NAKEE (IAF)           -      029°(028.07°)     +1.1         19.3        R        @4000        -        -       RNP APCH
+
+                      030              TF           IRICA              -      066°(064.60°)     +1.1         19.5        R        @3000        -        -       RNP APCH
+
+                      040              TF        LAMMO (IF)            -      136°(135.02°)     +1.1         7.0          -       @2500       -230      -       RNP APCH
+
+
+
+                      010              IF        NAKEE (IAF)           -            -           +1.1          -           -       @4000        -        -       RNP APCH
+
+                      020              TF           IRICA              -      066°(064.60°)     +1.1         19.5        R        @3000        -        -       RNP APCH
+
+                      030              TF        LAMMO (IF)            -      136°(135.02°)     +1.1         7.0          -       @2500       -230      -       RNP APCH
+
+
+
+                      010              IF       VANON (IAF)            -            -           +1.1          -           -       @4000        -        -       RNP APCH
+
+                      020              TF        LAMMO (IF)            -      270°(269.32°)     +1.1         10.2         -       @2500       -230      -       RNP APCH
+
+
+
+                      010              IF        LAMMO (IF)            -            -           +1.1          -           -       @2500       -230      -       RNP APCH
+
+                      020              TF        UI232 (FAF)           -      226°(225.03°)     +1.1         4.4          -       @2000        -        -       RNP APCH
+
+                      030              TF        UI231 (MAPt)         Y       226°(225.03°)     +1.1         3.7         L         @830        -     -3.0/50    RNP APCH
+
+                      040              DF        LAMMO (IF)            -            -           +1.1          -           -       + 2500      -200      -       RNP APCH
+
+                      050              HM        LAMMO (IF)           Y       226°(225.03°)     +1.1       1 minute      R        + 2500     - 230      -       RNP APCH
+
+
+
+
+                    RNP RWY23
+
+
+
+                      Waypoint Identifier                       Coordinates
+
+
+                              MASIO              16° 58' 01.07" N          103° 41' 06.91" E
+
+                              NAKEE              17° 15' 05.96" N          103° 50' 35.93" E
+
+                              IRICA              17° 23' 29.74" N          104° 09' 02.67" E
+
+                              VANON              17° 18' 38.93" N          104° 24' 52.65" E
+
+                              LAMMO              17° 18' 31.38" N          104° 14' 12.98" E
+
+                              UI232              17° 15' 24.07" N          104° 10' 57.76" E
+
+                         UI231 (MAPt)            17° 12' 46.51" N          104° 08' 13.70" E
+
+                              THR 23             17° 12' 12.45" N          104° 07' 38.22" E
+
+
+
+
+ CHANGE: MAG VAR.
+
+
+
+
+AIP AMDT 25/17                                                                                                                The Civil Aviation Authority of Thailand
+

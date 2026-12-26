@@ -1,0 +1,123 @@
+                                                 INSTRUMENT         AERODROME ELEV 681 FT         KHON KAEN /
+                                                 APPROACH            HEIGHTS RELATED TO       Khon Kaen (VTUK)
+                                                 CHART - ICAO       THR RWY03 - ELEV 606 FT
+                                                                                                   RNP RWY03
+
+
+
+
+                                                    WAYPOINT LIST
+
+
+
+
+CHANGE: THR RWY03 ELEV. UK603 AND UK703 ADDED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 681 FT KHON KAEN /
+APPROACH HEIGHTS RELATED TO Khon Kaen (VTUK)
+CHART - ICAO THR RWY03 - ELEV 606 FT RNP RWY03
+WAYPOINT LIST
+RNP RWY03
+AKRET 16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT 16° 52' 59.94" N 102° 46' 54.83" E
+BILIL 16° 13' 30.10" N 102° 45' 59.70" E
+UK603 16° 23' 18.29" N 102° 43' 53.01" E
+EMRUT 16° 00' 19.64" N 102° 35' 33.26" E
+KASDU 16° 15' 31.42" N 103° 01' 26.79" E
+MABDI 16° 32' 18.99" N 102° 38' 22.37" E
+MOLVU 16° 43' 23.43" N 102° 42' 56.51" E
+OMBEV 16° 28' 07.88" N 102° 29' 32.12" E
+ONUVI 16° 32' 28.21" N 102° 26' 55.02" E
+SEDNO 16° 17' 33.31" N 103° 17' 07.18" E
+SUBNU 16° 21'07.11" N 102° 33' 45.75" E
+URBOM 16° 31' 31.58" N 103° 01' 25.31" E
+UK703 16° 27' 26.35" N 102° 46' 38.84" E
+a
+uw
+a
+{a}
+<x
+ise)
+oO
+Ke
+x
+=)
+a
+Zz
+<x
+ise)
+S
+x
+=)
+>
+Ww
+a
+Ww
+S
+:
+a
+-
+=
+wi
+oO
+Zz
+<x
+x
+O
+
+#OCR2
+INSTRUMENT        AERODROME ELEV 681 FT                                                 KHON KAEN /
+APPROACH             HEIGHTS RELATED TO                                                Khon Kaen (VTUK)
+CHART - ICAO         THR RWY03 - ELEV 606 FT                                                        RNP RWY03
+WAYPOINT LIST
+RNP RWY03
+Waypoint Identifier                           Coordinates
+AKRET                  16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT                   16° 52' 59.94" N 102° 46' 54.83" E
+BILIL                  16° 13' 30.10" N 102° 45' 59.70" E
+UK603                  16° 23' 18.29" N 102° 43' 53.01" E
+EMRUT                 16° 00' 19.64" N 102° 35' 33.26" E
+IRNIP                   16° 24' 01.90" N 102° 55' 00.02" E
+KASDU                 16° 15' 31.42" N 103° 01' 26.79" E
+KASRA                 16° 17' 18.69" N 102° 39' 52.88" E
+MABDI                  16° 32' 18.99" N 102° 38' 22.37" E
+MOLVU             |     16° 43' 23.43" N 102° 42' 56.51" E
+OMBEV            |     16° 28' 07.88" N 102° 29' 32.12" E
+ONUVI             |     16° 32' 28.21" N 102° 26' 55.02" E
+|           SEDNO           |     16° 17' 33.31" N 103° 17' 07.18" E
+|             SUBNU             |     16° 21'07.11" N 102° 33' 45.75" E
+URBOM             |     16° 31' 31.58" N 103° 01' 25.31" E
+UK703             |     16° 27' 26.35" N 102° 46' 38.84" E
+a
+Ww
+Q
+Q
+xt
+oO
+oO
+KR
+x
+D
+Qa
+Zz
+xt
+oO
+Re)
+x
+D
+>
+Ww
+pm
+Ww
+3
+:
+oc
+-
+=
+uw
+o)
+Zz
+xt
+x=
+oe)

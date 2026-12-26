@@ -1,0 +1,128 @@
+                                                                                         APP      : 119.1, 274.5
+                                                                                                  : 120.3, 274.5
+                                                                                                  : 133.4, 274.5
+                     INSTRUMENT             AERODROME ELEV 8 FT                                   : 122.35, 274.5
+                                                                                                  : 124.35, 274.5                                          BANGKOK / Suvarnabhumi Intl (VTBS)
+                     APPROACH                HEIGHTS RELATED TO
+                                                                                                  : 125.2, 274.5
+                     CHART - ICAO           THR RWY19 - ELEV 4 FT                        ARR      : 121.1, 274.5                                                                                                               RNP RWY19
+                                                                                                  : 126.3, 274.5
+                                                                                         TWR      : 118.2, 262.5
+                                                                                                  : 119.0
+                                                                                         ARR ATIS : 133.6, 278.6
+
+                                                                    ELEV, ALT, AND HGT IN FEET
+                                       VTD6A
+                                                                                                                                              (IAF)
+                                                                    DIST IN NM                                                                                                                                        13
+                                        5000                                                                                                 LETMA                                                                      5°
+                                                                    BRG ARE MAG
+                                        GND                                                                                                 ALT 4000                                                                                    1800
+                                                                    VAR 0° 42' W (2025)                                              MAX IAS 220 KT                                                                   2300
+                                                                    ANNUAL CHANGE 0° 2' E                                                                                                                                                         31
+14°                                                                                                                                                                                                                       0°             M
+                                                                                                                                                                                                                                             N       0°
+
+                                                                                                                                                   195 T)
+                                                                                                                                                                                                                                        20
+00'                                                                                                                                                                                                                    05
+                                                                                                                                                                                                                                               00
+                                                                                                                                                          5.0 N °
+                                                                                                                                                                                                                                 342°
+                                                                                                                                                                                                                                             39
+ N                                                                                                                                              (194.4
+                         Baro-VNAV not authorized                                                                                                     °        M
+                                                                                                                                                                                                                       MSA 25 NM
+                               below +15°C                                                                                                                       (IF)                                                    ARP
+                                                                                                                                                               LAVOG
+                                                                                                                                         195 T)
+                                                                                                                                                              ALT 3000
+                                                                                                                                                5.0 N °
+                                  RNP APCH                                                                                           (194.4                                                      OBDIP
+                                                            VTR81                                                                           °        M                                          ALT 5000
+                                                             6000          VTBD                                                                                                                                            MNM
+                         VTD6B                               GND                                                                                       LOTMU                                                                    ALT 5
+13°                       5000                 VTR83                                                                                                  ALT 2000                                                                1
+                                                                                                                                                                                                                                     000         195°
+50'                       GND                   6000                                                                        (194.4
+                                                                                                                                                                                                                  015°    MAX MIN
+                                                                                                                                    5.1 N °
+                                                                                                                                                                                                                             IAS 2
+                                                                                                                                  ° T)
+                                                                                                                                 195
+ N                                              GND
+                                         VTR82                          VTR2                                                             M                                                                                        30 KT
+                                          6000                          6000
+                                                                                                                                                    (FAF)
+                                          GND                           GND
+                                                                                                                                                    BS790
+                        VTD47                  VTR80
+                                                                                                                   (194.4
+                                                                                                                                                                                                         015°T) NM
+                                                                                                                                                                                                        °
+                                                                                                                                                   ALT 1600                                           (014.6
+                                                                                                                           4.9 N °
+                         UNL                    6000                                                                                                                                                           10.1
+                        FL 120                  GND
+                                                                               VTR1                                      ° T)
+                                                                                                                        195
+                                                                               3000                         481                 M
+                         Simultaneous Independent Operation                    GND                         (477)                                                                                                BS605
+                                                                                                                                (MAPt)
+                         is authorized with RWY 20L/20R.                                                                                                                                                       ALT 4000
+                                                                                                                                BS791
+13°                                                                                                                                                                         )
+40'                                                                                                                                                                     °T
+                                                                                                                                                                  9.5
+                         LNAV procedures NOT authorized                                                                   DE019                             (05      0°
+                                                                                                                                                                  06.5 NM
+                                                                            Track 195° (194.4° T)
+ N                                                                            Distance 2.2 NM
+                         during simultanoeus operations                                                                                                           13
+                                                                                                                        DF
+
+                         Use of Flight Director (FD) or Autopilot (AP)
+                         providing RNP track guidance and FMS
+                                                                                                                                                                                 M
+                         function to intercept RWY centerline after                                                        BS604                                             N
+                         radar vectoring required.                                                               MAX IAS 210 KT                                         0
+                                                                                                                                                                        1                       SCALE 1: 500 000
+                         SPEED CONTROL :                                                                                                                                                         0                    5          10 KM
+13°
+                         Cross BS790 between 150 KT and 160 KT.
+30'                                                                                                                                                                                             1 0 1 2 3 4 5                                    NM
+ N
+                         Cross LOTMU at 180 KT.                                    Gulf of Thailand
+
+                     100° 20' E                     100° 30' E                     100° 40' E                                              100° 50' E                                                    101° 00' E
+
+
+                       MISSED APPROACH:                                    (MAPt)                            (FAF)                                                                                          (IF)
+                       No turn before MAPt.                                BS791                             BS790                                           LOTMU                                        LAVOG
+                       At MAPt, climb to DE019,                                                                                                                                  2000                                   3000
+                       then turn left to BS604,                                                                              1600                                               (1996)                                 (2996)
+                       turn left climb up to 4000 FT                                                                        (1596)                                                        195°
+                       at BS605, then turn left                                                              °)                           195°
+                       and proceed to OBDIP at                                                      %   (3.0                                                                                                                   RDH 50 FT
+                                                                    195°                       5.2       °
+                                                                                                     195
+                       minimum 5000 FT and hold
+                       or as directed by ATC.                                                                                                                                                                                  TA 11000
+
+                                                                                               OCA                                         800                                            800                                 ELEV 4 FT
+                                                                                   2.2               2.7                                        5.1                                       5.0                               (THR RWY19)
+                                                    NM FM THR                  0         2.2                      4.9                                               10.0                                       15.0
+
+
+
+
+CHANGE: LAVOG ALT.
+                            OCA/H               A          B        C          D          NM to NEXT WPT                                  2.2 NM                                 3 NM                    4 NM                            FAF
+                                                                                                                                                 750                              1005                  1320                         1600
+                        LNAV / VNAV                        600 (596)                       Altitude (Height)
+                                                                                                                                                (746)                            (1001)                (1316)                       (1596)
+                            LNAV                           750 (746)                           Ground speed                              knot                     70                 90         100            120              140                 160
+                                                                                           Rate of descent
+                     Circling (OCH AAL)         800 (792)           900 (892)                                                            ft/min                369                474           527            632              737                 843
+                                                                                           FAF-MAPt 5.2%
+

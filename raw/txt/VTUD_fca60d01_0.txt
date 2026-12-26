@@ -1,0 +1,115 @@
+                          INSTRUMENT                   AERODROME ELEV 579 FT                                                                                                     UDON THANI / Udon Thani (VTUD)
+                                                                                                                       APP : 126.2, 265.9
+                          APPROACH                      HEIGHTS RELATED TO                                             TWR : 122.5, 355.4
+                          CHART - ICAO                 THR RWY30 - ELEV 579 FT                                         GND : 121.9, 275.8                                                                                    RNP RWY30
+                                                                                                                       ATIS : 127.6
+
+
+
+
+                                   ELEV, ALT, AND HGT IN FEET                                                                                                                                                                        VT D64
+                                                                                                                                                                                                          180°
+17°                                                                                                           RNP APCH                                                                                                                UNL
+                                   DIST IN NM
+40'                                BRG ARE MAG                                                                                                                                                                                        GND
+                                                                                                                                                                                                3000              2000
+ N                                 VAR 0.87° W (2016)
+                                   ANNUAL CHANGE 0.01° W                                                                                                                                      090°                       270°
+                                                                                             Baro-VNAV not authorized
+                                                                                                   below +10°C                                                                                           3500
+                                                             715
+
+                                                                                                                                                                                                 MSA 25 NM
+                                                                                                                                                                                                   ARP
+
+
+
+17°
+30'
+                                                                                                                  OSPEK
+ N
+                            833                                                                                                                                                (IAF)
+                                                                                                                               (11
+                                                                                                                                     7.
+                                                                                  973                                      1 1°T)                                             ALDES
+                                                                                                                         10 18°
+                                                                                 (394)                                     .8
+                                                                                                                                 NM                                          ALT 5000
+                                                                                                                                                                        MAX IAS 230 KT
+                                                                                         (MAPt)
+                                                                                         UD304                      (FAF)
+                                                                                                                                                  7. 1
+                                                                                              (29
+                                                                                                    7. 1
+                                                                                                                    UD305                             °T)
+                                                                                                                                                        8°
+                                                                                                        °T)                                                  NM
+                                                                        827                   29                   ALT 2500                      (20   20
+17°                                                                    (248)                5.9    8°                                                       7.0
+                                                                                                  NM                                                         11
+                                              10 N
+20'                                                                                                                            (29                                 8°
+                                                                                                                                     7. 1
+ N                                             M
+                                                                                                                           29            °T)
+                                                                                                                         5.6     8°                                     778
+                                                                                                                                NM                      (29
+                                                                                                                                                              7.
+                                                                                                                                                      29 1°T)                              HOLDING
+                                                                                                (IF)                                                    8°
+                                                                                                                                                  5.0                                    MNM ALT 3500
+                                                                                              MUNUR                                                     NM
+                                                                                                                                                                                             1 MIN
+                                                                                                                             02 1°T)
+                                                                                              ALT 3500                                                                                   MAX IAS 230 KT
+                                                                                                                                      NM
+                                                                                                                           7.0 8°
+                                                                                                                          7.
+                                                                                           MAX IAS 230 KT                (02                                  (IAF)
+                                                                                                                                                             LATUR
+                                                                                                                                                            ALT 5000
+17°                                                   1768                                                                                         MAX IAS 230 KT
+10'                                                                 2218                                  (IAF)
+ N                                                                                                       OTLOR
+                                                                                                        ALT 5000
+                                                                       1821                       MAX IAS 230 KT                                                                             SCALE                1 :    500 000
+                                                                                                                                                                                          0               5               10 KM
+                                                             2014
+                                                                                                                                                                                          0     1    2        3    4     5      NM
+
+
+
+
+                                                     102° 40' E                          102° 50' E                                            103° 00' E                                     103° 10' E
+                                                                                                   (MAPt)
+                                  MISSED APPROACH :                                               LNAV only                                      (FAF)                                     (IF)
+                                  No turn before MAPt.                                             UD304                                         UD305                                    MUNUR
+                                  Climb on track 298° to 1500 FT,                                                                                                   2500                                  3500
+                                  then turn right direct to OSPEK.                                                                                                 (1921)                                (2921)
+                                  continue to ALDES then proceed to                                                                       (3.0
+                                                                                                                                              °)                                 298°
+                                                                                                                                                                                                                         RDH 50 FT
+                                                                                                                                     5.2%    °
+                                  MUNUR at minimum 3500 FT and
+                                                                                            298                                          298                                                                              TA 11000
+                                  hold or as directed by ATC.                                  °
+                                                                                                                                OCA                                           1400
+                                                                                                                                                                                                                        ELEV 579 FT
+                                                                                                                   1.6                    4.6                                 5.6                                       (THR RWY30)
+                                                                               NM FM THR                      0          1.6                           5.9                                     11.5
+
+
+
+
+CHANGE : REVISED CHART.
+                                    OCA/H                    A             B       C          D               NM to NEXT WPT 1.6 NM                                      2 NM        3 NM            4 NM                5 NM          FAF
+
+                                  LNAV/VNAV                                                                                                       1140                   1260        1575            1895                2210          2500
+                                                                           1140 (561)                             Altitude (Height)               (561)                  (681)       (996)          (1316)              (1631)        (1921)
+                                     LNAV
+                                                                                                                  Ground Speed                    knot                  70          90       100          120                140        160
+                           Circling* (OCH AAL)                             1300 (721)
+                                                                                                                  Rate of Descent
+                            *FOR CIRCLING RESTRICTIONS SEE VERSO                                                                                 ft/min                 369      474         527          632                737        843
+                                                                                                                  FAF-MAPt 5.2%
+

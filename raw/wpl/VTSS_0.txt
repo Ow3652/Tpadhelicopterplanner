@@ -1,0 +1,71 @@
+                                     STANDARD DEPARTURE CHART -           TRANSITION ALTITUDE                             SONGKHLA / Hat Yai Intl (VTSS)
+                                     INSTRUMENT (SID) - ICAO                   11000 FT                                                  RNAV RWY26
+
+                                                                                                                            DANDO1C ELREM1C ENVON1C
+                                                                                                                             KARMI1C KENNE1C NOBIT1C
+                                                                                                                            PADPA1C PIMER1C TAXEB1C
+
+
+
+
+                                                       WAYPOINT LIST
+
+                                                       RNAV RWY26
+
+
+                                                           Waypoint Identifier                       Coordinates
+
+
+                                                              DER RWY26                  06° 55' 51.50" N   100° 22' 49.91" E
+
+                                                                BOMRI                    06° 48' 55.17" N   100° 41' 08.68" E
+
+                                                                DANDO                    07° 30' 53.98" N   100° 20' 23.99" E
+
+                                                                  DUDIB                  06° 45' 22.75" N   100° 23' 27.25" E
+
+                                                                ELREM                    07° 26' 15.66" N   100° 06' 06.53" E
+
+                                                                ENVON                    07° 29' 33.35" N   100° 14' 06.25" E
+
+                                                                 KARMI                   06° 29' 40.00" N   100° 31' 21.00" E
+
+                                                                KENNE                    06° 43' 39.82" N   100° 41' 31.60" E
+
+                                                                  KIBAB                  07° 15' 35.92" N   100° 17' 55.59" E
+
+                                                                MEPIG                    07° 00' 43.85" N   100° 17' 04.66" E
+
+                                                                  NOBIT                  06° 51' 17.61" N   100° 48' 07.49" E
+
+                                                                OBMEM                    06° 50' 14.83" N   100° 18' 28.25" E
+
+                                                                PADPA                    07° 16' 59.86" N   099° 55' 31.86" E
+
+                                                                 PIMER                   07° 30' 44.98" N   100° 24' 48.60" E
+
+                                                                  SS210                  07° 11' 01.95" N   100° 03' 26.27" E
+
+                                                                  SS211                  07° 20' 18.91" N   100° 12' 42.05" E
+
+                                                                  SS212                  07° 22' 22.99" N   100° 16' 04.14" E
+
+                                                                  SS213                  07° 22' 32.54" N   100° 19' 02.91" E
+
+                                                                  SS214                  07° 22' 00.26" N   100° 20' 50.14" E
+
+                                                                  SS215                  06° 38' 49.97" N   100° 28' 32.74" E
+
+                                                                  SS216                  06° 39' 42.51" N   100° 35' 31.53" E
+
+                                                                  SS217                  06° 33' 30.60" N   100° 30' 10.46" E
+
+                                                                 TAXEB                   06° 46' 40.97" N   100° 46' 44.74" E
+
+                                                                VEVAM                    06° 55' 13.86" N   100° 17' 50.62" E
+
+
+
+
+CHANGE : NOBIT ADDED. CHART TITLE.
+

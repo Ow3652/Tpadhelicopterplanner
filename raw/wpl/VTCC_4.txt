@@ -1,0 +1,89 @@
+                                 STANDARD ARRIVAL CHART -      CHIANG MAI / Chiang Mai Intl (VTCC)
+                                 INSTRUMENT (STAR) - ICAO
+                                                                                    RNAV RWY36
+
+                                                            ENBAT2A MARNI2A PANTA2A PUMAM2A
+
+
+
+
+CHANGE: CANCEL GOGOP WAYPOINT.
+
+#OCR
+STANDARD ARRIVAL CHART - CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (STAR) - ICAO
+RNAV RWY36
+ENBAT2A MARNI2A PANTA2A PUMAM2A
+WAYPOINT LIST
+RNAV RWY36
+Pcs | ewan wwiewere
+ese | earwarn wrireare
+CC103 18° 31'24.87"N 099° 16 14.24"E Poe
+PUMAM 18° 08' 30.55" N 098°50' 01.09" E PU-MAM
+RIGTA 18° 25' 47.35" N 098°57' 43.27" E RIG- TAH
+UPDOS 18° 1413.13" N 099° 08' 40.07" E UP - DOS
+EK
+Zz
+O
+a
+x
+=
+Oo
+O
+o)
+fe)
+©)
+|
+Ww
+O
+z
+~¢
+oO
+wi
+o)
+z
+~¢
+x
+o
+
+#OCR2
+STANDARD ARRIVAL CHART -                                                     CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (STAR) - ICAO
+RNAV RWY36
+ENBAT2A MARNI2ZA PANTA2A PUMAM2A
+WAYPOINT LIST
+RNAV RWY36
+Waypoint Identifier                          Coordinates                             Pronunciation
+cc101               18° 19'22.85"N 099° 15' 46.88" E                 -
+CC102              18° 24' 32.38"N 099° 17' 38.32" E                 -
+CC103              18° 31'24.87"N 099° 16' 14.24" E                 -
+ENBAT                  18° 09' 41.04"N 099° 10' 04.36" E                EN - BAT
+MARNI                    18° 08' 36.14"N 099°05' 49.11"E                 MAR - NEE
+PANTA                   18° 13'51.17"N 099° 19'17.05"E                  PAN - TA
+PUKAT                     18° 25'46.17"N 099° 05' 05.03" E                   PU - KAT
+PUMAM                     18° 08' 30.55"N 098° 50' 01.09" E                   PU - MAM
+RIGTA                     18° 25' 47.35"N 098° 57' 43.27"E                   RIG - TAH
+UPDOS                   18° 14' 13.13"N 099° 08' 40.07" E                  UP - DOS
+EK
+Z
+(e)
+a
+z
+=
+a
+e)
+0)
+(e)
+Oo
+!
+uw
+O
+Zz
+xt
+O
+uw
+e)
+Zz
+xt
+x=
+(S)

@@ -1,0 +1,129 @@
+                                              STANDARD DEPARTURE CHART -   BANGKOK/Suvarnabhumi Intl (VTBS)
+                                              INSTRUMENT (SID) - ICAO                       RNAV RWY02L
+                                                                             ALBOS3F BONVO3F BUT3F DOSBU3F
+                                                                               GOMES3F HHN3F KASNI3F LIPLI3F
+                                                                            NOBER3F NUNLI3F OLVUK3F PASTO3F
+                                                                             REGOS3F RYN3F SELKA3F SEMBO3F
+                                                                           TARED3F UKERA3F UGUVO3F VANKO3F
+
+
+
+
+CHANGE: CHART TITLE. BS145 AND BS146 ADDED.
+
+#OCR
+STANDARD DEPARTURE CHART - BANGKOK/Suvarnabhumi Intl (VTBS)
+INSTRUMENT (SID) - ICAO RNAV RWY02L
+ALBOS3F BONVO3F BUT3F DOSBU3F
+GOMES3F HHN3F KASNI3F LIPLI3F
+NOBER3F NUNLI3F OLVUK3F PASTO3F
+REGOS3F RYN3F SELKA3F SEMBO3F
+TARED3F UKERA3F UGUVO3F VANKO3F
+WAYPOINT LIST
+RNAV RWY02L
+DER RWY02L 13° 42'00.68"N 100° 44' 18.41" E KASNI 13° 04'50.17"N 100° 40' 41.88" E
+ALBOS 14° 44'41.70"N 101°01' 41.90" E LIPLI 14° 10'27.65"N 101° 57'56.34" E
+ANRIP 14° 27' 48.15" N 100° 18' 33.08" E NOBER 15° 16' 35.60" N 100° 40' 06.00" E
+ASANI 13° 50' 56.59" N 100° 58' 29.21" E NOKUK 13° 04' 55.65" N 100° 48' 53.99" E
+BONVO 13° 44' 10.47" N 099° 46' 06.72" E NUNLI 14° 51'27.45"N 099° 23' 03.60" E
+BS124 13° 14'09.80" N 100° 52' 07.86" E OBMAR 13° 58' 53.52" N 100° 03' 54.64" E
+BS125 13° 11'54.24"N 100° 53' 50.73" E OLVUK 14° 39' 28.38" N 100° 12' 40.23" E
+BS126 13° 40' 53.94" N 101° 14' 15.09" E PASTO 14° 00' 04.50" N 099° 30' 06.94" E
+BS129 13° 45' 37.37" N 100° 45' 29.11" E POTEP 13° 41'54.24"N 100° 04' 50.87" E
+BS130 13°51'01.92"N 100° 46' 54.51" E REGOS 12° 00'06.50"N 100° 34' 54.30" E
+BS131 13° 57' 31.70" N 100° 48' 37.19" E RIVDU 14° 42' 35.67"N 100° 20' 18.57" E
+BS132 14° 04'00.08"N 100° 41' 36.52" E 12° 46' 48.30" N 101° 40'41.70"E
+BS133 14° 05' 32.89" N 100° 31' 27.62" E SABIS 12° 59' 58.53" N 100° 11' 24.53" E
+BS134 14° 07' 10.86" N 100° 20' 41.56" E SAMVA 13° 33' 10.56" N 101° 03' 27.30" E
+BS135 14° 02' 43.11" N 100° 49' 59.32" E SEMBO 14° 53'59.16"N 100° 15' 47.92" E
+BS136 14° 18'48.67"N 100° 54' 15.03" E SELKA 14° 20' 20.06"N 101° 53' 10.73" E
+BS137 14° 22' 38.81" N 100° 39' 04.16" E SUPIS 13° 38' 43.46"N 101° 04'58.79" E
+BS138 14° 25' 58.19" N 100° 25' 48.74" E SUSVU 13° 20' 33.99" N 100° 59' 59.73" E
+BS145 13° 45' 31.78" N 101° 09' 59.26" E TARED 14° 26' 19.52" N 099° 31' 28.87" E
+BS146 13° 50' 56.54" N 101° 03' 37.53" E TEMPO 14° 11'00.89"N 099° 55' 11.97" E
+12° 40'00.02"N 101°00'01.71"E TUPKA 13° 20' 22.25"N 100° 11' 34.96" E
+a BUTBI 13° 45' 33.49" N 101° 01' 20.98" E UKERA 12° 02'07.25"N 100° 01' 09.59" E
+a
+a DOSBU 13° 52' 40.26" N 101° 50' 01.98" E UGUVO 15° 08' 34.84" N 100° 11' 40.60" E
+< GOMES 13° 24'06.10"N 101° 35' 05.70" E VANKO 12° 35' 11.05" N 099° 45' 37.55" E
+ep)
+Zz
+tf
+9)
+as
+ep)
+a
+wi
+—
+FE
+=
+=
+ag
+xt
+x=
+O
+wi
+oO
+Zz
+xt
+x=
+O
+
+#OCR2
+STANDARD DEPARTURE CHART -                                                       BANGKOK/Suvarnabhumi Intl (VTBS)
+INSTRUMENT (SID) - ICAO                                                                                                          RNAV RWY02L
+ALBOS3F BONVO3F BUT3F DOSBU3F
+GOMES3F HHN3F KASNI3F LIPLI3F
+NOBER3F NUNLI3F OLVUK3F PASTO3F
+REGOS3F RYN3F SELKA3F SEMBO3F
+TARED3F UKERA3F UGUVO3F VANKO3F
+WAYPOINT LIST
+RNAV RWY02L
+Waypoint Identifier                              Coordinates                              Way point Identifier                              Coordinates
+DER RWY02L              13° 42'00.68"N 100° 44' 18.41" E                  KASNI                  13° 04'50.17"N 100° 40' 41.88" E
+ALBOS                14° 44'41.70"N 101°01'41.90"E                 LIPLI                 14° 10'27.65"N 101° 57'56.34"E
+ANRIP                14° 27'48.15"N 100° 18' 33.08" E               NOBER                15° 16'35.60" N 100° 40' 06.00" E
+ASANI                     13° 50'56.59"N 100° 58' 29.21" E                     NOKUK                    13° 04'55.65"N 100° 48' 53.99" E
+BONVO               13° 44'10.47"N 099° 46'06.72"E                NUNLI                14° 51'27.45"N 099° 23' 03.60" E
+BS124                    13° 14'09.80" N 100° 52' 07.86" E                   OBMAR                   13° 58'53.52"N 100° 03' 54.64" E
+BS125                13° 11'54.24"N 100° 53' 50.73" E                OLVUK               14° 39' 28.38" N 100° 12' 40.23" E
+BS126                13° 40' 53.94" N 101° 14' 15.09" E               PASTO               14° 00' 04.50" N 099° 30' 06.94" E
+BS129                13° 45' 37.37" N 100° 45' 29.11" E                POTEP                13° 41'54.24"N 100° 04' 50.87" E
+BS130                    13° 51'01.92"N 100° 46' 54.51" E                   REGOS                   12° 00'06.50"N 100° 34' 54.30" E
+BS131                13° 57' 31.70" N 100° 48' 37.19" E                RIVDU                14° 42' 35.67" N 100° 20' 18.57" E
+BS132                14° 04'00.08"N 100° 41' 36.52" E                 RYN                 12° 46' 48.30"N 101° 40'41.70"E
+BS133                     14° 05' 32.89" N 100° 31' 27.62" E                     SABIS                     12° 59'58.53"N 100° 11' 24.53" E
+BS134                    14° 07' 10.86" N 100° 20' 41.56" E                   SAMVA                   13° 33'10.56"N 101° 03'27.30"E
+BS135                14° 02' 43.11" N 100° 49' 59.32" E               SEMBO               14° 53'59.16"N 100° 15' 47.92" E
+BS136                  14° 18'48.67"N 100° 54' 15.03" E                  SELKA                  14° 20'20.06"N 101° 53' 10.73" E
+BS137                     14° 22' 38.81" N 100° 39'04.16"E                     SUPIS                     13° 38' 43.46"N 101° 04'58.79"E
+BS138                     14° 25' 58.19" N 100° 25' 48.74" E                    SUSVU                    13° 20' 33.99" N 100° 59' 59.73" E
+BS145                  13° 45' 31.78" N 101° 09' 59.26" E                  TARED                  14° 26'19.52"N 099° 31' 28.87" E
+BS146                    13° 50' 56.54" N 101° 03' 37.53" E                   TEMPO                   14° 11'00.89"N 099° 55'11.97" E
+BUT             12° 40' 00.02" N 101°00'01.71"E           TUPKA           13° 20' 22.25"N 100° 11'34.96" E
+a                                BUTBI                    13° 45' 33.49" N 101° 01' 20.98" E                   UKERA                   12° 02'07.25"N 100° 01'09.59" E
+Q
+a                                 DOSBU                    13° 52' 40.26" N 101° 50' 01.98" E                    UGUVO                    15° 08' 34.84" N 100° 11' 40.60" E
+<                                GOMES                    13° 24'06.10"N 101° 35'05.70"E                    VANKO                    12° 35' 11.05" N 099° 45' 37.55" E
+5                                   HHN                       12° 38'04.04"N 099° 57'04.23"E
+Zz
+<x
+To)
+z
+)
+fan}
+wi
+—
+FE
+=
+—
+ag
+<t
+=
+Oo
+uw
+0)
+Zz
+<x
+=
+oO

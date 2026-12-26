@@ -1,0 +1,88 @@
+INSTRUMENT                AERODROME ELEV 540 FT                                                                                PHRAE / Phrae (VTCP)
+APPROACH                   HEIGHTS RELATED TO
+CHART - ICAO              THR RWY19 - ELEV 537 FT
+                                                                                                                                              RNP RWY19
+
+
+
+
+  TABULAR DESCRIPTION
+   RNP RWY19
+
+    Serial     Path                                            Course       Magnetic    Distance   Turn      Altitude   Speed        VPA/      Navigation
+                            Waypoint Identifier   Flyover
+   Number    Descriptor                                       ° M (° T)     Variation     (NM)   Direction    (FT)       (KT)        TCH      Specification
+
+    010           IF             OTBAD               -            -           +1.2            -      -       +8000        -            -      RNP APCH
+
+    020           TF              CP913              -      050° (048.3°)     +1.2           5.2     -       +8000        -            -      RNP APCH
+
+    030           TF          (IAF) BELEB            -      050° (048.3°)     +1.2           5.8     -       +6000        -            -      RNP APCH
+
+    040           TF           (IF) GOLAM            -      097° (095.5°)     +1.2           6.0     -       +5000      -170           -      RNP APCH
+
+
+
+    010           IF             SUNGO               -            -           +1.2            -      -       -8000        -            -      RNP APCH
+
+    020           TF           (IAF) PULIS           -      255° (253.4°)     +1.2           6.1     -       +6000        -            -      RNP APCH
+
+    030           TF           (IF) GOLAM            -      277° (275.6°)     +1.2           6.0     -       +5000      -170           -      RNP APCH
+
+
+
+    010           IF              AIZAK              -            -           +1.2            -      -       +10000       -            -      RNP APCH
+
+    020           TF              CP915              -      327° (325.7°)     +1.2           8.8     -       +10000       -            -      RNP APCH
+
+    030           TF              CP914              -      007° (005.6°)     +1.2           11.1    -       +8000        -            -      RNP APCH
+
+    040           TF           (IAF) PULIS           -      007° (005.6°)     +1.2           10.0    -       +6000        -            -      RNP APCH
+
+    050           TF           (IF) GOLAM            -      277° (275.6°)     +1.2           6.0     -       +5000      -170           -      RNP APCH
+
+
+
+    010           IF             IDKOR               -            -           +1.2            -      -       +10000       -            -      RNP APCH
+
+    020           TF              CP915              -      008° (006.7°)     +1.2           22.3    -       +10000       -            -      RNP APCH
+
+    030           TF              CP914              -      007° (005.6°)     +1.2           11.1    -       +8000        -            -      RNP APCH
+
+    040           TF           (IAF) PULIS           -      007° (005.6°)     +1.2           10.0    -       +6000        -            -      RNP APCH
+
+    050           TF           (IF) GOLAM            -      277° (275.6°)     +1.2           6.0     -       +5000      -170           -      RNP APCH
+
+
+
+    010           IF           (IF) GOLAM            -            -           +1.2            -      -       +5000      -170           -      RNP APCH
+
+    020           TF          (FAF) CP912            -      187° (185.6°)     +1.2           8.1     -       @2500        -            -      RNP APCH
+
+    030           TF       (MAPt@THR19)CP911        Y       187° (185.5°)     +1.2           5.6     -       @587         -         -3.2/50   RNP APCH
+
+    040           CA                 -               -      187° (185.5°)     +1.2            -      -       +2000      -200           -      RNP APCH
+
+    050           DF           (IF) GOLAM            -            -           +1.2            -      R       + 5000       -            -      RNP APCH
+
+    060           HM           (IF) GOLAM           Y       187° (185.6°)     +1.2      1 minute     L       +5000      -170           -      RNP APCH
+
+
+
+  WAYPOINT LIST
+   RNP RWY19
+
+   Waypoint Identifier                     Coordinates                      Waypoint Identifier                   Coordinates
+
+          AIZAK              17° 53' 02.46" N        100° 20' 40.03" E            CP915             18° 00' 22.95" N          100° 15' 26.45" E
+
+          BELEB              18° 22' 36.31" N        100° 05' 02.03" E            GOLAM             18° 22' 01.48" N          100° 11' 18.80" E
+
+          CP911              18° 08' 20.08" N        100° 09' 55.31" E            IDKOR             17° 38' 09.69" N          100° 12' 43.33" E
+
+          CP912              18° 13' 55.83" N        100° 10' 29.41" E            OTBAD             18° 15' 14.17" N          099° 56' 22.32" E
+
+          CP913              18° 18' 43.98" N        100° 00' 28.79" E               PULIS          18° 21' 26.45" N          100° 17' 35.53" E
+
+          CP914              18° 11' 26.94" N        100° 16' 34.21" E            SUNGO             18° 23' 11.99" N          100° 23' 45.83" E
+

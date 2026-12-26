@@ -1,0 +1,64 @@
+                                                                 95                                                                        KRABI/Krabi (VTSG)
+                                                                                                                                                  RNP RWY32
+
+
+
+
+                    RNP RWY32
+
+
+                     Serial     Path                                         Course       Magnetic    Distance     Turn      Altitude   Speed    VPA/        Navigation
+                                           Waypoint Identifier   Flyover
+                     Number   Descriptor                                     ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)    TCH        Specification
+
+                      010         IF          BELMI (IAF)             -          -          +0.4         -           -       +5000       -230       -        RNP APCH
+
+                      020        TF            MUNIA (IF)             -    231°(230.6°)     +0.4        10.0         -        2500       -230       -        RNP APCH
+
+
+
+                      010         IF          ROSIC (IAF)             -          -          +0.4         -           -       +3100       -230       -        RNP APCH
+
+                      020        TF              BENJA                -    051°(050.6°)     +0.4        6.0          -       +3100       -230       -        RNP APCH
+
+                      030        TF            MUNIA (IF)             -    051°(050.6°)     +0.4        7.0          -        2500       -230       -        RNP APCH
+
+
+
+                      010         IF           MUNIA (IF)             -          -          +0.4         -           -        2500       -230       -        RNP APCH
+
+                      020        TF           SG002 (FAF)             -    321°(320.6°)     +0.4        5.0          -       @2200        -         -        RNP APCH
+
+                      030        TF          SG001 (MAPt)             Y    321°(320.6°)     +0.4        4.6         L         @620        -     -3.2 / 50    RNP APCH
+
+                      040        DF           ROSIC (IAF)             -          -          +0.4         -          L        +3100       -210       -        RNP APCH
+
+                      050        HM           ROSIC (IAF)             Y    051°(050.6°)     +0.4      1 minute      R        +3100       -230       -        RNP APCH
+
+
+
+
+                    RNP RWY32
+
+
+
+                      Waypoint Identifier                                       Coordinates
+
+
+                              BELMI                         08° 02' 57.62" N                  099° 14' 40.22" E
+
+                              ROSIC                         07° 48' 17.81" N                  098° 56' 45.33" E
+
+                              BENJA                         07° 52' 07.39" N                  099° 01' 25.62" E
+
+                              MUNIA                         07° 56' 35.16" N                  099° 06' 52.74" E
+
+                              SG002                         08° 00' 28.17" N                  099° 03' 40.92" E
+
+                              SG001                         08° 04' 02.51" N                  099° 00' 44.40" E
+
+
+
+
+CHANGE : AD ELEV.
+

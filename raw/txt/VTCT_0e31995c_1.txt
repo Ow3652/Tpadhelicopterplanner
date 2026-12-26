@@ -1,0 +1,32 @@
+                                      INSTRUMENT     AERODROME ELEV 1280 FT                                                      CHIANG RAI /
+                                      APPROACH          HEIGHTS RELATED TO                                  Mae Fah Luang-Chiang Rai Intl (VTCT)
+                                      CHART - ICAO    THR RWY03 - ELEV 1280 FT
+                                                                                                                              ILS or LOC z RWY03
+
+
+
+
+                                                                   Fix / Point                           Coordinates
+
+                                                          (IF)
+                                                                                 17.8D ICTR   19° 42' 22.84" N   099° 44' 20.05" E
+                                                         REDIP
+
+                                                       (FAP/FAF)
+                                                                                 9.0D ICTR    19° 50' 06.49" N   099° 48' 51.27" E
+                                                         CT034
+
+                                                     (MAPt @ THR03)
+                                                                                 1.8D ICTR    19° 56' 25.74" N   099° 52' 33.61" E
+                                                         CT033
+
+                                                       LOC/DME                     ICTR       19° 57' 59.55" N   099° 53' 28.59" E
+
+
+                                                          GP                         -        19° 56' 32.54" N   099° 52' 42.63" E
+
+
+
+
+CHANGE: LOC/DME AND GP COORDINATES.
+

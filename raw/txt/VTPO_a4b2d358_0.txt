@@ -1,0 +1,143 @@
+               INSTRUMENT                AERODROME ELEV 184 FT                                                                                                                             SUKHOTHAI / Sukhothai (VTPO)
+               APPROACH                   HEIGHTS RELATED TO                                                                         APP : 120.7
+                                                                                                                                                                                                                                               RNP RWY36
+               CHART - ICAO              THR RWY36 - ELEV 183 FT                                                                     TWR : 122.9
+
+   17°
+   30'
+    N                                                                                                                                                     Missed Approach
+                 2605                                                                                                                                                                                           (IAF)
+                                                                                                                                                          MAX IAS 210 KT
+                                                                                                                                                                                                               IGEMU
+                                               1496                                                                                                                                                           ALT 5200
+                                                                                                                      1066
+                                                       200
+                     2283
+                                             MAX          168°
+                                                 ALT 5
+                                                                     1234
+
+                                              MNM MIN                                                                                                                  1
+
+
+
+
+                                                 1
+                                                                                                                                                                                                                                RNP APCH
+                                                       30 KT
+                                                                         (IAF)
+                                        348°
+                                                 IAS 2
+                  1906                                                  VEGTO
+   17°
+                                                                       ALT 5200                                                                                                                    0
+
+
+
+
+   20'
+    N
+
+                                                                                                                                                                                                                    M
+                                                                                                                                                                                                               10 N
+                                     1398
+                                                                                                                                                            331
+                                                                                                            (MAPt)                                         (148)
+                                                                                                            PO102
+                 2402
+                                                                                                                                                                                                                 N
+
+
+
+
+                                                                                                                                                            345
+   17°                                                                                                                                                     (162)
+
+
+                                                                                                                                             (001.1°T)
+                                                                                                                            6.5 NM
+   10'
+    N                                                                                                                                002°                                                                 M
+
+
+
+
+                                                                                   (167.0
+                      1332                                                                                                                                (FAF)
+                                                                         19.8
+                                                                                168°                                                                                         (183.4°T)   184°   25.2 NM
+                 ELEV, ALT, AND HGT IN FEET                                                                                                              PO101
+                                                                                       °T)
+                                                                            NM                                                                          ALT 2300
+                 DIST IN NM
+                 BRG ARE MAG
+
+                                                                                                                                            (001.1°T)
+                                                                                                                            5.1 NM   002°
+                 VAR 0° 53' W (2025)
+                 ANNUAL CHANGE 0° 2' E                            ATPAT                            (091.1°T)                                                    (271.2°T)                                 GOSRU
+                                                                 ALT 5200                           092°                                                           272°                                   ALT 3500
+                                                                                                   7.0 NM                                                         7.0 NM
+   17°
+   00'
+    N
+                                                                                                                  )                                               (IF)
+                                                                                                                 .4°T
+                                                                                                                        13.3 °
+                                                                                                                      019                                        VASBI
+                                                                                                               (018
+                                                                                                                            NM                                  ALT 3000                                                14
+                                             1260                                                                                                                                                                          5°
+                                                                     2179                                                                                                                                                               3700
+
+                                                                                                                                                                                                                        5200                   290
+                                                                                                                                                                                                                                                  °
+                                                                       3888                                                                                                                                                             2700
+                                                                                                                                                                                                                                 005°
+   16°                                                                           °
+   50'                           1896                                         199        ALT                     (IAF)
+                                                                                                                                                                                                                         MSA 25 NM
+    N                                                                                        700                KIMET
+                                                                                  MAX 1 MIN 0                  ALT 7000                                                                                                    ARP
+                                                                                       IAS
+                                                                                MNM        230      °
+                          SCALE 1 : 500 000                                        019         KT
+                                                                                                                            VT D461
+                      0          5           10 KM                                                                           6500                                              Baro-VNAV
+                                                                                                                             GND                                       not authorized below +10° C
+                      0 1 2 3 4 5                  NM                                        Y32
+
+
+
+                          099° 30' E                                   099° 40' E                                                    099° 50' E                                                               100° 00' E
+                TA 11000         RDH 50 FT                                                                        (MAPt)
+                                                                                                                 LNAV only
+                                                                                                                                                                      MISSED APPROACH :
+                  (IF)                                         (FAF)
+                 VASBI 3000                                                                                       PO102                                               No turn before MAPt.
+                                                               PO101
+                                                                                                                                                                      Speed restricted to
+                                     002°                              2300                                                                                           MAX IAS 210 KT until after turn.
+                                                                            5.2%                                                                                      Climb on track 002° to 3700 FT, then
+                                                                                       (3.0
+                                                                                002          °)
+                                                                                       °                                                                              turn left direct to VEGTO at 5200 FT
+                                                                                                                                                                      and hold or as directed by ATC.
+                                     800                                                      OCA                                      002°                                                                                                ELEV 183 FT
+                                       5.1                                             5.3                        1.2                                                                                                                      (THR RWY36)
+                   11.6                                          6.5                                       1.2               0                  NM FM THR
+
+                        OCA/H                       A            B        C                 D        NM to NEXT WPT                                       FAF       6 NM                 5 NM                 4 NM              3 NM       2 NM       1.2 NM
+
+
+
+
+CHANGE: PDR.
+                                                                                                                                                          2300       2125           1810                       1495          1180           865        600
+                    LNAV/VNAV                                    500 (317)                              Altitude (Height)
+                                                                                                                                                         (2117)     (1942)         (1627)                     (1312)         (997)         (682)      (417)
+                          LNAV                                   600 (417)                              Ground Speed                                       knot            70                   90                   100         120           140     160
+                                                                                                      Rate of descent
+                  Circling (OCH AAL)                800 (616)               910 (726)                                                                     ft/min           369              474                      527         632           737     843
+                                                                                                           5.2%
+

@@ -1,0 +1,163 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT APP : 125.1 RANONG / Ranong (VTSR)
+APPROACH HEIGHTS RELATED TO TWR: 122.25 , 236.6
+. _ ATIS : 126.475
+CHART - ICAO THR RWY02 - ELEV 40 FT ILS or LOC y RWY02
+é Yi
+SR002 ‘a 4700
+ELEV, ALT AND HGT IN FEET Missed Approach R-009 / 5.0 D RAN i
+DIST IN NM MAX IAS 210 KT ALT 2000 ~<—270°
+BRG ARE MAG Li® MAX IAS 170 KT }
+VAR 0° 30' W (2025) X74 oi / 5700
+ANNUAL CHANGE 0° 2'E / &
+Va AN LOC <
+09° y , Cogs | 110-5 MHz MSA 25 NM
+50' GP/DME W 4 ee S IRAN 3° RAN
+N 329.6 MHz He i mm. =
+CH 42X Y *\ BZ (IAF) VOR, DME
+ome © REQUIRED
+IRAN gE |/7 Pa eanona.
+, VOR/DME
+6” (MAPt) 113.4 MHz
+CH81X
+yr 08 SROZS ome VT D59
+09° x reat val O Oe RAN os Areat
+ps2 ) 2 ° UNL
+40 apr? D Vv 3199 GND
+N © i~)
+1‘
+iv) .
+(IAF) *® NS
+SUDEX Vy %) oS . oe 0541 (IAF)
+R-251/17.0DRAN © y ye Baik
+ALT 5000 on Ps 7.2 D IRAN U
+— ) ALT 2300 s R-140 / 17.0 D RAN
+/ ~~ s o* ALT 7000 ¢
+Turn Initiation J RC \9° 2510
+09° within 13.0D RAN Y BN . e
+30' y « 2100
+N (IF) ; SR028 +
+OLBUN SR027 R-165 / 15.0 D RAN Z
+wi 12.6 D IRAN R-180/15.0DRAN \ ALT 7000
+V yy R-204 / 13.0 D RANS @ ALT 5500 ‘MAX IAS 200 KT
+Oo
+Andaman Sea ALT 3500 zs Daas “poe ¢
+MAXIAS 200KT 2 ,
+SCALE 1 : 500 000 (IAF) \ & .
+09° 0 5 10 KM ADLIX L
+on R-190 / 22.1 D RAN hep
+ALT 6000 4 bP
+N 012 3 45 6 6 ae
+yp
+a
+098° 10'E 098° 20'E 098° 30'E 098° 40'E 098° 50'E
+(MAPt)
+(IF) (FAP/FAF) LOC only
+OLBUN SR022 SR021 SR002 MISSED APPROACH :
+No turn before MAPt.
+Speed restricted to
+GP/DME MAX IAS 170 KT until after turn.
+3500 AL At MAPt, turn left climb to intercept
+= R-009 RAN VOR and proceed to
+Q2gqo_ 2300 “*\SR002 at minimum 2000 FT,
+RDH 50 ft \ GP 5 9, vy Then turn left to intercept outbound
+0- % (3.0%) 09 _-—-— — R-251 and proceed to SUDEX at
+TA 11000 2300 24° — snd ROO) — 5000 FT and hold or as directed by
+ELEV 40 FT OCA te
+(THR RWY02)
+12.6 7.2 3.1. 2.4 0.2 0 5.0 DME FM GP/DME
+12.4 7.0 2.9 2.2 0 NM FM THR
+Distance
+OCA/H A B Cc D 5 (IRAN) FAF 7D 6D 5D 4D | 31D
+Straight-in CAT I 930 (890) * oO Altitude 2300 2240 1920 1605 1290 1000
+Approach © | (Height) | (2260) | (2200) | (1880) | (1565) | (1250) | (960)
+bE ak
+ae LOC only 1000 (960) Ground Speed | knot | 70 90 | 100 | 120 | 140 | 160
+aa
+S| Circling (OCH AAL) NOT AUTHORIZED Rate one ftmin| 369 | 474 | 527 | 632 | 737 | 843
+Ww
+z NOTE: * OCA/H 550 (510) FT of ILS procedure can be achieved for all aircraft categories
+3) which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+Zz ** OCA/H 610 (570) FT of LOC only procedure can be achieved for all aircraft categories
+= which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+O
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT            APP : 125.1                    RANONG / Ranong (VTSR)
+APPROACH         HEIGHTS RELATED TO               TWR : 122.25 , 236.6
+.                      _                        ATIS : 126.475
+CHART - ICAO     THR RWY02 - ELEV 40 FT                                                           ILS or LOC y RWY02
+                                                                                    SR002                    ot       4700
+ELEV, ALT AND HGT IN FEET              Missed Approach                R-009 / 5.0 D RAN             i
+DIST IN NM                                      MAX IAS 210 KT                        ALT 2000                                              —<—270"
+BRG ARE MAG                                                         =       MAX IAS 170 KT                                      }
+VAR 0° 30' W (2025)                                                              X74                         oi                    / 5700
+ANNUAL CHANGE 0° 2'E                                                              /                     toc                        g
+09°                                                                 VA                  AN       ©5085     110.5 MHz                 MSA 25 NM
+50'                                                                       1224                   1345 @                                ome                        RAN
+CH 42X                                                        *\ Ee             (IAF)                   VOR, DME
+ome                                                       ©                                      REQUIRED
+IRAN 3/7                                                Pa eanona.
+,                                                            VOR/DME
+6”                                                              (MAPt)             113.4 MHz
+CH81X
+yr 08                                                                          SROZS                         ome                 VT D59
+09°              x reat   val                    O                           Oe        RAN os               Areat
+                      ps2                           )                      2           °                                           UNL
+40                apr?                                  D                    Vv            3199                                       GND
+N                   ot”                                                       [.)
+dar) /“O                                    NS
+SUDEX Vy     %)                         oS        . oe                           0541     (IAF)
+R-251/17.0DRAN ©       y              v=
+——            »  /               oa          7.2 DIRAN                                 UPMIK
+ALT 5000                  ;                                    ALT 2300               «             R-140 / 17.0 D RAN
+/                        ai         oe?                    ALT 7000 ¢
+Turn Initiation              J                              RC  \9°                                          2510
+09°                                         within 13.0D RAN           Y                                    BN                               .                e
+30'                                                           J                                                           «          2100
+N                                                       (IF)                                          ;         SR028 +
+OLBUN                     SR027              R-165 / 15.0 D RAN
+wi                       12.6 D IRAN          R-180/15.0DRAN \     ALT 7000
+SLLLLLL LLL                     R-204 / 13.0 DRANsS ro       ALT 5500          = MAX IAS 200 KT
+Oo
+Andaman Sea                                  ALT 3500        zs     Daas “poe ¢
+MAXIAS 200KT 2                      ,
+SCALE 1 : 500 000                                 (IAF)          \                 &                .
+09°         0        5        10 KM                     ADLIX                                                                        L
+30          !  | !  | H  I!  F |  } |                  R-190 / 22.1 D RAN                            a                                  2352
+ALT 6000                     4
+N          012 3 45 6                            6            ae
+P,P
+yer                                      ny s            7
+098° 10'E                 098° 20'E                 098° 30'E                 098° 40'E                 098° 50'E
+(MAPt)
+(IF)                        (FAP/FAF)            LOC only
+OLBUN                      SR022               SR021                          SR002 MISSED APPROACH :
+No turn before MAPt.
+Speed restricted to
+GP/DME                            MAX IAS 170 KT until after turn.
+3500 AL                                                                                              At MAPt, turn left climb to intercept
+=                                                                       R-009 RAN VOR and proceed to
+Q2gqo_ 2300                                                          “*\SR002 at minimum 2000 FT,
+RDH 50 ft                                   \   GP 5 9,                                               vy     Then turn left to intercept outbound
+0-  % (3.0%)             09       _-—-— —          R-251 and proceed to SUDEX at
+TA 11000                 2300                  24° — snd  ROO) —                          5000 FT and hold or as directed by
+ELEV 40 FT                                              OCA          pee
+(THR RWY02)
+12.6                           7.2              3.1. 2.4     0.2 0                     5.0      DME FM GP/DME
+12.4                           7.0              2.9 2.2      0                                 NM FM THR
+Distance
+OCA/H           A       B       Cc       D     5      (IRAN)       FAF     7D     6D     5D     4D    3.1D
+Straight-in    CAT I               930 (890) *               oO       Altitude       2300     2240     1920     1605     1290     1000
+Approach                                                     © (Height) | (2260) | (2200) | (1880) | (1565) | (1250) | (960)
+bE                                                       RK
+be            LOC only                    1000 (960)               |   Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+aa
+Circling (OCH AAL)          NOT AUTHORIZED        |  Rate one   ftmin| 369 | 474 | 527 | 632 | 737 | 843
+lw
+z      NOTE: * OCA/H 550 (510) FT of ILS procedure can be achieved for all aircraft categories
+3)               which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+Zz               ** OCA/H 610 (570) FT of LOC only procedure can be achieved for all aircraft categories
+=               which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+oO

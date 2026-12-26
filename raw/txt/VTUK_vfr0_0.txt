@@ -1,0 +1,75 @@
+                                                                                                                                                                                                  APP : 123.4, 240.0 MHz
+                                  VFR ENTRY                                                          AERODROMELEV
+                                                                                                    AERODROME    ELEV 681
+                                                                                                                    670 FTFT                                                                      TWR : 122.25, 236.6 MHz                                                         KHON KAEN /
+                                  PROCEDURE                                                            HEIGHTS RELATED
+                                                                                                     HEIGHTS RELATED TO TO                                                                                                                                                    Khon Kaen (VTUK)
+                                                                                                        AERODROME ELEV                                                                            GND: 121.9 MHz
+                                  CHART                                                                AERODROME ELEV                                                                             ATIS: 126.85 kHz                                                                   RWY03/21
+                                                                                                                                                                                                                                                                                      (NORTH)
+
+
+
+                                                                                                                                                                                                                       LEGEND                                  ELEV,  ALTAND
+                                                                                                                                                                                                                                                               ELEV, ALT   AND HGT
+                                                                                                                                                                                                                                                                                HGTIN    IN FEET
+                                                                                                                                                                                                                                                                                              FEET
+                                                                                                                                                                                                                                                                1ST IN
+                                                                                                                                                                                                                                                               DIST IN NM
+                                                                                                                                                                                                                                                                        NM
+                                                                                                                                                                                                   ····®···· Visual flight path                                 RG ARE
+                                                                                                                                                                                                                                                               BRG  ARE MAG
+                                                                                                                                                                                                                                                                          MAG ---.....
+                                                                                                                                                                                                                                                                         ° W (2025)
+                                                                                                                                                                                                               compulsory with radio                                0.80
+                                                                                                                                                                                                                                                               VAR 0°  59' W (2016) "'-----­
+                                                                                                                                                                                                               communication requirement                       ANNUAL CHANGE 0°        0.01'° EW
+                                                                 VTD63
+                                                                                                                                                                                                      .A.      Compulsory VFR reporting point
+
+                                                                  Area 2                                                                                                                              �        On request VFR reporting point
+                                                                ALT10000                                                                                                                           - - - Aerodrome traffic circuit
+                                                                   GND
+                                                                                                                                                                                                   --lt--tt- Railroad
+                                                                                                                              QPOINT        1/                                                     -- Road
+                                                                                                         D--00         R-333 / 20.5D KKN
+                                                                                                             i�¾
+                                                                                                                       '1-0
+                                                                                                                         � •
+                                                                                                                              •
+                                                                                                                               6.
+                                                                                                                                •
+                                                                                                                                  .
+                                                                                     1100
+
+                                                                                 �
+                                                                                 R ••                                                                                                                    ,.�©
+                                                                                              ••••                                         T
+                                                                                                                                                                                                   VTR68
+                                                                                                                                                                                                   FL 150
+                                                                                                                   •                     .9D KKN                                                    GND
+
+                                                                                                                                  •              1<oo
+
+
+                                                                                                                       IPOINT                      ••
+                                                                                                                                                        ••
+                                                                                                                                                             ••
+
+
+
+
+CHANGE: MAG VAR, AD ELEV.
+                                                                                                                                                                  •
+                                                                                                                                                                                                                                                                      SCALE 1 : 500 000
+                                                                                                                                                                                                                                                                   0    5    10 KM
+                                                                                                                                                                                                                                                                   1••11111111
+                                                                                                                                                                                                                                                                   0   1 2345   NM
+
+                              °
+         �                  16
+         1                  20'
+         o                  N=___._....L....1.......1......J.......LL.L...L...LL..J----L.....l....1.......1:.�:.J.....L...L_L..JL..J___J_....L....1......JL...J.....L...L..L-L..J---l.....L..w:=...L...:::i::s...L.L�L..J----L---L....1::::.1.......1...L.L.LJL..=.�L..J___._....L.::1::.d::==..L..L-L..J----LL.L=
+                                                                                                    °                                        °                                        °                                        °                                         °
+                                                     102 ° 20' E                               102 30' E                               102 40' E                                 102 50' E                                103 00' E                                103 10' E
+

@@ -1,0 +1,154 @@
+           VAR 0° 27' W (2025)
+                             0° 2' E
+
+
+
+
+MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 20 FT APP : 123.35 , 240.0 SURAT THANI/ Surat Thani (VTSB)
+APPROACH HEIGHTS RELATED TO OND tog ores ae
+CHART - ICAO THR RWY04 - ELEV 20 FT ATIS : 125.95
+on 2356 AN - ELEV, ALT, AND HGTIN FEET -
+° ON ©) DIST IN NM =
+NO, &/ BRG ARE MAG . =
+woe S/ VAR 0° 27' W (2025) = ——
+235 - : ANNUAL CHANGE 0° 2'E - ==
+. Missed Approach —— an Y
+A MAX IAS 200 KT - (Wee
+2546 oS a L NN . :
+09° 3077 48 6 Oy | a
+10' e (128) - > _* {|
+. | &
+N SB402 ‘* az j | |
+(SDF) x WS Lo |
+VARSA ALT 930 os S SB401 —
+(IAF) Ss (MAPt) .
+aa ALT 5100 % oo :
+MAX IAS 230 KT ane © a / URBAT :
+alr 2200 he = of : RNP APCH
+iS ‘ °
+le Oe, ” . a fo. . :
+822 OF Psy . - 7 ;
+° Y, ~ 02, ° \Y . . .
+09 oie : ee >| Baro-VNAV not authorized
+0 METIN LOS P— spaoa . es - below +15°C
+(IF) ALT 2700 ° 7”. . ;
+ALT 3200 . - 4 : - ‘y
+MAX IAS 210 KT Gr . ‘ : ya
+¢ \ AR yy . - 4 Yo
+e HOLDING sy See, 7 o- : . 7 NA. 3576
+2093" MNM ALT 3200 oes 2°45 . . 7 : .. s
+ESS ° :
+1 MIN ESS a) VELRA . . . -
+MAX IAS 210 KT v (AF) \ - : 4
+08° EMTOB ALT 5000 . \4\ : 8 a
+08 (IAF) MULRO MAX IAS 230 KT . \A\ s aor:
+ALT 5000 IAF . 7 < 2 (5020)
+N MAX IAS 230 KT ast a= . - * 230 19020)
+. s J /& oO
+es MAXIAS 230KT <I SES
+a . : Lo 2/9 2704
+Ys . =z jo)
+oO ° . SES
+. : . So> oes
+SCALE 1: 500 000 ; 2 200% 4482
+0 5 10 KM : ‘
+08° 1012345 NM X . MSA 25 NM ARP _ | 4140
+40' .| = . e
+098° 50'E 099° 00'E 099° 10'E 099° 20'E 099° 30'E
+METIN SB404 SB403. SB402 =$B401 MISSED APPROACH:
+3200 IF gag FAF SDF MAPt No turn before MAPt.
+(3180) (2680) 2200 LNAV only Speed restricted to
+SKogge, 7°") 930 MAX IAS 200 KT until after turn.
+1 + 045¢ > a» 5.29, (910) Climb on track 045° to 1200 FT, then
+ogg) / turn right direct to URBAT. Continue
+TA 11000 400 to VELRA then METIN at 3200 FT
+22000; a
+_— = ie and hold or as directed by ATC.
+ELEV 20 FT L804 OCAV DO
+(THRRWY04) tng 7 4930 8 gz 887 8 a4 tg NM FM THR
+OCA/H A B Cc D NM to NEXT WPT | FAF | 6NM | 5NM | 4NM | 3NM | 2NM |1.1 NM
+<
+> . . 2200 | 1965 | 1650 | 1335 | 1020 700 420
+LNAV / VNAV 340 (320
+© (320) Altitude (Height) | (5489) | (4945) | (1630) | (1315) | (1000) | (680) | (400)
+=
+7 LNAV 420 (400) Ground speed knot 70 90 100 120 140 160
+2 Rate of d t
+< | Circling (OCH AAL 860 (840 ale ol descen
+x ircling ( ) (840) FAF-MAPt 5.2% ft/min | 369 474 527 632 737 843
+
+#OCR2
+INSTRUMENT         AERODROME ELEV 20 FT             APP  :   123.35 , 240.0         SURAT THANI/ Surat Thani (VTSB)
+APPROACH             HEIGHTS RELATED TO              OND tog ores                                   et aerae
+CHART - ICAO         THR RWY04 - ELEV 20 FT             ATIS : 125.95
+20 ff (F356       |                   “A    |                           |:  ELEV, ALT, AND Ter INFEET -              |      |
+e                               AN                                      ©) DIST IN NM                      =                           |
+NO                               &/ BRG ARE MAG               .                  oA
+a                                an                         S/ VAR 0° 27' W (2025)        .           =
+7            235                     -                       :     ANNUAL CHANGE 0° 2'E -     ==
+_/                                             .                 Missed Approach                               =   —n7
+.                                                           = ANB
+if                              A           wer                  » \
+e            2546                       7        fo Sf       \ .        :
+09° =        3077                                    48 6 Oy       |         a
+10°        a                                      .(128) + >      .¢                  [                    __
+.           .                            | |
+"«                                             (SDF)         RY                    j           ia
+=                                 VARSA             ALT 930  cK.) x        SB401                                     °
+A                                   (IAF)                          les         (MAPt)                                     ;
+ht          aa                 ALT 5100                           %       oo                                        .
+\                     MAX IAS 230 KT    VFAF)     n      a        / URBAT         :
+=                                ALT 2200 S92 YZ                :     | RNP APCH |
+Ly                            Or,        ”       .     TFs,                 :
+“2822                       OF        Psy              .       - 7             :
+_—                                Y,        a    02,                 °        4 i                .                                .
+09                               26                :     ee            >| Baro-VNAV not authorized
+00                     METIN        SSP saa YS                          below +15°C
+7                   (IF)                  ALT 2700 °    7”.     .                 .
+FZ                         ALT 3200                   .                  - 4        .        -                         a
+LE              MAX IAS 210 KT          Gr          .          ‘      :                ay a
+é                           é        \ AR         yy          :      -                :  4 Yo
+‘4      e HOLDING      sy    See, 7        o-            :      .             7 NA.         3576
+a       2093" MNM ALT 3200         oes 2°45                    .                      .            .                     :                .               s
+ESS       °                                                                          :
+_                1 MIN          ESS      a)              VELRA             .          .              .                -
+7             MAX IAS 210 KT                  v                   (AF)                 \            Se             :                      4
+ose —                           EMTOB                               ALT 5000               ’           \4\          ;                           Bast
+er                        (IAF)             MULRO MAX IAS 230 KT            .           \A\          s                   her |
+ALT 5000         IAF        .                ‘        <        gz           [5020]
+N —                MAX IAS 230 KT     as spo      .                             -        *   239      19020)
+A                     .                                                          s             - [S             Oo
+~                        es                       MAXIAS 230KT                                 <I                     SES
+a                            .                    :            Lo 2/9        2704
+ws                ™                                      .                                               <=        oO
+.                                      :                            .                So>     oes
+SCALE 1: 500 000                            ;                            ‘                  200 S              4482
+_   RanRERARRELS KM          ;
+os: —      40123448 NM                       9                                ‘           MSA 25NMARP_ 4140
+40.                                        {=|                           ‘          ;       .                   =a
+Nett AK tt br i I et
+098° 50'E                      099° 00' E                       099° 10'E                      099° 20'E                      099° 30'E
+METIN SB404 SB403. SB402 =$B401                 MISSED APPROACH:
+3200 IF gag              FAF          SDF         MAPt                    No turn before MAPt.
+(3180)          (2680)      2200                              LNAV only                 Speed restricted to
+SKogge, 7°")                       930                                 MAX IAS 200 KT until after turn.
+thin 045 yp 92%          (910)                                Climb on track 045° to 1200 FT, then
+qv    ogg)  /                                 turn right direct to URBAT. Continue
+TA 11000             400                                                                     to VELRA then METIN at 3200 FT
+22000/%, ~~                      aw
+_—             = ie               and hold or as directed by ATC.
+ELEV 20 FT                                             800          ocala OO
+(THRRWY04) tng 7 4930 8 gz 887 8 a4 hg         NM FM THR
+          OCA/H           A       B       Cc       D     NM to NEXT WPT | FAF | 6NM | 5NM | 4NM | 3NM |} 2NM |1.1 NM
+<
+>                                                               .         .        2200 | 1965 | 1650 | 1335 | 1020    700     420
+LNAV / VNAV              340 (320
+©                                         (320)               Altitude (Height) | (5489) | (4945) | (1630) | (1315) | (1000) | (680) | (400)
+=
+7           LNAV                       420 (400)                  Ground speed      knot      70       90      100      120      140     160
+2                                                           Rate of d      t
+Circling (OCH AAL              860 (840                 ale ol descen
++      ircling (             )                       (     )                   FAF-MAPt 5.2%     ft/min | 369      474      527      632      737      843

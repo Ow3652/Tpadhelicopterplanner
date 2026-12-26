@@ -1,0 +1,183 @@
+               INSTRUMENT                      AERODROME ELEV 148 FT                                                                  APP : 120.7, 284.0                                                                                        PHITSANULOK / Phitsanulok (VTPP)
+               APPROACH                          HEIGHT RELATED TO                                                                    TWR : 118.9 , 236.6
+                                                                                                                                      GND : 121.9
+               CHART - ICAO                    THR RWY32 - ELEV 148 FT                                                                ATIS : 127.4
+                                                                                                                                                                                                                                                                                                           RNP RWY32
+
+
+
+                                                                                                                               2441
+
+                                                                     3           (IAF)                                                (IAF)                                                                (IAF)
+                                                                   W2           POLOB                                                NIROP                                                                GOSTA                                                                                3766
+                                                   W
+                                                       9                       ALT 9000                                             ALT 9000                                                             ALT2073
+                                                                                                                                                                                                              9000
+                  ELEV, ALT AND HGT IN FEET
+                  DIST IN NM                                                                                                              1758
+
+       17°        BRG ARE MAG
+                  VAR 1.00° W (2022)                                                                                                                                  W29
+                                                                                                                       W22
+       10'
+        N         ANNUAL CHANGE 0.04° W
+                                                         (IAF)                  (1
+                                                                                  33
+                                                                                 1 .0°
+                                                                                                                                                                          (182.3° T)
+                                                        PIBIK
+                                                                                                                                                                                              23.3 NM
+                                                                             27 34 T)                 )                                                     ( 164
+                                                                                                                                                                                       183°
+                                                       ALT 9000                .6 °               °T                                                                                                                                                                1909
+                                                                                                                                     NM
+                                                                                                                                      166°
+                                                                                                .8
+                                                                                                                                                              .5° T
+                                                                               NM             39 1°
+                                                                                                                                24.4
+                                                                                                                                                                                                                      1476                                                 1759
+                                                                                           (1    14 8 NM                                                                                                                                                                                      (IAF)
+                                                                                                                                                                )
+                                                                                                      .
+                                                                                                   26                                                                                                                                                                                       REMER
+                                                                                                                                                                                                                                                                                            ALT 8000                        7
+                                                                                                                                                                                                                                                                                                                         W2
+       17°
+       00'                                                                                                                                                                                                                                                                1991
+        N
+                                                                                                                                                                                                                                         1939
+
+                                                                                                                                                                                                                                                                                           2 8° T                 1329
+
+                                                                                                                                                                                                                                                                                        24 16° )
+                                                                                                                                                                                                                                                                                   14.         NM
+                      (IAF)                                                                                                                                                                    PP323                                                                              (2
+                                                                                                                                                                                                                                                                                          .0
+                     IGPOP                                                                 M                                                                                                  ALT 9000                               1909
+                                                                                       10                                                                                                                                                                                                     2461
+                    ALT 9000                                                              N
+
+       16°                                                                                                                                                                                                                                             VT TRA 46
+                                         W26                                                                                                                                                            (1                                                   6500
+       50'                                                                                                                                                                                               43                                                  GND
+        N                                                                                                                                                                                                     .9 °
+                                                                                                                                                                                                      5°
+                                                                                                                                                                                                                                                                                 1329
+                                                           (104                                                                                                303                        15
+                                                                                                                                                                                                                T)
+                                                                                                                                                                                                    14 M
+                                                                  .7° T                                                                                       (145)                               N                                                                                                 2730
+                                                                       )                                                                                                                       .8                                                                                                                 2789
+                                                             106°                                                 (MAPt)
+                                                           22.4                                                                                                                                                                     ELBAX                          1804
+                                                                  NM                                              PP321
+                                                                                                                                     (3                                                 359
+                                                                                                                                                                                                                                   ALT 5000
+                                                                                                                                                                                                                                          1736                                                             3402
+                                                                                                                                      23                                               (211)
+                                                                               PP322                                                      .9°                                                                                                                         1952                        )1919           3291      W26
+                                                                                                                               6.0
+                                                                                                                                    32                                                                                                                                                      .7° T
+                                                                              ALT 9000                                                5°                     T)                                                                                                                         (251
+                      RNP APCH                                                                                                                                                                                                                                                                 °
+                                                                                                                                 NM                                                              2                                                                                          253
+       16°
+                                                                                                                                                                                              (3     5                               )                                                                        (IAF)
+                                                                                                                     43 5°
+                                                                                                                                                                                                   32
+                                                                                                                                      (FAF)                                                             3.9                     °T                             )                                    NM
+       40'                                                                                                                                                                                                                                                7° T
+                                                                                                                                                                                                                                                       1535                                 10.0
+                                                                                                                  (1                                                                                                         4.0                         .
+                                                                                                                                                                                                         °T                                        (251                                                     GOKON
+                                                                                                                       14 NM
+                                                                                                                          .9°
+        N                                                                                                     15                      POSIL                                 7.2
+                                                                                                                                                                                                              )
+                                                                                                                                                                                                                      (2
+                                                                                                                                                                                                                         3      5°                        53°
+                                                                                                                               T)                                                                                             23 NM                     2
+                                                                                                               .
+                                                                                                                         8           ALT 2100                                          NM                                                                      NM      PP324                                ALT 8000
+                                                                                                                                                                                                                                   7.0                  13.5                                  2303
+                     BARO VNAV not authorized                                                                                                                                                                                                                         ALT 5000
+                          below +10 °C
+                                                                                                                                                                                         T)                                             5°
+                                                                                                                                                                                  .9°                                                14                                                         2057
+                                                                                                                                                                          53         5°
+                                                                                                                      OLRER                                           (0                                             32
+                                 VT D461                                                                                                                                           05 NM                               5°
+                                  6500                                                                               ALT 5000                                                          7.0                                                           HOLDING
+       16°                        GND                                                                                                                                                                                                              MNM ALT 3200                     1102
+       30'                                                                                                                                                                                                   (IF)
+                                                                                                         T)                                                                                                PUGAN                                       1 MIN
+        N                                                                                        .9°
+                                                                                           (  068                                                                                                                                                  MAX IAS 230 KT
+                                                                                                       °                                                                                                  ALT 3200
+                                                                                                   07 0 M                                                                                                                                                                                                    VT D34
+                          165°                               Y2
+                                                                9                                  22.
+                                                                                                      8N                                                                .0°                             MAX IAS 230 KT                                                                                       Area 1
+
+                                 4500                                                                                                                                 022 T)             NM                                                                                                                  FL 280
+                                                                                                                                                                         °
+                                                                                                                                                                      1
+                                                                                                                                                                    (02                                                                                                                                       GND
+                                                                                                                                                                                       20.8
+                       1600                                                                                                                                                                                                                                                                    1309
+                                 32                      (IAF)
+                                                                                                                                          W9/Y28
+                                  0°
+       16°                                              PIBAN                                                                                                                                                                                                                      SCALE 1 : 700 000
+       20'
+                        MSA 25 NM                      ALT 9000                                                                                                                                                                                                                    0           5           10 KM
+        N                                                                                                       (IAF)
+                          ARP
+                                                 Y27                                                           PEBLI
+                                                                                                                                                                                                                                                                                   0 1 2 3 4 5                    NM
+                                                                                                              ALT 9000                                                                                                                                       492
+                                                                                                                                          R-354 / 8.3D CP
+
+
+
+
+                          099° 50' E                   100° 00' E                          100° 10' E                                                       100° 20' E                                                     100° 30' E                                100° 40' E                                   100° 50' E
+                                                                                                     (MAPt)
+                                                                                                    LNAV only                                                                                                 (FAF)                                                   (IF)
+                                                                                                      PP321                                                                                                   POSIL                                                  PUGAN
+                   MISSED APPROACH :
+                   No turn before MAPt.                                                                                                                                                                                                                                            3200
+                                                                                                                                                                                                                              2100
+                   Climb on track 325° to 3000 FT,
+                                                                                                                                                                                                                                                       325°
+                   then turn left direct to PUGAN
+                                                                                                                                                                              °)
+                   at minimum 3200 FT                                                                                                                                    (3.0
+                                                                                                                                                                    5.2% 5°                                                                                                                          RDH 50 FT
+                   and hold or as directed by ATC.                                                                                                                      32
+                                                                                       325
+                                                                                               °                                                                                                                                                                                                      TA 11000
+                                                                                                                                                                                                                                                 810
+                                                                                                                                                              OCA                                                                                                                                    ELEV 148 FT
+                                                                                                                                                                                                                                                                                                    (THR RWY32)
+                                                                                                                      1.3                                                     4.7                                                                7.2
+                                                                           NM FM THR                          0                 1.3                                                                                  6.0                                                   13.2
+
+
+                       OCA/H                      A                    B               C                      D                NM to NEXT WPT                                                                 1.3 NM                       2 NM              3 NM                4 NM                 5 NM                FAF
+
+                                                                                                                                                                                                                 610                        830              1145                 1460                1780                2100
+                     LNAV/VNAV                                            470 (322)                                             Altitude (Height)
+                                                                                                                                                                                                                (462)                      (682)             (997)               (1312)              (1632)              (1952)
+
+
+
+
+CHANGE: PDR.
+                        LNAV                                              610 (462)                                                 Ground Speed                                                               knot                       70           90             100                 120               140            160
+
+                                                                                                                                Rate of descent
+                  Circling (OCH AAL)                                   1000 (852)                                                                                                                             ft/min                     369           474            527                  632              737            843
+                                                                                                                                     5.2%
+

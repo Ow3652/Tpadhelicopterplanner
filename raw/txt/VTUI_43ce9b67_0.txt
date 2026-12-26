@@ -1,0 +1,40 @@
+                                                     APP : 123.35 , 284.0
+                                                     TWR : 119.65 , 236.6
+                                                     ATIS : 128.25
+
+
+
+                                                                            ELEV, ALT AND HGT IN FEET
+                                                                            DIST IN NM
+                                                                            BRG ARE MAG
+                                                                            VAR 1° 9' W (2025)
+                                                                            ANNUAL CHANGE 0° 1' E
+
+
+
+
+                                                                                         6°
+                                                                                        21
+
+
+
+
+                                                                              6°
+                                                                            21
+
+
+                                                                                    6°
+                                                                                   03
+
+
+
+
+CHANGE: FREQUENCY. MAG VAR. COURSE VANON TO DUPER.
+                                                         2.8
+
+
+
+
+                                                                                        1525
+                                                                                        (996)
+

@@ -1,0 +1,172 @@
+CHANGE : APP FREQUENCIESx$''('GND FREQUENCIES.
+CHANGE: LOC, GP/DME AND VOR/DME COORDINATES.
+         ADDED ATIS FREQUENCIES.
+
+
+
+
+                                                   08 31 38.39 N                     08 32 45.28 N
+
+
+                                                   099 56 36.37 E                    099 56 47.34 E
+
+
+
+
+                                                                    08 32 29.96 N
+
+
+                                                                    099 56 48.66 E
+
+#OCR
+INSTRUMENT AERODROME ELEV. 13 ft a ae — NAKHON SI THAMMARAT /
+APPROACH HEIGHTS RELATED TO GND i 1219 ect Nakhon Si Thammarat (VTSF)
+CHART -ICAO THRRWY 19 ELEV. 13 ft | tig. 493.4 ILS or LOC z RWY 19
+08° BRGARE MAG 9 (IF) (IAF)
+50' ELEV, ALT AND HGT IN FEET 12.1D INKS Ah TAWIT
+awe ¥: .
+N Varo" 27'W (2010) R-006/12.3D NKS o/ R-026/20.0D NKS
+Annual Change 1'W » ALT 3000 ape & ALT 5000 VOR, DME (NKS)
+PUYOL “ss DME (INKS)
+—~ 9 ce 5
+R-307/21.3D NKS 07778 woh VA _ Required
+XK. ALT 9000 oS NSTN1 _ JX SCALE 1: 500000
+s/2>, Y” R-337/14.3D NKS 3 J 0 5 10 KM
+Lie rN ALT5000 2 te mo Ne FREES
+bs n 7 el | 2 ig C9 1 2 3 4 5 6 NM
+08° b (FAF) 8\ S/F a
+40! e R 5.1D INKS , 2.
+231
+N 313 IAF) R-005/5.3D NKS & VT D60
+‘BOYUN ~ ALT 1600 UNL
+R-307/16.3D NKS Ky a
+= ™ . (o}
+5> ALT 7500 <8 (IAF) 091
+<> PICHY MNM ALT
+ALT 4000 a
+Y GP/DME NAKHON SI QA 9740
+vs INKS CH 34X 106 <, THAMMARAT
+08° © = © 083245.28N | (7189) 346 VOR/DME |
+30° 2 [6020] ~ 09956 47.34E (33) | Ks 117.4 Miz (ae
+N AS , CH 121 X
+ay: Dot > Wy > oes82 ft R-091/16.3D NKS
+| = RK 08 32 29.96 N ALT 4000
+ST i | LOC © 099 56 48.66 E —
+= INKS 109.7 MHz i ]
+“a 4478° 08 31 38.39 N U 4
+099 56 36.37 E y Kz,
+Os | >
+N Se \ 2, of Na
+08° = 159F s \ / NOT TO SCALE &
+20' G8 “a ‘S.A? 091 sig
+N fas, O, | MEZzzI Max IAS 230 Kt / | MIM ALT Q) B
+NS [R-198/18.3D NKS ] MIN
+rom 1500 | |e) ALT 4500 CHARY > | ce 274
+is La R-165/18.1D NKS So
+& 8 2 | Dy 2 \ ALT 4500 NN JELRY GIFBY x
+Ry 3 ry R-091/16.3D NKS R-091/30.1D NKS q
+ALT 4000 ALT 4000 &
+MSA 25 NM ; a » — ~~ OB
+FROM NKS VOR/DME — | e
+99° 50'°E 100° 00'E 100° 10°E
+G3 | MISSED APPROACH : VOR/DME = (MAPt) (FAF) (IF)
+pw Climb straight ahead to 2000 ft LOC LOC only 1600 3000
+$ then turn left to intercept GP/DME 450 (1587) ot (2987)
+5 R091 NKS - a (437) 990) a87
+oc and continue climb SS. =NKS ee 6: RDH 50 FT
+QS to JELRY at 4000 ft Wess. OAS
+Oo and hold or as directed by ATC. 1870. s V7 TA 11000
+w 450 OL ev it
+Q i 1 1 , (THR RWY 19)
+ov NM FM THR 19 0 1.2 49 11.9
+)
+a DME FM GP/DME 0 0.2 1.4 5.1 12.1
+Zz 1
+< DME FM VOR/DME 0 04 16 53 12.3
+A OCA/H A B Cc D Distance (INKS) |MAPt| 2D | 3D | 4D | 5D | FAF
+jal
+o} . . 450 | 630 | 950 | 1265 | 1580 | 1600
+(5 Straight in) Ga 220 (207) Altitude (Height) | (437) | 617) | (937) |(1252)|(1567)|(1587)
+h
+G__ | appreae nia knot | 100 | 120 | 140 | 160 | 180 | 200
+i
+Q LOC Only 450 (437) Rate of descent |(ft/min)| 530 | 630 | 740 | 845 | 950 | 1055
+xt
+Z Circling (OCH AAL) 740 (727)
+
+#OCR2
+INSTRUMENT AERODROME ELEV. 13 ft    a ae —        NAKHON SI THAMMARAT /
+APPROACH     HEIGHTS RELATED TO       GND : 1219 ines       Nakhon Si Thammarat (VTSF)
+CHART - ICAO THRRWY 19ELEV.13ft aris. 193.4                               ILS or LOC z RWY 19
+08° JeRcARE Mac 4                   (IF)                                      (IAF)
+50' —— ELEV, ALT AND HGT IN FEET             12.1D INKS                     Ah TAWIT
+Rou      s                    ‘
+N Varo" 27'W (2010)                   R-006/12.3D NKS                o/ R-026/20.0D NKS
+~* annual Change 1'W »                      ALT 3000                  ape &     ALT 5000    VOR, DME (NKS)
+PUYOL                                                         “sg                         DME (INKS)
+—~         9                                   ce                                            5
+R-307/21.3D NKS 07778   woh                       VA     _                                Required
+XK. ALT 9000        o> NSTN1     _    LX                         SCALE 1 : 500000
+>.             7 R-337/14.3D NKS a          &     “XN               : Pid ? It Py  M
+—({ yy    rN                     ALT5000 2, of _ oS          Ti        fe bl op bid |
+Bi     nN            7                  2| Ns 8            $            C0 423 45 6 NM
+3, Be &                           <2
+08°                    ,                      (FAF)         8] =e |p                             a
+40!                 e       R             5.1D INKS                       6                            2
+231
+N             313 IAF)         R-005/5.3D NKS              &    VT D60
+’BOYUN ~         ALT 1600                              UNL
+R-307/16.3D NKS 4.          Ky                      a
+.                                                                                                        .
+ALT 7500         @                              (IAF)                     091°-
+——\                                                 ALT 4000                        Ae
+-            y                GP/DME                                        NAKHON SI             QA    9740
+fs                 INKS CH 34x        106               <, THAMMARAT                            .
+08° |            "         © 083245.28N | (159)          346          VOR/DME                     |
+30°  2       [6020] 09956 47.34E      (33) | Ks 117.4 Miz               (ae
+N                               vA                                ,                CH 121 X
+Dvr Dot > Wy > oes82           of                                             R-091/16.3D NKS
+Ss:                   =                RK                  08 32 29.96 N              ALT 4000
+TD f   i |          LOC                    ©                    099 56 48.66 E                     —
+ad                        INKS 109.7 MHz             i                                             ]
+Ss “a 4478°         08 31 38.39 N          U                                j
+099 56 36.37 E             y
+eV we)                    Se |         et
+                                           Ss \        2, of Na
+08°                        59%                           ef oN                     /\ NOT TO SCALE                         5      |
+20'              &                                                ‘s         a                091                          :
+N      Z, >, |          |       MEZzI           Max IAS 230 Kt /           |          MNM ALT          Q)        8   |
+NX            R-198/18.3D NKS                                 2              1 MN
+rom  1500 | |e) ALT 4500              CHARY            >  |        ea   |
+is             La                        R-165/18.1D NKS                                               So
+& 8 2            |       Dy 2 \               ALT 4500      NN                 JELRY                   GIFBY         z
+By                3      ry                                               R-091/16.3D NKS         R-091/30.1D NKS   q
+ALT 4000                           ALT 4000        &
+MSA 25 NM                    »                                                   —                 Oe
+FROM NKS VOR/DME         oe                                                                  2     |
+99° 50'E               100° 00'E              100° 10'E
+Gj  -MISSED APPROACH :              VOR/DME = (MAPt)         (FAF)                (IF)
+WW       Climb straight ahead to 2000 ft        LOC                    LOC only                   1600                         3000
+$       then turn left to intercept                          GP/DME        450                (1587)        oe (2987)
+5 -R091NKS                    - a                        (437) 990)             a87
+or       and continue climb                 ‘.__ NKS                   or? See                                      RDH 50 FT
+to JELRY at 4000 ft                         al                            1
+8       and hold or as directed by ATC.                     1870. [S48 ry          600           TA 11000
+Z                                                                               Ve 45000 8                   ELEV 13 ft
+fal                                                             f             :                    .                          , (THR RWY 19)
+ov                      NM FM THR 19                 0          1.2               49                    11.9
+O
+a                        DME FM GP/DME                   0 0.2         1.4                  5.1                         12.1
+Zz                                                                                                                   1
+<                     DME FM VOR/DME            0 04          1'6                53                      12.3
+Ww
+A           OCA/H            A         B         Cc         D        Distance (INKS) |MAPt] 2D | 3D | 4D | 5D | FAF
+jal
+o}                                                                          .          .         450 | 630 | 950 | 1265 | 1580 | 1600
+(5 Straight in) ga                   220 (207)                   Altitude (Height) | (437) | 617) | (937) |(1252)|(1567)|(1587)
+h
+G Bpproae                                                         nia   knot | 100 | 120 | 140 | 160 | 180 | 200
+7
+Q        LOC Only                   450 (437)              Rate of descent |(ft/min)| 530 | 630 | 740 | 845 | 950 | 1055
+xt
+Z Circling (OCH AAL)                 740 (727)

@@ -1,0 +1,142 @@
+                                                                          INSTRUMENT             AERODROME ELEV 815 FT                                                               APP : 119.3                                                                           LAMPANG / Lampang (VTCL)
+                                                                          APPROACH                HEIGHTS RELATED TO                                                                 TWR : 122.3, 236.6
+                                                                          CHART - ICAO           THR RWY36 - ELEV 814 FT                                                             ATIS : 128.65                                                                                                    LOC y RWY36
+
+
+
+
+                                                                                 ELEV, ALT AND HGT IN FEET
+                                                                                 DIST IN NM
+                                                                                 BRG ARE MAG                                                  Missed Approach
+18°                                                                              VAR 0°55' W (2025)                                                                                                                                                                                           10
+                                                                                                                                              MAX IAS 200 KT                                                                                                                                     N
+30'                                                                              ANNUAL CHANGE 0°2' E                                                                                                                                                                           47       0°        M
+                                                                                                                                                                                                                                                 3452
+                                                                                                                                                                                                                                                                                  00   15
+ N                                                                                                                                      2300
+                                                                                          4505                                                                                                                                                                                  100°
+                                                                                                                                                                                                                                                                                       4300
+                                                                                     VOR , DME
+                                                                                     REQUIRED                                                                                                                                                                                          6000
+
+                                                                                                                                        356°
+                                                                                                                                                                                                                             2373                                                MSA 25 NM
+                                                                                                                                                                                                                                                                                   LPN VOR
+                                                                                                   LOC/DME
+                                                                                                   109.7 MHz
+18°                                                                                                 CH34X                                                            (SDF)
+20'                                                                                              ILPN                                                                                                                   10
+                                                                                                                                                                     CL367                                               NM
+ N                                                                                                                                                         1048
+                                                                                                                                                           (234)   3.1D ILPN
+                                                                                                                                                               959 ALT 1530                                                                 (IAF)
+                                                                                                          LAMPANG
+                                                                                                                                                               (145)                    3006                                               BIXEB
+                                                                                            W             VOR / DME                   1007
+                                                                                                                                      (193)
+                                                                                                                                                                                                                                      R-104 / 14.0D LPN
+                                                                                             9
+                                                                                                          114.7 MHz                                                                  (FAF)                                                ALT 7000
+                                                                                                                                           356°
+                                                                                                           CH94 X                                               15                   CL366                                    1998
+
+
+                                                                                                                                      356° 1.8 NM
+                                                                                                         LPN                                                      4°
+                                                                                                                                                                                   5.0D ILPN                                                 MNM               283°
+                                                                                                                                                                                   ALT 2100                                                    ALT 7
+                                                                                                                                                                   1352
+                                                                                                                                                                                                                                             1       000
+                                                                                                           (IF)                                                                                                                          MAX MIN                                                   W13
+18°                                                                                                                                                                                                                N                        IAS 2 3468
+                                                                                                                                                                                                                                                 30 KT
+                                                                                                        SATBO                                                                                                  LP                           10
+10'                                                                                                                                                              R-16                                          D                                          3°
+                                                                                                       10.3 ILPN
+                                                                                                                                               5.3 NM   356°
+ N                                                                                                                                                                5 LP
+                                                                                                                                                                                                   12
+                                                                                                                                                                                                     .4
+
+                                                                                                                                                                                                          .0
+                                                                                                   R-176 / 10.0D LPN                                                   N                                  10
+                                                                                                                                                                           1454                 C
+                                                                                                       ALT 3300                                                                          AR
+                                                                                                                                                                                                     CL301                                         3091
+                                                                                              CL305
+                                                                                                                                          8°                                                    R-162 / 13.7D LPN
+                                                                                         R-186 / 12.6D LPN                            03                                31        1923
+                                                                                                                                                  NM                        2°                      ALT 5000
+                                                                                             ALT 4000                                          2
+                                                                                                                                                                  4.
+                                                                                                                                                                    6
+                                                                                                                                              3.                        NM
+                                                                                                                              8°
+                                                                                                (IAF)                        03                                                  3770
+                                                                                                                                    NM
+                                                                                              BOVBA                               0                                                             31
+                                                                                                                               3.
+                                                                                                                                                                                          5.         2°
+                                                                                          R-192 / 15.2D LPN           2281                                                                  0
+                                                                                                                                                                                                NM                       MN
+18°
+                                                                                              ALT 5000                                                                                                             MA 4°     00
+00'                                                                                                                                                                                                                 15 LT 60
+                                                                                                                                                                                                                   XI
+                                                                                                                              4.19°
+                                                                                                                                                                                                                     M A IN
+                                                                                                                                                                                           2911
+ N                                                                                                                             32 NM
+                                                                                                                                                                                                                                KT
+                                                                                                                                                                                                                       1 M 230
+                                                                                                        MADBU                                                                                                      3
+                                                                                                                                                                         (IAF)
+                                                                                                    R-183 / 18.4D LPN                                      3413         IGNUM                                            AS 34°                                                    SCALE 1:500 000
+                                                                                                        ALT 6000
+                                                                                                                                    3904                           R-154 / 18.2D LPN
+                                                                                                                                                                                                                        6.8         33                                             0              5            10 KM
+
+
+
+
+CHANGE: MAG VAR. COURSE SATBO TO CL366, CL366 TO CL367, CL367 TO CL368.
+                                                                                                                                                    7.6   9°           ALT 6000                                              NM
+                                                                                                         IGNAX                                          32 NM                                                                       4°
+                                                                                                    R-173 / 25.0D LPN                                                                                                                                 VENAG                        0     1    2       3   4   5    NM
+
+                                                                                                        ALT 7000                                                                                                                                 R-154 / 25.0D LPN
+                                                                                                                                                                                                                                     W2
+                                                                                                                                                                                                                                         3           ALT 7000
+
+                                                                                                 099° 20' E                           099° 30' E                                                               099° 40' E                                             099° 50' E                              100° 00' E
+                                                                                                                                                                        (MAPt)
+                                                                           MISSED APPROACH:                                                                            LOC only                                    (SDF)                  (FAF)                                  (IF)
+                                                                           No turn before MAPt.                                                                         CL368                                      CL367                  CL366                                 SATBO
+                                                                           Speed restricted to                                                                                                                                                                                                3300
+                                                                                                                                                LOC/DME
+                                                                           MAX IAS 200 KT until after turn.                                                                                                                                             2100
+                                                                           Climb straight ahead to 2500 FT                                                                                                                   1530
+                                                                           then turn left and continue climb to LPN                                                                                                                  (3.0°
+                                                                                                                                                                                                                                             )                       356°                         RDH 50 FT
+                                                                                                                                                                                                                              5.2%
+                                                                           VOR then turn right to intercept R-154 LPN
+                                                                           VOR and continue climb to IGNUM                                                      356°                                                                356°                                                          TA 11000
+                                                                                                                                                                                                                                                                    2100
+                                                                           at 6000 FT and hold or as directed by ATC.                                                                                                             1530
+                                                                                                                                                                                                          OCA                                                                                  ELEV 814 FT
+                                                                                                                                                                                                                                                                                              (THR RWY 36)
+                                                                                                               DME FM LOC/DME                              0                 1.1               2.2                  3.2                          5.0                             10.3
+                                                                                                               NM FM THR                                                      0                1.1                  2.1                          3.9                               9.2
+
+                                                                                  OCA/H                  A              B                       C                                D                         Distance (ILPN)                          2.2D                   3D                4D                   FAF
+                                                                                                                                                                                                GS OUT
+                                                                           Straight-in                                                                                                                                                              1210                1465             1780                      2100
+                                                                                         LOC only                       1210 (396)                                                                         Altitude (Height)
+                                                                           Approach                                                                                                                                                                 (396)               (651)            (965)                    (1286)
+
+                                                                                                                                                                                                          Ground speed                           knot          70       90       100         120          140        160
+                                                                           Circling* (OCH AAL)                          1500 (685)
+                                                                                                                                                                                                         Rate of descent
+                                                                            * FOR CIRCLING RESTRICTIONS SEE VERSO.                                                                                                                               ft/min        369     474       527          632         737        843
+                                                                                                                                                                                                              5.2%
+

@@ -1,0 +1,50 @@
+WAYPOINT LIST
+
+
+RNAV RWY24
+
+
+
+  Waypoint Identifier               Coordinates
+
+
+    DER RWY 24          14 56 41.79 N        102 18 15.01 E
+
+       UMBRO            14 53 48.31 N        102 12 48.80 E
+
+        CIEGO           14 47 38.17 N        102 16 16.72 E
+
+       DARCO            14 52 53.07 N        102 26 09.33 E
+
+        SITTA           15 12 50.38 N        102 15 45.08 E
+
+       SAMBY            14 58 49.02 N        102 40 22.21 E
+
+       BLUVY            15 09 06.93 N        102 27 21.37 E
+
+       VOBOT            14 33 56.57 N        101 36 21.77 E
+
+#OCR
+WAYPOINT LIST
+RNAV RWY24
+DER RWY 24 1456 41.79 N 102 18 15.01 E
+UMBRO 14 53 48.31 N 102 12 48.80 E
+CIEGO 14 47 38.17 N 102 16 16.72 E
+DARCO 14 52 53.07 N 102 26 09.33 E
+SITTA 15 12 50.38 N 102 15 45.08 E
+SAMBY 14 58 49.02 N 102 40 22.21E
+BLUVY 15 09 06.93 N 102 27 21.37 E
+VOBOT 14 33 56.57 N 101 36 21.77 E
+
+#OCR2
+WAYPOINT LIST
+RNAV RWY24
+Waypoint Identifier                      Coordinates
+DER RWY 24          14 56 41.79N         102 18 15.01E
+UMBRO                 14 53 48.31N            102 12 48.80 E
+CIEGO             14 47 38.17N         102 16 16.72E
+DARCO                 14 52 53.07 N            102 26 09.33 E
+SITTA                  15 12 50.38 N           102 15 45.08 E
+SAMBY                  14 58 49.02 N            102 40 22.21E
+BLUVY                  15 09 06.93 N            102 27 21.37 E
+VOBOT                 14 33 56.57 N            101 36 21.77E

@@ -1,0 +1,114 @@
+                    INSTRUMENT                AERODROME ELEV 64 FT                                                             APP : 129.6                             SURAT THANI / Samui (VTSM)
+                    APPROACH                   HEIGHTS RELATED TO                                                              TWR : 118.9                                            RNP RWY35
+                                                                                                                               GND : 121.9
+                    CHART-ICAO                THR RWY35- ELEV 56 FT                                                            ATIS : 128.6                                                 CAT C
+
+
+
+
+                                                                                                                                      (176.6° T)     I
+                            ELEV, ALT AND HGT IN FEET                                                                                  177 °         I
+                            DIST IN NM
+09 °                                                                                                                                  14.0 NM
+50'                         BRG ARE MAG
+                            VAR 0° 26' W (2025)                         VTD25
+                                                                                                       I                               NOT TO SCALE
+                                                                                                                                                     I
+ N                                                                                                     L ___                                        J
+                                                                        FL 150
+                                                                                                                                      ---�
+                            ANNUAL CHANGE 0° 2' E
+                                                                         GND
+
+
+                            I               I jf;
+                                                                                                                   SM354
+                                                                                                                  ALT 11000
+                                                                                                                                               VTD60
+                                 RNP APCH                                                                                                       Area1
+                                                                                                                                                UNL
+                                                                                                                                                GND                                        UPNEP
+                                                                       Mi ssed Approach                                                                                                      (IAF)
+09        °
+
+
+
+
+                                                                                                                 -'
+                                                                                                                                                                                          /ALT 7000
+40'                                                                    MAX IAS 210 KT \
+ N
+                                                                                                          '\                                                                       �-/!:,�
+                                                                                      SM901    /                           \                                                   ,(y n,,"'
+                                                                                     ALT 1200 �                                                                                      ....IV
+                                                                                              354.S'T) �
+                                                                                                550 ..:.---- -,-�97
+                                                                                                                           fJ
+
+                                                                                                                                          SM353
+                                                                                                                 SM350                   ALT 7000
+                                                                                                                 ( MApt)
+
+                                                                                                            g;�
+
+
+
+
+                                                                                                                                                                                               MSA25 NM
+                                                                                                                                                                                                 ARP
+
+                                                                                                                                                                                       SCALE 1 : 600 000
+                                                                                                                                                                                      0          5         10    KM
+                                                                                                                                                                                       111' Ill Ill Il l 1,1
+                                                                            1:,"-·
+                                                                           ��                                                                                                         0       1 2 3 4 5          NM
+                                              17                                 ,._'l,,'i>
+                                                                                                                             HOLDING
+                                                                                                                           MNM ALT3300
+                                                          :              SM352                                                 1 MIN
+                                                                        ALT 8000                                           MAX IAS 230 KT
+09 °                                                 .-"-·�-<.'I
+10'
+ N                   ..                         ,,"i::,
+                                               .x<:, �
+                                                     ·b,t-�
+                                                        �-.,-
+                                                                                              Baro-VNAV not author ized
+                                                                                                                                                              1. Operate under VMC only
+                                                                                                                                                              2. Reduce max cross wind by 10 KT
+                                                                                                                                                                 from manufacturer's limitation
+                                                                                                    below +10 ° C
+
+
+
+                    099 °40' E             099 ° 50' E                           100 ° 00' E                               100 ° 10' E                        100 ° 20' E                      100 ° 30' E
+
+
+                                                                           SM901                                                             SM351                            ATNES
+                           MISSED APPROACH                                                                                                    FAF                               IF
+                           No turn before MAPt.
+                           Speed restricted to MAX IAS                                                                                                2100
+                           210 KT until after turn.                                                                                                  (2044)
+
+                                                                                                                                                                                                 I ROH50 FT I
+                                                                                                                                                                                                 I TA11000 I
+                                                                                                                                                                                                  ELEV 56 FT
+                                                                               >---3.0                                                                                                           (THR RWY35)
+                                                          NM FM THR           3.0                            0                  3.3                5.9                             12.0
+
+
+                           OCNH                                        C                                         NM to NEXT WPT                    3.3 NM           4 NM             5 NM                      F AF
+
+
+
+
+ CHANGE: MAG VAR.
+                          LNAVNNAV                                 1120 (1064)                                                                       1220            1470             1810                  2100
+                                                                                                                  Alt itu de ( Height)
+                            LNAV                                   1220 (1164)                                                                      (1164)          (1414)           (1754)                (2044)
+
+                    Circl ing* (OCH AAL)                           1400 (1336)                                    Groun d Speed                knot          70      90      100          120        140         160
+                                                                                                                  Rate of Descent
+                     * FOR CIRCLING RESTRICTIONS SEE VERSO.                                                                                    ft/min     397       510      567          681        794          907
+                                                                                                                  FAF - MAP! 5.6%
+

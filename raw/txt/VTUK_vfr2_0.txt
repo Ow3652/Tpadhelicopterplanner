@@ -1,0 +1,70 @@
+                                                                                                                                                                            APP : 123.4, 240.0
+                                  VFR EXIT                                                AERODROME ELEV
+                                                                                          AERODROME  ELEV 670
+                                                                                                          681 FT
+                                                                                                              FT                                                                                                                                  KHON KAEN /
+                                                                                                                                                                            TWR: 122.25, 236.6
+                                  PROCEDURE                                                HEIGHTS
+                                                                                           HEIGHTS RELATED
+                                                                                                   RELATED TO
+                                                                                                           TO                                                                                                                                 Khon Kaen (VTUK)
+                                                                                             AERODROME  ELEV                                                                GND: 121.9
+                                  CHART                                                      AERODROME ELEV                                                                                                                                             RWY03
+                                                                                                                                                                            ATIS: 126.85
+                                                                                                                                                                                                                                                      (NORTH)
+
+
+
+                                                                                                                                                                                              LEGEND                             ELEV,   ALTAND HGT IN FEET
+                                                                                                                                                                                                                                  ELEV, ALT AND HGT IN FEET
+                                                                                                                                                                                                                                   1ST IN
+                                                                                                                                                                                                                                        IN NM
+                                                                                                                                                                             ····®···· Visual flight path
+                                                                                                                                                                                                                                  DIST     NM
+                                                                                                                                                                                                                                  RG ARE
+                                                                                                                                                                                                                                  BRG  ARE MAGMAG ---.....
+                                                                                                                                                                                       compulsory with radio                      VARR 0.80 ° W
+                                                                                                                                                                                                                                       0° 59'
+                                                                                                                                                                                                                                              W (2025)
+                                                                                                                                                                                                                                                 (2016) "'-----­
+                                                                                                                                                                                                                                  ANNUAL CHANGE 0° 1' E °
+                                                                                                                                                                                       communication requirement                                  NGE 0.01 W
+                                                            VTD63
+                                                                                                                                                                                .A.    Compulsory VFR reporting point
+
+                                                             Area 2                                                                                                            �       On request VFR reporting point
+                                                           ALT10000                                                                                                          - - - Aerodrome traffic circuit
+                                                              GND
+                                                                                                                                                                             --lt--tt- Railroad
+                                                                                                                                                                             -- Road
+
+
+                                                                                                                                                     T POINT
+
+
+
+
+                                                                           �
+                                                                           14.a IV4-t
+
+                                                                       .. ® • • • • •
+                                                                            • R
+
+
+
+
+CHANGE: MAG VAR, AD ELEV.
+                                                                                                                                  KHON KAEN
+                                                                                                                                   VOR/DME
+                                                                                                                                   114.9 MHZ
+                                                                                                                                    CH 96X
+                                                                                                                                  KKN   :::=                                                                                       0     5    10 KM
+                                                                                                                                                                                                                                   1• •11111111
+                                                                                                                                                                                                                                   0   1 2345    NM
+                              °
+       �                    16
+        1                   20'
+       o                    N=___._---L-1...---1......L...1..L.J._.L.LL.J----L----l-1...---1:;�:..L.J._.L_L.JL....1---l.---L-1...-1L...L.L-.J._L-L.J---l.---L..w:=...L:::J::S...L.L�L.J----L---L--1::::.1...---1...L.L.LJL..=.�L....1___._---L.::1::.d::==..J._L-L.J----LL.L=
+                                                                                           °                                  °                                   °                                  °                                   °
+                                                 102 ° 20' E                          102 30' E                          102 40' E                           102 50' E                            103 00' E                         103 10' E
+

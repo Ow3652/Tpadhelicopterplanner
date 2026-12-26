@@ -1,0 +1,13 @@
+                                              STANDARD DEPARTURE CHART -    BANGKOK/Suvarnabhumi Intl (VTBS)
+                                              INSTRUMENT (SID) - ICAO                        RNAV RWY02R
+                                                                             ALBOS3H BONVO3H BUT3H DOSBU3H
+                                                                               GOMES3H HHN3H KASNI3H LIPLI3H
+                                                                            NOBER3H NUNLI3H OLVUK3H PASTO3H
+                                                                             REGOS3H RYN3H SELKA3H SEMBO3H
+                                                                           TARED3H UKERA3H UGUVO3H VANKO3H
+
+
+
+
+CHANGE: CHART TITLE. BS145 AND BS146 ADDED.
+

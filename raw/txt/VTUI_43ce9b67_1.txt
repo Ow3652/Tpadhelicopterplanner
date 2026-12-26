@@ -1,0 +1,80 @@
+                                                                                                                                                                                     RNP RWY05
+
+
+
+
+                                          RNP RWY05
+
+
+                                           Serial           Path                                     Course         Magnetic    Distance     Turn      Altitude   Speed   VPA/       Navigation
+                                                                   Waypoint Identifier   Flyover
+                                           Number     Descriptor                                     ° M (° T)      Variation    (NM)      Direction    (FT)       (KT)    TCH      Specification
+
+                                            010              IF      VANON (IAF)            -            -           +1.1          -           -       +4000        -        -       RNP APCH
+
+                                            020             TF          DUPER               -      216°(214.50°)     +1.1         15.7        R        +4000        -        -       RNP APCH
+
+                                            030             TF          FURNO               -      226°(225.05°)     +1.1         14.0        R        @4000        -        -       RNP APCH
+
+                                            040             TF         PUNNA (IF)           -      316°(315.00°)     +1.1         10.0         -       @3200        -        -       RNP APCH
+
+
+
+                                            010              IF       MASIO (IAF)           -            -           +1.1          -           -       @7000        -        -       RNP APCH
+
+                                            020             TF         PUNNA (IF)           -      074°(073.36°)     +1.1         16.8         -       @3200        -        -       RNP APCH
+
+
+
+                                            010              IF       PATAN (IAF)           -            -           +1.1          -           -       @7000        -        -       RNP APCH
+
+                                            020             TF         PUNNA (IF)           -      126°(125.08°)     +1.1         24.2         -       @3200        -        -       RNP APCH
+
+
+
+                                            010              IF       PUNNA (IF)            -            -           +1.1          -           -       @3200        -        -       RNP APCH
+
+                                            020             TF           UI053              -      046°(044.98°)     +1.1         5.6          -       @2500        -        -       RNP APCH
+
+                                            030             TF        UI052 (FAF)           -      046°(044.98°)     +1.1         1.4          -       @2100        -        -       RNP APCH
+
+                                            040             TF        UI051 (MAPt)         Y       046°(044.98°)     +1.1         4.8          -        @579        -     -3.0/50    RNP APCH
+
+                                            050             CA              -               -      046°(044.98°)     +1.1          -           -       + 1500       -        -       RNP APCH
+
+                                            060             DF        PUNNA (IF)            -            -           +1.1          -          R        + 3200       -        -       RNP APCH
+
+                                            070             HM        PUNNA (IF)           Y       046°(044.98°)     +1.1       1 minute      R        + 3200     - 230      -       RNP APCH
+
+
+
+
+                                          RNP RWY05
+
+
+
+                                            Waypoint Identifier                      Coordinates
+
+
+                                                    VANON             17° 18' 38.93" N          104° 24' 52.65" E
+
+
+
+
+CHANGE: MAG VAR. COURSE VANON TO DUPER.
+                                                    DUPER             17° 05' 40.03" N          104° 15' 36.25" E
+
+                                                    FURNO             16° 55' 43.91" N          104° 05' 16.11" E
+
+                                                    MASIO             16° 58' 01.07" N          103° 41' 06.91" E
+
+                                                    PATAN             17° 16' 47.29" N          103° 37' 15.11" E
+
+                                                    PUNNA             17° 02' 49.77" N          103° 57' 53.28" E
+
+                                                    UI053             17° 06' 48.43" N          104° 02' 01.20" E
+
+                                                    UI052             17° 07' 48.18" N          104° 03' 03.21" E
+
+                                              UI051 (THR05)           17° 11' 12.56" N          104° 06' 35.89" E
+

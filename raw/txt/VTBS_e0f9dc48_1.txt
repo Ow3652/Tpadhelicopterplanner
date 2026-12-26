@@ -1,0 +1,112 @@
+                     INSTRUMENT     AERODROME ELEV 8 FT      BANGKOK / Suvarnabhumi Intl (VTBS)
+                     APPROACH        HEIGHTS RELATED TO
+                     CHART - ICAO   THR RWY20R - ELEV 8 FT                        RNP RWY20R
+
+
+
+
+                      TABULAR DESCRIPTION
+
+
+
+
+                      WAYPOINT LIST
+
+
+
+
+CHANGE: ANORU ALT.
+
+#OCR
+INSTRUMENT AERODROME ELEV 8 FT BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAOQ) =THRRWY20R - ELEV 8 FT RNP RWY20R
+TABULAR DESCRIPTION
+RNP RWY20R
+Serial Path Course Magnetic | Distance Turn Altitude | Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor °M (° T) Variation (NM) Direction (FT) (KT) TCH Specification
+Soe ose | fresco vor fan || ae | | | mmrmon |
+Softee Fy fmenoee) sor | 22 | | || aon |
+ee ee ed
+a ed
+Se owe | ovwoizey ser [wo || sain | rac |
+Sato |v fotos vor [immu |e | sow | aso || eran
+WAYPOINT LIST
+RNP RWY20R
+Waypoint Identifier Coordinates
+RUPED 14° 01'23.89"N 100° 49'24.59"E
+ANORU 13° 56'32.10"N 100° 48' 07.70" E
+OSEVA 13° 52'35.66"N 100° 47'05.44"E
+BS770 13° 46'44.92"N 100° 45'33.15"E
+BS771 13° 42'00.68"N 100° 44'18.41"E
+DE20R 13° 39'54.63"N 100° 43' 45.28" E
+BS601 13° 33'07.17"N 100° 36' 56.80" E
+BS602 13° 30'06.39"N 100° 36'55.58" E
+BS603 13° 25'46.90"N 100° 54'12.14"E
+BS605 13° 43'15.45"N 100° 58' 51.48" E
+OBDIP 13° 53'03.74"N 101° 01' 28.52" E
+K
+a
+<
+D
+a
+{e)
+Zz
+<
+ui
+oO
+Zz
+<
+a
+(Ss)
+
+#OCR2
+INSTRUMENT       AERODROME ELEV 8 FT                                          BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH       HEIGHTS RELATED TO
+CHART -ICAQ) =THRRWY20R - ELEV 8 FT                                                                       RNP RWY20R
+TABULAR DESCRIPTION
+RNP RWY20R
+Serial           Path                                                          Course      Magnetic Distance      Turn       Altitude Speed        VPA/       Navigation
+Waypoint Identifier       Flyover
+Number     Descriptor                                           °M (° T)     Variation     (NM)     Direction     (FT)        (KT)       TCH    Specification
+010              IF                 (IAF) RUPED               -               -             +0.7           -              -          +5000        -220           -         RNP APCH
+020              TF                  (IF) ANORU                -        195°(194.4°)       +0.7          5.0            -          +4000          -             -         RNP APCH
+030              TF                    OSEVA                  -        195°(194.4°)       +0.7          4.1            -          +3000          -             -         RNP APCH
+040              TF                 (FAF) BS770               -        195°(194.4°)       +0.7          6.0            -          @1600          -             -         RNP APCH
+050              TF          (MAPt @ THR20R) BS771        Y       195°(194.4°)       +0.7          4.9            -           @58           -          -3.0/50      RNP APCH
+060              CF                     DE20R                  Y       195°(194.4°)       +0.7          2.2            -             -             -             -         RNP APCH
+070              DF                     BS601                   -              -              +0.7           -             R             -             -             -         RNP APCH
+080              TF                     BS602                   -        181°(180.4°)       +0.7          3.0            -           -3000         -210           -         RNP APCH
+090              TF                     BS603                   -        105°(104.3°)       +0.7         17.4           -           -3000           -             -         RNP APCH
+100              TF                     BS605                   -        015°(014.6°)       +0.7         18.0           -          +5000          -             -         RNP APCH
+110              TF                     OBDIP                   -        015°(014.6°)       +0.7         10.1            -          +5000          -             -         RNP APCH
+120            HM                  OBDIP                Y      015°(014.6°)      +0.7      1 minute       R        +5000       -230          -        RNP APCH
+WAYPOINT LIST
+RNP RWY20R
+Waypoint Identifier                        Coordinates
+RUPED                        14° 01'23.89"N 100° 49'24.59"E
+ANORU                        13° 56'32.10"N 100° 48' 07.70" E
+OSEVA                        13° 52'35.66"N 100° 47'05.44"E
+BS770                         13° 46'44.92"N 100° 45'33.15"E
+BS771                         13° 42'00.68"N 100° 44'18.41"E
+DE20R                        13° 39'54.63"N 100° 43' 45.28" E
+BS601                         13° 33'07.17"N 100° 36' 56.80" E
+BS602                         13° 30'06.39"N 100° 36'55.58" E
+BS603                         13° 25'46.90"N 100° 54'12.14"E
+BS605                         13° 43'15.45"N 100° 58' 51.48" E
+OBDIP                         13° 53'03.74"N 101° 01' 28.52" E
+K
+a
+<
+D
+a
+{e)
+Zz
+<
+ui
+oO
+Zz
+<
+a
+(6)

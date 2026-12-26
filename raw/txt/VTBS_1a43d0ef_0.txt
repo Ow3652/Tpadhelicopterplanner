@@ -1,0 +1,130 @@
+                                                                                        APP      : 119.1, 274.5
+                                                                                                 : 120.3, 274.5
+                                                                                                 : 133.4, 274.5
+               INSTRUMENT           AERODROME ELEV 8 FT                                          : 122.35, 274.5
+                                                                                                 : 124.35, 274.5                                                   BANGKOK / Suvarnabhumi Intl (VTBS)
+               APPROACH              HEIGHTS RELATED TO
+                                                                                                 : 125.2, 274.5
+               CHART - ICAO         THR RWY02L - ELEV 8 FT                              ARR      : 121.1, 274.5                                                                                                                       RNP RWY02L
+                                                                                                 : 126.3, 274.5
+                                                                                        TWR      : 118.2, 262.5
+                                                                                                 : 119.0
+                                                                                        ARR ATIS : 133.6, 278.6
+
+                                                                                                                                                                 (090.4° T)
+                  ELEV, ALT, AND HGT IN FEET                                                              BS303                                                    091°                                      BS304
+                  DIST IN NM                                                                                                                                      11.3 NM
+                  BRG ARE MAG
+                                                                                                                               015 T)
+                                                                                                                                                                                                                      )
+                                                                                                                                                                                                                   °T
+                                                                                                                                    5.6 N °
+                  VAR 0° 42' W (2025)                                                                                     (014.4                                                                               9.6 °
+                                                                                                                                                                                                            (14 50 M
+                  ANNUAL CHANGE 0° 2' E                                                                                         °        M                                                                     1 .4 N
+                                           VTR81                                                                                                                                                                 7
+                                                         6000                  VTBD                                                         BS302
+                   VTD6B                                 GND
+                                                                                                                                            MAX IAS 210 KT                                                                                  BS305
+13°                 5000              VTR83
+50'                 GND                6000                                                                                                                             10
+ N                                     GND
+                                                                   VTR2                                                                                                      N
+
+                                                                                                                                                                                                                    195 T)
+                                                                                                                                    (358.4° T)
+                                                                                                                                                                                M
+
+                                                                                                                     10.1 NM
+                                                                   6000
+                                                                                                                                                                                                                           9.0 N °
+                                                                                                                           359°
+                                                                                                                                                                                                                (194.6
+                                                                   GND                                                                                                                                                 °        M
+                  VTD47
+                   UNL                VTR82                                     VTR1
+                  FL 120               6000                                     3000
+                                       GND                                      GND                                                     DE02L
+                     RNP APCH                              VTR80                                                                                                                                                       BS306
+                                                            6000                                                                                   481                                                                ALT 4000
+13°                                                         GND                                (MAPt)                                             (473)
+                                                                           M
+40'                 Baro-VNAV not authorized                                                   BS671
+                                                                     1 0 N
+                                                                                                                                                        Track 015° (014.4° T)
+ N                        below +15°C                                                                                                                     Distance 2.2 NM                      (194.6
+                                                                                                        (014.4                                                                                      19516.6 °
+                                                                                                                                                                                                     ° T)
+
+                                                                                                                4.9 N °
+                                                                                                                                                                                                           NM
+                   Simultaneous Independent Operation                                                        015
+                                                                                                              ° T)
+                                                                                                                     M
+                   is authorized with RWY 01.                                                                                   (FAF)
+                                                                                                                                BS670
+                                                                                                                               ALT 1600
+                                                                                                  015 T)
+                   LNAV procedures NOT authorized
+                                                                                                        6.2 N °
+                                                                                                 °
+                   during simultanoeus operations                                              (014.4
+13°                                                                                                          M
+                                                                                                                                                                                                  ALT
+30'                Use of Flight Director (FD) or Autopilot (AP)                                            (IF)                                                                     195°             4000
+ N                                                                                                         ABVER                                                                                1
+                                                                                                                                                                                            MAX MIN
+                   providing RNP track guidance and FMS
+                                                                                                          ALT 3000                                                                                                                   13
+                   function to intercept RWY centerline after                                                                                                                                  IAS           °
+                                                                                         015°T)
+                                                                                                                                                                                                                                       5°
+                   radar vectoring required.
+                                                                                                                                                               GUXAR                     MNM       230
+                                                                                                                                                                                                       KT
+                                                                                        °         M
+                                                                                      (014.4    4.6 N                                                          ALT 4000                       015                                                  1800
+                                                                                                                                                                                                                                 2300
+                                                                                                                                                                                                                                                            31
+                   SPEED CONTROL :                                                                (IAF)                                                                                                                                 0°         20
+                                                                                                                                                                                                                                                      M
+                                                                                                                                                                                                                                                        N     0°
+                   Cross BS670 between 150 KT and 160 KT.                                                                                                                                                                            05
+                                                                                                 BATEM                                                                                                                                                    00
+                                                                                                                                                                                                                                               342°
+                                                                                                                                                                                                                                                        39
+                   Cross ABVER at 180 KT.                                                       ALT 4000                                                       SCALE 1: 500 000
+                                                                                         MAX IAS 220 KT                                                          0              5        10 KM                                        MSA 25 NM
+13°                                            Gulf of Thailand                                                                                                                                                                         ARP
+20'                                                                                                                                                          1 0 1 2 3 4 5                          NM
+ N
+               100° 20' E                     100° 30' E                            100° 40' E                                                             100° 50' E                                           101° 00' E
+                                        (IF)                         (FAF)                                       (MAPt)
+                                       ABVER                         BS670                                       BS671                                             MISSED APPROACH:
+                                  3000                            1600
+                                                                                                                LNAV only                                          No turn before MAPt.
+                                 (2992)                          (1592)                                                                                            At MAPt, climb to DE02L, then turn left to
+                                                                                                                                                                   BS302, turn right to BS303, turn right to
+                                                         015°                       5.2                                                                            BS304, turn right to BS305, then turn right
+                  RDH 50 FT                                                            %(
+                                                                                    015 3.0°)                                                                      to BS306 at minimum 4000 FT, then proceed
+                   TA 11000                                                            °                                                                           to GUXAR and hold or as directed by ATC.
+
+                   ELEV 8 FT                               700                            OCA                                                    015°
+                (THR RWY02L)                               6.2                        3.2                             1.7
+                                          11.1                            4.9                            1.7                     0                            NM FM THR
+
+
+                      OCA/H               A          B           C              D          NM to NEXT WPT                                                 FAF                4 NM              3 NM                           2 NM                 1.7 NM
+                                                                                                                                                         1600              1320                1005                            690                     600
+                  LNAV / VNAV                        540 (532)                                 Altitude (Height)
+
+
+
+CHANGE: PDR.
+                                                                                                                                                        (1592)            (1312)               (997)                          (682)                   (592)
+                      LNAV                           600 (592)                                  Ground speed                                            knot           70           90             100                 120                  140             160
+                                                                                               Rate of descent
+               Circling (OCH AAL)         800 (792)                900 (892)                                                                            ft/min        369           474            527                 632                   737            843
+                                                                                               FAF-MAPt 5.2%
+

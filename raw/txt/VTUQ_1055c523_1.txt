@@ -1,0 +1,72 @@
+                            INSTRUMENT                AERODROME ELEV 765 FT                                     NAKHON RATCHASIMA/ Nakhon Ratchasima (VTUQ)
+                            APPROACH                   HEIGHTS RELATED TO                                                                                      RNP RWY06
+                            CHART - ICAO                AERODROME ELEV
+
+
+                            TABULAR DESCRIPTION
+                            RNP RWY06
+
+
+                              Serial           Path                                       Course       Magnetic    Distance     Turn      Altitude   Speed   VPA/    Navigation
+                                                        Waypoint Identifier   Flyover
+                             Number       Descriptor                                      ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)   TCH    Specification
+
+                               010              IF         VOBOT (IAF)           -            -          +0.8         -           -       @7000        -      -      RNP APCH
+
+                               020             TF            GARBO               -      061°(060.6°)     +0.8        26.5         -       @5000        -      -      RNP APCH
+
+                               030             TF          SYRUP (IF)            -      061°(060.4°)     +0.8        8.0          -       @4000      - 230    -      RNP APCH
+
+
+
+                               010              IF         SAIGA (IAF)           -            -          +0.8         -           -       @7000        -      -      RNP APCH
+
+                               020             TF             VEDIC              -      242°(241.4°)     +0.8        25.7        R        @5000        -      -      RNP APCH
+
+                               030             TF          SYRUP (IF)            -      332°(331.4°)     +0.8        6.0          -       @4000      - 230    -      RNP APCH
+
+
+
+                               010              IF         SYRUP (IF)            -            -          +0.8         -           -       @4000      - 230    -      RNP APCH
+
+                               020             TF         NAKSF (FAF)            -      062°(061.4°)     +0.8        7.0          -       @2400        -      -      RNP APCH
+
+                               030             TF         NAKSM (MAPt)          Y       062°(061.3°)     +0.8        5.0          -       @1130        -      -      RNP APCH
+
+                               040             CA                -               -      062°(061.3°)     +0.8         -           -       +2000        -      -      RNP APCH
+
+                               050             DF          SYRUP (IF)            -            -          +0.8         -          R        +4000        -      -      RNP APCH
+
+                               060             HM          SYRUP (IF)           Y       061°(060.4°)     +0.8      1 minute      R        +4000      - 230    -      RNP APCH
+
+
+
+
+                            WAYPOINT LIST
+
+
+                            RNP RWY06
+
+
+
+                              Waypoint Identifier                       Coordinates
+
+
+                                     VOBOT                14 33 56.57 N          101 36 21.77 E
+
+                                     GARBO                14 46 57.33 N          102 00 11.51 E
+
+                                       SAIGA              14 57 59.51 N          102 33 38.53 E
+
+
+
+
+CHANGE : MAG VAR, COURSE.
+                                       VEDIC              14 45 37.89 N          102 10 20.60 E
+
+                                     SYRUP                14 50 55.18 N          102 07 22.46 E
+
+                                     NAKSF                14 54 17.23 N          102 13 43.16 E
+
+                              NAKSM (THR06)               14 56 41.79 N          102 18 15.01 E
+

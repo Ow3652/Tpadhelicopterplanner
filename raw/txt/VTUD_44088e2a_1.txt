@@ -1,0 +1,70 @@
+                                          INSTRUMENT      AERODROME ELEV 579 FT                                              UDON THANI / Udon Thani (VTUD)
+                                          APPROACH         HEIGHTS RELATED TO
+                                          CHART - ICAO    THR RWY30 - ELEV 579 FT                                                           ILS or LOC y RWY30
+
+
+
+
+                                                                      Fix / Point                                   Corrdinates
+
+                                                             (IAF)
+                                                                               R-226 / 17.0D UDN      17° 11' 07.02" N       102° 33' 49.07" E
+                                                            ATMOB
+
+                                                            (IAF)
+                                                                               R-341 / 17.0D UDN      17° 39' 08.16" N       102° 40' 29.65" E
+                                                            BIGDI
+
+                                                            (IAF)
+                                                                               R-144 / 17.0D UDN      17° 09' 29.25" N       102° 57' 15.60" E
+                                                           DUBMO
+
+                                                             (IAF)
+                                                                               R-098 / 22.8D UDN      17° 20' 09.96" N       103° 10' 11.12" E
+                                                            IDRON
+
+                                                             (IAF)
+                                                                               R-180 / 17.0D UDN      17° 06' 00.16" N       102° 46' 44.42" E
+                                                            MULVA
+
+                                                             (IAF)
+                                                                               R-275 / 17.0D UDN      17° 24' 09.53" N       102° 28' 45.58" E
+                                                            POKIR
+
+                                                            UD306              R-098 / 20.8D UDN      17° 20' 25.33" N       103° 08' 06.70" E
+
+                                                             (IF)
+                                                                                    11.7D IUDN        17° 17' 32.26" N       102° 58' 48.60" E
+                                                            MUNUR
+
+                                                          (FAP/FAF)
+                                                                                    6.1D IUDN         17° 20' 07.01" N       102° 53' 33.38" E
+                                                            UD305
+
+                                                         (MAPt@THR30)
+                                                                                    0.2D IUDN         17° 22' 48.62" N       102° 48' 03.73" E
+                                                            UD304
+
+                                                             LOC                      IUDN            17° 23' 41.21" N       102° 46' 16.38" E
+
+
+                                                           GP/DME                     IUDN            17° 22' 56.83" N       102° 47' 56.01" E
+
+                                                             (IAF)
+                                                                                       UDN            17° 23' 05.16" N       102° 46' 29.77" E
+                                                             VOR
+
+
+
+
+                                                                                       NO CIRCLING
+
+
+
+
+CHANGE: VOR, GP/DME AND LOC COORDINATE.
+                                                                                             298
+                                                                                                °
+                                                                                                     118
+                                                                                                        °
+

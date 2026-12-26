@@ -1,0 +1,133 @@
+                                          INSTRUMENT         AERODROME ELEV 23 FT     NARATHIWAT / Narathiwat (VTSC)
+                                          APPROACH            HEIGHTS RELATED TO
+                                          CHART - ICAO       THR RWY02 - ELEV 23 FT
+                                                                                                  ILS or LOC z RWY02
+
+
+
+
+                                            TABULAR DESCRIPTION
+
+
+
+
+                                            WAYPOINT LIST
+
+
+
+
+CHANGE : PROCEDURE FROM WP BIKSA ADDED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 23 FT NARATHIWAT / Narathiwat (VTSC)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY02 - ELEV 23 FT
+ILS or LOC z RWY02
+TABULAR DESCRIPTION
+Number Descriptor Variation (NM) Direction Specification
+a A
+om fe fe Pee [9 fe [= [ee [a [ne
+a a
+a
+ew [ef eer [ower [oe [ae [fee fe
+a
+a a TO OO
+a ed
+a
+a
+a a
+eo [oe | emson [= [wren oe [oe [ - [om] - | [a
+oo |e mwmanensae |v [erein [os [ee | [es | - [som [
+we fe foe foe [ff ome fe
+a a
+a
+WAYPOINT LIST
+ILS or LOC z RWY02
+BIKSA 06° 41'42.51"N 101° 21'41.65"E
+ERVES 06° 12'07.88"N 101° 28' 53.20" E
+LADET 06° 14' 40.58" N 101° 30' 56.96" E
+LAXIN 06° 24'15.00"N 101° 26'41.66"E
+a MEGOV 06° 33'57.05"N 101° 28' 51.75" E
+Ww
+a
+a NUBKA 06° 54' 33.58" N 101° 34' 25.82" E
+<x
+g PIPAK 06° 18'41.73"N 101° 39'11.78"E
+a
+$ $C023 06° 25'05.99"N 101° 41'57.99" E
+=
+9 SC024 06° 30' 26.88" N 101° 44' 16.86" E
+ty
+a
+2
+a
+Ww
+6)
+{o)
+a
+a
+Ww
+0)
+Zz
+<
+xr
+(S)
+
+#OCR2
+INSTRUMENT       AERODROME ELEV 23 FT                                               NARATHIWAT / Narathiwat (VTSC)
+APPROACH            HEIGHTS RELATED TO
+CHART - ICAO       THR RWY02 - ELEV 23 FT
+ILS or LOC z RWY02
+TABULAR DESCRIPTION
+ILS or LOC z RWY02
+Serial        Bath          Waypoint Identifier         Flyover | Course mT) | Magnetic | Distance      urn      Altitude (FT) Speed(KT) vPA/TCH _Navigation
+Number     Descriptor                                                          Variation       (NM)       Direction                                        Specification
+010             IF                  (IAF) BIKSA                   -                  -               +0.2             -                -            +8000            -                -              RNP1
+020            TF                   LAXIN                    -          166° (165.4°)       +0.2           18.0            -           @6000         -230            -            RNP1
+030            TF                 (IF) PIPAK                   -          113° (113.2°)        +0.2           14.0             -            +3800          -210             -             RNP1
+010             IF                 (IAF) ERVES                  -                  -               +0.2             -                -            @9000            -                -              RNP1
+020            TF                   LADET                   -          039° (039.0°)       +0.2           3.3             -            -7600            -              -            RNP1
+030            TF                 (IF) PIPAK                   -          064° (064.0°)        +0.2           9.1              -            +3800          -210             -             RNP1
+010             IF                 (IAF) NUBKA                  -                  -               +0.2             -                -            +8000            -                -              RNP1
+020            TF                  MEGOV                   -          195° (195.1°)       +0.2          21.2            -           +8000           -              -            RNP1
+030            TF                   LAXIN                    -          195° (195.1°)       +0.2           10.0            -           @6000         -230            -            RNP1
+040            TF                 (IF) PIPAK                 -          113° (113.2°)       +0.2           14.0            -           +3800         -210            -            RNP1
+010    |     IF     |         (IF) PIPAK         |      -      |       -       |    +0.2    |      -      |      -      |   +3800   |    -210    |      -      |    RNP1
+TRANSITION TO ILS or LOC
+020            TF               (FAF) SC023                -          024° (023.4°)       +0.2           6.9             -           @1900           -              -              ILS
+030            TF         (MAPt @ THRO2) SC024          Y         024° (023.4°)       +0.2           5.8             -            @73            -           -3.0/50          ILS
+040           CA                      -                       -          024° (023.4°)       +0.2            -              -           +1800           -              -            RNP1
+050          DF                LAXIN                 -             -            +0.2          -            L         @6000         -            -          RNP1
+060         HM               LAXIN               Y       113° (113.2°)      +0.2      1 minute       R        +6000       -230         -         RNP1
+WAYPOINT LIST
+ILS or LOC z RWY02
+Waypoint Identifier                             Coordinates
+BIKSA                    06° 41'42.51"N 101° 21'41.65"E
+ERVES                06° 12'07.88"N 101° 28' 53.20" E
+LADET                  06° 14' 40.58" N 101° 30' 56.96" E
+LAXIN                 06° 24'15.00"N 101° 26'41.66"E
+rat                      MEGOV                  06° 33'57.05"N 101° 28'51.75"E
+Ww
+a
+a                      NUBKA                   06° 54' 33.58" N 101° 34'25.82"E
+<
+g                    PIPAK                 06° 18'41.73"N 101° 39'11.78"E
+a
+$                    $C023                 06° 25'05.99"N 101° 41'57.99"E
+=
+9                      SC024                  06° 30' 26.88" N 101° 44'16.86"E
+rm
+a
+D
+a
+Ww
+(e)
+fe)
+a
+a
+wi
+©)
+Zz
+<
+as
+oO

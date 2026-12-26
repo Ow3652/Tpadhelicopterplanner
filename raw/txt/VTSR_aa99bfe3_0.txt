@@ -1,0 +1,171 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT APP : 125.1 RANONG / Ranong (VTSR)
+APPROACH HEIGHTS RELATED TO TWR : 122.25 , 236.6
+. . ATIS : 126.475
+CHART - ICAO THR RWY02 - ELEV 40 FT RNP RWY02
+Y
+10° ELEV, ALT AND HGT IN FEET nnn 4700
+10 DIST IN NM
+N BRG ARE MAG ALT 9000 ~<—270"
+VAR 0° 30' W (2025) } 00
+° 9: ~ 57
+ANNUAL CHANGE 0° 2' E 7) x g
+YANGON FIR VARY: vss <
+10° Yves MSA 25 NM
+' BANGKOK FIR ARP
+00 a 329
+N SR002 4
+ALT 2000 SR024 RNP APCH
+4 MAX IAS 170 KT Pa ALT 9000
+V4 \ 346 —
+i~
+(012.8° T) Sas
+09° a > as ess
+J. 1345 77NM NX ~w
+50" e e . |=
+N 1224 / oS
+e
+2927
+(IAF) (MAPt) | SR023
+SUDEX SR021 ALT 7000
+72>, ALT 5000 /7 5
+° 4> r aoe
+09 4, (126.7° T) (FAF) Vd SS VT D59
+40' "ay 7 6? °  gsroz2 / 2.8 &
+aoe ly, Sy, 127 * 3199 2s Area 1
+N 4s v % 55NM ALT 2300 oy UNL
+3,580 — evs GND
+O>. Ap Y/ 713 pe es ‘ e
+SRO2V °77q.7 oSF 2541
+ALT 5000 “9M, ° 6
+> 93. 20
+00° Tae ead ae ce :
+30' OLBUN Ong a A 4 2100
+N ; ALT 3500 =~ w & v7, .
+Andaman Sea Sb, MAX IAS 200 KT Z & a , “ay oe ee - 7)
+Y a “AX 1) py °°00 ef 6. ° (IAF)
+SR001 174.0330 Gro! ~ TOGIM
+ALT 5500 yg ">. ALT 7000
+09° IAF) }
+20' (355.4° T) ( ) e
+N 356° ELPUT = #94 2352
+SCALE 1 : 650 000 5.0 NM ALT 7000
+0 5 10 KM a
+Py _
+0123 45 6 4
+oA, , @
+Lt
+098° 10'E 098° 20'E 098° 30'E 098° 40'E 098° 50'E 099° 00' E
+(MAPt)
+(IF) (FAF) LNAV only
+OLBUN SR022 SR021 SRO002 MISSED APPROACH:
+No turn before MAPt.
+(for LOC only.)
+MAX IAS 170 KT until after turn.
+At MAPt, turn left Climb on track 013°
+ee 5300 to SROO2 at minimum 2000 FT, Then
+RDH 50 ft 0240 \ Gp 3.0° turn left directed to SUDEX at 5000 FT
+ae 6285 1000 _ and hold or as directed by ATC.
+\ 43°
+TA 11000 0240. \ —°?
+2300 nan as
+ELEV 40 FT OCA Pre
+(THR RWY02) 5.4 41 0.7 2.2 5.2
+12.4 7.0 29 22 0 5.2 NM FM THR
+= OCA/H A B Cc D |NMtoNEXTWPT| FAF | 6NM | 5NM |} 4NM |} 3NM |2.9NM
+uu . : 2300 1985 1670 1355 1035 1000
+> LNAV 4000 (960) * Altitude (Height) | (5960) | (1945) | (1630) | (1315) | (995) | (960)
+_
+bs Ground Speed | knot | 70 90 100 | 120 | 140 | 160
+wv wo.
+o Circling (OCH AAL) NOT AUTHORIZED Rate of Descent .
+i FAF-MAPt 5.2% | ft/min) 369 | 474 | 527 | 632 | 737 | 843
+©)
+2 NOTE: * OCA/H 700 (660) FT of RNAV(GNSS) can be achieved for all aircraft categories
+5 which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT            APP : 125.1                      RANONG / Ranong (VTSR)
+APPROACH        HEIGHTS RELATED TO              TWR : 122.25 , 236.6
+.                               7                                ATIS : 126.475
+CHART - ICAO     THR RWY02 - ELEV 40 FT                                                                RNP RWY02
+Y
+10°        ELEV, ALT AND HGT IN FEET                                                             nnn                        4700
+10         DIST IN NM
+N          BRG ARE MAG                                                                                     ALT 9000                                 ~<—270"
+VAR 0° 30' W (2025)                                                                                                                                       }
+ANNUAL CHANGE 0° 2' E                                  7)                                           5.                            d    5700
+YANGON FIR               VYAT.                          g gs                 S
+a           ie      |           I                                     YN s                     MSA 25 NM
+10°              |                 |                 I                I                |                                                                                                   ARP
+'                                               BANGKOK FIR
+00          -                                                         329
+N                                                                             SR002                 4
+ALT 2000                              SR024                        RNP APCH
+4 MAX IAS 170 KT         Pa       ALT 9000
+V4      \                346                 —
+~~
+(012.8° T)    d= es
+50"                                                               e                e               7.7NM              2
+N                                                   1224                    /    aN            —
+e
+2927
+(IAF)                        (MAPt)    |                        SR023
+SUDEX                           SR021                                ALT 7000
+72>, ALT 5000 /7                    5
+°                 4>                  r             aoe
+09                             4,                   (126.7° T)      (FAF)  Vd     SS                                                                       VT D59
+40'                "ay 7 6?                    °  gsroz2 / 2.8 &
+aoe   ly, Sy,             127                        * 3199 2s                                               Area 1
+N                      4s v %           55NM ALT 2300                   oy                                            UNL
+3,580                    —            evs                              GND
+O>. Ap    Y/       713 pe     es                 ‘          e
+SRO2V °77q.7 oSF                                    2541
+ALT 5000 “9M,           °   6
+va          93 >.
+09°                                              (IF)          294. y)      spr apoo          ;          ;   oa
+30'                                            OLBUN >         Ong              a         * ”-_ 2100
+N                 ;                   ALT 3500 =~ w &        v7,                      .
+Andaman Sea   MY,              MAX IAS 200 KT   = & a       ,   “ay oe ee 7 7)
+CII SSI IIIT                               FS A My “0    SF   8°                     (IAF)
+SRO001                    AS 2          Be °° Ny                   TOGIM
+ALT 5500               71q0 S90 Ky                                 GIM
+DOW                                       ALT 7000
+09°                                                                        IAF)          }
+20'                                                                (355.4° T)                 (      )                                               e
+N                                                    356°              ELPUT = #94                         2352
+SCALE 1 : 650 000                                  5.0 NM               ALT 7000
+0      5      10 KM                                           a
+Petru                                   3
+0123 45 6                                                                        4
+fA,                          ,
+4        Aue                              be
+098° 10'E          098° 20'E          098° 30'E          098° 40'E          098° 50'E          099° 00' E
+(MAPt)
+(IF)                       (FAF)                LNAV only
+OLBUN                 SR022               SR021                        SRO002 MISSED APPROACH:
+No turn before MAPt.
+(for LOC only.)
+MAX IAS 170 KT until after turn.
+At MAPt, turn left Climb on track 013°
+ee           5300                                                                        to SROO2 at minimum 2000 FT, Then
+RDH 50 ft             0240           \     Gp 3.0°                                                       turn left directed to SUDEX at 5000 FT
+ae 6285    1000                                 _             and hold or as directed by ATC.
+\                           43°
+TA 11000                                           0240. \                        —°?
+2300                van acs
+ELEV 40 FT                     OCA     Vette
+(THR RWY02)               5.4                    41          0.7     2.2              5.2
+12.4                     7.0             2.9 22      0                     5.2       NM FM THR
+=           OCA/H           A       B       Cc       D    NM to NEXT WPT| FAF | 6NM | 5NM | 4NM | 3NM |2.9NM
+uu                                                                           .           :          2300     1985     1670     1355     1035     1000
+>              LNAV                      4000 (960) *               Altitude (Height) | (5960) | (1945) | (1630) | (1315) | (995) | (960)
+_
+5                                                                 Ground Speed     knot     70      90     100 | 120 | 140 | 160
+wv        wo.
+o       Circling (OCH AAL)            NOT AUTHORIZED            Rate of Descent         .
+ti                                                                        FAF-MAPt 5.2%   ft/min} 369 | 474 | 527 | 632 | 737 | 843
+U
+2      NOTE: * OCA/H 700 (660) FT of RNAV(GNSS) can be achieved for all aircraft categories
+=               which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.

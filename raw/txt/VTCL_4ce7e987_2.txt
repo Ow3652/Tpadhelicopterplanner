@@ -1,0 +1,58 @@
+INSTRUMENT       AERODROME ELEV 815 FT                                  LAMPANG / Lampang (VTCL)
+APPROACH          HEIGHTS RELATED TO
+CHART - ICAO     THR RWY 18 ELEV 792 FT                                              RNP RWY18
+
+
+
+
+       WAYPOINT LIST
+
+
+               INSTRUMENT        AERODROME ELEV 811 FT
+               APPROACH           HEIGHTS RELATED TO
+               CHART - ICAO      THR RWY 36 ELEV 811 FT
+
+
+
+
+                       WAYPOINT LIST
+
+
+
+
+                                                          NO CIRCLING
+
+                                                  177°
+
+
+
+
+                                                   357°
+
+#OCR
+INSTRUMENT AERODROME ELEV 815 FT LAMPANG / Lampang (VTCL)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY 18 ELEV 792 FT RNP RWY18
+WAYPOINT LIST
+PS
+- NO CIRCLING
+
+#OCR2
+INSTRUMENT      AERODROME ELEV 815 FT                                                       LAMPANG / Lampang (VTCL)
+APPROACH            HEIGHTS RELATED TO
+CHART - ICAO      THR RWY 18 ELEV 792 FT                                                                          RNP RWY18
+WAYPOINT LIST
+RNP RWY18
+Waypoint Identifier                       Coordinates
+ATKIM             18° 26' 42.35" N 099° 29' 22.42" E
+CL102             18° 29' 25.64" N 099° 26' 27.11" E
+CL112             18° 23' 42.22" N 099° 29' 37.53" E
+CL122            18° 20' 42.09" N 099° 29' 52.64" E
+CL132            18° 16' 41.85" N 099° 30' 12.82" E
+CL142             18° 07' 47.22" N 099° 30' 57.50" E
+CL152            18° 08' 11.15" N 099° 36' 11.50" E
+CL162            18° 16' 11.58" N 099° 36' 50.83" E
+LAMEM           18° 21' 14.67" N 099° 38' 16.16" E
+UBCOX            18° 32' 56.23" N 099° 22' 40.56" E
+UNTIM              18° 27' 20.95" N 099° 37' 45.73" E
+D          NO CIRCLING

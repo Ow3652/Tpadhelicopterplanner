@@ -1,0 +1,116 @@
+                           INSTRUMENT                 AERODROME ELEV 411 FT                                             APP : 123.5, 257.8                               UBON RATCHATHANI /
+                           APPROACH                     HEIGHT RELATED TO                                               TWR : 119.9, 274.5                             Ubon Ratchathani (VTUU)
+                                                                                                                        GND : 121.9, 275.8
+                           CHART - ICAO               THR RWY05 - ELEV 411 FT                                           ATIS : 128.2
+                                                                                                                                                                                   RNP RWY05
+
+
+
+                             ELEV , ALT AND HGT IN FEET
+15°                          DIST IN NM
+30’                          BRG ARE MAG                                                                 VT D54                                                                              VT D55
+                                                                                                          UNL                                                                                 UNL
+ N                           VAR 1.11° W (2022)                                                           GND                                                                                 GND
+                             ANNUAL CHANGE 0.05° W
+                                                                                                                                              M
+                                       VT D44                                                                                             10 N
+                                       FL 200
+                                        GND
+                                                                                                                                                                                     Missed Approach
+                                                                                                                                                                                     MAX IAS 210 KT
+15°
+                                                                                                                                                              916
+                                                                                                                                                              918
+20’
+ N
+                                                                                                                                              463
+                                                                       (IAF)                                                                  (57)
+                                                                      AREVU
+                                                                     ALT 5000                                                                      )          (MAPt)
+                                                                                                                                              °T
+                                                                                                                                            .5 °
+                                                                                                                                       05
+                                                                                                                                          1
+                                                                                                                                                3             UU050           VT R15
+                                                (IAF)                                             °T
+                                                                                                      )                               (     05 NM
+                                                                                             41
+                                                                                                .4 °
+                                                                                                                                              4.
+                                                                                                                                                 9                           ALT 8000
+                                              TOGOK                                        (1 143 M     N                 T)                                                   GND
+15°                                                               (100.4°                         7. 0                   °
+                                                                                                                       .5 °
+                                              ALT 7000             102°
+                                                                            T)
+                                                                                                                    51
+                                                                                                                  (0 053 M
+                                                                                                                                       (FAF)
+10’                                                               12.0 NM
+                                                                                                                         5.
+                                                                                                                            0
+                                                                                                                              N
+                                                                                                                                       SAPIL
+ N                                                                      (086.0° T)
+                                                                                                                                      ALT 2000
+                                                     (IAF)                   087°
+                                                                            11.1 NM
+                                                    GOPVI
+                                                                     (IF)                           3°
+                                                   ALT 7000                                     05
+                                                                                                                     3°
+                                                                                                                                      )
+                                                                    ARARA                                          23       21
+                                                                                                                                 °T
+                                                                                                                               .5 °
+                                                                                                                          (3 323 M
+                                                                   ALT 3000                                                      8. 0  N
+
+                                                                 MAX IAS 230 KT
+
+15°                                                                   HOLDING                                                    (IAF)
+                                                                    MNM ALT 3000 FT                                             SADUP
+00’                                                                     1 MIN
+ N                                                                  MAX IAS 230 KT
+                                                                                                                               ALT 5000                                                   2000
+
+                               SCALE         1 : 500 000                                                                                                            RNP APCH
+                               0         5         10 KM
+                                                                                  VT D45                                                                                               MSA 25 NM
+                                                                                   UNL                                                    Baro-VNAV not authorized
+                               0 1 2 3 4 5           NM                                                                                                                                  ARP
+                                                                                 ALT 3000                                                       below +10°C
+
+
+                                                    104° 30’ E                         104° 40’ E                                          104° 50’ E                        105° 00’ E
+                                          (IF)                              (FAF)                                     (MAPt)
+                                         ARARA                              SAPIL                                    LNAV only
+                                                                                                                      UU050                                          MISSED APPROACH:
+                                 3000                               2000
+                                                                   (1589)                                                                                            No turn before MAPt.
+                                (2589)                     053°
+                                                                                                                                                                     Speed restricted to
+                                                                                       5.2                                                                           MAX IAS 210 KT until after turn.
+                                                                                            %
+                                                                                                (
+                             RDH 50 FT                                                     053 3.0°)                                                                 Climb on track 053° to 1500 FT,
+                                                                                              °                                            053°                      then turn left direct to ARARA
+                             TA 11000                                                                                                                                at minimum 3000 FT and hold or
+                                                           1000                                      OCA                                                             as directed by ATC.
+                            ELEV 411 FT
+                           (THR RWY 05)                    5.0                               3.3                    1.6
+                                             9.9                                 4.9                        1.6                   0               NM FM THR
+
+
+
+
+ CHANGE : REVISED CHART.
+                                   OCA/H                      A         B              C             D       NM to NEXT WPT                             FAF          4 NM    3 NM        2 NM     1.6 NM
+
+                                                                        890 (479)                                                                       2000         1725    1410        1090          970
+                               LNAV / VNAV                                                                    Altitude (Height)
+                                                                                                                                                       (1589)       (1314)   (999)       (679)        (559)
+                                   LNAV                                 970 (559)                            Ground speed                              knot     70      90     100     120     140     160
+                                                                                                              Rate of descent
+                             Circling (OCH AAL)                        1400 (989)                             FAF-MAPt 5.2%                          ft/min 369        474     527     632     737      843
+

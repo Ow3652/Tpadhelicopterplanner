@@ -1,0 +1,37 @@
+RNAV RWY04
+
+
+
+   Waypoint Identifier              Coordinates                 Pronunciation
+
+
+      DER RWY04          09° 08' 32.55" N   099° 08' 42.50" E         -
+
+         ADLAL           09° 18' 10.00" N   099° 31' 06.46" E    ADD - LAN
+
+        EMVEL            08° 44' 37.58" N   099° 21' 21.67" E     EM - VEL
+
+         IDNAR           08° 43' 43.73" N   099° 15' 23.83" E     ID - NHA
+
+         ISMOM           09° 15' 57.90" N   099° 06' 05.84" E     IS - MOM
+
+        LAMUL            08° 48' 17.52" N   098° 52' 08.16" E    LAH - MUL
+
+         NIXET           09° 25' 17.11" N   099° 26' 13.25" E     NIG - SET
+
+         OSIMO           09° 00' 30.75" N   099° 22' 06.09" E    O - SI - MO
+
+         SB414           09° 06' 50.46" N   098° 59' 59.98" E         -
+
+         SB415           08° 55' 33.96" N   098° 55' 13.09" E         -
+
+         SB416           08° 54' 47.57" N   099° 02' 08.89" E         -
+
+        SEGRA            08° 53' 00.22" N   099° 28' 31.31" E    SAE - GRA
+
+         TAVAT           08° 42' 56.59" N   099° 04' 15.52" E     TA - VAT
+
+         TOGIM           09° 26' 59.13" N   098° 51' 48.08" E     TO - GIM
+
+        UPDUL            09° 11' 03.87" N   099° 11' 10.46" E    UP - DOON
+

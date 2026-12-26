@@ -1,0 +1,103 @@
+                     INSTRUMENT                 AERODROME ELEV 133 FT                                                                                      LOP BURI / KHOK KATHIAM (VTBL)
+                     APPROACH                    HEIGHTS RELATED TO                                              TWR : 122.6 , 238.6
+                     CHART - ICAO               THR RWY05 - ELEV
+                                                               106 FT                                            GND : 121.75 , 257.8                                             ILS or LOC RWY05
+
+                                                                                                                                                                                                CAT A, B
+                                                                                            Military Use only
+
+                                                                 ELEV, ALT AND HGT IN FEET
+                              14                                 DIST IN NM                                                                                                                    VT P40
+                                                                                                                                                                                1585
+                               0°       3200                     BRG ARE MAG                                                                                                                   FL 240
+       15°                                                       VAR 0.39° W (2015)                                                                                                             GND
+       00'                                      275°             ANNUAL CHANGE 0.00° E
+        N                         2900                                                                                                                                                  1388
+
+                                                                        HOLDING                                                                 2113
+                               MSA 25 NM                              MNM ALT 3500                            VTBH
+                                                                         1 MIN                                                                               1382
+                                LB NDB
+                                                                      MAX IAS 170 KT
+                                                                                                                                1411                       1706
+                            NDB, DME                          ALT 2500                     876                                           952
+                            REQUIRED                                   BRG
+                                                                               -290
+                                                                                                                      179°
+                                                                                                                                 Missed Approach
+                                                                                                 926                             MAX IAS 140 KT
+                                                                                                       359°
+                                                                                                               484
+                                                                                       BRG                    (378)
+                                                                                                -290                                                1736            LOC
+                                                                                                  320                                                         108.3 MHz
+                                                                                                 (214)                               1417       1404                                         VT D31
+                                                                                                                                                              ILOB                          ALT 5500
+                                                                                                                     243      303           1053                                              GND
+       14°                                                                                                          (137)    (197)
+       50'                                                                                                     in                 625              1329
+                                                                 (FAF)                            7°
+                                                                                                   CA BRG
+                                                                                                                                 (519)
+        N
+                                                              6.0D I-LOB                        04   T A -21   533 303                893
+                                                                                                                                                GP/DME
+                                                              BRG-224 LB                                ,B 2  (427)(197)   (IAF)                334.1 MHz
+                                                                                                                                                                                     1148
+                                                                                                          3m                                     CH 20X
+                                                               ALT 2000                                                   ALT 3500
+                                                                                                                         LOP BURI              ILOB
+                                                                                                                            NDB
+                            CAUTION :                                                                                     280 kHz                                                                  1384
+                              Operate under VMC only                                                                     LB
+
+                                                                                                                                                                                                   1676
+                             SCALE 1: 300 000                                                          CAT A, B 3 min                                     N  M
+                        0               5               10 KM                                          MAX IAS 130 KT                                  10
+
+                        0     1     2       3   4      5       NM
+                                                                                                                                                                              1942
+
+                                            100° 30' E                                                                100° 40' E                                                  100° 50' E
+                                                                                                               (IAF)
+                                                                                                              LB NDB                                       MISSED APPROACH:
+                                                                                                                3500                                       No turn before MAPt (for LOC only).
+                                                                                                               (3394)                                      Speed restricted to MAX IAS 140 KT
+                                                    (FAF)                                                                       179°                       until after turn.
+                                                                                            ,B
+                                                                                  i n C AT A
+                                                                               3m                                                                          Climb straight ahead to 1000 FT,
+                                                                                        -212                                                               then turn left to intercept outbound
+                                                                                 BRG
+                                                               GP               (MAP)  t                GP/DME
+                                                                                                                                                           BRG-290 LB NDB and continue climb
+                                                                                                                                                           until 2500 FT, then turn left direct to
+                      RDH 50 FT                                     3.0°       LOC only
+                                                                        (5.2                 850                                                           LB NDB at 3500 FT and hold or
+                                                                               %)
+                                                                                            (744)                                    047°
+                                         2000                                                                                                              as directed by ATC.
+                       TA 11000
+                                        (1894)
+                      ELEV 106 FT                                850
+                     (THR RWY05)
+                                                       6.0                       2.4                     0.2 0           DME FM GP/DME
+
+
+
+
+CHANGE: NEW CHART.
+                                                       5.8                       2.2                      0              NM FM THR
+
+
+
+                                                                                       GS OUT
+                             OCA/H                     A                   B                      Distance (ILOB)                      FAF             5D                4D          3D            2.4 D
+                      Straight - in                                                                                  2000                             1670            1355        1040              850
+                                    CAT I                    790 (684)                           Alititude (Height) (1894)                           (1564)          (1249)       (934)            (744)
+                       Approach
+
+                            LOC only                         850 (744)                          Ground speed                             knot           70          90    100     120        140     160
+                                                                                                Rate of descent
+                      Circling (OCH AAL)                Not Authorized                              (5.2%)                            (ft/min)         369        474     527     632        737     843
+

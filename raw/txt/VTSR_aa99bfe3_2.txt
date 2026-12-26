@@ -1,0 +1,64 @@
+       INSTRUMENT         AERODROME ELEV 61 FT                            RANONG / Ranong (VTSR)
+       APPROACH            HEIGHTS RELATED TO
+       CHART-ICAO         THR RWY02 - ELEV 40 FT
+                                                                                     RNP RWY02
+
+
+
+          WAYPOINT LIST
+
+          RNP RWY02
+
+
+
+          Way point Identifier                Coordinates
+
+                BIGDA              09 31' 53.35" N 098 ° 36' 19.76" E
+                                     °
+
+
+
+                ELPUT              09 ° 21' 56.60" N 098 ° 30' 53.13" E
+
+                OLBUN              09 ° 34' 43.1O" N 098 ° 29' 50.57" E
+
+                SAKUB              10 ° 06' 03.38" N 098 ° 51' 12.11" E
+
+                SR001              09 ° 26' 57.01" N 098 ° 30' 28.62" E
+
+                SR002              09 ° 51' 41.64" N 098 ° 35' 44.41" E
+
+                SR021              09 ° 44' 08.19" N 098 ° 34' 00.76" E
+
+                SR022              09 ° 39' 41.14" N 098 ° 32' 02.49" E
+
+                SR023              09 ° 45' 41.04" N 098 ° 42' 26.57" E
+
+                SR024              09 ° 55' 52.24" N 098 ° 46' 49.20" E
+
+                SR025              09 ° 37' 32.72" N 098 ° 23' 21.27" E
+
+                SUDEX              09 ° 40' 52.31" N 098 ° 18' 51.61" E
+
+                TOGIM              09 ° 26' 59.13" N 098 ° 51' 48.08" E
+
+
+
+
+z
+0
+0:::
+0
+0
+0
+�
+�
+0
+1-
+u..i
+(!)
+z
+<x:
+::c
+0
+

@@ -1,0 +1,143 @@
+                                                  INSTRUMENT                   AERODROME ELEV 23 FT                                                APP         : 125.55 MHz                             NARATHIWAT / Narathiwat (VTSC)
+                                                                                                                                                   TWR         : 122.7, 236.6 MHz
+                                                  APPROACH                      HEIGHTS RELATED TO                                                 GND         : 121.9 MHz
+                                                  CHART - ICAO                 THR RWY02 - ELEV 23 FT                                              ATIS        : 383.0 kHz
+                                                                                                                                                                                                                                ILS or LOC z RWY02
+
+
+
+                                                    ELEV, ALT AND HGT IN FEET                                                                                    (IAF)
+                                                    DIST IN NM                                                                                                  NUBKA
+                                                                                                                                                                                                                                           160
+                                                    BRG ARE MAG                                                                                                ALT 8000                                                                     °
+                                                                                                                                                                                              Gulf of Thailand                      3800
+                                                    VAR 0° 12' W (2025)                                                                                                                                                                           2100
+                                                    ANNUAL CHANGE 0° 2' E                                                                                                                                                          090°
+
+                                                                                                                                                                                                                                          5000
+
+                                                                                                                                    195° T)
+                                                                                                                                                                                                                                                  32
+                                                                                                                                                                                                                                                  5°
+
+                                                                                                                                         21.2
+                                                                                                                                    °
+                                                                                                                                                                  9
+                                                                                                                                (195.1                          W1
+                                                                                                                                              NM
+                                                                                                                                                                                                                                          MSA 25 NM
+                                                                                                                                                                                                                                            ARP
+
+
+                                                                                   (IAF)                                                                                                                                         1. RNP 1 REQUIRED
+                                                              Y38                                                      1352                                                                  VT D29
+                                                                                  BIKSA                                                                                                      FL 150                              2. DME REQUIRED
+                                                                                                                                                                                              GND
+                                                                                 ALT 8000                           1309
+
+
+
+
+                                                                                                                                                                                                                                    10
+                                                                                                                                                                                   LOC                                                NM
+                                                                                                                                                                                110.1 MHz
+                                                                                                     MEGOV
+                                                                                                     ALT 8000                                                                 INTW                                      GP/DME
+                                                                                                                                                                                                                       334.4 MHz
+                                                                                                                                               2710
+                                                                                                                                                                                                                        CH 38X
+                                                                                                  (165                                              2490
+                                                                                           18.0
+                                                                                            166° M
+                                                                                                                                                                                                                    INTW
+                                                                                            N      .4° T                                                                                                   127
+                                                                                                                   °
+                                                                                                               195 T)
+                                                                                                     )                                                                                                    (104)
+
+                                                                                                             10.0 °
+                                                                                                           (195.1
+                                                                                                                                                         2720                                                   233
+                                                                                                                 NM                                                                                    187
+                                                                                                                                                                                                               (210)
+
+
+                                                                                                                                                                                        0244° T)
+                                                                                                                                                                                                      (164)
+                                                                                                                                                                 1873
+                                                                                                                                                                                           °
+                                                                                                                                                                                        3.
+                                                                                                  1515                                                                               (02
+                                                          VT TRA 56A
+                                                                                         113                           LAXIN                                                                                                       VT R6
+                                                             FL 460                         °
+                                                              GND                      MN                             ALT 6000                                      1666
+                                                                                                                                                                                                                                   6000
+                                                                                          MA                                                                                                                                       GND
+                                                                       2720                   LT                MAX IAS 230 KT                                                                (FAP/FAF)
+                                                                                     MA 1 M 6000
+                                                                                       X IA IN                                (11                              1264                             SC023
+                                                                                           S2                                      3.
+                                                                                              30                             1 2° T)                                                          6.0D INTW
+                                                                                                   KT                      14. 13°                                             3.
+                                                                                             293                              0  NM                            44            02 4° T)          ALT 1900
+                                                                                                                                                                           6.9 4°
+                                                                                                 °                                                        W
+                                                                                      3592                                                                              (02   NM
+
+                                                                                                                                                    2717                        (IF)
+                                                                                                                                                     )                         PIPAK
+                                                                                                                      LADET                        °T
+                                                                                                                                            4.0                             12.9D INTW
+                                                                                                                     ALT 7600            (06 64°
+                                                                                                                                            0 NM                             ALT 3800
+                                                                                                                                            9.1
+                                                                                                                    03 0° T
+                                                                                                                                                                2687       MAX IAS 210 KT
+                                                                                                             (0       9° )
+                                                                                                    (IAF)      39 .           NM
+                                                                                                   ERVES                   3
+                                                                                                                           3.
+                                                                                                                                          1936           3062
+                                                                                                  ALT 9000
+                                                                                            3425
+
+
+
+                                                                              (IF)                             (FAP/FAF)                                                (MAPt)
+                                                                             PIPAK                               SC023                                                  LOC only
+                                                                     3800                                                                                                                                     MISSED APPROACH:
+                                                                                                                                                                         SC024
+                                                                                                                                                                                                              No turn before MAPt.
+                                                                    (3777)                                1900                                                                  GP/DME
+                                                                                                                                                                                                              (for LOC only).
+                                                                                          024°           (1877)                                                                                               Climb on track 024° to 1800 FT,
+                                                    RDH 50 FT
+
+
+
+
+CHANGE : Y38 AND PROCEDURE FROM WP BIKSA ADDED.
+                                                                                                                           GP 3
+                                                                                                                                 .0° (5
+                                                                                                                                         .2%)                                                                 then turn left direct to LAXIN at
+                                                      TA 11000                                                                  024°                                                                          minimum 6000 FT and hold or as
+                                                                                          1500                                                                                       024°                     directed by ATC.
+                                                   ELEV 23 FT                                                                   OCA
+                                                   (THR RWY 02)
+                                                                              12.9                                   6.0                                 1.4               0.2 0         DME FM GP/DME
+                                                                              12.7                                   5.8                                 1.2                0            NM FM THR
+
+
+                                                           OCA/H                      A             B                 C                  D                      Distance (INTW)          FAF           6D         5D       4D        3D           2D     1.4D
+
+                                                    Straight - in                                                                                     GS OUT                             1900   1840 1525 1210                       895          580     450
+                                                                       CAT I                             300 (277)                                              Altitude (Height)
+                                                     Approach                                                                                                                           (1877) (1817) (1502) (1187)                 (872)        (557)   (427)
+
+                                                         LOC only                                        450 (427)                                             Ground Speed                knot         70         90      100       120         140     160
+
+                                                                                                                                                               Rate of Decent
+                                                    Circling (OCH AAL)                                   900 (877)                                                 5.2%
+                                                                                                                                                                                           ft/min       369        474     527       632         737     843
+

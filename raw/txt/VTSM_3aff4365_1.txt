@@ -1,0 +1,65 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 64 FT SURAT THANI / Samui (VTSM)
+APPROACH HEIGHTS RELATED TO RNP RWY35
+CHART - ICAO THR RWY35 - ELEV 56 FT CATC
+TABULAR DESCRIPTION
+RNP RWY35
+Serial Path Course Magnetic |Distance| Turn |Altitude)] Speed | VPA/ | Navigation
+Waypoint Identifier | Flyover
+Number] Descriptor °M (°T) Variation| (NM) |Direction| (FT) (KT) TCH | Specification
+&
+>
+Oo
+<x
+=
+wi
+0)
+Zz
+<x
+x
+()
+
+#OCR2
+INSTRUMENT      AERODROME ELEV 64 FT                                                 SURAT THANI / Samui (VTSM)
+APPROACH         HEIGHTS RELATED TO                                                                RNP RWY35
+CHART - ICAO     THR RWY35 - ELEV 56 FT                                                                             CATC
+TABULAR DESCRIPTION
+RNP RWY35
+Serial    Path                            Course   Magnetic Distance Turn Altitude Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor                                      °M (°T)     Variation (NM) Direction (FT)     (KT)     TCH Specification
+010           IF                UPNEP (IAF)                -                -               +0.4            -             -          -7000         -            -         RNP APCH
+020           TF                     SM355                    -         212° (211.7°)       +0.4          12.6            R          -5000         -             -          RNP APCH
+030           TF                     KILEP                    -        227° (226.4°)       +0.4         14.8           R        @4000        -            -         RNP APCH
+040          TF               ATNES (IF)               -       265° (264.5°)      +0.4         7.0           -         +3300        -           -        RNP APCH
+010          IF              ENRAG (IAF)              -               -              +0.4          -            -        +11000       -           -        RNP APCH
+020           TF                    SM354                   -        177° (176.6°)       +0.4         14.0           -         +11000        -            -         RNP APCH
+030           TF                    SM353                   -        177° (176.6°)       +0.4         17.1            -         +7000         -            -         RNP APCH
+040           TF                     KILEP                    -        177° (176.6°)       +0.4         10.0           R        @4000        -            -         RNP APCH
+050          TF              ATNES (IF)               -       265° (264.5°)      +0.4         7.0           -         +3300        -           -        RNP APCH
+010           IF                RUMVA (IAF)               -                -               +0.4            -             -          -6000         -            -         RNP APCH
+020            TF                  ATNES (IF)                   -         287° (286.2°)        +0.4           11.4             -           +3300          -              -          RNP APCH
+010         IF             MESEM (IAF)            -             -            +0.4         -           -        +8000       -          -       RNP APCH
+020            TF                      SM352                     -         052° (051.6°)        +0.4           8.3              -           +8000          -              -          RNP APCH
+030          TF               ATNES (IF)                -        052° (051.6°)      +0.4         12.8           -         +3300        -            -         RNP APCH
+010           IF                DORNA (IAF)               -                -               +0.4            -             -         +8000         -            -         RNP APCH
+020           TF                    ENTID                   -        120° (120.0°)       +0.4         10.8           L         +6000         -            -         RNP APCH
+030          TF              ATNES (IF)               -       085° (084.5°)      +0.4         9.2           -         +3300        -           -        RNP APCH
+010         IF              ATNES (IF)              -             -            +0.4         -           -        +3300       -          -       RNP APCH
+020       TF          SM351 (FAF)          -      355° (354.5°)     +0.4       6.1         -      @2100     -        -      RNP APCH
+030          TF              SM350 (MAPt)             Y       355° (354.5°)      +0.4         5.9           -         @106        -        -3.2/50 RNPAPCH
+040           TF                    SMg901                   Y        355° (354.5°)       +0.4          3.0            -         +1200         -            -         RNP APCH
+050         DF             ATNES (IF)              -             -            +0.4         -           R       +3300 -210        -       RNP APCH
+060       HM           ATNES (IF)           Y     355° (354.5°)     +0.4    1 minute      R      +3300 =-230       -      RNP APCH
+&
+>
+Oo
+<x
+=
+wi
+0)
+Zz
+<x
+x
+oO

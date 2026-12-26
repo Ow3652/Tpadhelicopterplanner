@@ -1,0 +1,96 @@
+                           INSTRUMENT                   AERODROME ELEV 451 FT                                                                    ROI ET / Roi Et (VTUV)
+                           APPROACH                      HEIGHTS RELATED TO
+                           CHART - ICAO                 THR RWY36 - ELEV 451 FT
+                                                                                                                                                                RNP RWY36
+
+
+
+                           TABULAR DESCRIPTION
+                           RNP RWY36
+
+                            Serial     Path                                           Course       Magnetic    Distance     Turn      Altitude   Speed   VPA/       Navigation
+                                                    Waypoint Identifier   Flyover
+                           Number    Descriptor                                       ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)    TCH      Specification
+
+                             010         IF              ANKID               -            -          +1.0         -           -       -8000        -        -      RNP APCH
+
+                             020        TF            (IAF) TEROX            -      045°(043.7°)     +1.0        13.9         -       +4000      -230       -      RNP APCH
+
+                             030        TF             (IF) BEPSI            -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -      RNP APCH
+
+
+
+                             010         IF              BODUR               -            -          +1.0         -           -       -8000        -        -      RNP APCH
+
+                             020        TF            (IAF) TEROX            -      085°(083.9°)     +1.0        18.9        L        +4000      -230       -      RNP APCH
+
+                             030        TF             (IF) BEPSI            -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -      RNP APCH
+
+
+
+                             010         IF              SEDNO               -            -          +1.0         -           -       +8000        -        -      RNP APCH
+
+                             020        TF               UV301               -      111°(110.4°)     +1.0        15.4        R        +8000        -        -      RNP APCH
+
+                             030        TF               UV302               -      183°(182.4°)     +1.0        9.0          -       -6000        -        -      RNP APCH
+
+                             040        TF               ATNOD               -      183°(182.4°)     +1.0        7.0         L        -5000        -        -      RNP APCH
+
+                             050        TF            (IAF) TEROX            -      121°(119.7°)     +1.0        10.6        L        +4000      -230       -      RNP APCH
+
+                             060        TF             (IF) BEPSI            -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -      RNP APCH
+
+
+
+                             010         IF              DOTUS               -            -          +1.0         -           -       +8000        -        -      RNP APCH
+
+                             020        TF               UV301               -      168°(166.8°)     +1.0        19.3        R        +8000        -        -      RNP APCH
+
+                             030        TF               UV302               -      183°(182.4°)     +1.0        9.0          -       -6000        -        -      RNP APCH
+
+                             040        TF               ATNOD               -      183°(182.4°)     +1.0        7.0         L        -5000        -        -      RNP APCH
+
+                             050        TF            (IAF) TEROX            -      121°(119.7°)     +1.0        10.6        L        +4000      -230       -      RNP APCH
+
+                             060        TF             (IF) BEPSI            -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -      RNP APCH
+
+
+
+                             010         IF              ENTEK               -            -          +1.0         -           -       -8000        -        -      RNP APCH
+
+                             020        TF            (IAF) AGIRO            -      281°(279.8°)     +1.0        18.8        R        +4000      -230       -      RNP APCH
+
+                             030        TF             (IF) BEPSI            -      315°(313.8°)     +1.0        7.0          -       +3000      -230       -      RNP APCH
+
+
+
+                             010         IF              RURAR               -            -          +1.0         -           -       +8000        -        -      RNP APCH
+
+                             020        TF               UV303               -      246°(245.1°)     +1.0        14.1        L        +8000        -        -      RNP APCH
+
+                             030        TF               UV304               -      184°(182.5°)     +1.0        10.9         -       -6000        -        -      RNP APCH
+
+                             040        TF               KATBU               -      184°(182.5°)     +1.0        7.0         R        -5000        -        -      RNP APCH
+
+                             050        TF            (IAF) AGIRO            -      244°(242.5°)     +1.0        10.1        R        +4000      -230       -      RNP APCH
+
+                             060        TF             (IF) BEPSI            -      315°(313.8°)     +1.0        7.0          -       +3000      -230       -      RNP APCH
+
+
+
+                             010         IF            BEPSI (IF)            -            -          +1.0         -           -       +3000      -230       -      RNP APCH
+
+
+
+
+CHANGE: MAG VAR. COURSE.
+                             020        TF            (FAF) UV305            -      004°(002.5°)     +1.0        6.3          -       @1800        -        -      RNP APCH
+
+                             030        TF        (MAPt@THR36) UV306        Y       004°(002.5°)     +1.0        4.1          -       @501         -     -3.0/50   RNP APCH
+
+                             040        CA                   -               -      004°(002.5°)     +1.0         -           -       +1500      -200       -      RNP APCH
+
+                             050        DF             (IF) BEPSI            -            -          +1.0         -          R        +3000      -200       -      RNP APCH
+
+                             060        HM             (IF) BEPSI           Y       004°(002.5°)     +1.0      1 minute      R        +3000      -230       -      RNP APCH
+

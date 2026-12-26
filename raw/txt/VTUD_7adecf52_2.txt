@@ -1,0 +1,31 @@
+                                     INSTRUMENT      AERODROME ELEV 579 FT                                         UDON THANI / Udon Thani (VTUD)
+                                     APPROACH         HEIGHTS RELATED TO
+                                     CHART - ICAO    THR RWY30 - ELEV 579 FT                                                      ILS or LOC z RWY30
+
+
+
+
+                                                                 Fix / Point                              Corrdinates
+
+                                                        (IF)
+                                                                               11.7D IUDN   17° 17' 32.26" N       102° 58' 48.60" E
+                                                       MUNUR
+
+                                                     (FAP/FAF)
+                                                                               6.1D IUDN    17° 20' 07.01" N       102° 53' 33.38" E
+                                                       UD305
+
+                                                    (MAPt@THR30)
+                                                                               0.2D IUDN    17° 22' 48.62" N       102° 48' 03.73" E
+                                                       UD304
+
+                                                        LOC                      IUDN       17° 23' 41.21" N       102° 46' 16.38" E
+
+
+                                                      GP/DME                     IUDN       17° 22' 56.83" N       102° 47' 56.01" E
+
+
+
+
+CHANGE: GP/DME AND LOC COORDINATE.
+

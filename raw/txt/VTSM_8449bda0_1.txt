@@ -1,0 +1,104 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 64 FT SURAT THANI / Samui (VTSM)
+APPROACH HEIGHTS RELATED TO RNP RWY17
+CHART - ICAO THR RWY17 - ELEV 43 FT CATC
+TABULAR DESCRIPTION
+Cn
+sao Moms ow) || cn
+Waypoint Identifier | Flyover
+Number|Descriptor °M (°T) Variation Direction} (FT) (KT) TCH | Specification
+poo [oe rua Toe T= sso || vac |
+[oo | om [suis | = [oorossy| soa | tee | | roo] - || ruParcn |
+poo | om [wo | = [seorasoon] sos | 100 | t [ero] - | - | Rnrarce |
+pow | re | puomeariry |= | arorerooy| soa | 4 |e | ssoo| aro || RnParee |
+poo | om [swe | = [aosrenasy| soa | 46 | - | zz] - || rurarce |
+os | om [| suirierar) |= [aosreossy] soa | 27 | - ferool - | | rvrarce |
+pe
+poo | oe | umnercmr) | | toe | |= | sso] || rnarce |
+poo | om [| sw |= [asoreroay| roa | 7 | - | sso] - | =| ruparce |
+poo | im [muro | = [asoreroay| roa | 40 | t [ero] - | - | rurarce |
+| oo | | Pumomearnr) | = | 2rore@rooy| oa | 14 | t | +3000 | 20 || ruParce |
+| oso | om [swe |= aosressy| soa | 46 | - | vzz[ - || rvparce |
+| oso | om | suarseary | = [aosreossy| soa | 27 | - fe@uool - | - | rurarce |
+Cn
+poo | oe | ewacwy | | fee | | ooo nar |
+pom | re | Pxomanrir) | | reorcso7y| v4 | 195 | R | sooo] aio | - | RnParee |
+poo | om [swe |= | aosenssy| soa | 46 | - | za] - || rurarce |
+poo | om | suirirar) | = | aosreossy| toa | 27 | - ero] - || rvrarce |
+pot of
+Od
+oo [me | omme |= [ooweoray[ oe [ee | [mo [| reraron
+oo [me | owme | [ooweoray[ oe [oo | [smo] — [| ruraron
+Too [me [wm | [ooweoray[ oe [ns | moo] [= | reraron
+oo [| pase) | - [ooresooy[ oe [re |_| ozo] aw [| ruraron
+Too [| owme [ - [weomsr[ oe [so | [om] — [| rnraron
+Too [ie [swan | — [weomsr[ oe [20 | [enon] — | — | rvraron
+ee ee se
+Foo | [porn | || oe | =| sooo || nar |
+| oo | om [taxes | =f ozzteanan| om | 7 [| v4ooo |= | rupee |
+| oo | me | raswary |= [ovorqonoy| vom | 76 | R_| +2000 | ao |= | ruParce |
+poo [om [swims |= [srcrassy | son [30 [= | zoo || rnParce |
+oso [ef surseary |= [usrcassy| soa | 20 [| - fe@uool - || ruparce |
+a ee ee
+poo | | Pumomear) | = | = | toe | - | | +3000] ato |= | vance |
+poo | om [swe |= | aosrenssy| toa | 46 | - | zz] - || rurarce |
+os | me | suariirar) |= | aosreossy| soa | 27 | - fe@roo] - | - | vrarce |
+Gee
+| poo | oe | swinear | - || toe | | - fe@mool - || rurarce |
+Z | oo | | suvroqmmy |v | arsrcrasy| soa | 41 | - | eos | - | 3010 | vParce |
+g po | om [swoon |v | tssrestsy| toa | 50 | | sie] = || ruParce |
+: | oo | or | Puomearn) | = | = | toa | = | it | +3200] ato |= | rvParce |
+i [oso | ww | Pumomearne) | y | 2osreossy| +04 [1minte] | +3900] -200 |= | rNParce |
+0)
+z
+b
+
+#OCR2
+INSTRUMENT    AERODROME ELEV 64 FT                                  SURAT THANI / Samui (VTSM)
+APPROACH        HEIGHTS RELATED TO                                                       RNP RWY17
+CHART - ICAO    THR RWY17 - ELEV 43 FT                                                           CAT C
+TABULAR DESCRIPTION
+RNP RW'17
+Serial         Path                                                                      Course        Magnetic Distance Turn Altitude Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor                                                      °M (°T)       Variation (NM) Direction (FT)       (KT)       TCH Specification
+010        IF           RUMVA (IAF)          -           -          +0.4        -         -      +8000      -        -      RNP APCH
+020       TF             SM174             -     007° (006.6°)     +0.4      16.8       L      +7000      -        -      RNP APCH
+030               TF                           NURLO                          -           360° (360.0°)          +0.4             10.0                L            @7000           -                 -             RNP APCH
+040       TF         PUKOM (IAF/IF)         -     270° (270.0°)     +0.4      11.4       L      +3300    -210       -      RNP APCH
+050      TF           SM172           -     205° (204.5°)    +0.4      46       -     +2200     -       -     RNP APCH
+060      TF         SM171 (FAF)        -     205° (204.5°)    +0.4      27       -     @1400     -       -     RNP APCH
+010       IF         UPNEP (IAF)         -         -         +0.4       -        -     +8000     -       -     RNP APCH
+020      TF           SM177           -     280° (279.3°)    +0.4      77       -     +8000     -       -     RNP APCH
+030               TF                           NURLO                          -           280° (279.3°)          +0.4              4.0                 L            @7000           -                 -             RNP APCH
+040      TF        PUKOM (IAF/IF)        -     270° (270.0°)    +0.4     11.4      L     +3300 = -210      -     RNP APCH
+050      TF           SM172           -     205° (204.5°)    +0.4      4.6       -     +2200     -       -     RNP APCH
+060       TF          SM171 (FAF)          -     205° (204.5°)     +0.4       2.7        -      @1400     -        -      RNP APCH
+010        IF          ENRAG (IAF)          -           -          +0.4        -         -       -7000      -        -      RNP APCH
+020       TF         PUKOM (IAF/IF)         -      190° (189.7°)     +0.4      18.5       R      +3300    -210       -      RNP APCH
+030       TF             SM172             -     205° (204.5°)     +0.4       46        -      +2200      -        -      RNP APCH
+040       TF          SM171 (FAF)          -     205° (204.5°)     +0.4       2.7        -      @1400     -        -      RNP APCH
+010       IF         MESEM (IAF)         -         -         +0.4       -        -      -8000     -       -     RNP APCH
+020      TF           SM176           -     008° (007.3°)    +0.4     12.8      -      -5000     -       -     RNP APCH
+030      TF           SM175           -     008° (007.3°)    +0.4     10.0      -      -5000     -       -     RNP APCH
+040               TF                           LAXOS                          -           008° (007.3°)          +0.4             11.5               R            +4000            -                 -             RNP APCH
+050      TF          PASKI (IF)          -     090° (090.0°)    +0.4      76       R     +2000 = -210      -     RNP APCH
+060       TF             $M173             -      145° (144.5°)     +0.4       3.0        -      +2000      -        -      RNP APCH
+070        IF           SM171 (FAF)          -      145° (144.5°)     +0.4       2.0        -      @1400     -        -      RNP APCH
+010        IF           DORNA (IAF)          -           -          +0.4        -         -       -5000      -        -      RNP APCH
+020       TF             LAXOS             -     022° (021.2°)     +0.4      17.7       R      +4000      -        -      RNP APCH
+030       TF            PASKI (IF)           -     090° (090.0°)     +0.4       76        R      +2000    -210       -      RNP APCH
+040       TF             SM173             -      145° (144.5°)     +0.4       3.0        -      +2000      -        -      RNP APCH
+050        IF           SM171 (FAF)          -      145° (144.5°)     +0.4       2.0        -      @1400     -        -      RNP APCH
+010       IF        PUKOM (IAF/IF)        -         -         +0.4       -        -     +3300 = -210      -     RNP APCH
+020      TF           SM172           -     205° (204.5°)    +0.4      46       -     +2200     -       -     RNP APCH
+030      TF         SM171 (FAF)        -     205° (204.5°)    +0.4      27       -     @1400     -       -     RNP APCH
+.                010       IF         SM171 (FAF)        -         -         +0.4       -        -     @1400     -       -     RNP APCH
+=                020      TF        SM170 (MAPt)        Y    175° (174.5°)    +0.4      41       -      @93      -     -3.0/50 | RNP APCH
+g                030      TF           smg00           Y    155° (154.5°)    +0.4      5.0       L     +1600     -       -     RNP APCH
+2                040      DF        PUKOM (IAF/IF)        -         -         +0.4       -        L     +3300 = -210      -     RNP APCH
+ti                                    050             HM                PUKOM (IAF/IF)                Y          205° (204.5°)         +0.4 — 1 minute           L           +3300 — -230            -            RNP APCH
+O
+z
+a)

@@ -1,0 +1,160 @@
+                                                   109
+
+                                      THRRWY23-ELEV65FT
+
+
+
+
+                                                          7   (
+                                                              2025)
+
+
+
+
+CHANGE:MAG VAR,ADELEV,THRELEV.
+                                 65                             OCA
+
+#OCR
+INSTRUMENT AERODROME ELEV 109 FT APP. - 120.25 TRAT / Trat (VTBO)
+APPROACH HEIGHTS RELATED TO TWR : 122.9 RNP RWY23
+CHART-ICAO THR RWY23 - ELEV 65 FT
+ELEV, ALT, AND HGT IN FEET es 030
+1716 DIST IN NM
+Not to scale 2 BRG ARE MAG
+VAR 0° 37'W (2025)
+HUNSA = Annual change 0° 2'E @1198
+(IAF) 3032
+' c“ (098.5 ALT 4100
+30 & BP QD nose MAX IAS 230 KT
+N : 26.7N
+su (Z
+% FINZA
+S Pr
+DZ (IF)
+1 « Se ALT 3300
+oO .%)
+as 8 MAX IAS 210 KT
+iN) Vv ras
+HW, G
+TDXNM SSE /2>
+We a oe
+(MAP) {yt Rn
+Ni A & Ss “NOVEM
+12° s S> 5 ALT 4100
+' = Vv SMART Galt)
+20 iS A MAX IAS 230 KT
+N od Sh (FAF)
+v AS ALT 2000
+- os ~
+7 ® RS
+/ 720 Sos
+\ Lo 4658) SOS
+@
+NN
+—_—- 830 KUGAR
+ALT 6000 ,
+{ >
+12° g
+10' & AR \
+©" iN |
+SCALE 1 : 400 000 Tes
+012345678910 KM 1109 SS
+SEnEn gg SUNDA a
+™ (IAF) ARP
+ALT 7000
+Not to scale
+102° 10°E 102° 20°'E 102° 30°E
+TA 11 000
+Missed Approach :
+No turn before MAPt. TDXNM SMART FINZA
+Climb on track 232° to 1200 FT, aril FAF
+then turn right direct to FAF 3300
+_ | at 2000 FT and hold or as 2000
+iu | directed by ATC. 32°
+a Y “a of eo) 2
+lu 52° 2°
+w SLL 2x)
+| THR RWY 23) H— 2.5 + 3.5 —_+__6.0 ———
+a, es es |
+a NM FM THR 23 H a5 An 12.0
+2[ com [a De [e [9 pieerwer| om | owe [ow [ oo [ oar
+5
+@ iNAY. 890 (825) (Height) (825) (995) | (1310) | (1625) | (1935)
+[ewe sron | wt [70 | 2 | 0 [| wo | 0]
+Fi
+4 Circling Rate of descent .
+< (OCH AAL) 1240 (1131) | 1330 (1221) FAF - MAPt 5.2% (ft/min) | 369 | 474] 527 | 632] 737 | 843
+S)
+
+#OCR2
+INSTRUMENT AERODROME ELEV 109 FT          APP: 120.25                       TRAT / Trat (VTBO)
+APPROACH HEIGHTS RELATED TO              TWR = 122.9                               RNP RWY23
+CHART-ICAO THR RWY23 - ELEV 65 FT
+.
+ELEV, ALT, AND HGT IN FEET    es 030
+1716                       DIST IN NM
+Not to scale                                 BRG ARE MAG
+VAR 0° 37'W (2025)
+HUNSA                         =           Annual change 0° 2'E                                                        @1198
+(IAF)                      3032
+| ALT 7000
+ae. j                             SEPPA            | RNP APCH|
+'                                  &              098.5 °                ALT 4100
+30         &                    2S        ¥,            (  ioe            MAX IAS 230 KT
+N                    :                                       26.7N
+su                         (Z
+7%,           FINZA
+fo > (IF)
+1 « Se            ALT 3300
+©         S               MAX IAS 210 KT
+Y       ‘>
+HW, G
+TDXNM           SSI ar            /2>
+WY? pha        oe
+(MAP) {eins 28d
+°                                                                                 ve         ~% \~ NOVEM
+12                      5                                                                SMART                       ALT 4100
+20                      S                                                   A,                                         MAX IAS 230 KT
+=                                           n>? of          (FAF)
+N                                                               "a               —
+v   AS        ALT 2000
+a             =                        &é
+7                                                 04
+/                      720                       Sos
+\           Lo 4658)                      SOS
+e
+NN
+_—-            830           KUGAR
+ALT 6000
+12°
+10'                                                                                SS   Ry                                       \
+©" iN
+SCALE 1 : 400 000                 Tes
+012345678910 KM 1109                   SS
+pS ee exw        ag / SUNDA        MSA 2
+          (IAF)                           ARP
+ALT 7000                                    N       )
+Not to scale
+102° 10°E                       102° 20°'E                       102° 30°E
+TA 11 000
+Missed Approach :
+No turn before MAPt.                           TDXNM               SMART                FINZA
+Climb on track 232° to 1200 FT,                    aril                     FAF
+then turn right direct to FAF                                                                  3300
+_ at 2000 FT and hold or as                                              2000                          Sy
+i directed by ATC.                             a                                         2
+a          Y                     ma               oly (32°)           2
+Ww                                                or                    520  CO
+x                                                  >           wr     |                      |
+ ELEV6S5FT                NAL OCA QALY 890 LAY
+B  THR RWY 23)                                                              H—2.5—+—-35.}              6.04
+my                                               EMT 0           25          6.0                       12.0
+5 | ———                                                                     i           |
+<           OCA/H           A       B      Cc       D (NMtoNEXTWPT 2.5NM      3.NM      4NM      5 NM       FAF
+<                              :       :       :       |      Altitude          890   |    1060   |    1375      1690   |   2000
+@          i NAY                  890 (825)               (Height)         (825)      (995) | (1310) (1625) (1935)
+S                                                    |   Ground Speed     knot      70     90    100  |  120 140    160
+F
+4          Circling                                            Rate of descent         .
+<       (OCH AAL)       1240 (1131) | 1330 (1221)  FAF - MAPt 5.2%   (ft/min) | 369 474 527. 632 737 843
+re)

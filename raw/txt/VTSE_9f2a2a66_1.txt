@@ -1,0 +1,91 @@
+                   INSTRUMENT     AERODROME ELEV 18 FT   CHUMPHON / Chumphon (VTSE)
+                   APPROACH        HEIGHTS RELATED TO
+                   CHART - ICAO     AERODROME ELEV               RNAV (GNSS) RWY06
+
+
+
+
+                       TABULAR DESCRIPTION
+
+
+
+
+                       WAYPOINT LIST
+
+
+
+
+CHANGE: MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 18 FT CHUMPHON / Chumphon (VTSE)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO AERODROME ELEV RNAV (GNSS) RWY06
+TABULAR DESCRIPTION
+RNP RWY06
+Serial Path Course Magnetic] Distance} Turn | Altitude | Speed | VPA/ Navigation
+Waypoint Identifier Flyover
+Number |Descriptor| °M(°T) Variation} (NM) |Direction| (FT) (KT) TCH | Specification
+ee
+wo | | emisams | fosrmsory) vos | re | [aw ) — | | mar
+WAYPOINT LIST
+RNP RWY06
+“—
+&
+>
+oO
+xt
+=
+uu
+oO
+Zz
+¢
+=
+Oo
+
+#OCR2
+INSTRUMENT         AERODROME ELEV 18 FT                                      CHUMPHON / Chumphon (VTSE)
+APPROACH              HEIGHTS RELATED TO
+CHART - ICAO            AERODROME ELEV                                                       RNAV (GNSS) RWY06
+TABULAR DESCRIPTION
+RNP RWY06
+Serial      Path                                                Course     Magnetic Distance Turn Altitude Speed VPA/     Navigation
+Waypoint Identifier       Flyover
+Number |Descriptor                                            °M(°T)     Variation (NM) Direction (FT)       (KT)     TCH | Specification
+010    |     IF                VEMLO     -     |        -   +0.5        -          -        -7000        -         -   RNP APCH
+020          TF             (IAF) MAGMI               -       040° (039.7°) | +0.5        6.4          L        +5000        -          -         RNP APCH
+030    |     TF              (IF) NUDSO        |     -     |  355° (354.4°)  |   +0.5       7.0    |     -       @3200       -         -    |   RNP APCH
+010    |     IF            (IAF) LERBU        |    -    |        -        |   +0.5        -     |     -       +8000       -         -    |   RNP APCH
+020    |     TF                SE065           |     -     |  242° (241.7°)  |   +0.5       19.4   |     L       +8000       -         -    |   RNP APCH
+030   |    TF    |          SE064         |    -     241° (240.1°) |   +0.5      15.0   |    L    |  +5000      -        -    |   RNP APCH
+040   |    TF    |       (IF) NUDSO       |    -     151° (150.1°) |  +0.5      7.0   |    -    |  @3200      -       -   |   RNP APCH
+010    |     IF     |        (IF) NUDSO        |    -    |        -        |   +0.5        -     |     -     |  @3200       -         -    |   RNP APCH
+020   |    TF    |      (FAF) SE063       |    -    | 061° (060. 1°) |   +0.5      74   |    -    |  @1900      -        -    |   RNP APCH
+030    TF    |      (SDF) SE062       |    -    | 061° (060. 1°) |   +0.5      2.2   |    -    |  @1200      -        -    |   RNP APCH
+040     TF     |        (MAPt) SE061       |    Y    |  061° (060.1°)  |   +0.5       3.6    |     -     |    @68        -      -3.0/50 |   RNP APCH
+050    |    CA    |              -              |     -     |  061° (060. 1°)  |   +0.5        -     |     -     |   +1500       -         -    |   RNP APCH
+060    DF    |        (IF) NUDSO        |    -    |        =        |   +0.5        -     |    R    |   +3200       =         -    |   RNP APCH
+070   |    HM    |       (IF) NUDSO       |    Y    | 061° (060. 1°) |   +0.5    1 minute |    R    |  +3200     -230      -    |   RNP APCH
+WAYPOINT LIST
+RNP RWY06
+Waypoint Identifier                Coordinates
+VEMLO                   10° 23' 48.85" N 099° 06' 05.20" E
+MAGMI               |  10° 28' 46.08" N 099° 10' 14.75" E
+LERBU                 |  10° 58' 37.01" N 099° 36' 35.66" E
+SE065                |  10° 49' 21.98" N 099° 19' 12.44" E
+SE064                 |  10° 41'50.31"N 099° 06' 00.35" E
+NUDSO                |  10° 35' 44.86" N 099° 09' 33.53" E
+SE063                 |  10° 39' 28.68" N 099° 16' 05.89" E
+SE062                 |  10° 40' 34.90"N 099° 18' 02.04" E
+:                             SE061                 |  10° 42' 23.23"N 099° 21'12.14"E
+&
+>
+oO
+xt
+=
+wi
+oO
+Zz
+¢
+=
+Oo

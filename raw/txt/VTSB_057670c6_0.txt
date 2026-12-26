@@ -1,0 +1,161 @@
+           VAR 0° 27' W (2025)
+                             0° 2' E
+
+
+
+
+MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 20 FT aie : oo aR. SURAT THANI/ Surat Thani (VTSB)
+APPROACH HEIGHTS RELATED TO : QO OTE.
+GND : 121.9 , 275.8 ILS or LOC z RWY22
+CHART - ICAO THR RWY22 - ELEV 18 FT ATIS : 125.95
+- ELEV, ALT, ANDHGT IN FEET -
+*_° = DISTINNM =
+a
+100 S$/  BRG ARE MAG .
+¢ e ©/ VAR 0° 27' W (2025) =
+= — ANNUAL CHANGE 0° 2'E
+oe 5 1. RNAV1 REQUIRED E :
+N = 2. GNSS or DME/DME/IRU REQUIRED . >
+a 3. RADAR REQUIRED : 2£
+iy 4. DME REQUIRED . GUPES HOLDING &
+g - (IAF) MNM ALT 3000.
+¥ . ALT 5000 1 MIN =
+7 BEVLA » MAXIAS 230 KT MAX IAS 230 KT .
+2352 . .
+3 . (IAF) ; .
+ALT 5000 . GULNA:
+. MAX IAS 230 KT Ss ° (IF)
+- / ge abs 12.2D ISTN
+09° '356 - . ~ Zee ALT 3000
+20' - . 7, =\ > 8” _ MAX IAS 230 KT Ary, +
+N : MS eee v . ar \
+7 , : NY, ase Bayon o>
+- y . 26 2 > \F) ws
+2785 7 9 . 70NM  . © ALT 5000
+- : Di 6 “MAX IAS 230 KT
+. . ye ay 2
+: ; $B202 YN:
+2546 . . : (FAP/FAF) . , = ELNON
+. - ; 6.9D ISTN f , (AF)
+09° 3077 LOC . : . ALT 2200 . ALT 5000
+10’ e 109.5 MHz - a Ave yo - MAX IAS 230 KT
+N ISTN 38° : TN 448 7 :
+ae ° 7 .
+(130) y :
+3373 Ra .
+° 7: eo ee me FPS .
+7 . ee . 7 a> . =
+7. - oat - 7’ r— g 23
+Missed Approach 4. _s . . 7°. | 2 | Sx A oO
+MAXIAS200KT \. 7 * wy se - | 23/0
+fo © ra = ; Lo 2 19 270°
+. = ‘YF : . <x S
+09° I. — nS, = : Kes
+00" Px \ . <> GOVDA me . S ON
+N SCALE 1: 500 000 Vey \ - wy ot SF 20 00 % ©
+) 5 10 KM |Zxe/% So Za , Lv —_ 2
+1012345 NM | : B\ \A\ » (43s) MSA 25 NM ARP
+©2093 : . . - : A 3576
+098° 50' E 099° 00' E 099° 10'E 099° 20' E 099° 30'E
+MISSED APPROACH: MAPt (FAP/FAF) (IF)
+No turn before MAPt (for LOC only). (LOC only) $B202 GULNA 00
+Speed restricted to 2200
+MAX IAS 200 KT until after turn. GP/DME = 420 (2182) / (2982)
+Climb on track 225° to 1200 FT, (402) . 92") / 225° RDH 50 FT
+then turn left direct to GOVDA. Continue 7 ca 30 3
+to ELNON then GULNA at 3000 FT ~t LL 22 TA 11000
+and hold or as directed by ATC. ~~ fr
+420 4 800 ELEV 18 FT
+ee ee ee
+DME FM GP/DME 002 13 6.9 12.2 (THR RWY22)
+rs a |
+NM FM THR 0 1.1 6.7 12.0
+. OCA/H A B Cc D 5 Distance (ISTN)| 1.3 D 2D 3D 4D 5D 6D FAF
+jag
+x re)
+S Straight - in on . . 420 635 950 1270 | 1585 | 1900 | 2200
+© | Approach CAT | 280 (262) @ Altitude (Height) (4g) | (617) | (932) | (1252) | (1567) | (1882) | (2182)
+=
+i LOC only 420 (402) Ground speed knot 70 90 100 120 140 160
+Zz Rate of descent .
+x Circling (OCH AAL) 860 (840) (5.2%) ft/min 369 474 527 632 737 843
+
+#OCR2
+INSTRUMENT         AERODROME ELEV 20 FT             aie :   oo aR.       SURAT THANI/ Surat Thani (VTSB)
+APPROACH            HEIGHTS RELATED TO                  :     QO OTE.
+GND : 121.9, 275.8                           ILS or LOC z RWY22
+CHART - ICAO         THR RWY22 - ELEV 18 FT             ATIS : 125.95
+=                                                                                     - ELEV, ALT, ANDHGT IN FEET -
+:               2510                                                                       = DIST INNM                      =
+a
+=         Sta                                                                                   =/  BRG ARE MAG                   .
+t        e                                                                                      &/ VAR 0° 27' W (2025)            =
+a                                                                                              ©       ANNUAL CHANGE 0° 2'E
+oe —             1. RNAV1 REQUIRED                                  E                                :
+y ZS       =              2. GNSS or DME/DME/IRU REQUIRED                        .                                         S                        7}
+—            3. RADAR REQUIRED                                          :                                         ©
+=         iy      4. DME REQUIRED                            . GUPES        HOLDING &
+=                    ,                                                                                         - (IAF)              MNM ALT 3000. -
+=                 ¥                                                                 . ALT 5000             1 MIN       =
+sg                      7                                                BEVLA            » MAXIAS 230 KT MAX IAS 230 KT .
+2352         .                                                       .
+_          ;           ;                                      (IAF)          ;                                     .
+A                           a                                      ALT 5000         .                                 GULNA-
+e                              .                                  MAX IAS 230 KT Ss         °                          (IF)
+-                                                    /        ge abs               12.2D ISTN
+09° ase                               -                                                   .         .    ZR2                 ALT 3000
+20 So                     -                           :     7, =\ > 8” _ MAX IAS 230 KT            C=
+NE                         .                            .     25 S92      v          :                 ar \
+-—                                       .,                 sw                   .          Y,                ey          = (aE        . °\ Ss
+am         ys              .                     26 2 >      \F)
+&         2785                                7        9                       .                                70NM  . © ALT 5000
+—                                                .                              :              walle           -          © MAX IAS 230 KT
+7                                           .                      .             Yer        ay 2
+5                                    :               ;           $B202     YN:
+-           2546                                . .             :             (FAP/FAF) . ,        :     ELNON
+.                                       -           ;               6.9D ISTN        f , (AF)
+09° — 3077                                       LOC           .           :                 . ALT 2200                .     ALT 5000
+10 -—                         109.5 MHz      .     7 Ava             yo     * MAX IAS 230 KT              a
+N  =                                       ISTN =           .         IN 148                 7         °
+=                                            =                   :                        /           :
+(130)            y             :
+3373               Ra                 .
+i.    e                                                           7°    oo o.e    me            FPS                 .
+=                                                7    soe     o        7 a>               .                =
+7.     - oat      - 7’             r—             g   23
+_                       f°       .     cn         7                     1 @!                   4       0
+_                        Missed Approach         4.      a     .   .      7°.                   | 2 |           Ss  A        O
+7                      MAX IAS 200 KT XQ /-        wy     Uf     —              Lo]         23 3
+_                                              /           =        a,              a               .             Ors         62/0
+09°                                               I.             —       nS,               =           :                          SL
+eo    |     ah eee    M7 Nees) —
+N _      SCALE 1: 500 000         iy, \         ae ane               ot           F 3209 % ©
+—          0       5      10 KM Zw NL      a           .       Lv                    a                            2
+_     php ly EERE gen       Ly       7-7.         a    4               mo
+_       1012345 NM —                    :              >      \>\                  > <4 MSA 25 NM ARP
+<= 92093                       .                        .                .       -                  :      Ae              3576
+eb te tt tt tt tt tt oe ee
+098° 50' E                     099° 00' E                      099° 10'E                     099° 20'E                     099° 30'E
+MISSED APPROACH:                                                 MAPt            (FAP/FAF)              (IF)
+No turn before MAPt (for LOC only).                        (LOC only)          $B202            GULNA 00
+Speed restricted to                                                                              2200
+MAX IAS 200 KT until after turn.                      GP/DME = 420                    (2182)           7 (2982)
+Climb on track 225° to 1200 FT,                                (402) . 92")   /       225°           RDH 50 FT
+then turn left direct to GOVDA. Continue       7                    ca 30   3
+to ELNON then GULNA at 3000 FT                 ~~                       22                                                   TA 11000
+and hold or as directed by ATC.                                   ~~ ae
+|         420                   800                      ELEV 18 FT
+DME FM GP/DME         002 13                  6.9                 12.2        (THR RWY22)
+NM FM THR           0       11                   6.7                  12.0
+.          OCA/H            A        B        Cc        D     5  Distance (ISTN)| 1.3 D    2D     3D     4D     5D     6D     FAF
+jag
+&                                                re)
+S     Straight - in                                               on     .          .       420     635     950    1270 | 1585 | 1900 | 2200
+© Approach    CAT |              280 (262)              @ Altitude (Height) (4g) | (617) | (932) | (1252) | (1567) | (1882) | (2182)
+S
+i         LOC only                    420 (402)                 Ground speed      knot     70      90      100     120     140     160
+Zz                                                                           Rate of descent          .
+::    Circling (OCH AAL)               860 (840)                     (5.2%)         ft/min    369     474     527     632     737     843

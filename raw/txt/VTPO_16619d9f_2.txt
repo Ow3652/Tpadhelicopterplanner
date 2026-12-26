@@ -1,0 +1,38 @@
+                                                INSTRUMENT       AERODROME ELEV 184 FT                               SUKHOTHAI / Sukhothai (VTPO)
+                                                APPROACH         HEIGHTS RELATED TO                                                ILS or LOC RWY36
+                                                CHART - ICAO    THR RWY36 - ELEV 183 FT
+
+
+
+
+                                                                          Fix / Point                  Coordinates
+
+
+                                                                   (IF)
+                                                                               12.9D ISKT   17° 02' 05.51" N   099° 48' 51.12" E
+                                                                  VASBI
+
+                                                                  (FAF)
+                                                                                7.8D ISKT   17° 07' 10.05" N   099° 48' 57.31" E
+                                                                  PO101
+
+                                                               (MAPt@THR36)
+                                                                                1.3D ISKT   17° 13' 41.56" N   099° 49' 05.30" E
+                                                                  PO102
+
+
+                                                                   LOC             ISKT     17° 14' 58.02" N   099° 49' 06.84" E
+
+
+
+                                                                   DME             ISKT     17° 14' 57.85" N   099° 49' 09.24" E
+
+
+
+                                                                   GP              ISKT     17° 13' 51.06" N   099° 49' 02.10" E
+
+
+
+
+CHANGE: AD ELEV. THR ELEV. PO102 COORDINATES.
+

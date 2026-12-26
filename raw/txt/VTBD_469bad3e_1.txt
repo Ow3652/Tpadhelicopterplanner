@@ -1,0 +1,41 @@
+                                           INSTRUMENT AERODROME ELEV 9 FT                                       BANGKOK/ Don Mueang Intl (VTBD)
+                                           APPROACH      HEIGHTS RELATED TO
+                                           CHART - ICAO THR RWY21 L - ELEV 7 FT                                              ILS or LOC y RWY21L
+
+
+
+
+                                                                   FIX/POINT                           COORDINATES
+
+                                                          (IAF)
+                                                                        R-029 I 17.0D BKK   14 ° 08' 38.35" N     100 ° 44' 04.62" E
+                                                         TAWAN
+
+                                                           (IF)
+                                                                          10.4D IDMG        14 ° 04' 35.38' N     100 ° 41' 47.72" E
+                                                          B0111
+
+                                                        (FAP/FAF)
+                                                                           5.1D IDMG        13° 59' 47.35" N      100° 39' 21.27" E
+                                                          LUGSO
+
+                                                      MAPt (LOC only)
+                                                        @RW21L             0.2D IDMG        13 ° 55' 28.41" N     100 ° 36' 55.96" E
+
+
+                                                          LOC                IDMG           13 ° 53' 51.83" N     100° 36' 01.83" E
+
+
+                                                        GP/DME               IDMG           13° 55' 21.28" N      100° 36' 47.46" E
+
+
+                                                         HOLYA          R-250 / 15.0D BKK   13 ° 48' 16.86" N     100 ° 21' 21.08" E
+
+
+                                                          VOR                 BKK           13° 53' 36.75" N      100° 35' 46.29" E
+
+
+
+
+CHANGE: VOR, LOC AND GP/DME COORDINATES.
+

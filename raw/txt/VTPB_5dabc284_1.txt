@@ -1,0 +1,44 @@
+TABULAR DESCRIPTION
+RNP RWY18
+
+
+ Serial     Path                                                 Course       Magnetic Distance        Turn      Altitude   Speed   VPA/       Navigation
+                           Waypoint Identifier       Flyover
+Number    Descriptor                                             ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)    TCH      Specification
+
+  010         IF              RINRO (IAF)               -            -         +0.76         -           -       +4900      -230       -      RNP APCH
+
+  020        TF               GOGUN (IF)                -      271°(270.1°)    +0.76        6.4         L        @2800      -200       -      RNP APCH
+
+  030        TF              PB018 (FAF)                -      181°(180.1°)    +0.76        5.0          -       @1800        -        -      RNP APCH
+
+  040        TF             THR18 (MAPt)               Y       181°(180.1°)    +0.76        4.1          -       @500         -     -3.0/50   RNP APCH
+
+  050        CA                     -                   -      181°(180.1°)    +0.76         -           -       +1500      -200       -      RNP APCH
+
+  060        DF                 MAGPU                   -            -         +0.76         -          L           -       -210       -      RNP APCH
+
+  070        TF                 RINRO                   -      001°(000.1°)    +0.76       10.2          -       +4900      -230       -      RNP APCH
+
+  080        HM                 RINRO                  Y       271°(270.1°)    +0.76      1 minute      L        +4900      -230       -      RNP APCH
+
+
+
+
+WAYPOINT LIST
+RNP RWY18
+
+
+
+     Waypoint Identifier                         Coordinates
+
+          RINRO                   16° 50' 15.69" N     101° 18' 23.91" E
+
+          GOGUN                   16° 50' 16.13" N     101° 11' 42.90" E
+
+          PB018                   16° 45' 14.90" N     101° 11' 42.64" E
+
+          THR18                   16° 41' 07.89" N     101° 11' 42.42" E
+
+          MAGPU                   16° 39' 59.14" N     101° 18' 23.01" E
+

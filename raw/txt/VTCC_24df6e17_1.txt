@@ -1,0 +1,102 @@
+                   INSTRUMENT     AERODROME ELEV 1036 FT     CHIANG MAI / Chiang Mai Intl (VTCC)
+                   APPROACH         HEIGHTS RELATED TO
+                   CHART - ICAO   THR RWY36 - ELEV 1007 FT
+                                                                                    RNP RWY36
+
+
+
+
+                                                                 NO CIRCLING
+
+
+
+                                                                          001°
+
+
+
+
+                                                                          181°
+
+
+
+
+CHANGE: MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 1036 FT CHIANG MAI / Chiang Mai Intl (VTCC)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAO = THR RWY36 - ELEV 1007 FT RNP RWY36
+TABULAR DESCRIPTION
+RNP RWY36
+Serial Path Course Magnetic Turn |Altitude| Speed | VPA/ | Navigation
+Waypoint Identifier | Flyover
+Number|Descriptor °M (°T) Variation Direction| (FT) (KT) TCH | Specification
+WAYPOINT LIST
+RNP RWY36 NO CIRCLING
+CC004 18° 51'51.73"N 098° 59' 53.79" E Foe 1
+CC204 18° 51'51.83"N 099° 05' 10.14" E Po Y
+cc361 18° 43' 22.53"N 098° 57' 45.98" E Fo
+CC362 18° 38' 03.29" N 098° 57' 45.16" E Foe Z °
+ENRIS 18° 25' 48.24"N 098° 50' 21.51" E EN - RIS
+LASOX 18° 35'05.97"N 098° 57' 44.70" E LA - SOX
+PUKAT 18° 25' 46.17" N 099° 05' 05.03" E PU - KAT
+RIGTA 18° 25' 47.35" N 098° 57' 43.27" E RIG - TAH
+ind
+<x
+>
+(0)
+<x
+=
+wi
+e)
+Zz
+<x
+x
+Oo
+
+#OCR2
+INSTRUMENT AERODROME ELEV 1036 FT                         CHIANG MAI / Chiang Mai Intl (VTCC)
+APF'ROACH       HEIGHTS RELATED TO
+CHART -ICAO THR RWY36 - ELEV 1007 FT                                                RNP RWY36
+TABULAR DESCRIPTION
+RNP RWY36
+Serial        Path                                                           Course       Magnetic Distance Turn Altitude Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor                                                       °M (°T)       Variation (NM) Direction (FT)       (KT)       TCH Specification
+010           IF                 (IAF) ENRIS               -                -               +0.9            -             -         +8000 -220          -         RNP ARCH
+020       TF           (IF) RIGTA          -     091° (090.1°)    +0.9      7.0       -      +6600    -210      -     RNP ARCH
+010    |       IF       |         (IAF) PUKAT         |      -      |          .          |     40.9     |       -      |       -       |   -8000   |   -220   |      -      |   RNP ARCH
+020    |       TF      |           (IF) RIGTA          |      -      |  271° (270.2°)  |     +0.9     |     7.0     |       -       |  +6600  |   -210   |      -      |   RNP ARCH
+010       IF           (IF) RIGTA          -          -         +0.9       -        -      +6600    -210      -     RNP ARCH
+020           TF                   LASOX                   -        001° (000.1°)       +0.9          9.3            -         +3700        -            -         RNP ARCH
+030              TF                (FAP/FAF) CC362               -           001° (000.1°)         +0.9             2.9               -            @3300          -                -           RNP ARCH
+040           TF               (MAPt) CC361              Y        001° (000.1°)       +0.9          5.3            -         @1630        -        -3.0/50 RNPARCH
+050       TF            CC004            -     014° (013.4°)    +0.9      8.7       -        -      -200      -     RNP ARCH
+060              TF                         CC204                         -           091° (090.0°)         +0.9             5.0               -                 -             -200            -           RNP ARCH
+070           TF                (IAF) PUKAT               -        181° (180.2) +0.9         26.0           -          -8000 = -220          -         RNP ARCH
+080       TF           (IF) RIGTA          -     271° (270.2°)    +0.9      7.0       -      +6600    -210      -     RNP ARCH
+090      HM          (IF) RIGTA          Y     001° (000.1°)    +0.9    1 minute     R     +6600    -210      -     RNP ARCH
+WAYPOINT LIST
+RNP RWY36                                                                                                                           NO CIRCLING
+Waypoint Identifier                               Coordinates                                   Pronunciation                                Li        s
+CC004                      18° 51'51.73"N 098° 59' 53.79" E                         -                                                    1
+CC204                       18° 51'51.83"N 099° 05' 10.14" E                           -                                        Y
+CC361                        18° 43' 22.53" N 098° 57' 45.98" E                            -
+Cf
+CC362                       18° 38' 03.29" N 098° 57' 45.16" E                           -                                                 Z  °
+ENRIS                       18° 25' 48.24"N 098° 50' 21.51" E                     EN - RIS
+LASOX                      18° 35'05.97"N 098° 57' 44.70" E                    LA - SOX
+PUKAT                       18° 25' 46.17" N 099° 05' 05.03" E                     PU - KAT
+RIGTA                       18° 25' 47.35" N 098° 57' 43.27" E                     RIG - TAH
+ind
+<x
+>
+(0)
+<x
+=
+uw
+e)
+Zz
+<x
+x
+oO

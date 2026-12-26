@@ -1,0 +1,61 @@
+                    VFR EXIT                   AERODROME ELEV 765 FT                                                                                                                          NAKHON RATCHASIMA/
+                    PROCEDURE                   HEIGHTS RELATED TO                                                                                                                         Nakhon Ratchasima (VTUQ)
+                    CHART                         AERODROME ELEV                                                                                                                                          RWY 06/24
+
+
+
+
+                        DEP - RWY06/24 (To North)
+                        ATC instruction only.
+
+                        DEP - RWY06/24 (To East)
+                        Outbound to J POINT, then Heading 091° to M POINT.
+
+                        DEP - RWY06/24 (To South)
+                        Outbound to P POINT, then heading 258° to L POINT.
+
+                        DEP - RWY06/24 (To West)
+                        Outbound to P POINT, then heading 268° to K POINT.
+
+
+
+                           Reporting                                                      Coordinates                 Reporting                                                        Coordinates
+                                                                                                                                                        Radial / DME
+                                          Landmark           Radial / DME                                                             Landmark
+                            points                                                                                     points                         from NKR VOR
+                                                                                   Latitude          Longtitude                                                                 Latitude          Longtitude
+
+                                                                                                                                   Lam Phra
+                            E POINT    Ponds               R-150 / 4.0D NKR    14° 53' 20.05" N   102° 20' 43.80" E    L POINT                       R-232 / 34.6D NKR      14° 35' 35.43" N   101° 50' 24.39" E
+                                                                                                                                   Phloeng ridge
+
+
+
+                            J POINT    Jakkarat district   R-055 / 7.1D NKR    15° 00' 55.13" N   102° 24' 39.86" E    K POINT     Mine              R-252 / 61.0D NKR      14° 37' 47.39" N   101° 18' 45.82" E
+
+
+                                                                                                                                   Military
+                                                                                                                                                     R-255 / 50.8D NKR
+                            C POINT    Curve road          R-027 / 7.8D NKR    15° 03' 44.31" N   102° 22' 19.49" E     GIANT      Recovery Exit                            14° 43' 48.00" N   101° 28' 00.00" E
+                                                                                                                                                      (R-254 / 40.7D KRT)
+                                                                                                                                   point procedure
+
+                                       U-turn bridge on                                                                           NKR
+                            U POINT    railway and road    R-355 / 16.4D NKR   15° 13' 09.41" N   102° 17' 08.09" E                                            -            14° 56' 47.63" N   102° 18' 40.40" E
+                                                                                                                                VOR/DME
+
+
+                                       Lam Prai Mas                                                                               KRT
+                           M POINT                         R-083 / 30.7D NKR   15° 00' 46.24" N   102° 50' 05.95" E                                  R-260 / 10.1D NKR      14° 55' 02.33" N   102° 08' 23.33" E
+
+
+
+
+CHANGE : MAG VAR.
+                                       City                                                                                     VOR/DME
+
+
+                                       Bueng Phra
+                            P POINT                        R-209 / 19.5D NKR   14° 39' 45.87" N   102° 08' 48.08" E
+                                       ponds
+

@@ -1,0 +1,97 @@
+                       STANDARD ARRIVAL CHART-    BANGKOK/Don Mueang Intl (VTBD)
+                       INSTRUMENT (STAR) - ICAO               RNAV RWY03L/03R
+
+                                                             ENDUU1B NAKON1B
+                                                     SABAI1B SEHNA1B WEHHA1B
+
+
+
+
+CHANGE: BLAFF ADDED.
+
+#OCR
+STANDARD ARRIVAL CHART- BANGKOK/Don Mueang Intl (VTBD)
+INSTRUMENT (STAR) - ICAO RNAV RWY03L/03R
+ENDUU1B NAKON1B
+SABAI1B SEHNA1B WEHHA1B
+WAYPOINT LIST
+RNAV RWY03L/03R RNAV RWY03L/03R
+ALBOS 14° 44'41.70"N 101°01'41.90"E HOTEL 13° 00'06.20"N 100° 19' 48.30" E
+ALEMI 12° 36'25.55"N 101° 25'59.92"E IBETO 14° 10'36.14"N 099° 29' 45.68" E
+ANREN 13° 52'12.48"N 102° 18'37.95"E IGONI 14° 26'32.73"N 099° 54' 30.29" E
+ARMUS 13° 22'59.79"N 100° 19'19.76"E MOTIF 14° 29'59.17"N 100° 54' 44.81" E
+BAMBU 13° 17'53.37"N 100° 40! 34.38" E NAKON 14° 42'13.90"N 100° 31' 03.39" E
+BLAFF 15° 16'33.45"N 100°17'51.11"E NOBER 15° 16'35.60"N 100° 40' 06.00" E
+BONVO 13°44'10.47"N 099° 46'06.72"E NUGPA 13° 02'54.16"N 101° 49' 59.29" E
+BRENT 14° 07'57.26"N 100°35'21.11"E PASTO 14° 00'04.50"N 099° 30' 06.94" E
+12° 40'00.02"N 101°00'01.71"E PESTO 14° 13'28.92"N 100° 13'20.31"E
+DM305 13° 32'40.32"N 100° 19'07.74"E PIANO 14° 30'07.78"N 100° 35' 30.48" E
+DM306 13°17'59.26"N 100° 24' 23.32" E 12° 46'48.30"N 101° 40'41.70"E
+DM307 13° 45'58.12"N 100° 22'22.14"E SABAI 13° 07'22.13"N 100° 19'39.23"E
+DM308 14° 10'58.58"N 100° 23'20.12"E SEHNA 13° 17'42.18"N 101° 10'42.55"E
+DOTLI 13° 38'58.09"N 100° 22'19.70"E SEMBO 14° 53'59.16"N 100° 15'47.92"E
+DULEM 13° 44'15.58"N 102° 13'59.75" E SURMA 11°51'22.45"N 100° 26'32.65"E
+ENDUU 14° 29'49.38"N 101°13'16.75"E TARED 14° 26'19.52"N 099° 31'28.87"E
+FERDO 13° 56'29.13"N 100° 28' 34.36" E UBLOD 14° 37'15.43"N 101° 26'11.66"E
+GOMES 13°24'06.10"N 101°35'05.70"E WEHHA 14° 15'55.67"N 100° 03' 33.01" E
+GUTSO 12° 48'19.94"N 100° 34'54.30"E
+a
+ua
+ja)
+aQ
+x
+ie
+Ww
+x
+al
+a
+ui
+oO
+Zz
+z
+x
+rs)
+
+#OCR2
+STANDARD ARRIVAL CHART-                                                                       BANGKOK/Don Mueang Intl (VTBD)
+INSTRUMENT (STAR) - ICAO                                                                                           RNAV RWY03L/03R
+ENDUU1B NAKON1B
+SABAI1B SEHNA1B WEHHA1B
+WAYPOINT LIST
+RNAV RWY03L/03R                                                                  RNAV RWY03L/03R
+Waypoint Identifier                               Coordinates                                Waypoint Identifier                                Coordinates
+ALBOS                  14°44'41.70"N 101°01'41.90"E                   HOTEL                  13° 00'06.20"N 100° 19'48.30" E
+ALEMI                  12° 36'25.55"N 101° 25'59.92"E                  IBETO                  14° 10'36.14"N 099° 29' 45.68" E
+ANREN                 13°52'12.48"N 102° 18'37.95"E                   IGONI                  14° 26'32.73"N 099° 54'30.29"E
+ARMUS                 13° 22'59.79"N 100° 19'19.76"E                  MOTIF                  14° 29'59.17"N 100° 54'44.81"E
+BAMBU                 13° 17'53.37"N 100° 40' 34.38" E                 NAKON                 14° 42'13.90"N 100° 31'03.39"E
+BLAFF                 15° 16'33.45"N 100° 17'51.11"E                 NOBER                 15° 16'35.60"N 100° 40' 06.00" E
+BONVO                 13°44'10.47"N 099° 46'06.72" E                 NUGPA                 13° 02'54.16"N 101° 49'59.29"E
+BRENT                 14°07'57.26"N 100° 35'21.11"E                  PASTO                 14° 00'04.50"N 099° 30' 06.94" E
+BUT                   12° 40'00.02"N 101°00'01.71"E                 PESTO                 14° 13'28.92"N 100° 13'20.31"E
+DM305                 13° 32'40.32"N 100° 19'07.74"E                  PIANO                 14° 30'07.78"N 100° 35'30.48"E
+DM306                 13°17'59.26"N 100° 24'23.32"E                   RYN                   12° 46'48.30"N 101° 40'41.70"E
+DM307                  13° 45'58.12"N 100° 22'22.14"E                   SABAI                   13° 07'22.13"N 100° 19'39.23"E
+DM308                 14° 10'58.58"N 100° 23'20.12"E                 SEHNA                 13°17'42.18"N 101° 10'42.55"E
+DOTLI                  13° 38'58.09"N 100° 22'19.70"E                 SEMBO                 14° 53'59.16"N 100° 15'47.92"E
+DULEM                   13° 44'15.58"N 102° 13'59.75"E                   SURMA                   11° 51'22.45"N 100° 26' 32.65" E
+ENDUU                 14° 29'49.38"N 101°13'16.75"E                 TARED                 14° 26'19.52"N 099° 31'28.87"E
+FERDO                   13° 56'29.13"N 100° 28'34.36"E                   UBLOD                   14° 37'15.43"N 101° 26'11.66"E
+GOMES                   13° 24'06.10"N 101° 35'05.70"E                   WEHHA                   14° 15'55.67"N 100° 03'33.01"E
+GUTSO                   12° 48'19.94"N 100° 34'54.30" E
+a
+Ww
+Q
+Q
+<x
+Wwe
+Ww
+<
+al
+iva)
+ui
+0)
+Zz
+<
+Ir
+oO

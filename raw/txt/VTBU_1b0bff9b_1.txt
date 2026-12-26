@@ -1,0 +1,39 @@
+                                     INSTRUMENT     AERODROME ELEV 59 FT                                         RAYONG/ U-TAPAO RAYONG
+                                     APPROACH        HEIGHTS RELATED TO                                               PATTAYAINTL(VTBU)
+                                     CHART-ICAO     THR RWY18 - ELEV 59 FT
+                                                                                                                          ILS or LOC y RWY18
+
+
+
+
+                                                     FIX/ POINT                             Coordinates                   Pronunciation
+
+                                           (IAF) VEPDA       R-270 / 16.0D BUT   12 ° 39' 50.78" N 100 ° 43' 39.73" E        VEP-DA
+
+                                           (IAF) PIWAT       R-343 / 16.0D BUT   12 ° 55'16.58" N    100 ° 54' 56.50" E     PHI-WAT
+
+                                           (IAF) EKOBA       R-070 / 18.0D BUT   12 ° 46' 19.70" N   101 ° 17' 16.82" E     E-KO-BA
+
+                                             EPKOV           R-040 / 14.0D BUT   12 ° 50' 51.09" N   101 ° 09' 08.44" E     EB-KOV
+                                                                                   °                     °
+                                            (IF} KIDIT            10.5D IBUT     12 51' 59.80" N     101 01' 13.26" E        KI-DIT
+
+                                         (FAF/FAP) BU182          5.2D IBUT        °
+                                                                                 12 46' 43.76" N         °
+                                                                                                     101 00' 47.25" E           -
+
+                                       (MAPt@THR18) BU181         0.2D IBUT      12 ° 41' 43.40" N   101 ° 00' 22.54" E         -
+
+                                             BUSNO           R-183 / 5.8D BUT    12 ° 34' 10.84" N   100 ° 59' 45.24" E     BUS-NO
+
+                                              LOC                   IBUT         12 ° 39' 37.26" N 101° 00' 12.16" E            -
+
+                                            GP/DME                  IBUT         12 ° 41' 32.95" N 101 ° 00' 25.78" E           -
+
+                                            (IAF) VOR                BUT         12° 40' 00.00" N 101° 00' 01.70" E             -
+
+
+
+
+CHANGE: (IAF) PIWAT RADIAL FM VOR.
+

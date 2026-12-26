@@ -1,0 +1,176 @@
+                                                  ELEV, ALT AND HGT IN FEET
+                                                  DIST IN NM
+                                                  BRG ARE MAG
+                                                  VAR 0° 38' W (2025)
+                                                  ANNUAL CHANGE 0° 2' E
+
+
+
+
+                                              3
+
+
+
+
+CHANGE: MAG VAR. (IAF) PIWAT RAIDAL FM VOR.
+
+#OCR
+APP : 119.7 , 134.5
+INSTRUMENT = AERODROME ELEV 59 FT TWR : nee oree RAYONG / U-TAPAO RAYONG
+APPROACH HEIGHTS RELATED TO GND ; 421 9 , 275.8 PATTAYA INTL (VTBU)
+CHART - ICAO THR RWY18 - ELEV 59 FT ATIS ; 4972 , . ILS or LOC y RWY18
+ELEV, ALT AND HGT IN FEET Bom
+DIST IN NM © ya
+13° : 1014 BRG ARE MAG uD A
+1 : 0 VAR 0° 38' W (2025) .
+N REE . (IF) ANNUAL CHANGE 0° 2' E Oe ae
+= : KIDIT “1 .
+«! (IAF). \p 10.5D IBUT Is VOR, DME 2000 ‘%,
+PIWAT \@  R.006/12.0D BUT 2 REQUIRED
+R-343 / 16.0D BUT \8 ALT 2500 lz
+ALT 4000 A <—= MSA 25 NM
+\ / BUT
+. 795 ‘A Ro
+: !40
+: / Su, EPKOV
+7 1 / R-040 / 14.0D BUT y
+.Z : 7 / ALT 4000 wl “
+12° Ze C7) Turn initiation” : & 3 / 1184 4 4900
+50 4 within 12.0D BUT. =/8 ; 0 RNY Pen ra
+N 4 vrp2s 0 N%«&  (FAPIFAF) vy, ‘poe Q
+A (| \B AS BU182 Loc yns
+> ( FL 150 ‘\o Cc 5.2D IBUT 119 111.9MHz | ov
+NS ay . @ oe H t
+VT D22 = Wi GND Vo \2 4Y ALT 1700 IBUT Sf) A
+FL150 wy «_ \e \3 y GPIDME el
+“cnn. (IAF) \o 1s Y 331.1 MHz | ~ (IAF)
+— U-TAPAO—\° |" / cHsex | “TN EKOBA
+«, VOR/DME | \ Y put Ee / \ R-070 / 18.0D BUT
+< 110.8 MHz / — | \ ALT 4000
+CH45x
+7 BUT Seas° \ | BAN MAP TA PHUT
+Yj = le] \ ] lam GAS SEPARATION PLANT
+42° 4 NN | gZ B | | ao
+40' p A 17 ZVT R79\ es 2 = | r
+N (IAF) ALT 6000 FT er \ £42 %
+VEPDA VT P7 GND ay hed | J
+R-270 / 16.0D BUT a“ Bye BZ
+ALT 10000 (/ BUSNO A OST oy V
+R-183 / 5.8D BUT
+ALT 1500 | \ y,
+MAX IAS 200 KT A 2 7 tee
+‘area? Aa (ee / FL150
+FL150 oo NU GND SCALE 1: 500000
+GND “GND S
+412° VT R11- 0 5 10) KM
+! ee MISSED APPROACH
+s UN GND MAX IAS 200 KT 0123 4 5 NM
+VA / E y
+100° 50'N 101° 00'N 101° 10'N 101° 20'N
+CAUTION : Aircraft shall avoid entering VT R11
+GP/DME (FAP/FAF) (IF)
+IBUT BU182 KIDIT
+MISSED APPROACH : (MAPt) 9500
+No turn before MAPt (for LOC only). LOC only (2441)
+. Speed restricted to BU181 1700 /
+x MAX IAS 200 KT until after turn. (1841) _-¢°
+> climb to intercept outbound R-183 BUT 7 AB
+> VOR to BUSNO at or above 1500 FT. c na 560 )
+a After BUSNO turn left to intercept outbound 7s L (491) og oe Y
+x R-070 BUT VOR, then proceed to EKOBA at ALT >-~ Uy a
+a 4000FT or above and hold or as directed by ATC. “YY
+o LL Wh Vs ELEV 59 FT
+jag A (THR RWY18)
+E DME FM GP/DME 0 0.2 1.6 5.2 10.5
+ao NM FM THR 0 1.4 5.0 10.3
+c
+< OCA AL Bi olo. Distance we? 18D) 2D 3D 4D 8D | FAR
+cc rar fe)
+< |Straight-in D| nu: ; 550 | 680 | 995 | 1310 | 1625 | 1700
+= | Approach |CAT! 300 (241) O| Altitude (Height) | (494) | (621) | (936) | (1251) | (1566) | (1641)
+<x
+O
+2 Circling Rate of descent
+<x 1200 (1141 1450 (1391 i
+z (OCH AAL) (1141) (1391) (5.2%) ftfmin | 369 | 474 | 527 | 632 | 737 | 843
+
+#OCR2
+APP : 119.7 , 134.5
+INSTRUMENT = AERODROME ELEV 59 FT               _ 238.3, 273.3          RAYONG / U-TAPAO RAYONG
+APPROACH        HEIGHTS RELATED TO        OND ne pal               PATTAYA INTL (VTBU)
+CHART - ICAO      THR RWY18 - ELEV 59 FT                 .      so      .
+ATIS : 127.2                                 ILS or LOC y RWY18
+P=      |           |           |           |
+—         Z                                                                                               ELEV, ALT AND HGT IN FEET Daa,
+DIST IN NM                                 © ya
+43° 7       |                              :                                "014              BRG ARE MAG                         weur V
+=                                    :                                               VAR 0° 38' W (2025)                    .                  _¢
+N          7)  ALT 6000 FT                 =                                               ANNUAL CHANGE 0° 2' E         2000    3400
+EZ       /                 (IAF)           \p         10.5D IBUT       Is                  VOR, DME            2000 %,
+=        7                           PIWAT -             \2  R.006/12.0D BUT 2                     REQUIRED
+=         7                      R-343 / 16.0D BUT            \8           ALT2500 /=
+y                          ALT 4000 A           \                 =< 72%                                               MSA 25 NM
+=                                   —— &                                                                                   BUT
+|       |                                    ‘                5             Ane ,
+.                                       q
+—         7                                               :                                    /           2 Su         EPKOV
+=        Z|                                           7                   1          /                    R-040 / 14.0D BUT               ;
+wet lISSSS LF         x“ |     /         A ALT 4000       og
+2442                              Turn initiation“              inl2      /            1184                                     * 900           2
+50                                            within 12.0D BUT.              =|                   0                                       Wh PKS an
+N                                                                 2                 10                                      RN WH eI
+—                                                     !         A                                                                 ‘      0             e
+       vip |ONR Od    A Ne     Oo                        ipo?
+=                a            I        FL 150       ay    g     SOD IRUT     s108| 111.9MHz |                    wh     30"
+~ vio gf            /          GND          Vo |\gAvartizoo © | pute |                     L.
+— FL150   &           Z     +          \* |s  y   GP/DME          a
+S                          (IAF)    \°     Yj   331.1 MHz                                  (IAF)
+— GND           y          u-taPAO—\2 |*Y) | “cis” |       =               EKOBA
+=             &                    4                 VOR/DME | \        Y      wut E= |           /             \                 R-070 / 18.0D BUT
+i               <                        YY                    1 10.8 Mitz               /              7              |                   \                         ALT 4000
+=                                        Z                     BUT Sa"                                              \                   |         BAN MAP TA PHUT
+Y                         -               [e]                              \ }             la- GAS SEPARATION PLANT
+°                                                                                           2000 FT
+12"      GDL L LMS,             M4 2     |      ee
+40    SLS LL AS LL 7 LZ NTRB\    wee 2     |    l                   _
+NL        (IAF)                              ALT 6000 FT       Ee. “4.2% &
+VEPDA                   “y           GND            a |       hen                 | J
+~ R-270/ 16.0D BUT            aan                         Be B23
+— ALT 10000                       (/ BUSNO     GEN       a a a
+-                                                      R-183/5.8D BUT |           “
+=                                                ALT 1500 | \                 4
+MAX IAS 200 KT A       :                                      Mile 21
+Z                    VT D211                         AMLZLYyY              .                 7                 Area3           y,
+                     Area2                  VT D26             4          \.:             7                    rise
+FL150                  ae             Y,           Na _U-                        GND            |   SCALE 1: 500000
+-                  GND                GND                              x
+12° ~                             Y     VT RIT.                      Paaveranenany m
+30° —                                                      Zz         at   .         MISSED APPROACH                  Itt tt         =
+N                                  y           2      MAX IAS 200 KT          7012 3 4 5 NM
+Z                                                        VA                 r                                       7
+i                                                           77         +        :                                         ;
+oto   |   Iototol   |   Iototod   |   Vir t      oto ted   |   toto tol   |   Iotot wu  |   Iototod   |   oto
+100° 50'N                 101° 00'N                 101° 10'N                 101° 20'N
+GP/DME              (FAP/FAF)           (IF)
+IBUT                  BU182            KIDIT
+MISSED APPROACH :                                                                          (MAPt)                                            2500
+No turn before MAPt (for LOC only).                                              LOC only                                    (2441)
+:          Speed restricted to                                                                    BU181                                   /
+re         MAX IAS 200 KT until after turn.                                                                            (eat) ce
+Ss         climb to intercept outbound R-183 BUT                                                                  Wj      Av
+S         VOR to BUSNO at or above 1500 FT.                      and                       550       . oh
+a           After BUSNO turn left to intercept outbound                   Sm _                      (491) og oo     7
+<           R-070 BUT VOR, then proceed to EKOBA at ALT                       ~~                      N        Y    YY        ———
+2          4000FT or above and hold or as directed by ATC.                                     7       V7                         Y
+s                                                                                                  EY        Wh               Ws ELEV S87
+fe                                                                               DME FM GP/DME         0 02       16            52                 10.5
+2                                                                                     NM FM THR                   0        14             50                   10.3
+Cc
+§ oom [a] e [6 |e klosmmn|sso] 200 [+0] so [rw
+ce     Straight-in  CAT I                 300 (241)                 D  Altitude (Height)    550      680      995      1310 | 1625 | 1700
+a     Approach                                                     o                9"! (491) | (621) | (936) | (1251) | (1566) | (1641)
+<x
+=
+O
+2          Circlin                                                Rate of descent
+z        (OCH AAL)       1200 (1141) | 1450 (1391)          (5.2%)           ftimin | 369 | 474 | 527 | 632 | 737 | 843

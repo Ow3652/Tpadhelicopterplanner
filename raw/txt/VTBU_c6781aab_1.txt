@@ -1,0 +1,113 @@
+                                      INSTRU MENT                AERODROME ELEV 59 FT                                                                     RAYONG/ U-TAPAO RAYONG
+                                      APPROACH                    HEIGHTS RELATED TO                                                                           PATTAYAINTL(VTBU)
+                                      CHART- ICAO                THR RWY18 - ELEV 59 FT
+                                                                                                                                                                         ILS or LOC z RWY18
+
+
+
+                                      TABULAR DESCRIPTION
+                                      ILS or LOC z RWY18
+
+                                        Serial  Path                                                      Course           Magnetic Distance Turn     Altitude   Speed     VPA/      Navigation
+                                                                 Waypoint Identifier      Flyover
+                                       Number Descriptor                                                 o M (o T)         Variation (NM) Direction    (FT)      (KT)      TCH      Specification
+
+                                         010            IF                VEPDA              -                   -           +0.6            -   -    -10000     -230                  RNP1
+
+                                         020            TF            PIWAT(IAF)             -         036 °(035.6° )        +0.6         18.9   -    +4000      -230                  RNP1
+
+                                         030            TF             KIDIT(IF)             -               °
+                                                                                                       119 (118.0 )  °
+                                                                                                                             +0.6         7.0    -    +2500      -210                  RNP1
+
+
+
+                                         010            IF            PIWAT(IAF)             -                   -           +0.6            -   -    +4000      -230                  RNP1
+
+                                         020            TF             KIDIT(IF)             -         119 °(118.0 °)        +0.6         7.0    -    +2500      -210                  RNP1
+
+
+
+                                         010            IF            RUNOS(IAF)             -                   -           +0.6            -   -    +4000      -230                  RNP1
+
+                                         020            TF             KIDIT(IF)             -               °
+                                                                                                       185 (184.6 )  °
+                                                                                                                             +0.6         7.0    -    +2500      -210                  RNP1
+
+
+
+                                         010            IF            UKEPA(IAF)             -                   -           +0.6            -   -    +4000      -230                  RNP1
+
+                                         020            TF             KIDIT(IF)             -               °
+                                                                                                       252 (251.6 )  °
+                                                                                                                             +0.6         7.0    -    +2500      -210                  RNP1
+
+
+
+                                         010            IF             KIDIT(IF)             -                   -           +0.6            -   -    +2500        -                   RNP1
+
+                                       TRANSITION TO ILS or LOG
+
+                                         020            TF        BU182(FAF/FAP)             -         185 °(184.6 °)        +0.6         5.3    -    @1700        -                    ILS
+
+                                         030            TF         BU181(MAP!)               y         185 °(184.6 °)        +0.6         5.0    -    @109         -      -3.0/50       ILS
+
+                                         040            CF               BUSNO               y         185 °(184.6 °)        +0.6         7.5    -    +1500      -200                  RNP1
+
+                                         050            DF                EKOBA              -                   -           +0.6            -   -    +4000      -200                  RNP1
+                                                                                                             °       °
+                                         060            HM               EKOBA               y         250 (249.5 )          +0.6     1 Minute   R    +4000      -230                  RNP1
+
+
+                                      WAYPOINT LIST
+
+                                       ILS or LOC z RWY18
+
+
+
+                                         Waypoint Identifier                          Coordinates                        Pronunciation
+
+                                                 VEPDA                 12 ° 39' 50.78" N 100 ° 43' 39.73" E                 VEP-DA
+
+                                            (IAF)PIWAT                     °                     °
+                                                                       12 55' 16.58" N 100 54' 56.50" E                    PHI-WAT
+
+                                            (IAF)RUNOS                 12 ° 58' 57.17" N 101 ° 01' 47.64" E                RU-NOS
+
+                                            (IAF)UKEPA                     °                     °
+                                                                       12 54' 11.87" N 101 07' 58.29" E                    EU-KE-PA
+
+                                               (IF)KIDIT                   °                     °
+                                                                       12 51' 59.80" N 101 01' 13.26" E                     KI-DIT
+
+                                         (FAF/FAP)BU182                12 ° 46' 43.76" N 101 ° 00' 47.25" E                    -
+
+
+
+
+CHANGE: LOC AND GP/DME COORDINATES.
+                                           (MAP!)BU181                     °                     °
+                                                                       12 41' 43.40" N 101 00' 22.54" E                        -
+                                                                           °                     °
+                                                BUSNO                  12 34' 10.84" N 100 59' 45.24" E                    BUS-NO
+                                                                           °                     °
+                                                EKOBA                  12 46' 19.70" N 101 17' 16.82" E                    E-KO-BA
+
+
+                                                 FIX/POINT                                 Coordinates                        Pronunciation
+
+                                       (IF)KIDIT             10.5D IBUT           °                     °
+                                                                               12 51' 59.80" N 101 01' 13.26" E                     KI-DIT
+
+                                      (FAF/FAP) BU182        5.2D IBUT         12 ° 46' 43.76" N     101° 00' 47.25" E                -
+                                       (MAPt@THR18)
+                                                             0.2D IBUT            °
+                                                                               12 41' 43.40" N          °
+                                                                                                     101 00' 22.54" E                 -
+                                          BU181
+
+                                           LOG                 IBUT            12° 39' 37.26" N      101° 00' 12.16" E                -
+                                         GP/DME                IBUT               °
+                                                                               12 41' 32.95" N           °
+                                                                                                     101 00' 25.78" E                 -
+

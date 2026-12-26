@@ -1,0 +1,124 @@
+                              INSTRUMENT        AERODROME ELEV 529 FT                  APP : 123.35 , 284.0                SAKON NAKHON / Sakon Nakhon (VTUI)
+                              APPROACH            HEIGHTS RELATED TO                   APP :: 123.35
+                                                                                       TWR     119.65 , 236.6
+                              CHART - ICAO       THR RWY23 • ELEV 526 FT               ATIS :: 119.65,
+                                                                                       TWR     128.25 236.6                                                      ILSRWY23
+
+
+
+
+                                                                                                                                         I                       I
+                                                         ELEV, ALT AND HGT IN FEET
+                                                                                                                                                 VTD64
+          17 °                                                                                                                                   Area 1
+                                                         DIST IN NM                                                                            ALT6000ft
+          30'
+           N
+                                                         BRG ARE MAG                                                                              GND
+                                                         VAR 1° 9' W (2025)
+                                                                                                                                         y t
+                                                         ANNUAL CHANGE 0° 1' E
+
+
+
+                                      MSA25NM                                         BEERA
+                                        SKN                                      R-320 / 15.0D SKN
+
+                                                                                ''
+                                                                              ,
+                                                                                ,    ALT 3000
+                                                                                                                                                (IF) ,/
+          17 °
+                                                                                       "i'
+                                                                                     '�\r                                                     TARAE
+          20'                                                                                                                               15.4D ISKN
+           N                                                                                                                              R-04e'13.0D SKN
+                                                                                   ALT4000
+                                                                                MAX IAS 220 KT                                               ALT2500          •• -···
+                                                                                                                                          MAX IAS 22_D KT •••         ;
+
+
+                                                                                                                                        . ....#
+                                                                                SAKON NAKHON
+                                                                                   VOR/DME
+                                                                                  114.2 CH89X
+                                                                                      SKN                                                                        V�ciN
+
+
+
+
+                                                                                                                      '
+                                                                    W15                               95                      �(FAP)                        R-071/17.0D SKN
+                                                                                                .. ...(4                       6.0D ISKN                         ALT 4000
+                                                                                                                                ALT2000
+                     (IAF)                                                                                                    17 15 24.01 N
+          17 ° -    NAKEE                                                                                                     104 10 57.83 E
+
+                                                                                                                   -- I
+          10'­ R-279/17.0D SKN
+           N
+                                                                                                               1
+                   AL T 4000
+
+
+                                                                                                               \ Missed Approach
+
+
+
+                                                                                                      ---
+                                                                                            R66
+                                                                                             000 ft
+                                                                                 --�=.:.,.::.::.      1          MAX IAS 200 KT
+                                                                                                                              /
+
+                                                                                                                    SCALE      1: 500 000
+                                                                                                                     10             510 KM  /   VT D64
+                                                                                                                     llj••11LLJ....LLL
+                                                                                                                              - i 1"       / Area 2
+                                                                                                                   I•    f I 7 - - 7
+                                                                                                                   1 0 1 2 3 4 5 6NM          ALT6000ft
+                                                                                                                                                 GND
+                                                                                                                                               I
+                                                                                                                      °
+                                                                                                                   104 10' E
+
+
+                               MISSED APPROACH                                                                                                  TARAE
+
+
+
+                                                                                                                      I
+                                                                  LOC/DM E                  OCA                     FAP                           IF
+
+
+                                                                                                                                          J
+                               Speed restricted to                                                                                                    2500
+                               MAX IAS 200 KT untll after turn.                                                             2000
+                                                                                                                           (1474)                    (1974)
+                               At OCA, tum left to intercept outbound                                     /         226
+                                                                                                                                          °
+
+                               R-046 SKN VOR, then proceed to                 /"�                                                                                IRDH50FTI
+                               TARAEat 2500 FT,
+                               and hold or as directed by ATC.
+                                                                              ...__                                                                              I TA 11000 I
+
+
+
+
+CHANGE: FREQUENCY. MAG VAR.
+                                                                                    - ---{!,1�77==,,.,..,�;,'7}77,�:7"Z:;'7;77,7,77,:I                           ELEV526 FT
+                                                     DME FM LOC/DME 0              1.5                               6.0                             15.4      (THRRWY23)
+                                                     NMFMTHR                       6                                 4.5                             13.9
+
+
+
+                                      OCA/H                A      B       C        D
+                                                                                                  Ground speed                knot       70    90     100 120      140 160
+                               Straight - in                           760
+                                Approach        CATI
+                                                                      (234)
+                                                                                               Rate of descent
+                                                                                                           °                (ft/min) 372       478    531 637      743 849
+                               Circling (OCH AAL)               1500 (971)                            (3.0 )
+

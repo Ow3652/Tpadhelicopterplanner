@@ -1,0 +1,175 @@
+               VAR 1° 3' W (2025)
+               ANNUAL CHANGE 0° 1' E
+
+
+
+
+                       VT D41A
+                        FL 460
+                         GND
+
+
+
+
+                                        NM
+                                       8.8
+
+
+
+
+CHANGE: PDR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 1280 FT | app - 499.95 2578 CHIANG RAI /
+APPROACH HEIGHTS RELATED TO TWR : 118.4 , 236.6 Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART -ICAO = THR RWY03 - ELEV 1280 FT ATIS : 127.85 ILS or LOC z RWY03
+ELEV, ALT AND HGT IN FEET Yay ¢
+_ DIST INNM 41625 v
+BRG ARE MAG
+20° VAR 1° 3' W (2025) (IAF)
+10' ANNUAL CHANGE 0° 1'E PONUK
+N % & ALT 11000
+kK <>" o
+R544 Lo &
+Ss V LOC/DME eMTOp ) iS %,
+SPI & ALT 8000 e)
+ae oO 109.5 MHz = "9,
+¢ LO -—S~N
+p os a 7S ON Og |
+ICTR =°~° / | Nv HOLDING
+ome 1427 MNM ALT 8000
+20° y, (147) / 1 MIN
+00 VT D41A As R MAX IAS 230 KT
+N FL 460 1371 [\ ~ §
+GND oe
+~ ges © 4453
+(FAP/FAF) NS
+& os CT034
+5267
+9.0D ICTR CT035
+a ALT 3600 % ALT 8000 © 3858
+&
+19° ; 3034 OSS 8
+50' é< e vivo =
+N " A524 & oy (299.0°T) * /
+S © 44 300° 6900
+HOLDING j { ee - 5800
+MNM ALT 6000 ” A/ MIKAV S
+1 MIN 8 NM ALT 7000 <
+MAX IAS 230 KT RS “ino __ (IAF)
+AY MSA 25 NM
+«2 (IF) (287.97) DUBEN ARP
+RS of S — REDIP &, 2108 ALT 10000
+19° . RS ALT 60007) %, ¥5, uy, 5212@
+40 — "O70 4
+y
+N 4 G
+(IAF) “4648 1. RNP1 REQUIRED
+NUMDO 2. GNSS REQUIRED
+ALT 10000 (IAF) SCALE 1: 750 000 3. DME REQUIRED oe
+asid BENVI Cae? KM
+e sll 5447
+- | ALT 10000 012345 NM mt
+| ZY Lied
+099° 40°E 099° 50'E 100° 00'E 100° 10°E 100° 20'E
+(IF) (FAP/FAF) MAPt
+REDIP CT034 (LOC only) MISSED APPROACH :
+6000 CT033.  LOC/DME No turn before MAPt
+4720 (for LOC only).
+(4720) a 3600 Climb on track 030° to 4500 FT,
+03 (2320) then turn right direct to EMTOD
+Oe 41800 at minimum 8000 FT and hold
+RDH 50 FT NR 20.4 (520) or as directed by ATC.
+TA 11000 O302°'<%) (30
+ELEV 1280 FT 9400 fof
+(THR RWY03)
+17.8 9.0 33 18 0 DME FM LOC/DME
+16.0 7.2 15 0 NM FM THR
+Dist
+OCA/H A | B | C | D {5] ‘acta. | FAR 8D) 7D | 6D) 5D | 4D /33D
+Straight-in CATI | Altitude 3600 | 3290 | 2975 | 2655 | 2340 | 2025 | 1800
+Approach 1800 (520) ©} (Height) | (2320) | (2010) | (1695) | (1375) | (1060) | (745) | (520)
+LOC only Ground Speed knot | 70 | 90 | 100 | 120 | 140 | 160
+Circling (OCH AAL), 1900 (620)  3070(1790) | Rate of Mescent | tmin | 369 474 527 | 632 | 737 843
+6 NOTE : 1. OCA/H 1480 (200) FT of ILS procedure can be achieved for all aircraft categories
+wi which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+- 2. OCA/H 1680 (400) FT of LOC only procedure can be achieved for all aircraft categories
+ES which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+S)
+
+#OCR2
+INSTRUMENT AERODROME ELEV 1280 FT | app - 499.95 2578                                  CHIANG RAI /
+APPROACH         HEIGHTS RELATED TO        TWR : 118.4, 236.6         Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART -ICAO = THR RWY03 - ELEV 1280 FT     ATIS : 127.85                                     ILS or LOC z RWY03
+ELEV, ALT AND HGT IN FEET                f
+DIST IN NM                                                                                       41625
+ie      BRG ARE MAG                                yy                                                                                       ZL
+20°        VAR 1° 3' W (2025)                       4                                                                (IAF) \_ “%,
+10°         ANNUAL CHANGE 0° 1'E                 “                                                                   PONUK       %
+0                                                    y                                                 &        ALT 11000 { &.
+X72                             z
+Re aes      Z             HPs     aN?
+&                       LOC/DME                            EMT oo                 aS                        6.
+SS          fe                                                            ALT 8000                   v                                  om         |
+x          om             109.5 MHz                                —                                               %
+i      CH sex        7oON\ |g
+ICTR =°~°               /        |   Nv        HOLDING
+ome                 1427                                               MNM ALT 8000
+20°                                        y,       (147) /                               1 MIN
+00"                         VT D41A                                            As                                R             MAX IAS 230 KT
+N                    FL 460                             1371 [\              i~           §
+|                GND                     y   (91)            ges                              © 453
+|                                (FAP/FAF) ’/                  YN
+P am        CT034   y
+                                                                                                5267
+9.0D ICTR“)                 CT035
+~          ALT 3600 4                         ALT 8000                              @ 3858
+L                                                                A
+&
+19°                                  y                                             3034 os                                                                             8
+50                                          é<   e     vivo                                                =
+N       4524                      os (299.0°T)      *                                |        /
+S            © 44 300°                                                        {| 6900
+HOLDING          j                  7.0 NM                                                       |       . -  5800
+MNM ALT 6000                                     fo          MIKAV                                                                     S
+1 MIN                     g              .         ALT 7000                                                       NI
+MAX IAS 230 KT                 §                                    —                                          (IAF)                   ;
+AY                                                                                                           MSA 25 NM
+«2         (IF) 7                    (287.97)             DUBEN           ARP
+Spe               “NN                 288°                ALT 10000              —
+3                          Sar       REDIP  4       D              219
+19°                               cS       ALT 60007) % Dv,              ONY                                            5212@
+40                               —    “Pe 4, od
+N                               4                    y      Za
+(IAF) “4648                y                                                             1. RNP1 REQUIRED
+NUMDO                  Y                                                    2. GNSS REQUIRED
+ALT 10000                   Y                      (IAF)      SCALE 1: 750 000        3. DME REQUIRED      oe |
+4315             ,                    BENVI      Pee py
+e                                                     —               i                             5447
+“ae            y                   ALT 10000 012345 NM                           mt
+|           y             Ld de
+099° 40°E                  099° 50'E                  100° 00'E                  100° 10°E                  100° 20'E
+(IF)                    (FAP/FAF)                 MAPt                                                ;
+REDIP                     CT034                 (LOC only)                    MISSED APPROACH :
+6000                                                     CT033.  LOC/DME     No turn before MAPt
+4720                                                                                                 (for LOC only).
+(4720)     a            3600                                                           Climb on track 030° to 4500 FT,
+03      (2320)                                                   then turn right direct to EMTOD
+Oe                                 41800                          at minimum 8000 FT and hold
+RDH 50 FT                        NR 20.4      (520)                             or as directed by ATC.
+TA 11000                                           0390 <%) _/          (30
+3400                ay eo
+|  ELEV 1280 FT                                        1800 Wt
+(THR RWY03)
+17.8                         9.0                33 18             0 DME FM LOC/DME
+16.0                            7.2                  15      0                  NM FM THR
+OCA/H   |  A | B  |  Cc) D 5 “cctR) FAR 8D | 7D | 6D | 5D | 4D | 33D
+Straight-in    CATI |                                      ow | Altitude     3600 | 3290 | 2975 | 2655 | 2340 | 2025 | 1800
+__ Approach                        4800 (520)              © (Height) | (2320) | (2010) | (1695) | (1375) | (1060) | (745) | (620)
+LOC only       |                                       Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+Circling (OCH AAL)   1900 (620)   |  3070 (1790) Rate of Descent  |  ft/min  |  369 | 474  |  527  |  632 | 737  |  843
+a       NOTE :       1. OCA/H 1480 (200) FT of ILS procedure can be achieved for all aircraft categories
+wi                        which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+-                       2. OCA/H 1680 (400) FT of LOC only procedure can be achieved for all aircraft categories
+ES                        which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+S)

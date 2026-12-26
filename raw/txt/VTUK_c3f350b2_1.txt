@@ -1,0 +1,86 @@
+                   INSTRUMENT      AERODROME ELEV 681 FT         KHON KAEN /
+                   APPROACH         HEIGHTS RELATED TO       Khon Kaen (VTUK)
+                   CHART - ICAO    THR RWY03 - ELEV 606 FT
+                                                                  RNP RWY03
+
+
+
+
+                      TABULAR DESCRIPTION
+
+
+
+
+CHANGE: REVISED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 681 FT KHON KAEN /
+APPROACH HEIGHTS RELATED TO Khon Kaen (VTUK)
+- THR RWY03 - ELEV FT
+CHART - ICAO 03 606 RNP RWY03
+TABULAR DESCRIPTION
+RNP RWY03
+Serial Path Course Magnetic| Distance} Turn | Altitude | Speed | VPA/ | Navigation
+Waypoint Identifier Flyover
+Number | Descriptor °M(°T)  |Variation| (NM) |Direction| (FT) (KT) | TCH | Specification
+a
+uw
+2)
+>
+Lu
+a
+uw
+O
+Zz
+xt
+x=
+O
+
+#OCR2
+INSTRUMENT        AERODROME ELEV 681 FT                                                 KHON KAEN /
+APPROACH             HEIGHTS RELATED TO                                                Khon Kaen (VTUK)
+-               THR RWY03 - ELEV     ) FT
+CHART - ICAO                   03         606                                                         RNP RWY03
+TABULAR DESCRIPTION
+RNP RWY03
+Serial      Path                                           Course     Magnetic Distance) Turn | Altitude Speed VPA/ | Navigation
+Waypoint Identifier       Flyover
+Number Descriptor                                            °M(°T) Variation (NM) (Direction) (FT)      (KT) | TCH | Specification
+010        IF           (IAF) AKRET          -    |       -         + 1.0      -    |    -    | +10000     -    |   -   |  RNP APCH
+020      TF           URBOM           -   | 221°(219.6°) +1.0    11.3  |   -   |@t0000    -   |   -   | RNP APCH
+030          TF                  IRNIP                  -       221°(219.6°) +1.0      9.7         -       +9000       -         -      RNP APCH
+040        TF               BILIL               -    |  221°(219.6°) +1.0     13.6  |    -    |  -5000      -    |   -   |  RNP APCH
+050        TF            (IF) KASRA            -    |  304°(302.8°) +1.0     7.1   |    -    |  +3400      -    |   -   |  RNP APCH
+010      IF         (IAF) SEDNO         -   |      -       + 1.0     -   |   -   |  -7000     -   |   -   | RNP APCH
+020        TF              KASDU              -    |  263°(262.4°) +1.0     15.2   |    -    |  +5000      -    |   -   |  RNP APCH
+030        TF               BILIL               -    |  263°(262.3°) +1.0     15.0  |    -    |  -5000      -    |   -   |  RNP APCH
+040        TF            (IF) KASRA            -    |  304°(302.8°) +1.0     7.1   |    -    |  +3400      -    |   -   |  RNP APCH
+010        IF           (IAF) EMRUT            -    |       -          + 1.0      -    |    -    |  -8000      -    |   -   |  RNP APCH
+020        TF            (IF) KASRA            -    |  015°(013.8°) + 1.0     17.4  |    -    |  +3400      -    |   -   |  RNP APCH
+010       IF          (IAF) ONUVI           -    |      -        + 1.0      -    |    -    | @s9:000     -    |   -   | RNP APCH
+020       TF            OMBEV            -    |  151°(149.8°)  +1.0     5   |   -   | + 7000     -    |   -   | RNP APCH
+030        TF              SUBNU              -    |  151°(149.8°)  +1.0     8.1   |    -    |  -5000      -    |   -   |  RNP APCH
+040        TF            (IF) KASRA            -    |  124°(122.8°) +1.0     7.1   |    -    |  +3400      -    |   -   |  RNP APCH
+010        IF           (IAF) ALGIT           -    |       -         + 1.0      -    |    -    | +10000     -    |   -   |  RNP APCH
+020      TF          MOLVU          -   | 203°(201.7°) +1.0    10.3  |      “@10000       |      |
+030       TF            MABDI            -    | 203°(201.7°) +1.0    11.9  |   -   | + 9000     -    |   -   | RNP APCH
+040          TF                  SUBNU                  -        203°(201.7°) +1.0      12.0        -        -5000        -          -       RNP APCH
+050        TF            (IF) KASRA            -    |  124°(122.8°) +1.0     7.1   |    -    |  +3400      -    |   -   |  RNP APCH
+010      IF         (IF) KASRA          -   |      -       + 1.0     -   |   -   | +3400     -   |   -   | RNP APCH
+020        TF            (FAF) UK603            -      034°(032.8°)  +1.0     7.1        -      @2200      -        -     RNP APCH
+030      TF     (MAPt @ THRO3) UK703     Y   | 034°(032.8°)  +1.0    49  |   -   |  @656     -   -3.0150) RNP APCH
+040      CA             -             -   |      -       + 1.0     -   |   -   | +1500     -   |   -   | RNP APCH
+050        DF            (IF) KASRA            -    |  034°(032.8°) +1.0      -    |    R   |  +3400      -    |   -   |  RNP APCH
+060        HM            (IF) KASRA            Y      034°(032.8°) +1.0 1 minute     R     +3400      -        -     RNP APCH
+a
+uw
+2)
+>
+Lu
+a
+uw
+O
+Zz
+xt
+x=
+oO

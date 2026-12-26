@@ -1,0 +1,64 @@
+RNAV (GNSS) RWY18
+
+
+  Serial      Path                                         Course       Magnetic    Distance     Turn      Altitude   Speed    VPA/         Navigation
+                         Waypoint Identifier   Flyover
+ Number     Descriptor                                     ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)     TCH        Specification
+
+   010          IF          MUDOR (IAF)           -            -         +0.67         -           -       +4000        -         -         RNP APCH
+
+   020         TF            ATRIL (IF)           -      092°(091.3°)    +0.67        7.0          -       +3200        -         -         RNP APCH
+
+
+
+   010          IF          OMBIN (IAF)           -            -         +0.67         -           -       +4000        -         -         RNP APCH
+
+   020         TF            ATRIL (IF)           -      178°(177.8°)    +0.67        7.0          -       +3200        -         -         RNP APCH
+
+
+
+   010          IF          VAPNO (IAF)           -            -         +0.67         -           -       +4000        -         -         RNP APCH
+
+   020         TF            ATRIL (IF)           -      272°(271.3°)    +0.67        7.0          -       +3200        -         -         RNP APCH
+
+
+
+   010          IF           ATRIL (IF)           -            -         +0.67         -           -       +3200                  -         RNP APCH
+
+   020         TF           PI002 (FAF)           -      182°(181.3°)    +0.67        6.0          -       @2000        -         -         RNP APCH
+
+   030         TF           PI101 (MAPt)         Y       182°(181.3°)    +0.67        5.8          -        @153        -     - 3.0 / 50    RNP APCH
+
+   040         CA                 -               -      182°(181.3°)    +0.67         -           -       +3000        -         -         RNP APCH
+
+   050         DF            ATRIL (IF)           -            -         +0.67         -          R        +3200        -         -         RNP APCH
+
+   060         HM            ATRIL (IF)          Y       182°(181.3°)    +0.67      1 minute      R        +3200      - 230       -         RNP APCH
+
+
+
+
+RNAV (GNSS) RWY18
+
+
+
+   Waypoint Identifier                                         Coordinates
+
+
+           MUDOR                           15° 29' 27.84" N                   100° 10' 47.71" E
+
+            OMBIN                          15° 36' 20.02" N                   100° 17' 46.07" E
+
+           VAPNO                           15° 29' 09.03" N                   100° 25' 17.38" E
+
+            ATRIL                          15° 29' 18.56" N                   100° 18' 02.55" E
+
+            PI002                          15° 23' 17.11" N                   100° 17' 54.25" E
+
+         PI101 (THR18)                     15° 17' 27.00" N                   100° 17' 46.22" E
+
+
+
+
+                                                      MILITARY USE ONLY
+

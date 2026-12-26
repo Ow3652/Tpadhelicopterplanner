@@ -1,0 +1,64 @@
+RNAV (GNSS) RWY36
+
+
+  Serial      Path                                         Course       Magnetic    Distance     Turn      Altitude   Speed    VPA/         Navigation
+                         Waypoint Identifier   Flyover
+ Number     Descriptor                                     ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)     TCH        Specification
+
+   010          IF          DABES (IAF)           -            -         +0.67         -           -       +4000        -         -         RNP APCH
+
+   020         TF            DALBA (IF)           -      092°(091.3°)    +0.67        8.9          -       +3200        -         -         RNP APCH
+
+
+
+   010          IF          PUGUL (IAF)           -            -         +0.67         -           -       +4000        -         -         RNP APCH
+
+   020         TF            DALBA (IF)           -      272°(271.3°)    +0.67        7.0          -       +3200        -         -         RNP APCH
+
+
+
+   010          IF          POTAX (IAF)           -            -         +0.67         -           -       +4000        -         -         RNP APCH
+
+   020         TF            DALBA (IF)           -      324°(323.3°)    +0.67        7.0          -       +3200        -         -         RNP APCH
+
+
+
+   010          IF           DALBA (IF)           -            -         +0.67         -           -       +3200                  -         RNP APCH
+
+   020         TF           PI361 (FAF)           -      002°(001.3°)    +0.67        6.0          -       @2000        -         -         RNP APCH
+
+   030         TF           PI360 (MAPt)         Y       002°(001.3°)    +0.67        6.0          -        @115        -     - 3.0 / 50    RNP APCH
+
+   040         CA                 -               -      002°(001.3°)    +0.67         -           -       +2000        -         -         RNP APCH
+
+   050         DF            DALBA (IF)           -            -         +0.67         -          R        +3200        -         -         RNP APCH
+
+   060         HM            DALBA (IF)          Y       002°(001.3°)    +0.67      1 minute      L        +3200      - 230       -         RNP APCH
+
+
+
+
+RNAV (GNSS) RWY36
+
+
+
+   Waypoint Identifier                                             Coordinates
+
+
+            POTAX                          14° 58' 08.57" N                      100° 21' 46.67" E
+
+           DABES                           15° 03' 58.51" N                      100° 08' 17.43" E
+
+            PUGUL                          15° 03' 37.27" N                      100° 24' 41.32" E
+
+            DALBA                          15° 03' 46.78" N                      100° 17' 27.36" E
+
+            PI361                          15° 09' 48.22" N                      100° 17' 35.67" E
+
+         PI360 (THR36)                     15° 15' 49.66" N                      100° 17' 43.98" E
+
+
+
+
+                                                  MILITARY USE ONLY
+

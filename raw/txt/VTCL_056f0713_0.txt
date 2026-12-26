@@ -1,0 +1,163 @@
+                                                                                                INSTRUMENT            AERODROME ELEV 815 FT                                                                                         APP : 119.3                                                                                     LAMPANG / Lampang (VTCL)
+                                                                                                APPROACH               HEIGHTS RELATED TO                                                                                           TWR : 122.3, 236.6
+                                                                                                CHART - ICAO          THR RWY 36 ELEV 814 FT                                                                                        ATIS : 128.65                                                                                                                 RNP RWY36
+
+
+
+
+                                                                                          18°
+                                                                                          30'                                                                                                                                                              RNP APCH                                        3452
+                                                                                           N                                                                                                                                                                                                                                                               10
+                                                                                                                                                          2300                                                                                                                                                                                                N
+                                                                                                               4505                                                                                                                                                                                                                        47        15           M
+                                                                                                                                                                                                         Baro-VNAV not authorized below +10°C                                                                                                00       0°
+
+                                                                                                 ELEV, ALT AND HGT IN FEET                                                                                                                                                                                                                 100°
+                                                                                                 DIST IN NM                                                                                                                                                                              GULOS                                                       4300
+                                                                                                 BRG ARE MAG                       MEBGO                                                                                                                                                ALT 3100
+                                                                                                 VAR 0°55' W (2025)               ALT 1700                                                                                                                                            MAX IAS 230 KT                                                 6000
+                                                                                                                                MAX IAS 200 KT                                                                                 (085.4°T)
+                                                                                                 ANNUAL CHANGE 0°2' E
+                                                                                                                                                                                                                                    086°                   2274                                                                                MSA 25 NM
+                                                                                          18°                                                                                                                                      10.0 NM                                                                                                           ARP
+
+
+                                                                                                                                                                (355.4°T)
+                                                                                          20'
+
+                                                                                                                                                                                                                                                                                      (175.5°T)
+                                                                                                                                                                                                                                                                                                               1999
+
+                                                                                                                                                5.5 NM   356°                                                                                                         7.8 NM   176°
+                                                                                                                                                                                       1048
+                                                                                           N                                                                                           (234)
+                                                                                                                                                                                                                                      2245
+
+
+                                                                                                                                                                                        959
+                                                                                                                                           (MAPt)                                      (145)
+                                                                                                                                           CL368                                                                                                                                                   CL140
+
+
+
+                                                                                                                                                                                                            (355.4°T) (355.5
+                                                                                                                W               (SDF)                                                                                                                                                             ALT 4200
+
+
+                                                                                                                                                                                    2.1 NM 1.8 NM
+                                                                                                                  9
+
+
+                                                                                                                                                                                                    356° 356°
+                                                                                                                                                     1007
+                                                                                                                                CL367                (193)
+                                                                                                                                                                                                                                                                                                   1998
+                                                                                                                               ALT 1530
+
+                                                                                                                                                                                                                  °T)                                                                                                 3619                  W13
+                                                                                                                                    (IF)                                                              1352           (FAF)                                        )
+                                                                                          18°
+                                                                                                                                                                                                                                                               (188.7°T
+                                                                                                                                                                                                                                                                                                                      3468
+                                                                                                                                  SATBO
+                                                                                                                                                                                                                                                                                 14.1 NM
+                                                                                                                                                                                                                    CL366
+                                                                                          10'                                    ALT 3300                                                                                                                                 190°
+                                                                                                                                                                                                                  ALT 2100
+                                                                                                                                                                      5.3 NM
+                                                                                                                                                                                           (355.5°T)
+                                                                                                                                                                               356°
+                                                                                           N                                   MAX IAS 210 KT                                                                           CL301
+                                                                                                                                                                                                                  1454
+                                                                                                                                                                                                                       ALT 5000
+                                                                                                                           CL305                                                                                   MAX IAS 230 KT
+                                                                                                                          ALT 4000                  03 8°T)
+                                                                                                                                                      8°
+                                                                                                                                                    .
+                                                                                                                                                36
+                                                                                                                                                                                                                                1923
+                                                                                                                                                                                            (3 31
+                                                                                                                                               (0
+                                                                                                                        MAX IAS 230 KT                                         NM
+                                                                                                                                                                        3.  2                  1
+                                                                                                                                                                                           4. 0.5 °
+                                                                                                                                                                                                   1
+                                                                                                                                          03 8°T)                                            6   °
+                                                                                                                                                                                               NM T)
+                                                                                                                                            8°
+                                                                                                                                          .
+                                                                                                                                      36                                                                                                         (3
+                                                                                                                                     (0
+                                                                                                                                                     NM                                                                                            10
+                                                                                                                            (IAF)                                                                                                                     .5
+                                                                                                                                                    0                                                                                            31     °T
+                                                                                                                                                3.
+                                                                                                                                                                                                                               3770                        )
+                                                                                                                          BOVBA                                                                                                         5.        1
+                                                                                          18°
+                                                                                                                                                                                                                                             0
+                                                                                                                                                                                                                                                 N °                            MN
+                                                                                                                                                                                                                                                                 MA                00
+                                                                                                                         ALT 5000 2281                                                                                                            M                            1736
+                                                                                          00'                                                                                                                                                                        XI     4° 60
+                                                                                           N
+                                                                                                                       MAX IAS 230 KT                                                                                                                                     15 ALT
+                                                                                                                                                                                                                                                                           M    IN    KT
+
+
+
+
+CHANGE: MAG VAR. COURSE IGNUM TO CL301, CL301 TO SATBO, SATBO TO CL366, CL366 TO CL367,
+                                                                                                                                                                                                4289                                                              33         1 M 230
+                                                                                                                                                                                                                                    (IAF)                             4
+                                                                                                                                                                                                                                                                               AS    °
+                                                                                                                                                    3744
+                                                                                                                                                                                                                                  IGNUM
+                                                                                                                                                                                                                                 ALT 6000                                                                                                  SCALE 1:500 000
+                                                                                                                                                                                                                               MAX IAS 230 KT
+                                                                                                                                                                                                                                                                                                                                           0              5            10 KM
+
+
+                                                                                                                                                                                                                                                                                                                                           0     1    2       3   4    5   NM
+
+                                                                                          17°                                                                                                                                                                                                        W2
+                                                                                                                                                                                                                                                                                                           3
+                                                                                          50'
+                                                                                           N
+
+                                                                                                                     099° 20' E             099° 30' E                                                                                                     099° 40' E                                                         099° 50' E                              100° 00' E
+                                                                                                 MISSED APPROACH:                                                                                          (MAPt)                                                (SDF)                                    (FAF)                           (IF)
+                                                                                                 No turn before MAPt.                                                                                     LNAV only                                              CL367                                    CL366                          SATBO
+                                                                                                 Speed restricted to                                                                                       CL368                                                                                                                                      3300
+                                                                                                 MAX IAS 200 KT until after turn.
+                                                                                                                                                                                                                                                                                1530                              2100
+                                                                                                 Climb on track 356° to MEBGO at minimum
+                                                                                                 ALT 1700 ft, then turn right to GULOS at
+                                                                                                                                                                                                                                                                                                  (3.0°
+                                                                                                                                                                                                                                                                                                       )                      356°                        RDH 50 FT
+                                                                                                 minimum ALT 3100 ft, then turn right to                                                                                                                                         5.2%
+
+
+
+
+        CL367 TO CL368, CL368 TO MEBGO, MEBGO TO GULOS, GULOS TO CL140.
+                                                                                                 CL140 at minimum ALT 4200 ft, then proceed                                                                                                                                              356°                                                              TA 11000
+                                                                                                 to IGNUM at minimum ALT 6000 ft and hold      356
+                                                                                                 or as directed by ATC.
+                                                                                                                                                   °                                                                                                  OCA                             1400                                   1400                     ELEV 814 FT
+                                                                                                                                                                                                                                                                                                                                                     (THR RWY 36)
+                                                                                                                                                                                                                                      1.1                  1.0                             1.8                                5.3
+                                                                                                                                              NM FM THR                                                                        0             1.1                      2.1                                  3.9                             9.2
+
+
+                                                                                                       OCA/H               A          B                               C                                                         D                 NM to NEXT WPT                                            1.1 NM              2 NM             3 NM                      FAF
+                                                                                                    LNAV/VNAV                                                                                                                                                                                                  1210             1495             1810                   2100
+                                                                                                                                         1210 (396)                                                                                                   Altitude (Height)
+                                                                                                                                                                                                                                                                                                               (396)            (681)            (996)                 (1286)
+                                                                                                       LNAV
+                                                                                                                                                                                                                                                        Ground speed                                       knot         70          90   100         120          140        160
+                                                                                                 Circling* (OCH AAL)                     1500 (685)
+                                                                                                                                                                                                                                                      Rate of descent
+                                                                                                  * FOR CIRCLING RESTRICTIONS SEE VERSO.                                                                                                                                                                   ft/min       369     474      527         632          737        843
+                                                                                                                                                                                                                                                           5.2%
+

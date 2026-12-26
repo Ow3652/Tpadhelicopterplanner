@@ -1,0 +1,95 @@
+                   INSTRUMENT     AERODROME ELEV 1036 FT     CHIANG MAI / Chiang Mai (VTCC)
+                   APPROACH         HEIGHTS RELATED TO
+                   CHART - ICAO   THR RWY18 - ELEV 1036 FT                     RNP RWY18
+
+
+
+
+                                                             NO CIRCLING
+
+
+
+                                                                      001°
+
+
+
+
+                                                                      181°
+
+
+
+
+CHANGE: MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 1036 FT CHIANG MAI / Chiang Mai (VTCC)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAO THR RWY‘'18 - ELEV 1036 FT RNP RWY18
+TABULAR DESCRIPTION
+RNP RWY18
+Serial Path Course Magnetic Turn |Altitude| Speed | VPA/ | Navigation
+Waypoint Identifier | Flyover
+Number|Descriptor °M(°T) _ | Variation Direction} (FT) | (KT) | TCH |Specification
+WAYPOINT LIST
+RNP RWY18 NO CIRCLING
+C180 18° 46'51.81"N 098°57' 46.51" E Poe |
+cc181 18° 54'11.51"N 098°57' 47.60" E Fo |
+MESUX 49° 03'00.48"N 099° 07' 10.64" E ME - SUX Y
+‘Co
+PILEX 49° 03'01.98"N 098° 57' 48.92" E PE - LEX Gi
+RAXOM 18° 35'39.00"N 099° 12! 29.22" E RAH - SOM
+SANRA 49° 03'03.01"N 098° 48' 27.19" E SAN - RAH
+a
+xt
+>
+O)
+~¢
+=
+im
+©
+z
+~¢
+=
+o
+
+#OCR2
+INSTRUMENT AERODROME ELEV 1036 FT                                    CHIANG MAI/ Chiang Mai (VTCC)
+APPROACH          HEIGHTS RELATED TO
+CHART -ICAO = =THR RWY‘18 - ELEV 1036 FT                                                                RNP RWY18
+TABULAR DESCRIPTION
+RNP RWY18
+Serial     Path                                   Course    Magnetic Distance Turn Altitude Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor                                °M (°T)    Variation (NM) Direction (FT)    (KT)    TCH = Specification
+010      TF         (IAF) SANRA         -         -         +0.9       -        -      +8400 -220      -     RNP APCH
+020      TF          (IF) PILEX          -     091° (090.1°)    +0.9      8.9       -      +5500 = -210      -     RNP APCH
+010  |    IF    |     (IAF) MESUX     |   -    |      -      |   +0.9   |    -    |    -    | +8400 |  -220  |    -   |  RNP APCH
+020  |    TF    |      (IF) PILEX      |   -    | 271° (270.2°) |   +0.9   |   8.9   |    -    | +5500 |  -210  |    -   |  RNP APCH
+010              IF                       (IF) PILEX                     -                    -                   +0.9               -                 -            +5500           -               -           RNP APCH
+020          TF               (FAF) CC181               -        181° (180.1°)       +0.9          8.8            -         @3400        -            -         RNP APCH
+030      TF     (MAPt @ THR18) CC 180    Y     181° (180.1°)    +0.9      7.3       -     @1086     -     -3.0/50 RNPAPCH
+040      CA              -              -     181° (180.1°)    +0.9       -        -      +5000 -200      -     RNP APCH
+050      DF           RAXOM           -         -         +0.9       -        L     +8400  -200      -     RNP APCH
+060      HM           RAXOM           Y    001° (000.1°)    +0.9    1 minute     R     +8400 -220      -     RNP APCH
+WAYPOINT LIST
+RNP RWY18                                                                                                        NO CIRCLING
+Waypoint Identifier                              Coordinates                                  Pronunciation                               Vi,         8
+CC180                        18° 46'51.81"N 098°57' 46.51" E                            -                                                         |
+CC181                18° 54' 11.51" N 098° 57' 47.60" E                   -                                      |
+MESUX                   19° 03' 00.48" N 099° 07' 10.64" E                 ME - SUX                              Y
+CO.
+PILEX                    19° 03' 01.98"N 098° 57' 48.92" E                  PE - LEX                                   g) “
+RAXOM                   18° 35' 39.00" N 099° 12' 29.22" E                RAH - SOM
+SANRA                   19° 03' 03.01" N 098° 48' 27.19" E                SAN - RAH
+in
+t
+>
+Oo
+=<
+=
+Wi
+Oo
+Zz
+xt
+x=
+Se)

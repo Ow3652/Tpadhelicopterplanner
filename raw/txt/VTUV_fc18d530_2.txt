@@ -1,0 +1,33 @@
+                                  INSTRUMENT           AERODROME ELEV 451 FT                              ROI ET / Roi Et (VTUV)
+                                  APPROACH              HEIGHTS RELATED TO
+                                  CHART - ICAO         THR RWY36 - ELEV 451 FT                              ILS or LOC z RWY36
+
+
+
+
+                                                              FIX/POINT                     COORDINATES
+
+
+                                                  (IF)
+                                                                    11.7D IROT   15° 55' 58.22" N   103° 45' 56.13" E
+                                                 BEPSI
+
+                                             (FAP/FAF)
+                                                                     5.4D IROT   16° 02' 19.35" N   103° 46' 13.13" E
+                                               UV305
+
+                                          MAPt (LOC only)
+                                                                     1.3D IROT   16° 06' 26.14" N   103° 46' 24.15" E
+                                           THR RWY36
+
+
+                                                  GP                      -      16° 06' 35.75" N   103° 46' 20.59" E
+
+
+                                             LOC/DME                   IROT      16° 07' 44.27" N   103° 46' 27.69" E
+
+
+
+
+CHANGE : LOC/DME, GP COORDINATE
+

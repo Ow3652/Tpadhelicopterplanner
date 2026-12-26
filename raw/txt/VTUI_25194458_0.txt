@@ -1,0 +1,104 @@
+                                  INSTRUMENT         AERODROME ELEV 529 FT                APP : 123.35 , 284.0            SAKON NAKHON I Sakon Nakhon (VTUI)
+                                  APPROACH            HEIGHTS RELATED TO                  APP ::: 123.35
+                                                                                          TWR     119.65 , 236.6
+                                  CHART-ICAO            AERODROME ELEV                    TWR     119.65 , 236.6                                                       LOC RWY23
+                                                                                          ATIS : 128.25
+
+
+
+
+                                                                                                                                                   A;;t1ft
+                                                                                                                                                                       j
+                                                               ELEV, ALT AND HGT IN FEET
+              17 °
+              30'­
+                                                               DIST IN NM
+               N
+                                                               BRG ARE MAG                                                                             GND
+                                                               VAR 1° 9' W (2025)                                                                           �    ✓
+                                                                                                                                          "--L..LL.L..<;�.........,,
+                                                               ANNUAL CHANGE 0° 1' E                                                                                          Holding
+                                                                                                                                                                            MNM ALT 2500
+                                                                                                                                                                               1 MIN
+                                                                                                                                                                        MAX IAS 230 KT
+
+                                          MSA25 NM
+                                            SKN
+                                         VOR, DME
+                                         REQUIRED
+              17              °
+
+              20'                                                                                                                                     4
+               N
+                                                                                      ALT4000
+                                                                                    MAX IAS 220 KT
+                                                                                    SAKON NAKHON
+                                                                                      VOR/DME
+                                                                                     114.2 CH89X
+                                                                                          SKN
+
+
+
+                                          (IAF)
+                                                                                                                                   17 15 24.01N
+                                        NAKEE
+            17 °
+
+                                                                                                                   --I
+                                                                                                                                  104 10 57.83 E
+            10'                     R-279117.0D SKN                                                                    '
+             N                         ALT 4000                                             .,,,C...----'""-,\
+                                                                                                               ,
+
+
+
+
+                                                                                                                   \ Missed Approach
+                                                                                                                     MAX IAS 200 KT
+
+
+
+
+                                                                                                                     SCALE              1 : 500 000
+              17 °
+              00'
+               N
+
+
+
+                                                                                                                    104 ° 10' E
+
+                                   MISSED APPROACH                                                                                                           TARAE
+                                                                               LOC/DME                MAP!                   FAF                               IF
+                                   Speed restricted to                                                                                                                  2500
+                                   MAX IAS 200 KT until after tum.                                                                                                     (1971)
+                                   At MA Pt, turn left to intercept outbound
+                                   R-046 SKN VOR, then proceed to
+                                   TARAE at 2500 FT,
+                                   and hold or as directed by ATC.
+                                                                                            ... ... _
+                                                                                          I'�
+                                                                                          '-                                                                            I   TA 11000   I
+                                                                                                                                                                      ELEV526 FT
+
+
+
+
+CHANGE: FREQUENCY. MAG VAR.
+                                                                                                                                                                15.4 (THRRWY23)
+                                                                  DME FM LOC/DME
+                                                                                                1.5     2.3 2.8              6.0
+                                                                  NM FMTHR
+                                                                                                        0.8 1.3              4,5                                13.9
+
+                                          OCA/H                  A       B     C      D           Distance to ISKN                   2.8 D      3D           4D        5D         FAF
+
+                                                                                                                                      990      1050         1370 1685 2000
+                                                                                                      Altitude (Height)
+                                       Straight - in                                                                                 (461)     (521)        (841) (1156) (1471)
+                                                                       990 (461)
+                                        Approach
+                                                                                                      Ground speed                   knot 70          90        100 120 140 160
+
+                                   Circling (OCH ML)                   1500 (971)                                                  fftlmin 369 474 527 632 737 843
+

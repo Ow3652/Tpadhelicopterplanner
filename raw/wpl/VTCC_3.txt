@@ -1,0 +1,116 @@
+                                                                         STANDARD ARRIVAL CHART -       CHIANG MAI / Chiang Mai Intl (VTCC)
+                                                                         INSTRUMENT (STAR) - ICAO
+                                                                                                                             RNAV RWY18
+                                                                                                      ADLUS2B CMA2B ENBAT2B KABMU2B
+                                                                                                    MARNI2B MONLO2B PANTA2B PUMAM2B
+
+
+
+
+CHANGE: CMA COORDINATE. CANCEL ASAVI, CC502, CC506 AND GOGOP WAYPOINT.
+
+#OCR
+STANDARD ARRIVAL CHART - CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (STAR) - ICAO
+RNAV RWY18
+ADLUS2B CMA2B ENBAT2B KABMU2B
+MARNI2B MONLO2B PANTA2B PUMAM2B
+WAYPOINT LIST
+WAYPOINT LIST
+Waypoint Identifier Waypoint Identifier
+E ADLUS ADD - LUS EMSOG EM - SOCK
+z
+5 cot | «NBA EN-BAT
+5 CC504 Pe MARNI MAR - NEE
+0)
+3 cos |SSC*dSSCMESUX ME~SUX
+2 coor [| - S«CMONLO MON -LOH
+: cont | «| PANTA PAN-TA
+oe)
+3 coz | | PUMA PU-MAM
+N
+o)
+= Cc514 Po SUSEG SU- SECK
+5 cons fi) TUNT TUN TU
+Zz
+<
+(o)
+WW
+=
+<
+Zz
+(a)
+x
+e)
+e)
+o)
+<
+=
+o)
+Wi
+Oo
+Zz
+<
+I
+(o)
+
+#OCR2
+STANDARD ARRIVAL CHART -                                                 CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (STAR) - ICAO
+RNAV RWY18
+ADLUS2B CMA2B ENBAT2B KABMU2B
+MARNI2B MONLO2B PANTA2B PUMAM2B
+WAYPOINT LIST
+RNAV RWY18
+Waypoint Identifier                               Coordinates                               Waypoint Identifier                               Coordinates
+ADLUS            19°06' 10.49"N 099° 13' 19.89" E            EMSOG            18° 47'08.85"N 099° 12' 31.92"E
+CC501            18° 31'49.08"N 099° 22' 12.98" E            ENBAT            18° 09'41.04"N 099° 10' 04.36"E
+CC503            18° 26'01.71"N 099° 15' 29.46"E            KABMU            18° 27' 38.58"N 099° 32' 47.05"E
+CC504            18° 25'39.01"N 099° 11'33.35"E            MARNI            18° 08' 36.14"N 099° 05' 49.11"E
+CC505            18° 25'52.70"N 099° 10'04.42"E            MESUX            19° 03'00.48"N 099° 07' 10.64" E
+CC507            18° 27'46.72"N 099° 05' 57.28" E            MONLO            18° 47'02.20"N 099° 37' 43.35"E
+cc511            18° 57' 03.28"N 099° 19'57.39"E            PANTA            18° 13'51.17"N 099° 19' 17.05"E
+CC512            18° 47'06.97"N 099° 27' 17.28" E            PUMAM            18° 08' 30.55"N 098° 50' 01.09" E
+CC513            18° 47'07.11"N 099° 19' 54.60" E            RAXOM            18° 35' 39.00"N 099° 12' 29.22"E
+CC514            18° 41' 23.18"N 099° 05' 08.12" E            SUSEG            19° 02' 59.39"N 099° 12' 35.68" E
+CC515            18° 41'21.69"N 099° 12' 30.56"E            TUNTU            18°57'05.01"N 099° 12' 34.27"E
+CMA             18° 45' 58.05"N 098°57'40.40"E             PILEX             19° 03'01.98"N 098° 57' 48.92"E
+WAYPOINT LIST
+Waypoint Identifier      Pronunciation      Waypoint Identifier      Pronunciation
+E                  ADLUS                ADD - LUS                EMSOG               EM - SOCK
+z
+o                  CC501                      -                      ENBAT                EN - BAT
+g                    CC503                        -                       KABMU                 KAB -MU
+5                  CC504                      -                      MARNI                MAR - NEE
+3
+8                    CC505                        -                       MESUX                 ME - SUX
+Z                   CC507                       -                      MONLO               MON - LOH
+2                    CCc511                        -                       PANTA                  PAN - TA
+oO
+O                    CC512                         -                        PUMAM                  PU - MAM
+%                      CC513                          -                         RAXOM                 RAH - SOM
+6)
+s                    CC514                         -                        SUSEG                 SU - SECK
+5                    CC515                        -                       TUNTU                  TUN - TU
+i              CMA                 -                 PILEX             PE - LEX
+Zz
+x
+6)
+ui
+=
+x
+z
+Q
+x
+e)
+{e)
+S)
+<
+=
+S)
+uw
+e)
+Z
+x
+=
+S)

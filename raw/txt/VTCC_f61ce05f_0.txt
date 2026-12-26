@@ -1,0 +1,124 @@
+                                                                                                                                                    APP : 129.6 , 305.4
+               INSTRUMENT                     AERODROME ELEV 1036 FT                                                                                TWR : 118.1 , 236.6                                  CHIANG MAI / Chiang Mai (VTCC)
+               APPROACH                         HEIGHTS RELATED TO                                                                                  GND : 121.9 , 275.8
+                                                                                                                                                    ATIS : 127.425 , 301.5
+               CHART - ICAO                   THR RWY18 - ELEV 1036 FT                                                                                                                                                                             RNP RWY18
+
+
+                                                                                                                       (IF)                                                                  091°                                               8000
+                                                                                                                                                                                                                                                               22
+                                                                                                                                                                                                                                                                  0°
+                                                                                                                      PILEX                                                              MNM ALT 8400                                   100°                       8800
+                                                                                                                     ALT 5500                                                                1 MIN                                                      7600           280°
+                                                                                                             MAX IAS 210 KT                                                              MAX IAS 220 KT                                 10600      10          A
+                  5991                                                                 (090.1° T)                                                              (270.2° T)                                                                               NM CM
+                                                                                                                                                                                                                                           04
+                                                                                            091°                                                                 271°                                    271°                                 0°
+                                                                                                                                                                                                                                                         6600
+                                                                                          8.9 NM                                                                8.9 NM
+                                                           (IAF)                                                                                                                    (IAF)
+
+                                                                                                                      (180.1° T)
+                                                          SANRA                                                                                                                   MESUX                                                        MSA 25 NM
+                                                                                                                                          8.8 NM
+                                         4676
+                                                                                                                                   181°
+                                                                                                                                                                                                     3157
+      19°                                                ALT 8400                                                                                                                 ALT 8400                      VT D41A
+                                                                                                                                                                                                                                               CMA VOR
+                                                                                                                                                                     3107
+      00'                                           MAX IAS 220 KT                                                                                                            MAX IAS 220 KT                     FL 460
+       N                                                                                                                                                                                                          GND
+
+
+                                                                                                                                                                                                    ELEV, ALT AND HGT IN FEET
+                                                                                      4748                                                    (FAF)                    A5                           DIST IN NM
+                                                                                                                                                                         81
+                                                                                                                                              CC181                        /W                       BRG ARE MAG
+                                    W9                                                                                                                                       20
+                                                                                     R2                                                      ALT 3400                                               VAR 0°55' W (2025)
+                                                                                        /W                                                                                                          ANNUAL CHANGE 0°2' E
+                                                                                      07
+
+
+                                                                                                                      (180.1° T)          7.3 NM
+                                                                                            36
+                                                                                                                                   181°
+      18°                                               4505
+                                                                                            5568
+      50'                                                                                                                                    1274
+       N                                                   VT R5                                                                             (238)
+                 4000
+                                                         ALT 12000         options
+                                                                                                                     1398
+                                                           GND                                                                                     (MAPt)                                    Y36
+
+                                                                                                                                                   CC180                               R207/W12
+                                                                                     3111
+
+                        4597
+                                                                                                                                                                                                                                         3189
+
+                                             3586
+      18°                                                                                                                                                                             W1
+                                                                                                                                                                                         5
+      40'                               RNP APCH
+       N                                                                                                                                                                                                        3344
+                          Baro-VNAV not authorized
+                                below +10° c                                                                                                                     W
+                                                                                                                                                                     9
+                 3731                                                                                                                                    A46
+                                                                                                              7
+                                                                                                                                                   Y26
+                                                        VT D41B                                                                                                                              RAXOM
+                                                                                                            A581/W
+                                                                                                                                                          4
+                                        3639             FL 460
+                                                                                                                                                                                                                       MNM ALT 8400
+                                                                                                                                                                                             ALT 8400
+                                                                                                                                                                                                                                        181°
+                                                          GND
+
+                                   SCALE 1 : 500 000                                                                                                                                                                       1 MIN
+      18°
+                                                                                                                                                                                                                001°
+                               0             5              10    KM
+      30'                                                                                                                                                                                                              MAX IAS 220 KT
+       N                       0    1    2     3    4    5       6 NM
+
+
+
+
+                                   098° 40' E                                             098° 50' E                                                     099° 00' E                                 099° 10' E                                  099° 20' E
+
+                                          (IF)                                                     (FAF)                                                        (MAPt)                                    MISSED APPROACH :
+                                         PILEX                                                     CC181                                                       LNAV only                                  No turn before MAPt.
+                          5500                                                                                                                                  CC180                                     Speed restricted to
+                         (4464)                                                        3400                                                                                                               MAX IAS 200 KT until after turn.
+                                                                                      (2364)                                                                                                              Climb on track 181° to 5000 FT,
+                                                                  181                                                                                                                                     then turn left direct to RAXOM at
+                                                                        °
+                                                                                                                5.2%                                                                                      minimum 8400 FT and hold or as
+                 RDH 50 FT                                                                                              (3                                                        °                       directed by ATC.
+                                                                                                                     181 .0°)                                                181
+                  TA 11000                                                                                              °
+                                                                  3400
+                ELEV 1036 FT                                                                                                          OCA
+                (THR RWY18)
+                                                                     8.8                                                    5.1                                2.2
+                                             16.1                                                    7.3                                                 2.2             0             NM FM THR
+
+                    OCA/H                               A              B                      C              D                        NM to NEXT WPT                                  FAF          7 NM 6 NM 5 NM 4 NM 3 NM 2.2 NM
+
+                                                                     1560 (524)                                                                      Altitude                       3400 3300 2980 2665 2350 2035 1780
+
+
+
+CHANGE: PDR.
+                 LNAV / VNAV
+                                                                                                                                                     (Height)                      (2364) (2264) (1944) (1629) (1314) (999) (744)
+                        LNAV                                         1780 (744)
+                                                             2030                            2220           2420                           Ground Speed                               knot          70      90          100             120         140            160
+               Circling (OCH AAL)                            (994)                          (1184)         (1384)                         Rate of Descent
+               * FOR CIRCLING RESTRICTION SEE VERSO                                                                                            5.2%                                ft/min          369      474         527             632         737            843
+

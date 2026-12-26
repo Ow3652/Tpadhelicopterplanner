@@ -1,0 +1,177 @@
+                         4128
+
+
+
+
+                           (029.0°T)
+                            030°
+                            7.2 NM
+
+
+
+
+               VT D41A
+                FL 460
+                 GND
+
+
+
+
+CHANGE: PDR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 1280 FT | app - 499.95 2578 CHIANG RAI /
+APPROACH HEIGHTS RELATED TO TWR : 118.4 , 236.6 Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART -ICAO = THR RWY03 - ELEV 1280 FT ATIS : 127.85 RNP RWY03
+= 5
+Gye t7
+ELEV, ALT AND HGT IN FEET VY, Y ¢p
+DIST IN NM wee v
+ia BRG ARE MAG
+20° VAR 1° 3' W (2025) (IAF)
+10 ANNUAL CHANGE 0° 1'E PONU
+N & ALT 11000
+Ne K-22
+S544 GPO cs)
+Oe. EMTOD Uw S Ge
+PGI ALT 8000 # %
+rs g000 *,
+KE -~ a
+Dr coe 7 Nb g
+/ v
+138 4128 /
+20° / ~~
+' HOLDING
+00 / & MNM ALT 8000
+N A S 1 MIN
+Baro-VNAV not authorized below O°C | sn ereas és 4453
+720M A ‘
+(FAF) “4X. [428 5267
+f CT034 “ CT035
+S ALT 3600 ALT 8000 =
+— &
+19° ; e. 3034 es $ 8
+50 91524 ssi) @ Ne
+N g Ss J, (299.0°T) |
+HOLDING & 2 ZL 300° 6900
+“oe 8 6000 AS es 70NM yA 5800
+MAX IAS 230 KT | Q/ MIKAV s
+AK A’ ALT 7000
+ad KY (IAF) MSA 25 NM
+VT D41A & (IF) (287.97, DUBEN ARP
+. FLAc0 YS REDIP B, 2°88" ALT 10000
+‘8 4 ALT 60007) %S,%% . ws “a
+40' —— eo) Zo SZ)
+N %
+e
+(IAF) ~ 4648 SCALE 1: 750000
+NUMDO 0 5 10 KM
+140000 Be Hoy wie:
+ALT 10000 Lary 012345 NM”
+e ——
+4586 4315 ALT 10000 oot
+5447
+l Z
+099° 40'E 099° 50'E 100° 00'E 100° 10'E 100° 20'E
+(IF) (FAF) (MAPt)
+REDIP CT034 LNAV only MISSED APPROACH :
+6000 CT033 No turn before MAPt.
+4720 3600 Climb on track 030° to 4500 FT,
+(4720) a (2320) then turn right direct to EMTOD
+030° at minimum 8000 FT and hold
+0 ee or as directed by ATC.
+RDH 50 FT ‘<% °
+0390.) o_o”
+TA 11000 ooo"
+3400 Nee
+ELEV 1280 FT OCA
+(THR RWY03) 8.8 54 1.8
+16.0 7.2 1.8 0 NM FM THR
+NM to
+OCA/H A B Cc D NEXT wet | FAF | 7NM | 6NM|5NM/4NM | 3 NM | 2NM 11.8 NM
+LNAV/ VNAV Altitude | 3600 | 3540 | 3225 | 2910 | 2595 | 2280 | 1960 | 1900
+———________— 1900 (620) (Height) | (2320) | (2260) | (1945) | (1630) | (1315) | (1000) | (680) | (620)
+LNAV Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+Circling (OCH AAL) 1900 (620) | 3070 (1790) Ree Ape eM | ft/min | 369 | 474 | 527 | 632 | 737 | 843
+6 NOTE : 1. OCA/H 1600 (320) FT of LNAV/VNAV procedure can be achieved for all aircraft categories
+ui which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+a 2. OCA/H 1680 (400) FT of LNAV procedure can be achieved for all aircraft categories
+ES which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+S)
+
+#OCR2
+INSTRUMENT AERODROME ELEV 1280 FT | pp . 120.05 . 257.8                                  CHIANG RAI /
+APPROACH         HEIGHTS RELATED TO        TWR : 118.4, 236.6         Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART -ICAQ ~==THR RWY0O3 - ELEV 1280 FT     ATIS : 127.85                                               RNP RWY03
+ELEV, ALT AND HGT IN FEET   pool
+DIST IN NM                                 Y,                                                          4162 6
+gE      BRG ARE MAG                                L                                                                                       L
+20°         VAR 1° 3' W (2025)                           4,                                                                           (IAF)       %,
+10!         ANNUAL CHANGE 0° 1'E                  4)                                                                   PONU         a
+Z                                                  x        ALT 11000 71 %
+:                  e                                y                                               og                      aX
+N       5544                                                                      ws   Xy
+os         n                       4                        EMTOD            ws                    Ka
+Ss          “ys                                                          ALT 8000                  v                                fo)          |
+4           ©                                                          —                                             Fo
+LP                                                    -——~                                                        4
+x                                                   7       \      8
+/                v
+138       4128                 /            |
+20°                                                   /                       _—
+'                                                                                                     HOLDING
+00                        |    RNP APCH    |                        4                /                                   §         MNM ALT 8000
+N                                                    y                       a           &           1 MIN
+EUTTeneSe      .          =                    MAPt) sos               MAX IAS 230 KT      e
+| Baro-VNAV not authorized below 0°C |  essen          ereas és                                      4453
+io      iA,
+              (FAF)      \                                                                          5267
+f              CT034           “             CT035
+.                              S           ALT 3600                                  ALT 8000                                    =
+—               &
+19°                           i                         ‘         3034  & Ss                                                              8
+50        91524                           ssi) @ Ne
+N                                                        g Ss Z,(299.0°T)                                                                                 |
+HOLDING            &            AZ! 300°                                                            6900
+MNM ALT 6000            a                        7.0 NM                                                                                         yA   5800
+1 MIN                                 y                                                                 P
+MAX IAS 230 KT                                     V4           MIKAV                                                                    &
+8g          ALT 7000
+©                                                              (IAF)
+.              VT D41A           &                (IF)      Nn                           (287 on                      DUBEN              MSA ep NM
+.        F460 SYS.) —-REDIP  Z    B,          2°88"           ALT 10000
+19°                     oO     ALT 6000” % Dv,         : ws                 5212@
+40                    <%               Sy 70D
+N                               r                    4%
+(IAF), 4648                y,                                                             SCALE 1: 750 000
+ALT 10000              Z                 (IAF)                          eee ar  Wwe
+Y                      BENVI                                                            |
+e                        —
+4586        ©4315       y                  ALT 10000                                         ae
+Lt                     |             f           7,                                                                           1
+099° 40'E                   099° 50'E                   100° 00' E                    100° 10'E                   100° 20'E
+(IF)                        (FAF)                   (MAPt)
+REDIP                         CT034                   LNAV only                MISSED APPROACH :
+6000                                                           CT033                No turn before MAPt.
+4720      |                     3600                                                     Climb on track 030° to 4500 FT,
+(4720)                       (2320)                                               then turn right direct to EMTOD
+tK§_,,  ;                                                         at minimum 8000 FT and hold
+              ‘0 ee                                        or as directed by ATC.
+RDH 50 FT                                       ‘<%                      °
+|                                  0390.)               ow
+TA 11000                                              a
+|            3400                      Nee
+| ELEV 1280FT VMN LLL OAV          a
+(THR RWY03)       I             8.8                      54           1.8
+16.0                               7.2                   1.8        0)                NM FM THR
+OCA/H    |  A    B  |  Cc    D Nexrwer | FAF  7NM| 6 NM 51M 4NM| 31NM) 2.NM 1.8.NM
+LNAV / VNAV                                         Altitude | 3600 | 3540 | 3225 | 2910 | 2595 | 2280 | 1960 | 1900
+1900 (620)                (Height) | (2320) | (2260) | (1945) | (1630) | (1315) | (1000) | (680) | (620)
+LNAV                                                Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+oo.                                                      ~ Rate of Descent         .
+Circling (OCH AAL)   1900 (620)   |  3070 (1790)  |  FAF-MAPt 5.2%  |  ft/min  |  369  |  474  |  527  |  632  |  737  |  843
+6      NOTE :        1. OCA/H 1600 (320) FT of LNAV/VNAV procedure can be achieved for all aircraft categories
+ui                        which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+a                      2. OCA/H 1680 (400) FT of LNAV procedure can be achieved for all aircraft categories
+ES                        which can commence a missed approach climb gradient of 3.5% (213 FT/NM) until after turn.
+o)

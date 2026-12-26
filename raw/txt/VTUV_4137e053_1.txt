@@ -1,0 +1,82 @@
+                           INSTRUMENT               AERODROME ELEV 451 FT                                                                        ROI ET / Roi Et (VTUV)
+                           APPROACH                  HEIGHTS RELATED TO
+                           CHART - ICAO             THR RWY18 - ELEV 451 FT
+                                                                                                                                                              RNP RWY18
+
+
+
+
+                           TABULAR DESCRIPTION (1)
+                           RNP RWY18
+
+                            Serial       Path                                         Course       Magnetic    Distance     Turn      Altitude   Speed   VPA/    Navigation
+                                                    Waypoint Identifier   Flyover
+                           Number      Descriptor                                     ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)   TCH    Specification
+
+                             010           IF            DOTUS               -            -          +1.0         -           -       +8000        -      -     RNP APCH
+
+                             020          TF             UV101               -      138°(137.3°)     +1.0        7.2          -       +8000        -      -     RNP APCH
+
+                             030          TF          (IAF) BEGNA            -      138°(137.4°)     +1.0        10.0        L        +5000       -230    -     RNP APCH
+
+                             040          TF           (IF) DAPGI            -      093°(092.4°)     +1.0        7.0          -       +3000       -210    -     RNP APCH
+
+
+
+                             010           IF            SEDNO               -            -          +1.0         -           -       +8000        -      -     RNP APCH
+
+                             020          TF             UV102               -      089°(087.9°)     +1.0        9.7          -       +8000        -      -     RNP APCH
+
+                             030          TF             UV103               -      089°(088.0°)     +1.0        6.0          -       +7000        -      -     RNP APCH
+
+                             040          TF          (IAF) BEGNA            -      089°(088.0°)     +1.0        6.0         R        +5000       -230    -     RNP APCH
+
+                             050          TF           (IF) DAPGI            -      093°(092.4°)     +1.0        7.0          -       +3000       -210    -     RNP APCH
+
+
+
+                             010           IF            BODUR               -            -          +1.0         -           -       +8000        -      -     RNP APCH
+
+                             020          TF             UV104               -      056°(055.0°)     +1.0        7.0          -       +8000        -      -     RNP APCH
+
+                             030          TF             UV106               -      056°(054.9°)     +1.0        13.5        L        +8000        -      -     RNP APCH
+
+                             040          TF             UV107               -      003°(002.4°)     +1.0        7.0          -       +8000        -      -     RNP APCH
+
+                             050          TF          (IAF) BEGNA            -      003°(002.4°)     +1.0        10.6        R        +5000       -230    -     RNP APCH
+
+                             060          TF           (IF) DAPGI            -      093°(092.4°)     +1.0        7.0          -       +3000       -210    -     RNP APCH
+
+
+
+                             010           IF            ANKID               -            -          +1.0         -           -       +8000        -      -     RNP APCH
+
+                             020          TF             UV105               -      022°(021.1°)     +1.0        7.0          -       +8000        -      -     RNP APCH
+
+                             030          TF             UV106               -      022°(021.0°)     +1.0        14.2        L        +8000        -      -     RNP APCH
+
+                             040          TF             UV107               -      003°(002.4°)     +1.0        7.0          -       +8000        -      -     RNP APCH
+
+                             050          TF          (IAF) BEGNA            -      003°(002.4°)     +1.0        10.6        R        +5000       -230    -     RNP APCH
+
+                             060          TF           (IF) DAPGI            -      093°(092.4°)     +1.0        7.0          -       +3000       -210    -     RNP APCH
+
+
+
+                             010           IF            ENTEK               -            -          +1.0         -           -       +8000        -      -     RNP APCH
+
+                             020          TF             UV109               -      308°(306.6°)     +1.0        7.0          -       +8000        -      -     RNP APCH
+
+                             030          TF             UV110               -      308°(306.6°)     +1.0        13.4        R        +8000        -      -     RNP APCH
+
+                             040          TF             UV111               -      004°(002.5°)     +1.0        7.0          -       +8000        -      -     RNP APCH
+
+                             050          TF          (IAF) ESNOS            -      004°(002.5°)     +1.0        10.6        L        +5000       -230    -     RNP APCH
+
+                             060          TF           (IF) DAPGI            -      274°(272.5°)     +1.0        7.0          -       +3000       -210    -     RNP APCH
+
+
+
+
+CHANGE: MAG VAR. COURSE.
+
