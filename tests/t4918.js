@@ -193,7 +193,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
    for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j];if(a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]){ov++;if(ex.length<4)ex.push((a[4].textContent||'').slice(0,20)+' × '+(b[4].textContent||'').slice(0,20))}}
    o.ovl={n:R.length,ov,ex};o.lk=document.querySelectorAll('#ov g.lbk line').length;o.ms=+(lblDecl.ms||0).toFixed(1);
    /* เส้นโยงเริ่มที่จุดจริง */
-   const L1=document.querySelector('#ov g.lbk line');o.lk1=L1?[L1.getAttribute('x1'),L1.getAttribute('y1')]:null;o.anc=[...document.querySelectorAll('#ov g.apL,#ov text[data-a]')].some(e=>{const d=e.dataset;const a=d.a?d.a.split(' '):[d.ax,d.ay];return L1&&Math.abs(+a[0]-+L1.getAttribute('x1'))<.2&&Math.abs(+a[1]-+L1.getAttribute('y1'))<.2});
+   const L1=document.querySelector('#ov g.lbk line');o.lk1=L1?[L1.getAttribute('x1'),L1.getAttribute('y1')]:null;o.anc=[...document.querySelectorAll('#ov g.apL,#ov text[data-a]')].some(e=>{const d=e.dataset;const a=d.a?d.a.split(' '):[d.ax,d.ay];/* b8: เส้นโยงป้ายจุดเริ่มที่ขอบสัญลักษณ์ (≤ 9 px จากจุด) */return L1&&Math.hypot(+a[0]-+L1.getAttribute('x1'),+a[1]-+L1.getAttribute('y1'))<=9});
    /* ข้อ 4: MA VTUV/VTUD ตรงไปจุด hold (tn) ไม่ตาม radial + hold MULVA + GIFBY */
    const V=APR0.VTUV.p.find(p=>/ILS or LOC y RWY 36/.test(p[0])),D=APR0.VTUD.p.find(p=>/ILS or LOC y RWY 30/.test(p[0])),F=APR0.VTSF.p.filter(p=>/^ILS or LOC [yz] RWY 19/.test(p[0]));
    const ma=p=>JSON.stringify(p[6]);o.vtuv=ma(V);o.vtud=ma(D);o.mulva=D[7].find(h=>h[0]==='MULVA');o.gifby=F.map(p=>!!p[4].find(f=>f[0]==='GIFBY')&&p[5].some(t=>t[0]==='GIFBY'&&t[t.length-1]==='JELRY'));
@@ -251,6 +251,17 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
     o.ilsNoLoc=[];for(const ic in APR0)for(const p of APR0[ic].p)if(/\b(ILS|LOC|LLZ)\b/i.test(p[0])&&!((p[9]||{}).v||[]).some(x=>/^LOC/.test(x[0])))o.ilsNoLoc.push(ic+' '+p[0]);
     aprSelect('VTBD',P.indexOf(a));M.pop=null;M.z=11;const c=wp(13.91,100.605,11);M.cx=c[0];M.cy=c[1];drawMap(false);await w(600);drawMap(false);await w(150);
     o.box=[...document.querySelectorAll('#ov g.apnvb')].map(g=>[...g.querySelectorAll('text')].map(x=>(x.classList.contains('b')?'*':'')+x.textContent).join('|'));aprClear();return o});
+   /* b8 (handoff Approach-label-side.md): ป้ายจุด/กล่องเครื่องช่วยฯ/HOLDING ไม่ทับเส้นของ procedure + เส้นโยงทุกป้ายจุด */
+   const L8=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n));const R=[];
+    for(const [ic,rx,la,lo,z] of [['VTBD','y RWY 21L',13.99,100.66,11],['VTBD','y RWY 21L',13.98,100.66,10],['VTCC','y RWY 36',18.62,99.05,10],['VTUD','y RWY 30',17.33,102.95,10]]){
+     const P=APR0[ic].p,k=P.findIndex(p=>new RegExp(rx).test(p[0]));aprSelect(ic,k);M.pop=null;M.z=z;const c=wp(la,lo,z);M.cx=c[0];M.cy=c[1];drawMap(false);await w(600);drawMap(false);await w(150);
+     const pts=[];document.querySelectorAll('#ov g.apl path.aptr,#ov g.apl path.apf,#ov g.apl path.apm,#ov g.apl path.aphd').forEach(pa=>{const L=pa.getTotalLength(),m=pa.getScreenCTM();for(let d=0;d<=L;d+=3){const p=pa.getPointAtLength(d);pts.push([m.a*p.x+m.c*p.y+m.e,m.b*p.x+m.d*p.y+m.f])}});
+     const G=[...document.querySelectorAll('#ov g.apL')].filter(g=>g.style.display!=='none'&&/[fhn]/.test(g.dataset.k));const bad=[];
+     G.forEach(g=>{const b=g.getBoundingClientRect(),r=[b.left+2,b.top+2,b.right-2,b.bottom-2];if(r[2]<0||r[0]>innerWidth||r[3]<130||r[1]>innerHeight)return;const n=pts.filter(p=>p[0]>r[0]&&p[0]<r[2]&&p[1]>r[1]&&p[1]<r[3]).length;if(n)bad.push(g.dataset.k+':'+g.textContent.slice(0,14)+':'+n)});
+     const nf=G.filter(g=>g.dataset.k==='f').length,lf=document.querySelectorAll('#ov g.lbk line.r.lf').length,lh=document.querySelectorAll('#ov g.lbk line.r.lh').length,nh=G.filter(g=>g.dataset.k==='h').length;
+     R.push({ic,z,bad,nf,lf,nh,lh,ms:+lblDecl.ms.toFixed(1)})}
+    aprClear();return R});
+   t(`T47 b8 ป้าย approach อยู่ข้างเส้น ไม่ทับเส้น procedure (VTBD 21L z10/11, VTCC 36, VTUD 30 ARC) + เส้นโยงทุกป้ายจุด + HOLDING มีเส้นโยงจากวง`,L8.every(o=>!o.bad.length&&o.lf>=o.nf-1&&o.lh>=o.nh-1&&o.ms<40),L8);
    t(`T46 b7 ความถี่/CH จาก AIP AD 2.19: ${n.tot} สถานี ไม่มีความถี่ ${n.emp.length} · DME ไม่มี CH ${n.noch.length} · VTBD 21L IDMG LOC 110.3 / GP 335.0 CH 40X · 03L เพิ่ม IBKD · กล่องบรรทัดแรกตัวหนา`,
     n.tot>=80&&!n.emp.length&&!n.noch.length&&n.d21.includes('LOC|110.3 MHz||IDMG')&&n.d21.includes('GP/DME|335.0 MHz|CH 40X|IDMG')&&n.d21.includes('VOR/DME|117.7 MHz|CH 124X|BKK')&&n.d03.includes('LOC/DME|109.7 MHz|CH 34X|IBKD')&&!n.ilsNoLoc.length&&n.box.includes('*LOC 110.3 MHz|IDMG')&&n.box.includes('*GP/DME 335.0 MHz|CH 40X · IDMG'),n);
   }

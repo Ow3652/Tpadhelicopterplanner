@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.19-b7"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.19-b8"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -9417,7 +9417,7 @@ function LG(A,L,o){if(!A||!L.length)return"";const tf=tfK(),Lw=L.map(l=>txW(l.t,
  const dx=o.dx!=null?o.dx:-w/2,dy=o.dy!=null?o.dy:-h/2,al=dx>=0?"s":dx+w<=0?"e":"m";let y=1,t="";
  L.forEach((l,i)=>{y+=lh[i];const fs=(LFS[l.c||""]||11.5)*tf;let tx=e3(l.t);if(l.v&&l.d){const k=l.t.indexOf(l.v);tx=e3(l.t.slice(0,k))+`<tspan class="apu ${l.d}">${e3(l.v)}</tspan>`+e3(l.t.slice(k+l.v.length))}
   t+=`<text class="apl2 ${l.c||""}" y="${(y-lh[i]*.25).toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${tx}</text>`});
- const rz=rzNow();return`<g class="apL" data-k="${o.k}" data-pr="${o.pr}" data-ax="${A[0].toFixed(1)}" data-ay="${A[1].toFixed(1)}" data-w="${w.toFixed(1)}" data-h="${h.toFixed(1)}" data-dx="${dx.toFixed(1)}" data-dy="${dy.toFixed(1)}" data-al="${al}" transform="translate(${A[0].toFixed(1)} ${A[1].toFixed(1)}) rotate(${(-rz).toFixed(1)}) translate(${dx.toFixed(1)} ${dy.toFixed(1)})">${t}</g>`}
+ const rz=rzNow();return`<g class="apL" data-k="${o.k}" data-pr="${o.pr}" data-ax="${A[0].toFixed(1)}" data-ay="${A[1].toFixed(1)}" data-w="${w.toFixed(1)}" data-h="${h.toFixed(1)}" data-dx="${dx.toFixed(1)}" data-dy="${dy.toFixed(1)}" data-al="${al}"${o.hp!=null?` data-hp="${o.hp}"`:""} transform="translate(${A[0].toFixed(1)} ${A[1].toFixed(1)}) rotate(${(-rz).toFixed(1)}) translate(${dx.toFixed(1)} ${dy.toFixed(1)})">${t}</g>`}
 const MORSE={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----."};
 function morseSvg(id,x,y){let s="",cx=x;String(id).toUpperCase().split("").forEach(ch=>{const m=MORSE[ch];if(!m)return;m.split("").forEach(c=>{const w=c==="-"?8:3;s+=`<rect x="${cx}" y="${y-2.5}" width="${w}" height="3"/>`;cx+=w+2});cx+=4});return{s,w:cx-x}}
 /* b5 (ผู้ใช้สั่ง): ไม่แสดงรหัสมอร์ส — ชนิด / ความถี่ / CH / ident ตัวอักษร */
@@ -9432,7 +9432,7 @@ window.lblDecl=function(ov,z,VW,VH){if(!ov)return;const t0=performance.now(),rz=
  const G=[...ov.querySelectorAll("g.apL")],T=[...ov.querySelectorAll("text[data-a]")];if(!G.length&&!T.length)return;
  let fsM=14,fsP=14;try{if(T.length){const a=T.find(e=>e.classList.contains("ml")),b=T.find(e=>e.classList.contains("pl"));if(a)fsM=parseFloat(getComputedStyle(a).fontSize)||14;if(b)fsP=parseFloat(getComputedStyle(b).fontSize)||14}}catch(e){}
  const I=[];
- G.forEach(g=>{const d=g.dataset,ax=+d.ax,ay=+d.ay,A=S(ax,ay),w=+d.w,h=+d.h;I.push({g,k:d.k,pr:+d.pr,A,ax,ay,w,h,b:[A[0]+(+d.dx),A[1]+(+d.dy)],grp:1})});
+ G.forEach(g=>{const d=g.dataset,ax=+d.ax,ay=+d.ay,A=S(ax,ay),w=+d.w,h=+d.h;I.push({g,k:d.k,pr:+d.pr,A,ax,ay,w,h,b:[A[0]+(+d.dx),A[1]+(+d.dy)],grp:1,hp:d.hp!=null?+d.hp:-1})});
  T.forEach(e=>{const a=e.dataset.a.split(" "),ax=+a[0],ay=+a[1],A=S(ax,ay),x=+e.getAttribute("x"),y=+e.getAttribute("y"),fs=e.classList.contains("pl")?fsP:fsM,w=txW(e.textContent,fs)+2,h=fs*1.15,P=S(x,y);
   const o=e.dataset.o;if(o){const q=o.split(" "),C=S(ax+(+q[0]),ay+(+q[1])),l=Math.hypot(+q[0],+q[1])||1,uo=S(q[0]/l,q[1]/l);I.push({e,k:"r",pr:+a[2]||2,A,ax,ay,w,h,fs,b:[C[0]-w/2,C[1]-h/2],uo});return}
   I.push({e,k:"t",pr:+a[2]||4,A,ax,ay,w,h,fs,b:[P[0],P[1]-fs*.85]})});
@@ -9442,12 +9442,42 @@ window.lblDecl=function(ov,z,VW,VH){if(!ov)return;const t0=performance.now(),rz=
  const SG=[];ov.querySelectorAll("polyline.rl").forEach(pl=>{const q=(pl.getAttribute("points")||"").trim().split(/\s+/).map(t=>{const c=t.split(",");return S(+c[0],+c[1])});for(let k=1;k<q.length;k++)SG.push([q[k-1],q[k]])});
  const segR=(r,a,b)=>{let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1],P=[-dx,dx,-dy,dy],Q=[a[0]-r[0],r[2]-a[0],a[1]-r[1],r[3]-a[1]];for(let k=0;k<4;k++){if(!P[k]){if(Q[k]<0)return false;continue}const t=Q[k]/P[k];if(P[k]<0){if(t>t1)return false;if(t>t0)t0=t}else{if(t<t0)return false;if(t<t1)t1=t}}return true},
   segHit=r=>{const g=[r[0]-2,r[1]-2,r[2]+2,r[3]+2];for(const q of SG)if(segR(g,q[0],q[1]))return true;return false};
+ /* v4.9.19 b8 (handoff Approach-label-side.md): เส้นของ procedure ที่เปิด (transition / final / missed / hold / เส้นอ้างอิง) = สิ่งกีดขวางของป้าย approach ทุกชนิด */
+ const SP=[],HP={};ov.querySelectorAll("g.apl path.aptr,g.apl path.apf,g.apl path.apm,g.apl path.aphd,g.apl path.apref").forEach(pa=>{const hp=pa.dataset.hp!=null?+pa.dataset.hp:-1,q=[];
+  (pa.getAttribute("d")||"").replace(/[ML]\s*(-?[\d.]+)[ ,](-?[\d.]+)/g,(m,x,y)=>{q.push(S(+x,+y));return""});if(hp>=0)HP[hp]=q;for(let k=1;k<q.length;k++)SP.push([q[k-1],q[k],hp])});
+ const spHit=(r,it)=>{if(!SP.length)return false;for(const q of SP){const m=it.k==="h"&&q[2]===it.hp?12:3,g=[r[0]-m,r[1]-m,r[2]+m,r[3]+m];if(segR(g,q[0],q[1]))return true}return false};
+ /* ทิศเส้นทางที่ผ่านจุด (เฉลี่ยขาเข้า/ขาออก ไม่สนทิศ) → แนวตั้งฉาก */
+ const perpAt=A=>{let sx=0,sy=0;for(const q of SP){if(q[2]>=0)continue;const a=q[0],b=q[1],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;if(L2<1)continue;let t=((A[0]-a[0])*dx+(A[1]-a[1])*dy)/L2;t=Math.max(0,Math.min(1,t));
+   const d=Math.hypot(a[0]+t*dx-A[0],a[1]+t*dy-A[1]);if(d>4)continue;const L=Math.sqrt(L2);let ux=dx/L,uy=dy/L;if(ux<0||(!ux&&uy<0)){ux=-ux;uy=-uy}const wgt=Math.min(L,40);sx+=ux*wgt;sy+=uy*wgt}
+  const L=Math.hypot(sx,sy);if(L<1e-6)return null;return[-sy/L,sx/L]};
+ /* จุดฐานข้อมูล (ไอคอน g.hit[data-poi]) = สิ่งกีดขวางของป้าย approach */
+ const PO=[];ov.querySelectorAll('g.hit[data-poi]:not([data-poi^="AF:"])').forEach(g=>{const m=/translate\((-?[\d.]+)[ ,]\s*(-?[\d.]+)/.exec(g.getAttribute("transform")||"");if(!m)return;const P=S(+m[1],+m[2]);if(VW>0&&(P[0]<-300||P[1]<-300||P[0]>VW+300||P[1]>VH+300)&&!rz)return;PO.push([P[0]-6,P[1]-6,P[0]+6,P[1]+6])});
+ const poHit=r=>{for(const q of PO)if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return true;return false};
+ let fSide=0;
  I.sort((a,b)=>a.pr-b.pr);const N=Math.min(I.length,400),B=[],OB=[];
  I.forEach(it=>OB.push([it.A[0]-7,it.A[1]-7,it.A[0]+7,it.A[1]+7,it]));
- const out=r=>!rz&&VW>0&&(r[0]<2||r[1]<2||r[2]>VW-2||r[3]>VH-2),hit=(r,it)=>{if(it.k==="n"&&out(r))return true;if(it.k==="r"&&SG.length&&segHit(r))return true;for(const q of OB)if(q[4]!==it&&r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return true;for(const q of B)if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return true;return false};
+ const out=r=>!rz&&VW>0&&(r[0]<2||r[1]<2||r[2]>VW-2||r[3]>VH-2),hit=(r,it)=>{if(it.k==="n"&&out(r))return true;if(it.k==="r"&&SG.length&&segHit(r))return true;if(it.grp&&(spHit(r,it)||poHit(r)))return true;for(const q of OB)if(q[4]!==it&&r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return true;for(const q of B)if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return true;return false};
  const DIR=[[1,0],[1,-1],[1,1],[0,-1],[0,1],[-1,0],[-1,-1],[-1,1]];let lk="";
  for(let n=0;n<N;n++){const it=I[n],w=it.w,h=it.h,A=it.A;let bx=it.b[0],by=it.b[1],r=[bx,by,bx+w,by+h],mv=0,al=null;
-  if(it.k==="r"){mv=2;if(hit(r,it)){const D8=[[1,0],[.7071,-.7071],[.7071,.7071],[0,-1],[0,1],[-1,0],[-.7071,-.7071],[-.7071,.7071]].sort((p,q)=>(q[0]*it.uo[0]+q[1]*it.uo[1])-(p[0]*it.uo[0]+p[1]*it.uo[1]));let ok=false;
+  /* b8: ป้าย fix = ตั้งฉากกับเส้นทาง ห่าง ~60 px ด้านที่ว่าง (ทั้งสองด้านว่าง = สลับด้านตามลำดับจุด) · ชิดขอบด้านที่หันเข้าหาจุด · เส้นโยงเสมอ */
+  const boxAt=(P,u)=>{const x=u[0]>=.3?P[0]:u[0]<=-.3?P[0]-w:P[0]-w/2,y=Math.abs(u[0])>=.3?P[1]-h/2:u[1]>0?P[1]:P[1]-h;return[x,y,x+w,y+h,u[0]>=.3?"s":u[0]<=-.3?"e":"m"]};
+  if(it.k==="f"){const n0=perpAt(A);if(n0){let ok=false;const sd=[n0,[-n0[0],-n0[1]]],free=sd.map(u=>{const q=boxAt([A[0]+u[0]*60,A[1]+u[1]*60],u);return !hit(q,it)});
+    let order=free[0]&&free[1]?(fSide++%2?[1,0]:[0,1]):free[1]&&!free[0]?[1,0]:[0,1];
+    for(const d of [60,76,92,46,112,132]){for(const si of order)for(const da of [0,20,-20,40,-40]){const c=Math.cos(da*D2R),s2=Math.sin(da*D2R),u0=sd[si],u=[u0[0]*c-u0[1]*s2,u0[0]*s2+u0[1]*c],q=boxAt([A[0]+u[0]*d,A[1]+u[1]*d],u);
+      if(!hit(q,it)){bx=q[0];by=q[1];r=q.slice(0,4);al=q[4];ok=true;break}}if(ok)break}
+    if(ok)mv=3}}
+  /* b8: ข้อความ HOLDING นอกวง ห่างเส้นวง ≥ 12 px + เส้นโยงจากขอบวง */
+  if(it.k==="h"&&HP[it.hp]&&HP[it.hp].length>2){const Q=HP[it.hp];let cx=0,cy=0;Q.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=Q.length;cy/=Q.length;
+   const u0=[(it.A[0]-cx),(it.A[1]-cy)],l0=Math.hypot(u0[0],u0[1])||1,a0=Math.atan2(u0[1]/l0,u0[0]/l0),DA=[];for(let k=0;k<16;k++)DA.push(a0+(k%2?1:-1)*Math.ceil(k/2)*Math.PI/8);
+   /* ไม่มีที่ว่างเลย = ตำแหน่งนอกวงที่ทับป้าย/เส้นน้อยสุด (ไม่ทับวง hold ของตัวเอง) */
+   const cnt=q=>{let c=0;for(const o of B)if(q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1])c+=3;for(const o of OB)if(o[4]!==it&&q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1])c+=2;for(const sg of SP){if(sg[2]===it.hp)continue;if(segR([q[0]-3,q[1]-3,q[2]+3,q[3]+3],sg[0],sg[1]))c++}if(poHit(q))c++;return c};
+   let ok=false,best=null,bs=1e9;for(const gp of [16,30,46,64,86,110]){for(const a of DA){const u=[Math.cos(a),Math.sin(a)];let m=0;Q.forEach(p=>{const v=(p[0]-cx)*u[0]+(p[1]-cy)*u[1];if(v>m)m=v});
+     const ex=w/2*Math.abs(u[0])+h/2*Math.abs(u[1]),Cx=cx+u[0]*(m+gp+ex),Cy=cy+u[1]*(m+gp+ex),q=[Cx-w/2,Cy-h/2,Cx+w/2,Cy+h/2],aa=u[0]>=.3?"s":u[0]<=-.3?"e":"m";
+     if(!hit(q,it)){bx=q[0];by=q[1];r=q;al=aa;ok=true;break}if(gp<=46){const c=cnt(q)+gp/100;if(c<bs){bs=c;best=[q,aa]}}}if(ok)break}
+   if(!ok&&best){r=best[0];bx=r[0];by=r[1];al=best[1];ok=true}
+   if(ok){mv=4;it.hq=Q}}
+  if(mv>=3){}
+  else if(it.k==="r"){mv=2;if(hit(r,it)){const D8=[[1,0],[.7071,-.7071],[.7071,.7071],[0,-1],[0,1],[-1,0],[-.7071,-.7071],[-.7071,.7071]].sort((p,q)=>(q[0]*it.uo[0]+q[1]*it.uo[1])-(p[0]*it.uo[0]+p[1]*it.uo[1]));let ok=false;
     for(const d of [30,44,58,72]){for(const u of D8){const cx=A[0]+u[0]*(d+w*.5*Math.abs(u[0])),cy=A[1]+u[1]*(d+h*.5*Math.abs(u[1])),q=[cx-w/2,cy-h/2,cx+w/2,cy+h/2];if(!hit(q,it)){bx=q[0];by=q[1];r=q;ok=true;break}}if(ok)break}}}
   else if(it.k==="n"||hit(r,it)){let ok=false;const DS=it.k==="n"?[40,80,120,160,200,240]:[0,24,48,72];
    for(const d of DS){for(const u of DIR){const g=10+d,x=u[0]>0?A[0]+g*(u[1]?.75:1):u[0]<0?A[0]-g*(u[1]?.75:1)-w:A[0]-w/2,y=u[1]>0?A[1]+g*(u[0]?.75:1):u[1]<0?A[1]-g*(u[0]?.75:1)-h:A[1]-h/2,q=[x,y,x+w,y+h];
@@ -9457,7 +9487,11 @@ window.lblDecl=function(ov,z,VW,VH){if(!ov)return;const t0=performance.now(),rz=
   if(it.grp){const d=it.g.dataset,dx=bx-A[0],dy=by-A[1];it.g.setAttribute("transform",`translate(${it.ax} ${it.ay}) rotate(${(-rzNow()).toFixed(1)}) translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
    if(al&&d.al!=="x"){it.g.querySelectorAll("text.apl2").forEach(tx=>{tx.setAttribute("x",al==="s"?"0":al==="e"?w.toFixed(1):(w/2).toFixed(1));tx.setAttribute("text-anchor",al==="s"?"start":al==="e"?"end":"middle")})}}
   else{const P=U(bx,by+it.fs*.85);it.e.setAttribute("x",P[0].toFixed(1));it.e.setAttribute("y",P[1].toFixed(1));if(rz)it.e.setAttribute("transform",`rotate(${(-rzNow()).toFixed(1)} ${P[0].toFixed(1)} ${P[1].toFixed(1)})`)}
-  if(mv===2){const px=Math.max(r[0],Math.min(A[0],r[2])),py=Math.max(r[1],Math.min(A[1],r[3])),Q=U(px,py);
+  if(mv===3||mv===4){/* เส้นโยงขาวบาง: fix = จากขอบสัญลักษณ์ (8 px) · hold = จากจุดบนวงที่ใกล้กล่องสุด */
+   const cX=(r[0]+r[2])/2,cY=(r[1]+r[3])/2;let S0=A;if(mv===4){let bd=1e9;for(let k=1;k<it.hq.length;k++){const a=it.hq[k-1],b=it.hq[k],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1;let t=((cX-a[0])*dx+(cY-a[1])*dy)/L2;t=Math.max(0,Math.min(1,t));const x=a[0]+t*dx,y=a[1]+t*dy,d=Math.hypot(x-cX,y-cY);if(d<bd){bd=d;S0=[x,y]}}}
+   const px=Math.max(r[0]-1,Math.min(S0[0],r[2]+1)),py=Math.max(r[1]-1,Math.min(S0[1],r[3]+1)),L=Math.hypot(px-S0[0],py-S0[1]),st=mv===3?8:2;
+   if(L>st+3){const P0=U(S0[0]+(px-S0[0])/L*st,S0[1]+(py-S0[1])/L*st),Q=U(px,py),cc=`x1="${P0[0].toFixed(1)}" y1="${P0[1].toFixed(1)}" x2="${Q[0].toFixed(1)}" y2="${Q[1].toFixed(1)}"`;lk+=`<line class="rk ${mv===3?"lf":"lh"}" ${cc}/><line class="r ${mv===3?"lf":"lh"}" ${cc}/>`}}
+  else if(mv===2){const px=Math.max(r[0],Math.min(A[0],r[2])),py=Math.max(r[1],Math.min(A[1],r[3])),Q=U(px,py);
    if(it.k==="r"){/* เส้นชี้เริ่มที่ขอบวงจุด (r 6) */const L=Math.hypot(px-A[0],py-A[1]);if(L>9){const P0=U(A[0]+(px-A[0])/L*7,A[1]+(py-A[1])/L*7);{const cc=`x1="${P0[0].toFixed(1)}" y1="${P0[1].toFixed(1)}" x2="${Q[0].toFixed(1)}" y2="${Q[1].toFixed(1)}"`;lk+=`<line class="rk" ${cc}/><line class="r" ${cc}/>`}}}
    else lk+=`<line x1="${it.ax}" y1="${it.ay}" x2="${Q[0].toFixed(1)}" y2="${Q[1].toFixed(1)}"/>`}}
  if(lk){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","lbk");g.innerHTML=lk;const f=ov.querySelector("g.apl");ov.insertBefore(g,f?f.nextSibling:ov.firstChild)}
@@ -9490,11 +9524,11 @@ window.aprLayer=function(z,ox,oy,W,H){const c=cur();HITS="";if(!c){AFset([]);ret
   /* เส้นอ้างอิง (เช่น BRG-290 จาก NDB) สีเทาประ */
   (X9.f||[]).forEach(f=>{const E=dstLL(f[0],f[1],f[2],f[3]);lines+=`<path class="apref" d="${pth([[f[0],f[1]],E])}"/>`});
   /* holding racetrack (+ ป้าย เช่น RACETRACK) */
-  p[7].forEach(h=>{const q=race(h);lines+=`<path class="aphd${h[9]?" est":""}" d="${pth(q)}"/>`;if(h[10]&&q.length>14){const a=q[12],b=q[13];lab(h[10],[(a[0]+b[0])/2,(a[1]+b[1])/2])}
+  p[7].forEach((h,hi)=>{const q=race(h);lines+=`<path class="aphd${h[9]?" est":""}" data-hp="${hi}" d="${pth(q)}"/>`;if(h[10]&&q.length>14){const a=q[12],b=q[13];lab(h[10],[(a[0]+b[0])/2,(a[1]+b[1])/2])}
    /* v4.9.19 b4: ข้อความ HOLDING ข้างวง (MNM ALT / เวลา / MAX IAS) */
    if(z>=9&&q.length>14){let fx=0,fy=0,far=q[0],fd=-1;const h0=X(h[1],h[2]);q.forEach(u=>{const v=X(u[0],u[1]),d=Math.hypot(v[0]-h0[0],v[1]-h0[1]);fx+=v[0];fy+=v[1];if(d>fd){fd=d;far=u}});
     const Lh=[{t:"HOLDING",c:"aphh"}],na=String(h[7]||"").replace(/[^\d]/g,"");if(na)Lh.push({t:"MNM ALT "+cm(na)+" ft"});Lh.push({t:h[6]?h[6]+" MIN":h[5]?h[5]+" NM":"1 MIN"});if(h[8])Lh.push({t:"MAX IAS "+h[8]+" KT"});
-    const fv=X(far[0],far[1]),cx=fx/q.length,cy=fy/q.length;labs+=LG([fv[0]+(fv[0]-cx)*.15,fv[1]+(fv[1]-cy)*.15],Lh,{k:"h",pr:2,dx:6,dy:null,scr:1})}});
+    const fv=X(far[0],far[1]),cx=fx/q.length,cy=fy/q.length;labs+=LG([fv[0]+(fv[0]-cx)*.15,fv[1]+(fv[1]-cy)*.15],Lh,{k:"h",pr:2,dx:6,dy:null,scr:1,hp:hi})}});
   /* LOC course (ILS) */
   if(/^ILS|LOC|LLZ/i.test(p[0])&&fin.length&&thr){const fa=p[4].find(f=>/FA[FP]/.test(f[1]))||p[4].find(f=>f[1]==="IF");
    if(fa){let mc=null;const fm=p[4].find(f=>f[1]==="MAPt");if(fm&&fm[6]!=null)mc=fm[6];if(mc==null){try{mc=Math.round(((brgT([fa[2],fa[3]],thr)-(window.mvar?mvar():0))%360+360)%360)}catch(e){mc=Math.round(brgT([fa[2],fa[3]],thr))}}
