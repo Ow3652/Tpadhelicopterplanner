@@ -204,7 +204,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   t(`T35 ${dev} VTCC ILS y 36: R-121 ผ่านทับ PUPIK (≤ 0.05 NM) แล้วโค้งเรียบเข้า ARC 22D (ไม่มีมุมหัก > 25°)`,r.pupik.dmin<=0.05&&r.pupik.tmax<25,r.pupik);
   t(`T36 ${dev} MA VTUV ILS y 36 / VTUD ILS y 30 = เลี้ยวขวาแล้วตรงไป BEPSI / MUNUR (ไม่ตาม radial) · hold MULVA 360° L · GIFBY → JELRY (VTSF y/z)`,/"tn":\["R"/.test(r.vtuv)&&!/rp|bz/.test(r.vtuv)&&/BEPSI"[^\]]*\]\]$/.test(r.vtuv)&&/"tn":\["R"/.test(r.vtud)&&!/rp|bz/.test(r.vtud)&&r.mulva&&r.mulva[4]==='L'&&Math.abs(r.mulva[3]-359.1)<0.2&&r.gifby.length===2&&r.gifby.every(Boolean),{vtuv:r.vtuv,vtud:r.vtud,mulva:r.mulva,gifby:r.gifby});
   t(`T37 ${dev} ป้ายแบบชาร์ต: (FAP/FAF) / CC362 / 7.3D ICMA / ALT 3,300 ft (เส้นใต้ = ไม่ต่ำกว่า) · HOLDING MNM ALT 6,600 ft / 1 MIN / MAX IAS 210 KT`,JSON.stringify(r.cc362)===JSON.stringify(['(FAP/FAF)','CC362','7.3D ICMA','ALT 3,300 ft'])&&r.uline&&r.hold.some(h=>h==='HOLDING|MNM ALT 6,600 ft|1 MIN|MAX IAS 210 KT'),{cc362:r.cc362,hold:r.hold});
-  t(`T38 ${dev} กล่องเครื่องช่วยฯ: LOC 109.9 MHz ICMA · GP/DME 333.8 MHz CH 36X · VOR 116.9 MHz CMA (b5: ไม่มีรหัสมอร์ส)`,r.nav.includes('LOC|109.9 MHz|ICMA#0')&&r.nav.includes('GP/DME|333.8 MHz|CH 36X|ICMA#0')&&r.nav.includes('VOR|116.9 MHz|CMA#0'),r.nav);
+  t(`T38 ${dev} กล่องเครื่องช่วยฯ (b7 แบบ A): LOC 109.9 MHz / ICMA · GP/DME 333.8 MHz / CH 36X · ICMA · VOR/DME 116.9 MHz / CH 116X · CMA (ไม่มีรหัสมอร์ส)`,r.nav.includes('LOC 109.9 MHz|ICMA#0')&&r.nav.includes('GP/DME 333.8 MHz|CH 36X · ICMA#0')&&r.nav.includes('VOR/DME 116.9 MHz|CH 116X · CMA#0'),r.nav);
   t(`T39 ${dev} ป้ายไม่ทับกัน (approach + จุดฐานข้อมูล) + เส้นโยงจากจุดจริง · จัดป้าย ${r.ms} ms`,r.ovl.ov===0&&r.lk>0&&r.anc&&r.ms<40,{ovl:r.ovl,lk:r.lk,ms:r.ms});
   t(`T40 ${dev} หมุนแผนที่: ป้ายตั้งตรง (rotate -RZ) · ไม่มี error ของหน้า (b4)`,r.rot===true&&!er.length,{rot:r.rot,er});await c.close()}
 
@@ -243,7 +243,17 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   if(dev==='PC'){
    t(`T41 VTBU ILS y 18: hold BUT ขาเข้า 344° (จริง 343.4) เลี้ยวขวา MNM 6,000 · PIWAT เข้า R-343 แล้วโค้งเข้า ARC 14D BUT (ไม่มีมุมหัก) ถึง KIDIT`,r.hold.some(h=>h[0]==='BUT'&&Math.abs(h[1]-343.4)<.2&&h[2]==='R'&&h[3]==='6000')&&/"a":\[12\.66667,101\.00056,14,"R",342\.37/.test(r.piwat)&&r.ptm<30&&r.pend<.05&&r.parc>=3,{hold:r.hold,piwat:r.piwat,ptm:r.ptm,pend:r.pend,parc:r.parc});
    t(`T42 VTBU MA: BUSNO → เลี้ยวซ้ายเข้า R-070 → EKOBA (ไม่จบที่ BUSNO)`,/"BUSNO"/.test(r.ma)&&/"fl":\["L",1\.5,69\.37\]/.test(r.ma)&&/"EKOBA"/.test(r.ma),r.ma)}
-  t(`T43 ${dev} กล่องเครื่องช่วยฯ ไม่มีรหัสมอร์ส: LOC 111.9 MHz IBUT · GP/DME 331.1 MHz CH 56X · VOR/DME 110.8 MHz CH 45X BUT`,r.mo===0&&r.nav.includes('LOC|111.9 MHz|IBUT')&&r.nav.includes('GP/DME|331.1 MHz|CH 56X|IBUT')&&r.nav.includes('VOR/DME|110.8 MHz|CH 45X|BUT'),{nav:r.nav,mo:r.mo});
+  t(`T43 ${dev} กล่องเครื่องช่วยฯ ไม่มีรหัสมอร์ส: LOC 111.9 MHz IBUT · GP/DME 331.1 MHz CH 56X · VOR/DME 110.8 MHz CH 45X BUT`,r.mo===0&&r.nav.includes('LOC 111.9 MHz|IBUT')&&r.nav.includes('GP/DME 331.1 MHz|CH 56X · IBUT')&&r.nav.includes('VOR/DME 110.8 MHz|CH 45X · BUT'),{nav:r.nav,mo:r.mo});
+  if(dev==='PC'){/* b7: ความถี่จาก AIP AD 2.19 ครบทุกสถานี (handoff Navaid-freq.md) */
+   const n=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n));const o={tot:0,emp:[],noch:[]};
+    for(const ic in APR0)for(const p of APR0[ic].p){const v=(p[9]||{}).v||[];for(const x of v){o.tot++;if(!x[1]&&x[0]!=='DME')o.emp.push(ic+' '+x[0]+' '+x[3]);if(/DME/.test(x[0])&&!x[2])o.noch.push(ic+' '+x[0]+' '+x[3])}}
+    const P=APR0.VTBD.p,a=P.find(p=>/y RWY 21L/.test(p[0])),b=P.find(p=>/y RWY 03L/.test(p[0]));o.d21=(a[9].v||[]).map(x=>x.slice(0,4).join('|'));o.d03=((b[9]||{}).v||[]).map(x=>x.slice(0,4).join('|'));
+    o.ilsNoLoc=[];for(const ic in APR0)for(const p of APR0[ic].p)if(/\b(ILS|LOC|LLZ)\b/i.test(p[0])&&!((p[9]||{}).v||[]).some(x=>/^LOC/.test(x[0])))o.ilsNoLoc.push(ic+' '+p[0]);
+    aprSelect('VTBD',P.indexOf(a));M.pop=null;M.z=11;const c=wp(13.91,100.605,11);M.cx=c[0];M.cy=c[1];drawMap(false);await w(600);drawMap(false);await w(150);
+    o.box=[...document.querySelectorAll('#ov g.apnvb')].map(g=>[...g.querySelectorAll('text')].map(x=>(x.classList.contains('b')?'*':'')+x.textContent).join('|'));aprClear();return o});
+   t(`T46 b7 ความถี่/CH จาก AIP AD 2.19: ${n.tot} สถานี ไม่มีความถี่ ${n.emp.length} · DME ไม่มี CH ${n.noch.length} · VTBD 21L IDMG LOC 110.3 / GP 335.0 CH 40X · 03L เพิ่ม IBKD · กล่องบรรทัดแรกตัวหนา`,
+    n.tot>=80&&!n.emp.length&&!n.noch.length&&n.d21.includes('LOC|110.3 MHz||IDMG')&&n.d21.includes('GP/DME|335.0 MHz|CH 40X|IDMG')&&n.d21.includes('VOR/DME|117.7 MHz|CH 124X|BKK')&&n.d03.includes('LOC/DME|109.7 MHz|CH 34X|IBKD')&&!n.ilsNoLoc.length&&n.box.includes('*LOC 110.3 MHz|IDMG')&&n.box.includes('*GP/DME 335.0 MHz|CH 40X · IDMG'),n);
+  }
   if(dev!=='PC'){const a=r.al,u=r.ub,k=r.wk,ref=k||u;
    t(`T44 ${dev} ป้าย approach แถวเดียวกับป้ายผู้ใช้ ต่อขวา (หลัง Wake Lock) · กึ่งกลางตรงกัน · ไม่ทับ · ไม่เกินคอลัมน์ขวา · ชื่อยาวย่อ …`,!!a&&!!ref&&Math.abs((a.t+a.b)/2-(ref.t+ref.b)/2)<=2&&a.l>=ref.r+4&&a.l<=ref.r+14&&a.h<=36&&a.r<=r.zl&&r.ell==='ellipsis',{al:a,ub:u,wk:k,zl:r.zl})}
   else t('T44 PC (หน้าจอปกติ) ป้าย approach คงตำแหน่งเดิม (ไม่ทับปุ่ม + −)',!!r.al&&r.al.t>=40,r.al);

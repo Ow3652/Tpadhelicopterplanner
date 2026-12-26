@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
   push:
-    paths: ["tools/aip/aip_approaches.py", "tools/aip/aip_apr_parse.py", "tools/aip/apr_arcs.json", ".github/workflows/aip_approaches.yml"]
+    paths: ["tools/aip/aip_approaches.py", "tools/aip/aip_apr_parse.py", "tools/aip/aip_navaids.py", "tools/aip/apr_arcs.json", ".github/workflows/aip_approaches.yml"]
   schedule:
     - cron: "57 0 * * *"
 permissions:
@@ -53,6 +53,6 @@ jobs:
         run: |
           git init -q . && git checkout -q -b apr-data
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          printf 'ที่มา: eAIP Thailand (CAAT) AD 2.12 / 2.22 / 2.24 — ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ AIP — ไม่ใช่การนำทางเพื่อบินเข้าจริง\n' > SOURCE.txt
+          printf 'ที่มา: eAIP Thailand (CAAT) AD 2.12 / 2.19 / 2.22 / 2.24 + ENR 4.1 — ใช้ประกอบการวางแผนเท่านั้น ตรวจกับ AIP — ไม่ใช่การนำทางเพื่อบินเข้าจริง\n' > SOURCE.txt
           git add -A && git commit -q -m "AIP approaches ${{ steps.ac.outputs.a }} ($(date -u +%F))"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apr-data

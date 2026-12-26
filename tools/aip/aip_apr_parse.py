@@ -554,6 +554,12 @@ def parse(out):
     except Exception as e:
         J["meta"]["fixov"] = {"ok": [], "bad": [["apr_fixes.json", repr(e)]], "nochk": []}
     J["meta"]["fixes"] = len(F)
+    # v4.9.19 b7: ความถี่ / CH / ที่ตั้งสายอากาศ ของเครื่องช่วยฯ จาก AD 2.19 + ENR 4.1 (aip_navaids.py)
+    try:
+        import aip_navaids
+        J["meta"]["navrep"] = aip_navaids.fill(J, os.path.join(out, "raw"))
+    except Exception as e:
+        J["meta"]["navfreq"] = {"err": repr(e)}; J["meta"]["navrep"] = []
     json.dump(J, open(os.path.join(out, "apr.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return J, F, st
 

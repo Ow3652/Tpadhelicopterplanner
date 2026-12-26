@@ -364,6 +364,9 @@ try:
     tw = [(ic, p) for ic, a in J["ad"].items() for p in a["procedures"] if p.get("tfw")]
     L += ["", f"## ขา TF ที่ทิศ/ระยะในตารางไม่ตรงพิกัด (ตัวอ่านอาจจับพิกัดผิดแถว — q=part) — {len(tw)} procedure", ""]
     L += [f"- ⚠ {ic} {p['name']}: " + " · ".join(p["tfw"][:6]) for ic, p in tw]
+    nf = J["meta"].get("navfreq") or {}
+    L += ["", f"## ความถี่เครื่องช่วยฯ จาก AD 2.19 / ENR 4.1 (aip_navaids.py) — {json.dumps(nf, ensure_ascii=False)}", ""]
+    L += [f"- {ic} {m}" for ic, m in J["meta"].get("navrep") or []]
 except Exception as e:
     import traceback; L += ["", "parse ล้มเหลว: " + repr(e), "```", traceback.format_exc(), "```"]
 open(os.path.join(OUT, "apr_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
