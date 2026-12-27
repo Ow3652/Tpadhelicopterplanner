@@ -115,7 +115,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
    window.aprSelect('VTPP',a);M.pop=null;const sc=()=>{const m=g('ov').querySelector('.apl g[transform*="scale"]');const x=m&&m.getAttribute('transform').match(/scale\(([\d.]+)/);return x?+x[1]:0};
    setIS(1,true);drawMap(false);const s1=sc();setIS(1.5,true);drawMap(false);const s2=sc();setIS(1,true);drawMap(false);o.sc=[s1,s2];
    /* T25 ทุก procedure วาดได้ ไม่มี NaN */
-   let n=0;const bad=[];for(const[ic,ad]of Object.entries(APR0))ad.p.forEach((pp,j)=>{n++;try{window.aprSelect(ic,j);drawMap(false);const L=g('ov').querySelector('.apl');const h=L?L.innerHTML:'';if(!L||!L.querySelector('.apf')||/NaN|Infinity/.test(h))bad.push(ic+' '+pp[0])}catch(e){bad.push(ic+' '+pp[0]+' '+e.message)}});o.n=n;o.bad=bad;
+   let n=0;const bad=[];for(const[ic,ad]of Object.entries(APR0))ad.p.forEach((pp,j)=>{if(pp[2]==='none'){o.nn=(o.nn||0)+1;return}/* b9: q none (VOR ยังไม่ตรวจ / ชาร์ตอ่านไม่ได้) = ไม่มีเส้นตามสเปก */n++;try{window.aprSelect(ic,j);drawMap(false);const L=g('ov').querySelector('.apl');const h=L?L.innerHTML:'';if(!L||!L.querySelector('.apf')||/NaN|Infinity/.test(h))bad.push(ic+' '+pp[0])}catch(e){bad.push(ic+' '+pp[0]+' '+e.message)}});o.n=n;o.bad=bad;
    /* T26 ข้อมูลที่แก้: หมายเหตุ / Missed approach / fly-over */
    const k1=APR0.VTPI.p.findIndex(x=>/^ILS or LOC z RWY 18/.test(x[0]));window.aprSelect('VTPI',k1);await w(100);T.openAd();await w(300);
    o.note=/MILITARY USE ONLY/.test(g('pop').textContent);o.ma=!!g('pop').querySelector('.aprma');
@@ -134,7 +134,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
   t('T22 (b2) กล่องสนามบิน: แถว 📄 Approach chart · 🗺 Aerodrome chart อยู่ใต้ METAR/TAF เหนือ dropdown',r.row&&r.btn.length===2,r.btn);
   t('T23 (b2) หน้าต่างชาร์ตตาม dropdown: เปลี่ยน procedure → ภาพหน้า 1 + หัว "ชื่อ · ICAO" · ล้าง = ปิดหน้าต่าง',r.c1.every(Boolean)&&r.c2.every(Boolean)&&r.closed,{c1:r.c1,pg2:r.pg2,c2:r.c2,closed:r.closed});
   t('T24 (b2) สัญลักษณ์ approach ขยายตาม LAYER icon size',r.sc[0]>0&&Math.abs(r.sc[1]/r.sc[0]-1.5)<0.01,r.sc);
-  t('T25 (b2) ทุก procedure (120) วาดได้ ไม่มี NaN',r.n>=100&&!r.bad.length,{n:r.n,bad:r.bad});
+  t(`T25 (b2) ทุก procedure ที่มีข้อมูลเส้น (${r.n}, ไม่นับ q none ${r.nn||0}) วาดได้ ไม่มี NaN`,r.n>=100&&!r.bad.length,{n:r.n,nn:r.nn,bad:r.bad});
   t('T26 (b2) ข้อมูลตามชาร์ต: หมายเหตุ MILITARY USE ONLY + ข้อความ Missed approach + วง fly-over (VTCT RNP 03)',r.note&&r.ma&&r.fo>=1&&r.fix,{note:r.note,ma:r.ma,fo:r.fo,fix:r.fix});
   t('T27 (b2→b6) VTUN (หมวด Airport, ไม่มีจุด OSM ซ้ำ) เปิด approach จากกล่องจุดได้',r.vtun&&r.vtunBox&&r.vtunSel,{vtun:r.vtun,box:r.vtunBox,sel:r.vtunSel});
   t('T28 (b2) เส้น procedure ที่แก้ต่อเนื่อง (ไม่มีช่วงกระโดด > 45 NM / error)',!r.nbig,{n:r.nbig,big:r.big});
@@ -262,6 +262,27 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
      R.push({ic,z,bad,nf,lf,nh,lh,ms:+lblDecl.ms.toFixed(1)})}
     aprClear();return R});
    t(`T47 b8 ป้าย approach อยู่ข้างเส้น ไม่ทับเส้น procedure (VTBD 21L z10/11, VTCC 36, VTUD 30 ARC) + เส้นโยงทุกป้ายจุด + HOLDING มีเส้นโยงจากวง`,L8.every(o=>!o.bad.length&&o.lf>=o.nf-1&&o.lh>=o.nh-1&&o.ms<40),L8);
+   /* b9 (handoff Approach-VOR.md + Approach-pending-3.md): VOR ทุกสนามบิน + VTBD 21R CAT II + dropdown แบ่งกลุ่ม + VTCL LOC y 36 ARC/teardrop */
+   const V9=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={dd:{},nan:[],nv:0,ad:0};
+    for(const ic of ['VTBD','VTSM','VTSS']){const i=DB.AP.findIndex(a=>String(a.c).trim()===ic);if(i<0){o.dd[ic]='noAP';continue}aprClear();M.pop={c:'AP',i};const P=document.getElementById('pop');P.dataset.k='';drawMap(false);await w(250);
+     const S=P.querySelector('[data-aps]'),h=P.querySelector('.aprh');o.dd[ic]={h:h&&h.textContent,n:APR0[ic].p.length,g:[...S.querySelectorAll('optgroup')].map(g=>g.label+':'+[...g.querySelectorAll('option')].map(x=>x.textContent+(x.className?'#'+x.className:'')).join(' / '))}}
+    M.pop=null;
+    for(const ic in APR0){let has=false;APR0[ic].p.forEach((p,k)=>{if(p[1]!=='VOR')return;has=true;o.nv++;aprSelect(ic,k);drawMap(false);const H=document.getElementById('ov').innerHTML;if(/NaN|Infinity/.test(H))o.nan.push(ic+' '+p[0])});if(has)o.ad++}
+    aprClear();
+    /* VTCL LOC y 36 */
+    const G=APRGEO,p=APR0.VTCL.p.find(x=>x[0]==='LOC y RWY 36'),FX=new Map();p[4].forEach(f=>{if(!FX.has(f[0]))FX.set(f[0],f)});const C=[18.27663,99.50234],t=p[5].find(x=>x[0]==='BIXEB');
+    const q=G.legPath(p,FX,t,null,()=>{},[FX.get('CL366')[2],FX.get('CL366')[3]],false);let arcBad=[],turn=0;
+    q.forEach((a,i)=>{const r=G.brgT(C,a);if(r>112&&r<165&&Math.abs(G.dNM(C,a)-10)>.1)arcBad.push(r.toFixed(1)+'/'+G.dNM(C,a).toFixed(2));if(i>1){const d=Math.abs(((G.brgT(q[i-1],a)-G.brgT(q[i-2],q[i-1]))%360+540)%360-180);if(d>turn)turn=d}});
+    o.vtcl={arcBad,turn:+turn.toFixed(1),end:G.dNM(q[q.length-1],[FX.get('SATBO')[2],FX.get('SATBO')[3]]).toFixed(2),lpnFo:FX.get('LPN')[7]===1,legs:JSON.stringify(p[6])};
+    return o});
+   const dB=V9.dd.VTBD||{},g3=(dB.g||[]).map(x=>x.split(':')[0]).join(',');
+   t(`T48 b9 dropdown แบ่งกลุ่ม ILS / LOC · RNP · VOR (VTBD ${g3}) · 21R CAT II ต่อท้าย " · CAT II" · VTSM VOR 4 · VTSS มี VOR a · ตัวนับรวม VOR · VOR ยังไม่ตรวจ = ⚠`,
+    g3==='ILS / LOC,RNP,VOR'&&/\(\d+\)/.test(dB.h)&&+dB.h.match(/\((\d+)\)/)[1]===dB.n&&/RWY 21R · CAT II/.test(dB.g[0])&&!/CAT II · CAT II|CAT II\s+·/.test(dB.g[0])&&(dB.g[2].match(/ \/ /g)||[]).length===2
+     &&((V9.dd.VTSM||{}).g||[]).some(x=>/^VOR:/.test(x)&&(x.match(/ \/ /g)||[]).length===3)&&((V9.dd.VTSS||{}).g||[]).some(x=>/^VOR:.*VOR a/.test(x))
+     &&Object.values(V9.dd).every(d=>(d.g||[]).filter(x=>/^VOR:/.test(x)).every(x=>x.split(' / ').every(y=>/#apwv/.test(y)===/⚠ ยังไม่ตรวจเส้น/.test(y)))),V9.dd);
+   t(`T49 b9 วาด VOR approach ทุกรายการไม่มี NaN (${V9.nv} procedures ใน ${V9.ad} สนามบิน)`,V9.nv>=50&&V9.ad>=25&&!V9.nan.length,{nv:V9.nv,ad:V9.ad,nan:V9.nan});
+   t(`T50 b9 VTCL LOC y 36: BIXEB → ARC 10D LPN ต่อเนื่อง (ห่าง LPN 10.0 ± 0.1 NM) ถึง SATBO ไม่มีมุมหัก/ย้อน (เลี้ยวสูงสุดต่อช่วง ${V9.vtcl.turn}°) · MA ตรง 2,500 ft → เลี้ยวซ้าย (teardrop) → ผ่านทับ LPN → IGNUM`,
+    !V9.vtcl.arcBad.length&&V9.vtcl.turn<25&&V9.vtcl.lpnFo&&/"o":\[355\.1,5,"2500"\]/.test(V9.vtcl.legs)&&/"tn":\["L",1\.3\]/.test(V9.vtcl.legs)&&/\["LPN","[A-Z]*"\],\["IGNUM"/.test(V9.vtcl.legs),V9.vtcl);
    t(`T46 b7 ความถี่/CH จาก AIP AD 2.19: ${n.tot} สถานี ไม่มีความถี่ ${n.emp.length} · DME ไม่มี CH ${n.noch.length} · VTBD 21L IDMG LOC 110.3 / GP 335.0 CH 40X · 03L เพิ่ม IBKD · กล่องบรรทัดแรกตัวหนา`,
     n.tot>=80&&!n.emp.length&&!n.noch.length&&n.d21.includes('LOC|110.3 MHz||IDMG')&&n.d21.includes('GP/DME|335.0 MHz|CH 40X|IDMG')&&n.d21.includes('VOR/DME|117.7 MHz|CH 124X|BKK')&&n.d03.includes('LOC/DME|109.7 MHz|CH 34X|IBKD')&&!n.ilsNoLoc.length&&n.box.includes('*LOC 110.3 MHz|IDMG')&&n.box.includes('*GP/DME 335.0 MHz|CH 40X · IDMG'),n);
   }

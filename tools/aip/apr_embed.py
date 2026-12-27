@@ -51,7 +51,7 @@ def build(J, IDX=None):
                 o_ = NVF.setdefault((x[0], x[3]), ["", ""])
                 o_[0] = o_[0] or x[1]; o_[1] = o_[1] or x[2]
         for p in a.get("procedures", []):
-            if "CAT II" in p["name"].upper():
+            if "CAT II" in p["name"].upper() and not p.get("cat2"):  # v4.9.19 b9: รับ CAT II ที่ตัวดึงติดธง cat2 (VTBD 21R)
                 continue
             fx = [[f["n"], f.get("r") or "", r6(f["la"]), r6(f["lo"]), f.get("alt") or "", 1 if f.get("dr") else 0,
                    f.get("mcrs")] + ([1] if f.get("fo") else []) for f in p.get("fixes", []) if "la" in f]

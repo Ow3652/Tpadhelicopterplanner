@@ -19,7 +19,7 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
   const r=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.getElementById(id),o={};try{g('kyd').hidden=true;g('kyno').click()}catch(e){}
    const T=window.APRT;o.api=!!T&&typeof window.aprLayer==='function'&&typeof APR0==='object';if(!o.api)return o;
    o.airac=/^\d{4}-\d{2}-\d{2}$/.test(APR0_AIRAC);o.nad=Object.keys(APR0).length;o.np=Object.values(APR0).reduce((s,a)=>s+a.p.length,0);
-   o.noCat2=!Object.values(APR0).some(a=>a.p.some(p=>/CAT II/i.test(p[0])));
+   /* b9: CAT II เฉพาะ VTBD 21R (ผู้ใช้สั่ง) */o.noCat2=Object.entries(APR0).every(([ic,a])=>a.p.every(p=>!/CAT II/i.test(p[0])||ic==='VTBD'&&/RWY 21R/.test(p[0])&&(p[9]||{}).c2===1));
    /* RWY */o.rwyCC=T.rwyTxt(APR0.VTCC.r);o.rwyBS=T.rwyTxt(APR0.VTBS.r);o.rwyT=T.rwyTxt([['36'],['18']])==='18/36'&&T.rwyTxt([['19R'],['01L'],['19L'],['01R']])==='01L/19R 01R/19L'&&T.rwyTxt([['09'],['27'],['05']])==='05 09/27';
    o.short=T.short('ILS or LOC z RWY 36')==='ILS z 36'&&T.short('RNP RWY 18')==='RNP 18';
    o.alt=T.altTx('+3000')==='≥3,000'&&T.altTx('-8000')==='≤8,000'&&T.altTx('@1630')==='1,630';
@@ -44,7 +44,7 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
    /* ซูมภาพด้วยล้อเมาส์ */await w(200);const s0=getComputedStyle(im).transform;const v=W.querySelector('.apv').getBoundingClientRect();W.querySelector('.apv').dispatchEvent(new WheelEvent('wheel',{deltaY:-100,clientX:v.left+50,clientY:v.top+50,bubbles:true,cancelable:true}));await w(50);o.zoom=getComputedStyle(im).transform!==s0;
    W.querySelector('[data-aw="x"]').click();await w(50);o.close=W.hidden;
    /* ล้างเส้นจากป้าย */g('aprL').querySelector('[data-apl="x"]').click();await w(150);o.clear=APS.i===-1&&!g('ov').querySelector('.apl')&&g('aprL').hidden;
-   /* part / none (v4.9.19 b2: ข้อมูลจริงไม่มี q=none แล้ว → ตั้ง procedure หนึ่งเป็น none ชั่วคราวในหน้า) */let kp=-1,icp='',q0=null;for(const[ic,a]of Object.entries(APR0)){const j=a.p.findIndex(p=>p[2]==='none');if(j>=0){icp=ic;kp=j;break}}
+   /* part / none (v4.9.19 b2: ข้อมูลจริงไม่มี q=none แล้ว → ตั้ง procedure หนึ่งเป็น none ชั่วคราวในหน้า) */let kp=-1,icp='',q0=null;for(const[ic,a]of Object.entries(APR0)){const j=a.p.findIndex(p=>p[2]==='none'&&p[1]!=='VOR');/* b9: VOR none มีข้อความ ⚠ ยังไม่ตรวจเส้น (t4918 T48) */if(j>=0){icp=ic;kp=j;break}}
    if(kp<0){icp='VTBS';kp=0;q0=APR0.VTBS.p[0][2];APR0.VTBS.p[0][2]='none'}o.noneIc=icp;
    if(kp>=0){const j2=DB.AP.findIndex(p=>String(p.c).trim()===icp);M.pop={c:'AP',i:j2};drawMap(false);await w(150);pk(kp);await w(200);
     o.none=!g('ov').querySelector('.apl path')&&/ไม่มีเส้นบนแผนที่ — ดูชาร์ต/.test(g('pop').textContent)&&!!g('pop').querySelector('[data-apo]');window.aprClear();if(q0!=null)APR0.VTBS.p[0][2]=q0}
@@ -54,7 +54,7 @@ const SHOT=process.env.SHOT?fs.mkdtempSync(path.join(os.tmpdir(),'aprshot-')):nu
    /* สนามบินในเส้นทาง */const cc=DB.AP.find(p=>String(p.c).trim()==='VTCC');o.routeFn=typeof T.routeAds==='function';
    o.imgs=T.imgsOf('VTCC').length>=APR0.VTCC.p.length;return o});
   console.log(JSON.stringify(r));
-  t('T1 ข้อมูล APR0 ฝังในแอป (AIRAC, สนามบิน ≥ 40, procedures ≥ 100, ไม่มี CAT II)',r.api&&r.airac&&r.nad>=40&&r.np>=100&&r.noCat2,{nad:r.nad,np:r.np});
+  t('T1 ข้อมูล APR0 ฝังในแอป (AIRAC, สนามบิน ≥ 40, procedures ≥ 100, CAT II เฉพาะ VTBD 21R)',r.api&&r.airac&&r.nad>=40&&r.np>=100&&r.noCat2,{nad:r.nad,np:r.np});
   t('T2 RWY จับคู่ทิศตรงข้าม (18/36, 01L/19R 01R/19L, รันเวย์เดี่ยว, VTBS 3 รันเวย์)',r.rwyT&&r.rwyCC==='18/36'&&/^01\/19 /.test(r.rwyBS)&&/02L\/20R/.test(r.rwyBS)&&/02R\/20L/.test(r.rwyBS),[r.rwyCC,r.rwyBS]);
   t('T3 ชื่อย่อชิป + ความสูง ≥/≤',r.short&&r.alt);
   t('T4 racetrack: เลี้ยวขวา/ซ้าย, ขา 1 นาที, ขา NM, กว้าง 2r (r = V/188.5)',r.raceR&&r.raceL&&r.raceNm,r.Rraw);
