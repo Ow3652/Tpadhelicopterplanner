@@ -212,10 +212,13 @@ def pdftext(pdf, txt):
         log(f"ocr {os.path.basename(txt)}: {e}")
     return 0
 
-def ptype(n):
+CAT2OK = {"VTBD"}  # v4.9.19 b9: ชาร์ต CAT II ที่รับ (ผู้ใช้สั่ง — VTBD ILS or LOC y/z RWY 21R CAT II) · CAT II อื่นยังข้าม
+
+def ptype(n, icao=""):
     u = n.upper()
     if re.search(r"CAT\s*II\b|CAT\s*2\b", u):
-        return "skip"
+        if not (icao in CAT2OK and re.search(r"\bILS\b", u) and u.startswith("INSTRUMENT APPROACH CHART")):
+            return "skip"
     if u.startswith("VFR") or "VISUAL" in u:
         return "VFR"
     if not u.startswith("INSTRUMENT APPROACH CHART"):
@@ -260,7 +263,7 @@ for icao in ICAOS:
     C = charts(s24)
     procs = []; vfrc = []; adc = []
     for c in C:
-        k = ptype(c["name"])
+        k = ptype(c["name"], icao)
         # v4.9.19: ชาร์ตสนามบิน (Aerodrome / Ground Movement / Parking-Docking — ผู้ใช้เลือก 3 ชนิด ไม่เอา Obstacle)
         ak = adkind(c["name"])
         if ak:
@@ -274,11 +277,10 @@ for icao in ICAOS:
                           "name": re.sub(r"^Instrument Approach Chart\s*-\s*ICAO\s*-\s*", "", c["name"]),
                           "rwy": rwy_of(c["name"]), "chart": [p["url"] for p in c["pages"]], "pages": c["pages"],
                           "legs": [], "fixes": [], "hold": []})
-    has = {p["type"] for p in procs}
-    if has & {"ILS", "RNP"}:
-        procs = [p for p in procs if p["type"] in ("ILS", "RNP")]
-    elif "VOR" in has:
-        procs = [p for p in procs if p["type"] == "VOR"]
+            if re.search(r"CAT\s*II\b|CAT\s*2\b", c["name"].upper()):
+                procs[-1]["cat2"] = True
+    # v4.9.19 b9 (ผู้ใช้สั่ง): รับ VOR ทุกสนามบินเสมอ (เดิมเฉพาะสนามบินที่ไม่มี ILS/RNP) · ไม่เอา NDB
+    procs = [p for p in procs if p["type"] in ("ILS", "RNP", "VOR")]
     # จุดรายงาน VFR ในข้อความ AD 2.22 (ชื่อ + พิกัด)
     pts = []
     for m in re.finditer(r"([A-Z][A-Z0-9 \-']{2,30}?)\s*[\(:]?\s*(\d{6}(?:\.\d+)?[NS])\s*(\d{7}(?:\.\d+)?[EW])", strip(s22)):

@@ -92,6 +92,9 @@ def build(J, IDX=None):
             nv = [[x[0], x[1] or NVF.get((x[0], x[3]), ["", ""])[0], x[2] or NVF.get((x[0], x[3]), ["", ""])[1], x[3], r6(x[4]), r6(x[5])] for x in p.get("nav") or []]
             if nv:
                 ex["v"] = nv
+            # v4.9.19 b9: c2 = ชาร์ต CAT II (VTBD 21R — ผู้ใช้สั่ง)
+            if p.get("cat2"):
+                ex["c2"] = 1
             if ex:
                 row.append(ex)
             P.append(row)

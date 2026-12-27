@@ -8753,7 +8753,7 @@
     18.276628,
     99.502339,
     "",
-    ""
+    "o"
    ],
    [
     "VENAG",
@@ -8818,16 +8818,17 @@
     "o": [
      355.1,
      5,
-     ""
+     "2500"
     ]
    },
    {
     "tn": [
      "L",
-     1.5
+     1.3
     ]
    },
-   "LPN"
+   "LPN",
+   "IGNUM"
   ],
   "hold": [
    [
@@ -8847,7 +8848,7 @@
     230
    ]
   ],
-  "note": "Missed approach วาดตามรูปชาร์ต (MAX IAS 200 KT) — ดูข้อความในชาร์ต",
+  "note": "Missed approach: ตรง 356° ถึง 2,500 ft → เลี้ยวซ้ายกลับ LPN (teardrop) → ผ่านทับ LPN → เลี้ยวขวาเข้า R-154 → IGNUM (MAX IAS 200 KT)",
   "chk": [
    "IGNUM",
    "CL301",
@@ -8857,7 +8858,8 @@
    "CL366",
    "CL367",
    "CL368"
-  ]
+  ],
+  "ma": "No turn before MAPt. MAX IAS 200 KT until after turn. Climb straight ahead to 2500 FT then turn left and continue climb to LPN VOR then turn right to intercept R-154 LPN VOR and continue climb to IGNUM"
  },
  "VTCP|RNP RWY 19": {
   "fix": [
