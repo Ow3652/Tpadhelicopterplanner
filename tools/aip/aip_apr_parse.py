@@ -831,6 +831,7 @@ def apply_fixes(J, F, out, path=FIXES):
                 err.append(f"nav {ty} {idt}: ไม่มีในตาราง Fix / Point"); continue
             for n in hitn:
                 n[0], n[1], n[2] = ty, fq, ch
+            p.setdefault("navfix", []).append(idt)
         p["fixes"] = fixes; p["tr"] = tr; p["legs"] = legs; p["hold"] = HD
         p["q"] = o.get("q", "ok"); p["miss"] = []; p.pop("tfw", None)
         for k in ("note", "sharp", "var"):  # b10: var = ความแปรผันแม่เหล็ก (จริง − แม่เหล็ก, W = ลบ) ตามชาร์ต → ตัวเลขทิศในแอป

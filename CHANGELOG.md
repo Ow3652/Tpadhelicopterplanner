@@ -6,6 +6,14 @@
 > ยังไม่ได้เทียบกับโค้ดทีละบรรทัด และเวอร์ชันก่อน v4.0.2 ยังไม่มีบันทึก (ดูท้ายไฟล์)
 > เมื่อออกเวอร์ชันใหม่ ให้เพิ่มหัวข้อใหม่ไว้บนสุดของไฟล์นี้
 
+## v4.9.19 b12 (29 ธ.ค. 2569)
+Approach-pending-4 ชุดที่ 3–6 (ข้อ 19–58) ตามภาพตัวอย่างที่ผู้ใช้อนุมัติ — ครบ 58 ชาร์ต
+- ข้อมูลใน `tools/aip/apr_fixes.json`: VTBU VOR 18/36, VTBO RNP 23 (+MA), VTUD VOR 12/30, VTUL VOR 19, VTUI VOR 05/23 (ลบ COSSA), VTUW VOR 15/33, VTUK VOR 03/21, VTUV VOR 18/36 (ลบ ROI), VTUU VOR 05/23, VTUO VOR 04/22, VTUQ VOR/DME 06/24 (เดิมไม่มีเส้น), VTUN ILS/LOC 24 (+เส้น/MA, KRT CH 84X), VTSE VOR 06/24, VTSR VOR 02 (MAPt = SR003), VTSM VOR 17/35 (CAT A,B + CAT C), VTSF VOR 01 / y 19 / z 19 (ลบ EEE), VTSP VOR Y 09/27 + Z 09/27 (เดิมไม่มีเส้น), VTSG VOR 32, VTST VOR 08, VTSS VOR 26 / VOR a, VTSC VOR 02/20, VTSY VOR a (MAPt = SY002)
+- พิกัด: จุดในตารางชาร์ต/ชาร์ตอื่นของสนามบินเดียวกัน ตรวจกับ radial/DME (คลาด ≤ 1–1.5 NM) ไม่เช่นนั้นคำนวณจาก radial/DME ของ VOR (ที่ตั้ง VOR จาก AD 2.19) · VAR จากชาร์ต หรือคำนวณจากตาราง (VTUW −1.0, VTST −0.3 กำหนดเอง)
+- ตัวอ่าน: `nav` ใน apr_fixes.json ไม่ถูกค่า AD 2.19 ทับ (`navfix`)
+- ต่างจากภาพ/ต้องตรวจ: VTUW VOR 15 MAPt วางตามพิกัดในตาราง (0.3D) ไม่ใช่ 1.6D · VTSP VOR Y ระยะ base turn ประมาณจากนาที (5.0/4.5 NM) · VTSP VOR Z 09 MAPt 2.8D และทิศ hold อ่านจากภาพ · VTUQ VOR/DME 06 ข้อความ MA อ่านไม่ได้ (วาดตามภาพชาร์ต) · VTUV VOR 36 radial CAT C,D (R-159) อ่านจากภาพไม่ชัด · VTSF/VTSG/VTST/VTSY ตำแหน่งบางจุดคำนวณจาก radial/DME
+- ทดสอบ: t4918 71 (+T54) · t4917 22 · t4300 33 — ผ่านทั้งหมด · ไม่ได้รัน t4301 t4400 t4410 t4500 t4600 t4700 t4911 t4912 t4913 t4916 t4919 · Playwright จำลอง ไม่ใช่ iPad จริง
+
 ## v4.9.19 b11 (29 ธ.ค. 2569)
 Approach-pending-4 ชุดที่ 2 (ข้อ 9–18) ตามภาพตัวอย่างที่ผู้ใช้อนุมัติ
 - ข้อมูลใน `tools/aip/apr_fixes.json`: VTCN VOR 02/20, VTPM VOR 27, VTPP VOR 14/32, VTPB VOR 36, VTPH VOR 16 (HHN วางตามพิกัดในตาราง — ไม่ทับ HHQ01), VTBD VOR 03R/21L/21R (เดิมไม่มีเส้น) · พิกัดจากตาราง Fix/Point ของชาร์ต (VTBD คำนวณจาก radial/DME ของ BKK) · VAR คำนวณจากตาราง (ชาร์ตไม่ระบุ)

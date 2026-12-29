@@ -216,6 +216,8 @@ def fill(J, raw, rep=None):
                 p["nav"] = nv
             for x in nv:
                 ty, idt = x[0], x[3]
+                if idt in (p.get("navfix") or []):  # b12: ค่าที่แก้มือใน apr_fixes.json (nav) ชนะ AD 2.19
+                    continue
                 fq, ch, ll, rows = look(ty, idt)
                 if not rows:
                     st["miss"] += 1
