@@ -1,0 +1,127 @@
+                    INSTRUMENT                AERODROME ELEV 62 FT                                                   APP :              126.2                          PRACHUAP KHIRI KHAN /
+                                                                                                                     TWR :              122.7, 236.6
+                    APPROACH                   HEIGHTS RELATED TO                                                    GND :              121.9                                 Hua Hin (VTPH)
+                    CHART-ICAO                  AERODROME ELEV                                                       ATIS :             126.8                             RNAV (GNSS) RWY16
+
+
+
+       13 °
+       00'                ELEV, ALT, AND HGT IN FEET
+        N                 DIST IN NM                                                                             o
+                          BRG ARE MAG                                                                    ci1Cl                    oo
+                                                                                                                          ' ?,7.-                                                 (IAF)
+                          VAR 0 ° 41'W (2015)                                                                    �I),..\.
+                          ANNUAL CHANGE 1' W                                                               W'� '\\i)-..
+                                                                                                                     W'\�
+                                                                                                                        s i?,\JV-'o                                           NUSON
+                                                                                                            W'i,.1--                                                          ALT 4000
+                                                                                                                           ?..<:,Cl
+                                                                                                                                                                                           ❖
+                                                                                                                                                                  °
+                                                                                                                                                       (268.88 T}
+                                                                                                                                                                  °
+                                                                                                                                                         270
+                                                                                      '\o
+                                                                                                                                                        13.4 NM
+
+
+
+
+                                                                                                                                                                           #
+                                                                                    'o
+
+                               (IF)                                            i:J-"'9. 00
+                                                                                  7-'S
+                           KHANA                                                    \J \J
+                                                                                   '\ ·
+                °          ALT 320
+       12                MAX IAS20                    �
+       50'                                            '£
+                                                          "Cl:!                                                                -.;;
+        N                                                                                                                         '£
+                                                                                                                      t�
+                                                                                                                     ,>
+
+
+                                                                                                                       -t,_
+                                                                                                                            (jJ     "()"l
+
+                                                                                                                                    0
+                                                                                                                                        <,>o
+                                                                                                                                          -A
+
+                                                                                                                          �              _,
+                                                                                                                                                                             RNPAPCH
+                                                                        ALT 3000
+                                                                           _(SDFW1)
+                                                                                 ALT 2000          i                                                                       GULF OF THAILAND
+                                                                                 310              �
+                                                                                 (248) 320
+                                                                                   /, (258) /
+                                                                                                  I
+       12 °
+       40'
+        N                                                                         �<.,�1ssed Approach
+                                                                                      MAX IAS 200 KT
+                                                                                  \
+
+
+
+                                                                  A���Oo
+
+
+                                                                               f.
+                                                                      GND
+
+                                                                                                                                                                                  MSA25 NM
+                                                                                                           r---:--                                                                  ARP
+
+                                                                                                           1
+       12 °                                 SCALE 1 : 400 000                                              I                        NOT TO SCALE I
+       30'                                                                                                 I                                                  I
+                                                  5                    10         KM
+        N                                    I II I I I I I I II I                                         I                                   {IAF)          I
+                                              2       3           4    5          NM                       I                             PAPAT I
+                                                                                                           I
+                                                                                   ,..                     I
+                                                                                                                                         ALT 6000             :
+
+
+                               099 ° 50' E                                                    100 °00' E                                                     100 ° 10' E
+                      ITA 110001
+ci
+UJ
+ Cl)
+                                                                                                                                                             MISSED APPROACH
+                                   (IF)                                (FAF)                                                                                 No turn before MAPt.
+ 0::                             KHANA                                HHQNF (SDFW1) (MAPt)                                                                   Speed restricted to MAX IAS
+                               3200
+ �                                                                 3000   2000                                                                               200 KT until after turn.
+                              (3138)                                                                1080
+ 0::                                                              (2938) (1938)                                                                              At MAPt, turn left climb direct to
+ f-0                                                                 �                             (1018)
+ >UJ                                                                                                                                                         JUTHA at 3200 FT and hold or
+ @5                                   L��:::::S--                                                                �-....                                      as directed by ATC.
+6�                                                                                           ,1-,.-____.:_"""'"!'"N-- -
+                                                                                                                       - ../
+::!e;jlj                                       1///,                       ,                                                                                                                ELEV62 FT
+�:::;;                                                                                                                                                                                     (THR RWY16)
+� ci                                 14.0                                  9.0              5.9            3.0                              NM FM THR16
+0�
+��                        OCA/H                   A                    B              C               NM to THR16                   FAF          8 NM        7 NM          6 NM    5 NM    4 NM    3 NM
+UJ     0::
+tl: 0::                                                                                                 Altitude                   3000 2690 2365 2045 1720 1400 1080
+:::::, :::::,                                                                                           (Height)
+a:io                                                                                                                              (2938) (2628) (2303) (1983) (1658) (1338) (1018)
+ �f-0!z                   LNAV                        1080 (1018)                                   Ground Speed                         knot          70             90    100      120     140   160
+ >U
+
+
+                                                                                                   Rate of Descent                      ft/min         376        483       537     644      751   859
+ I                        Circling                    Not Authorized
+ ()
+
+
+
+                    December 2019
+

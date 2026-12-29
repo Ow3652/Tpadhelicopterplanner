@@ -1,0 +1,45 @@
+INSTRUMENT       AERODROME ELEV 540 FT                                   PHRAE / Phrae (VTCP)
+APPROACH          HEIGHTS RELATED TO
+CHART - ICAO        AERODROME ELEV
+                                                                                  VOR RWY01
+
+
+
+
+                        FIX / POINT                       COORDINATES
+
+               (IAF)
+                                  PAE           18° 08' 02.85" N   100° 09' 58.47" E
+               VOR
+
+               (IAF)
+                            R-176 / 23.0D PAE   17° 45' 02.73" N   100° 12' 05.73" E
+               VIRIN
+
+                (IAF)
+                            R-147 / 16.0D PAE   17° 54' 46.53" N   100° 19' 25.99" E
+               ALAPA
+
+               CP105        R-165 / 14.0D PAE   17° 54' 31.73" N   100° 13' 59.76" E
+
+            (IF)
+                            R-190 / 14.0D PAE   17° 54' 09.87" N   100° 07' 40.76" E
+           OMKOT
+
+               CP104        R-190 / 11.6D PAE   17° 56' 32.67" N   100° 08' 04.34" E
+
+
+               CP103        R-190 / 9.1D PAE    17° 59' 01.42" N   100° 08' 28.89" E
+
+               (FAF)
+                            R-190 / 6.2D PAE    18° 01' 53.97" N   100° 08' 57.44" E
+               CP102
+
+               (SDF)
+                            R-190 / 3.5D PAE    18° 04' 34.61" N   100° 09' 24.01" E
+               CP101
+
+               (MAPt)
+                            R-190 / 0.5D PAE    18° 07' 31.23" N   100° 09' 53.23" E
+               CP100
+

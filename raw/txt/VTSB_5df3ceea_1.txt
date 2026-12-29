@@ -1,0 +1,77 @@
+           RNP RWY22
+
+
+             Serial      Path                                            Course       Magnetic      Distance     Turn      Altitude   Speed   VPA/       Navigation
+                                      Waypoint Identifier    Flyover
+            Number     Descriptor                                        ° M (° T)    Variation      (NM)      Direction    (FT)       (KT)    TCH      Specification
+
+              010          IF            BAVOR (IAF)            -            -          +0.4              -        -        -5000      -230      -       RNP APCH
+
+              020         TF              GULNA (IF)            -      266°(266.0°)     +0.4          7.0          -       +3000       -230      -       RNP APCH
+
+
+
+              010          IF            BEVLA (IAF)            -            -          +0.4              -        -        -5000      -230      -       RNP APCH
+
+              020         TF              GULNA (IF)            -      135°(134.2°)     +0.4          7.0          -       +3000       -230      -       RNP APCH
+
+
+
+              010          IF            ELNON (IAF)            -            -          +0.4              -        -        -5000      -230      -       RNP APCH
+
+              020         TF              GULNA (IF)            -      315°(314.2°)     +0.4          7.0          -       +3000       -230      -       RNP APCH
+
+
+
+              010          IF            GUPES (IAF)            -            -          +0.4              -        -        -5000      -230      -       RNP APCH
+
+              020         TF              GULNA (IF)            -      174°(173.6°)     +0.4          7.0          -       +3000       -230      -       RNP APCH
+
+
+
+              010          IF             GULNA (IF)            -            -          +0.4              -        -       +3000       -230      -       RNP APCH
+
+              020         TF             SB202 (FAF)            -      225°(224.2°)     +0.4          5.3          -       @2200        -        -       RNP APCH
+
+              030         TF            SB201 (MAPt)           Y       225°(224.2°)     +0.4          6.7          -        @68         -     -3.0/50    RNP APCH
+
+              040         CA                   -                -      225°(224.2°)     +0.4              -        -       +1200       -200      -       RNP APCH
+
+              050         DF               GOVDA                -            -          +0.4              -       L           -        -200      -       RNP APCH
+
+              060         TF             ELNON (IAF)            -      045°(044.2°)     +0.4          17.1         -        -5000      -230      -       RNP APCH
+
+              070         TF              GULNA (IF)            -      315°(314.2°)     +0.4          7.0          -       +3000       -230      -       RNP APCH
+
+              080         HM              GULNA (IF)           Y       225°(224.2°)     +0.4        1 minute      R        +3000       -230      -       RNP APCH
+
+
+
+
+           RNP RWY22
+
+
+
+                Waypoint Identifier                         Coordinates                        Pronunciation
+
+
+                       BAVOR                  09° 17' 41.42" N      099° 24' 14.48" E             BA - VER
+
+                       BEVLA                  09° 22' 06.23" N      099° 12' 06.12" E           BAVE - LA
+
+                       ELNON                  09° 12' 17.88" N      099° 22' 15.18" E             EL - NON
+
+                       GOVDA                  08° 59' 56.82" N      099° 10' 10.29" E             GOB - DA
+
+                       GULNA                  09° 17' 12.09" N      099° 17' 10.72" E             GUN - NA
+
+
+
+
+MAG VAR.
+                       GUPES                  09° 24' 11.43" N      099° 16' 23.39" E             GU - PES
+
+                       SB201                  09° 08' 32.55" N      099° 08' 42.50" E                 -
+
+                       SB202                  09° 13' 22.20" N      099° 13' 25.76" E                 -
+

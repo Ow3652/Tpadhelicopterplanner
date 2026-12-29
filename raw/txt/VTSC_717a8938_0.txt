@@ -1,0 +1,131 @@
+                                                INSTRUMENT               AERODROME ELEV 23 FT                                                 APP       : 125.55 MHz                          NARATHIWAT / Narathiwat (VTSC)
+                                                                                                                                              TWR       : 122.7, 236.6 MHz
+                                                APPROACH                  HEIGHTS RELATED TO                                                  GND       : 121.9 MHz
+                                                CHART - ICAO               AERODROME ELEV                                                     ATIS      : 383.0 kHz
+                                                                                                                                                                                                                                    VOR RWY02
+
+
+                                                  ELEV, ALT AND HGT IN FEET
+                                                                                                                                            °
+                                                  DIST IN NM
+                                                                                                                                     MA336 0
+                                                  BRG ARE MAG                                                                              500                                                                                    160
+                                                                                                                                       LT
+                                                  VAR 0° 12' W (2025)                                                               MA N
+                                                                                                                                                                                                                                   °
+                                                                                                                                  MN 1 MI 30 K T                                                                           3800
+                                                  ANNUAL CHANGE 0° 2' E                                                                 AS
+                                                                                                                                            2                                                Gulf of Thailand                              2100
+                                                                                                                (IAF)                XI
+                                                                                                                                                                                                                          090°
+
+                                                                                                               ELMIT                     °
+                                                                                                                                     156                                                                                         5000     32
+                                                                                                         R-336 / 16.0D NTW                                                                                                                 5°
+
+                                                                                                             ALT 5000                                                                                                            MSA 25 NM
+                                                                                                                                                                      VT D29                                                     NTW VOR
+                                                                                                  1352                                                                FL 150
+                                                                                                                                                                       GND
+                                                                                               1309
+                                                                                                                                                     W1
+                                                                                                                                                        9
+                                                                                                                                                                                           Missed Approach                    DME
+                                                                                                                                                                                           MAX IAS 240 KT                   REQUIRED
+
+
+
+
+                                                                                                                                                                                                                     NM
+                                                                                                                                                                                             NARATHIWAT           10
+                                                                                                                                                                                               VOR/DME
+                                                                                                                                                                                               116.3 MHz
+                                                                                                                             2490                                                               CH 110X
+                                                                                                                                                                                             NTW
+                                                                                                                                                                                  127
+                                                                                                                                                                                 (104)
+                                                                                                                                 2720
+                                                                                                                                                                              187 233
+                                                                   VT TRA 56A
+                                                                                                                                                                             (164) (210)
+                                                                     FL460                                   AR                           1873
+                                                                     GND
+                                                                                                              C 1                                                 022
+                                                                                                                                                            148      °                                    VT R6
+                                                                                                               4.                                                                                         6000
+                                                                                                                  0
+                                                            2720                                                                              1666                                                        GND
+                                                                                                                    D                                                     (FAF)
+                                                                                                                      N
+                                                                                                                       T            1264                                  SC021
+                                                                                                                         W                                           R-202 / 7.1D NTW
+                                                                                                                                                   TW
+                                                                                                                                                 0N                      ALT 1900
+                                                                             3592                                                              21
+                                                                                                                                                        02  6.9 2°
+                                                                                                                                              R-               NM
+
+
+                                                                                                                            2717                           (IF)
+                                                                                         LADET                                                          ANGIS
+                                                                                    R-219 / 21.7D NTW                   °                          R-202 / 14.0D NTW
+                                                                                        ALT 7600                     066NM                             ALT 3800
+                                                                                                                      9.5                2687
+                                                                                                 9°
+                                                                                               03      NM           1936
+                                                                                                                   3062
+                                                                                                      3.(IAF)
+                                                                                                        3
+                                                                                                      ERVES
+                                                                             3425
+                                                                                          44     R-219 / 25.0D NTW
+                                                                                3543
+                                                                                         W           ALT 9000
+                                                                        3215                                                                                                                 3550
+
+
+
+                                                        101° 20' E                             101° 30' E                                       101° 40' E                                  101° 50' E                                  102° 00' E
+                                                                        (IF)                                (FAF)                                                 (MAPt)                        MISSED APPROACH:
+                                                                      ANGIS
+                                                                       IF002                             SC021
+                                                                                                          FAF02                                             SC022
+                                                                                                                                                        MAP02                                   No turn before MAPt.
+                                                             3800                                1900                                                                    VOR/DME                Speed restricted to
+                                                            (3777)                              (1877)                                                                   NTW                    MAX IAS 240 KT until after2000turn.
+
+
+
+
+CHANGE : MAG VAR. PDR. COURSE LADET TO ANGIS.
+                                                             -
+                                                             *
+
+                                                                                        022°                                                                                                    Climb straight ahead to 3000 FT,
+                                                                                                                          5.2%                                                                  then turn left to intercept outbound
+                                                                                                                                 (3.0°
+                                                                                                                                      )             450
+                                                   TA 11000                                                                 022°                   (432)                        022°            R-336
+                                                                                                                                                                                                NARA2NTW VOR and proceed to
+                                                                                          1800                                                                                                  ELMIT at minimum 5000 FT
+                                                 ELEV 23 FT                                                                 OCA
+                                                                                                                            450                                                                 and hold or as directed by ATC.
+                                                 (THR RWY 02)
+                                                                        14.0                                 7.1                                     2.5             1.3 0       DME FM VOR
+                                                                        12.7                                 5.8                                     1.2
+                                                                                                                                                     1.2             0           NM FM THR
+
+
+                                                       OCA/H                        A             B                  C                    D                Distance (NTW)          FAF        7D         6D        5D      4D             3D      2.5D
+
+                                                                                                                                                                                  1900 1875 1555 1240         925                        610       450
+                                                                                                                                                            Altitude (Height)
+                                                     Straight - in                                                                                                               (1877) (1852) (1532) (1217) (929)                      (587)     (427)
+                                                                                                      450 (427)
+                                                      Approach
+                                                                                                                                                            Ground Speed           knot        70        90       100      120           140      160
+
+                                                                                                                                                            Rate of Decent
+                                                  Circling (OCH AAL)                                  900 (877)                                                 5.2%
+                                                                                                                                                                                  ft/min      369        474      527      632           737         843
+

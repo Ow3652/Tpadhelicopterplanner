@@ -1,0 +1,141 @@
+MILITARY USE ONLY
+
+#OCR
+INSTRUMENT AERODROME ELEV 103 FT ; NAKHON SAWAN/Takhli (VTPI)
+APPROACH HEIGHTS RELATED TO WR 1o325 oat 6 RNAV (GNSS) RWY18
+CHART-ICAO THR RWY18 - ELEV 103 FT GND - 121.75, 2578
+ELEV, ALT, AND HGT IN FEET
+DIST IN NM z
+BRG ARE MAG
+15° VAR 0.67°W (2017) = 3200
+40' Annual change 0.00°E OMBIN
+N (IAF) A™,
+RNP APCH ALT 4000.” © 240077
+So
+Baro-VNAV not HOLDING (177.8°T) ATRIL MSA 25 NM
+authorized below +10°C NM IN — 178° (IF) ARP
+MAX IAS 230 KT 7.0 NM ALT 3200
+2241 a wa =—<
+©
+e °
+15° 860 Pe
+30' MUDOR 2913'S (271.3°T) | VAPNO
+N (IAF) 092 272°—> (IAF)
+ALT 4000 ’°™™ 70NM “ALT 4000
+- A=
+200 Z
+~W pio02
+(FAF)
+_ ¥ ALT 2000 1598
+res bd
+HOS 1634
+15° ars °
+20' 728 @~
+N 1230 ©
+888 992 +s P1101
+(189). (MAPt) @ 1198
+Me 356
+Ro) oT: ee
+vote SOS Gay 1004
+~  L. & 869 oc) e
+663 @ A 2 |:
+15° . |:
+10° .
+a |
+oN / 7
+oy “\ 7 _
+‘ See \ SCALE 1 : 500,000
+a . 012345678910 km
+15° o . 012 34 5 NM
+00' | .
+N 100° 00'E 100° 10'E 100° 20'E 100° 30'E
+RDH 50 FT
+TA 11 000 PI101
+; MAPt P1002 ATRIL
+Missed Approach :
+No turn before MAPt . LNAV only FAF 097} IF
+Climb on track 182° to 3000 FT, 2000
+then turn right direct to IF at 3200 FT (1897) 482°
+and hold or as directed by ATC. 0)
+~>>~1820 OE AS?
+ELEV 103 FT
+S (THR RWY18) 11.4 $4 4,7) 4} 6. 9 —___4
+Ww NM FM THR a cs |
+> 0 4.4 5.8 11.8
+in NM t
+Eom AT ee Lo [ace [eww] aaa | ona [www [me rar
+5 Altitude 490 785 1100 | 1415 | 1735 | 2000
+bf ww sam asa int foe eo]
+o
+ui —
+(Ss)
+October 2019 MILITARY USE ONLY
+
+#OCR2
+INSTRUMENT AERODROME ELEV 103 FT         APP 124.0. 325.0      NAKHON SAWAN/Takhli (VTPI)
+APPROACH     HEIGHTS RELATED TO            TWR - 13325 2415                RNAV (GNSS) RWY18
+CHART-ICAO THR RWY18 - ELEV 103 FT          GND - 121.75, 2578
+ELEV, ALT, AND HGT IN FEET
+DIST INNM                                              3
+BRG ARE MAG
+15°         VAR 0.67°W (2017)                              <                                        3200
+40'           Annual change 0.00°E                  OMBIN
+N                                                        (IAF)          :                                                   A,
+|RNP APCH|                      ALT 4000.”                                                         224007
+Baro-VNAV not           HOLDING                    (177.8°T)              ATRIL              MSA 25 NM
+authorized below +10°C   NM IN              —178°                (IF)                   ARP
+®                                                MAX IAS 230 KT                     7.0 NM                ALT 3200
+2241                                                    re          wa      —
+©
+15°                                        * 860            Pe              De
+30'                               MUDOR  (091.3°NS                   (271.3°T)      VAPNO
+lag) <-092°5             272°—> (IAF
+N                                               (IAF)       7.0 NM                                7.0 NM        ALT 4
+ALT 4000                                                       4000
+Sas
+~ 0S
+~W pio02
+(FAF)
+_ Y ALT 2000                                             1598
+res                                           e
+°                                                     ~ OF                                             1634
+15                                                      CY w                                               e
+20'                                                 728 @~
+N                                                      1230 @
+853 > Pli01
+(139) (MAPt)       866          @ 1198
+9°23          aN
+oo          CS Gag        1004
+~  L. & 869         oc)  e
+663 7 |      .      |:
+15°                                                .           |
+10'                                               o                  ‘
+po.                 l
+-  \C              /           7
+a              .
+&        >——                   \                                SCALE 1 : 500,000
+.                     O12 949078 PIO Ku
+15°                    a                                 .                    01234 5 NM
+00'                         |.                                              .
+N         100° 00'E                    100° 10°E                    100° 20'E                    100° 30'E
+RDH 50 FT
+|TA 11 000|                               PI101                                              |              |
+.                .                             MAPt                          P1002                         ATRIL
+Missed Approach :
+No turn before MAPt .                           LNAV only                           FAF                     097}    IF
+Climb on track 182° to 3000 FT,                                                                   (iee7)               087
+then turn right direct to IF at 3200 FT                                                                       482°
+and hold or as directed by ATC.                                             ° > ae
+SX ~~ 195.                     SABE
+RSs. eT                         1100
+ELEV 103 FT                               rae     OCA
+3      (THR RWY18)                                             1-14-47               !                 6.0               '
+Ww                                               NM FM THR       I       i                           1                                   i
+S                                                       0 14                      5.8                           11.8
+=       OCA/H      A  |  B  |  C  |  Dey wer | 1.1. NM | 2.NM | 3 NM | 4.NM |  5 NM |  FAF
+S                                                                Altitude        490       785       1100      1415      1735      2000
+uy       LNAV/VNAV               430 (327)            (Height)   |  (387)  |  (682)  |  (997)  |  (1312)  |  (1632)  |  (1897)
+g            LNAV                     490 (387)              Ground Speed      knot      70     90     100    120 140     160
+g           Circling                                            Rate of descent         .
+z         (OCH AAL)                1380 (1277)             FAF-MAPt (5.2%)     fUmin 369 474 527 632 £737     843
+October 2019                           MILITARY USE ONLY

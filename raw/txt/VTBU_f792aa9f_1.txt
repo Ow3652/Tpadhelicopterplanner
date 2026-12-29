@@ -1,0 +1,48 @@
+     INSTRU MENT            AERODROME ELEV 59 FT                                    RAYONG / U-TAPAO RAYONG
+      APPROACH               HEIGHTS RELATED TO                                          PATTAYAINTL (VTBU)
+      CHART-ICAO            THR RWY36 - ELEV 24 FT
+                                                                                                       VOR RWY36
+
+
+
+
+                                       Fix/ Point                           Coordinates
+
+                           NAVAA
+                                        R-165 / 15.6D BUT   12 24 52.49 N             101 04 20.27 E
+                            (IAF)
+
+
+                            BU036       R-165 / 11.6D BUT   12 28 44.64 N             101 03 14.18 E
+
+
+                           PAWIN
+                            (IF)        R-179 / 8.4D BUT    12 31 37.12 N             101 00 11.72 E
+
+
+                            UTP36
+                            (FAF)       R-179 / 3.4D BUT    12 36 37.94 N             101 00 05.73 E
+
+
+                            MAPt            0.2D BUT        12 39 50.76 N             101 00 01.89 E
+
+
+                          THR RWY36             -           12 39 50.42 N             101 00 13.26 E
+
+
+                            VOR
+                            (IAF)
+                                              BUT           12 40 00.00 N             101 00 01.70 E
+
+
+                           COBAR
+                            (IAF)       R-055 / 15.3D BUT   12 48 53.69 N             101 12 49.13 E
+
+
+                           KUNTA        R-133 / 11.0D BUT   12 32 33.09 N             101 08 20.24 E
+
+
+
+
+CHANGE: VOR COORDINATE.
+

@@ -1,0 +1,43 @@
+VFR EXIT     AERODROME ELEV 18 FT                                                          CHUMPHON /
+PROCEDURE     HEIGHT RELATED TO                                                         Chumphon (VTSE)
+CHART          AERODROME ELEV                                                                  RWY 06
+
+
+
+
+      DEP-RWY06 (  To North)
+      After departure left turn heading 343° to C POINT, then heading 024° to N3 POINT, then
+      heading 017° to N4 POINT, then proceed to destination.
+      DEP-RWY06 (  To South)
+      After departure right turn heading 135° to E POINT, then heading 204° to S3 POINT, then
+      heading 192° to S4 POINT, then proceed to destination.
+
+
+
+
+                                                                            Coordinates
+       Reporting points      Landmark           Radial / DME
+                                                                      Latitude        Longitude
+
+      C POINT             Chum Kho               R-004 / 3.8D CPN 10° 46' 28.00'' N099° 22' 11.00'' E
+                          (Office of subdistrict
+                          Municipality)
+
+
+      E POINT             Koh Kai Island       R-103 / 2.7D CPN 10° 42' 04.70'' N099° 24' 36.50'' E
+
+
+      N3 POINT            Bang Waen           R-018 / 11.6D CPN 10° 53' 47.98'' N099° 25' 26.66'' E
+                          (Road Intersection)
+
+      N4 POINT            Bang Saphan Noi     R-017 / 23.3D CPN 11° 05' 04.86'' N099° 28' 49.98'' E
+
+
+      S3 POINT            Koh Samed           R-195 / 16.6D CPN 10° 26' 30.72'' N099° 17' 39.01'' E
+                          Chumphon Island
+
+      S4 POINT            Koh Kula Island     R-194 / 28.0D CPN 10° 15' 19.50'' N099° 15' 24.90'' E
+
+
+      CPN VOR/DME                  -                   -          10° 42' 40.21'' N099° 21' 56.03'' E
+

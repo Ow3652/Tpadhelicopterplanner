@@ -1,0 +1,40 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT RANONG / Ranong (VTSR)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY02 - ELEV 40 FT RNP RWY02
+TABULAR DESCRIPTION
+RNP RWY02
+Serial Path Course Magnetic |Distance| Turn | Altitude} Speed | VPA’ | Navigation
+Waypoint Identifier | Flyover
+Number | Descriptor °M (°T) Variation | (NM) |Direction| (FT) (KT) RDH | Specification
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT                                                               RANONG / Ranong (VTSR)
+APPROACH          HEIGHTS RELATED TO
+CHART - ICAO     THR RWY02 - ELEV 40 FT                                                                                     RNP RWY02
+TABULAR DESCRIPTION
+RNP RWY02
+Serial       Path                                                     Course      Magnetic Distance Turn Altitude Speed VPA’ _ Navigation
+Waypoint Identifier Flyover
+Number Descriptor                                    °M (°T)     Variation (NM) Direction (FT)     (KT)     RDH Specification
+010            IF                (IAF) SAKUB               -                 -                +0.5            -              -          +9000         -             -         RNP APCH
+020           TF                   SR024                   -        204° (203. 1°)       +0.5          11.0            -          +9000         -             -         RNP APCH
+030           TF                   SR023                   -        204° (203. 1°)       +0.5          11.0            -          -7000         -             -         RNP APCH
+040           TF                    BIGDA                   -        204° (203.7°)       +0.5          15.0            -          +6000         -             -         RNP APCH
+050           TF                (IF) OLBUN               -        294° (293.7°)       +0.5          7.0            -          +3500 -200          -         RNP APCH
+010            IF                (IAF) TOGIM               -                 -                +0.5            -              -          -7000         -             -         RNP APCH
+020           TF                    BIGDA                   -        288° (287.7°)       +0.5          16.0            -          +6000         -             -         RNP APCH
+030           TF                (IF) OLBUN               -        294° (293.7°)       +0.5          7.0            -          +3500  -200          -         RNP APCH
+010            IF                (IAF) ELPUT               -                 -                +0.5            -              -          -7000         -             -         RNP APCH
+020           TF                   SRO01                   -        356° (355.4°)       +0.5          5.0            -          +5500         -             -         RNP APCH
+030           TF                (IF) OLBUN               -        356° (355.4°)       +0.5          7.8            -          +3500 -200          -         RNP APCH
+010            IF                (IAF) SUDEX              -                 -                +0.5            -              -         @5000        -             -         RNP APCH
+020           TF                   SR025                   -         127° (126.7°)       +0.5          5.5            -          -5000         -             -         RNP APCH
+030           TF                (IF) OLBUN               -         114° (113.7°)       +0.5          7.0            -          +3500  -200          -         RNP APCH
+010            IF                 (IF) OLBUN               -                 -                +0.5            -              -          +3500 = -200          -         RNP APCH
+020           TF               (FAF) SRO22              -        024° (023.7°)       +0.5          5.4            -         @2300        -             -         RNP APCH
+030           TF              (MAPt) SRO21              Y        024° (023.7°)       +0.5          48            -         @1000        -         -3.0/50 RNP APCH
+040           CF                   SR002                   -        013° (012.8°)       +0.5          7.7            -          +2000 = -170          -         RNP APCH
+050           DF                   SUDEX                  -                 -                +0.5            -              L         @5000        -             -         RNP APCH
+060        HM              SUDEX             Y      127° (126.7°)     +0.5     1 minute      R       @5000 = -230        -       RNP APCH

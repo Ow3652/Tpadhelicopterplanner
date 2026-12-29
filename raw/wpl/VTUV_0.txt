@@ -1,0 +1,44 @@
+STANDARD DEPARTURE CHART -                                                            ROI ET / Roi Et (VTUV)
+INSTRUMENT (SID) - ICAO                                                                        RNAV RWY18
+
+                                                                                  ANKID1A BODUR1A DOTUS1A
+                                                                                  ENTEK1A RURAR1A SEDNO1A
+
+
+
+
+                 WAYPOINT LIST
+                 RNAV RWY18
+
+
+                     Waypoint Identifier               Coordinates
+
+
+                       DER RWY18           16° 06' 26.14" N   103° 46' 24.15" E
+
+                          ANKID            15° 40' 48.67" N   103° 30' 57.40" E
+
+                          BODUR            15° 48' 52.90" N   103° 21' 27.21" E
+
+                          DOTUS            16° 31' 03.01" N   103° 27' 31.56" E
+
+                          ENTEK            15° 47' 54.67" N   104° 10' 24.31" E
+
+                          RURAR            16° 19' 43.04" N   104° 14' 35.65" E
+
+                          SEDNO            16° 17' 33.31" N   103° 17' 07.18" E
+
+                          SULKO            16° 00' 24.98" N   103° 46' 08.03" E
+
+                          UV102            16° 17' 54.63" N   103° 27' 10.81" E
+
+                          UV106            16° 00' 42.97" N   103° 38' 52.38" E
+
+                          UV110            16° 00' 06.74" N   103° 53' 23.67" E
+
+                          UV114            16° 09' 56.42" N   103° 26' 58.24" E
+
+                          UV115            16° 24' 56.23" N   103° 27' 21.90" E
+
+                          UV116            16° 12' 46.75" N   104° 07' 04.75" E
+

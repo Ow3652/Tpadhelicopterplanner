@@ -1,0 +1,102 @@
+                             INSTRUMENT     AERODROME ELEV 815 FT                          LAMPANG / Lampang (VTCL)
+                             APPROACH        HEIGHTS RELATED TO
+                             CHART - ICAO   THR RWY 18 ELEV 792 FT                                      VOR RWY18
+
+
+
+
+                                                                             NO CIRCLING
+
+
+                                                                     177°
+
+
+
+
+CHANGE: (IAF) IGNUM ADDED.
+                                                                      357°
+
+#OCR
+INSTRUMENT AERODROME ELEV 815 FT LAMPANG / Lampang (VTCL)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY 18 ELEV 792 FT VOR RWY18
+FIX / POINT COORDINATES
+(AF) R-338 / 17.8D LPN 18° 32’ 56.23" N 099° 22' 40.56" E
+UBCOX ; ; ;
+(AF) R-104 /14.0D LPN 18° 13' 31.99" N 099° 44' 29.79" E
+BIXEB ; : ’
+R-154 /25.0D LPN 17° 54’ 11.39" N 099° 41'57.78"E
+(AF) R-154 /18.2D LPN 18° 00’ 19.42" N 099° 38' 43.93" E
+IGNUM ’ , :
+GUTSU R-154 /12.0D LPN 18° 05' 50.62" N 099° 35’ 49.28" E
+CL184 R-346 / 13.3D LPN 18° 29' 30.65" N 099° 26’ 32.13"E
+CL185 R-061 / 10.0D LPN 18° 21’ 36.83" N 099° 39' 14.72"
+(IF) R-359 / 10.0D LPN 18° 26’ 37.86" N 099° 29' 46.37" E
+OTLET ; ; :
+CL183 R-359 / 8.1D LPN 18° 24’ 43.49" N 099° 29' 50.56" E
+(FAF) 054 ." 5 5Q "
+L182 R-359 / 5.0D LPN 18° 21' 36.87" N 099° 29' 57.39" E
+(MAPt) R-359 / 0.1D LPN 18° 16’ 41.66" N 099° 30’ 08.19" E
+CL181
+EGOMA R-211/20.0D LPN 17° 59' 12.24" N 099° 19' 38.98" E
+VASGA R-184 /20.0D LPN 17° 56’ 32.39" N 099° 29' 10.39" E
+VOR/DME 18° 16’ 35.86" N 099° 30’ 08.42" E
+/ NO CIRCLING
+Ww
+a
+fay
+<
+=
+2 V4
+5
+c
+ES
+i
+oO
+Zz
+=?
+x=
+oO
+
+#OCR2
+INSTRUMENT       AERODROME ELEV 815 FT                                                         LAMPANG / Lampang (VTCL)
+APPROACH            HEIGHTS RELATED TO
+CHART - ICAO       THR RWY 18 ELEV 792 FT                                                                                VOR RWY18
+FIX / POINT                                           COORDINATES
+(AF)         |    R-338 / 17.8D LPN        18° 32' 56.23" N       099° 22' 40.56" E
+UBCOX      |              ;                         ;                       ;
+(AF)        |   R-104 /14.0D LPN       18° 13' 31.99" N      099° 44' 29.79" E
+BIXEB
+VENAG         R-154 / 25.0D LPN       17° 54' 11.39" N      099° 41' 57.78" E
+(AF)              R-154 /18.2D LPN         18° 00' 19.42" N        099° 38' 43.93" E
+IGNUM                    ;                         ;                       ;
+GUTSU         R-154 /12.0D LPN       18° 05' 50.62" N      099° 35' 49.28" E
+CL184          R-346 / 13.3D LPN       18° 29' 30.65" N      099° 26' 32.13" E
+CL185          R-061 /10.0D LPN       18° 21' 36.83" N      099° 39' 14.72" E
+(IF)              R-359 / 10.0D LPN        18° 26' 37.86" N       099° 29' 46.37" E
+OTLET                    ;                         ;                       ;
+CL183           R-359 / 8.1D LPN        18° 24' 43.49" N       099° 29' 50.56" E
+(FAF)                                       0 941       "            ° 90)       4
+CL 182           R-359 / 5.0D LPN       18° 21' 36.87" N      099° 29' 57.39" E
+(MAPt)           R-359 / 0.1D LPN        18° 16' 41.66" N       099° 30' 08.19" E
+CL181
+EGOMA         R-211 /20.0D LPN       17° 59' 12.24" N      099° 19' 38.98" E
+VASGA         R-184 / 20.0D LPN       17° 56' 32.39" N      099° 29' 10.39" E
+VOR/DME                 LPN               18° 16' 35.86" N       099° 30' 08.42" E
+/             NO CIRCLING
+Ww
+a
+fay
+x
+S                                                                                7
+D                                                                                        y
+Zz                                                                                        §
+o)
+c
+ES
+wi
+(9)
+Zz
+<x
+x=
+[o)

@@ -1,0 +1,41 @@
+                                                                              PRACHUAP KHIRIKHAN/
+                                                                                    Hua Hin (VTPH)
+                                                                                      VOR RWY16
+
+
+
+
+                                      Fix/ Point                    Coordinates
+
+                               (IAF)          R-174/
+                                                          12 23 05.39N      099 58 46.55 E
+                              GINGA          15.0 D HHN
+                               (IAF)          R-046/
+                                                          12 48 39.73N      100 07 59.26 E
+                              WATSA          15.0 D HHN
+                               (IF)           R-342/
+                                                          12 49 29.03N      099 53 07.95 E
+                              THILA          12.0 D HHN
+                                               R-342/
+                              HHQ01                       12 47 29.17N      099 53 49.32 E
+                                              9.9 D HHN
+                                               R-342/
+                              HHQ02                       12 46 03.54N      099 54 18.87 E
+                                              8.4 D HHN
+                                               R-342/
+                               FAF                        12 44 32.21N      099 54 50.38 E
+                                              6.8 D HHN
+                                               R-342/
+                              SDF01                       12 41 40.96N      099 55 49.45 E
+                                              3.8 D HHN
+                                               R-342/
+                               MAPt                       12 40 55.30N      099 56 05.19 E
+                                              3.0 D HHN
+
+                               VOR                 HHN    12 38 03.93N      099 57 04.21 E
+
+
+
+
+CHANGE: VOR/DME COORDINATE.
+

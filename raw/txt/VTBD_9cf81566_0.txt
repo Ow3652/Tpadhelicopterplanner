@@ -1,0 +1,54 @@
+                        VT D8F             VT D6A     ALT 3000          ALT 3000
+                         6000               5000
+                         GND                GND
+
+
+
+
+                                                                                   ALT 3000
+
+
+                                                    ALT 3000
+                                                       VT R81
+                  VT D6B                                6000
+                   5000                                 GND
+                   GND
+
+
+
+                          BD325                                                    VT R1
+                         ALT 4000                                                  3000
+                                                                                   GND
+
+
+
+
+                                              ALT 1900
+
+                                                VT R83
+                                                 6000
+                                                 GND
+                                                  VT R82
+                                   ALT 4000         6000
+                  VT D47         MAX IAS 230 KT     GND
+                                                     VT R2     VT R80
+                   UNL
+                                                     6000       6000_
+                  FL 120                             GND        GND
+
+
+
+
+                                                MAX IAS 220 KT
+
+
+
+
+                1900
+               (1893)
+
+
+
+
+CHANGE: PDR.
+

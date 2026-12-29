@@ -1,0 +1,81 @@
+CHANGE : VOR COORDINATE, MAPt RADIAL.
+
+#OCR
+INSTRUMENT AERODROME ELEV 590 FT BURI RAM / Buri ram (VTUO)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY22 - ELEV 561 FT VOR RWY22
+FIX/POINT COORDINATES
+(IAF) ° ' " ° ' "
+VOR BRM 15° 14'22.40"N 103° 15' 31.64" E
+(IAF) ° ' " ° ' "
+VASPA R-116/17.0D BRM) 15° 07'03.23" N 103° 31'24.45"E
+(IAF) . ° ' " ° ' "
+UBMEM R-030 /20.8D BRM) 15° 32' 32.62" N 103° 26' 07.39" E
+(IF) _ ° ' " ° ' "
+MARMU R-038/11.0D BRM) 15° 23' 10.05" N 103° 22' 24.90" E
+(FAF) R-038 /4.0D BRM | 15° 17' 34.32" N 103° 18'01.82"E
+(MAPt) R-038/0.1DBRM | 15° 14'17.63" N 103° 15' 27.84" E
+z
+Q
+<x
+a
+a
+<x
+=
+pi
+<x
+=
+Q
+a
+Oo
+O
+O
+a
+O
+>
+Ww
+oO
+Zz
+<x
+=
+O
+
+#OCR2
+INSTRUMENT AERODROME ELEV 590 FT                          BURI RAM / Buri ram (VTUO)
+APPROACH       HEIGHTS RELATED TO
+CHART - ICAO THR RWY22 - ELEV 561 FT                                                   VOR RWY22
+FIX/POINT                      COORDINATES
+(IAF)                              °    '      "          °    '      "
+VOR             BRM           15° 14'22.40"N    103° 15' 31.64" E
+(IAF)                              °    '      "          °    '      "
+VASPA    R-116/17.0D BRM) 15° 07'03.23" N    103° 31'24.45"E
+(IAF)       .                       °   '      "          °    '      "
+UBMEM   R-030 /20.8D BRM) 15° 32' 32.62" N   103° 26' 07.39" E
+(IF)        _                       °    '      "          °    '      "
+MARMU   R-038/11.0D BRM) 15° 23' 10.05" N   103° 22' 24.90" E
+(FAF)       R-038 /4.0D BRM | 15° 17' 34.32" N     103° 18'01.82"E
+(MAPt)      R-038/0.1DBRM | 15° 14'17.63" N     103° 15' 27.84" E
+z
+Q
+<x
+a
+a
+<x
+=
+pi
+<x
+=
+Q
+a
+Oo
+O
+O
+a
+O
+>
+Ww
+oO
+Zz
+<x
+=
+O

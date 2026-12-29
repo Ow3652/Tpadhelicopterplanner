@@ -1,0 +1,113 @@
+                         INSTRUMENT                      AERODROME ELEV 64 FT                                 APP : 129.6                          SURAT THANI / Samui (VTSM)
+                                                                                                              TWR : 118.9
+                         APPROACH                         HEIGHTS RELATED TO                                                                                      VOR RWY17
+                                                                                                              G ND : 121.9
+                         CHART-ICAO                      THR RWY17 - ELEV 43 FT                               ATIS : 128.6                                              CAT C
+
+
+
+     10 °
+     00'                             ELEV, ALT AND HGT IN FEET
+        N                            DIST IN NM
+                                     BRG ARE MAG
+                                     VAR 0° 26' W (2025)
+                                                                                         VTD25
+                                     ANNUAL CHANGE 0° 2' E
+                                                                                         FL 150                                      (IAF)
+                                                                                          GND
+                                                                                                                                                                                         MSA25 NM
+                                                                                                                                   TEPAD                                                  SMUVOR
+                                                                                                                              R-011 /21.7DSMU
+                                                                                                                                  ALT 4000 1/
+                                                                                       (I F) / /
+                                                                                    OSNIX
+                                                                               R-354 / 13.0DSMU
+                                                                                   ALT 4000
+
+                                              VTD60                                                                                               Area1
+                                               Area2                                                                                              UNL
+                                               UNL                                                                                                GND
+                                               GND                           SM182
+                                                                        R-354 / 10.4DSMU                                -13.0D
+                                                                            ALT 3 200                                     SMU
+                                                                                                                    /
+                                                                                                                                            CAUTION:
+                                                                                                                                            1. Operate under VMC only
+
+                                                                                                                    i
+                                                                     (FAF)                                                                  2. Reduce max cross wind by 10 KT
+                                       VTD58
+     09         °
+                                       FL 390                       SM181                                                                      from manufacturer's limitation
+     40'                                GND                    R-354 / 7.8DSMU ------"'L,�      """
+                                                                                             a, --1
+
+                                                                                                          t
+        N                                                          ALT 2 400
+                                                                                    (SD F)    � -1>;,
+                                                                                                                           HOLD ING
+                                                                                    SM180
+                                                                                                                         MNM AL T4000
+                                                                               R-354 / 4.2DSMU �                             1 MIN
+                                                                 (IAF)            ALT 1260        �                      MAX IAS 230 K T
+                                                               ALT 4000
+                                                                SAMUi
+                                                                                                   -";,.
+                                                                                                                        /                           SCALE 1 : 500 000
+                                                                                                                                                   0               5             10   KM
+                                                                                                                                                    11 / I 11 1 11 11 1 11 I
+                                                                                                                                                    0     1    2       3    4   5     NM
+     09 °
+     30'
+        N
+                                                               SMU                                                                                            /;
+
+
+                                                                                                    Missed Ap proach
+                                                                                                    MAX IAS 2 10 KT
+
+
+                         099 ° 40' E                      099 ° 50' E                      100 ° 00' E                        100 ° 10' E                                  100 ° 20' E
+                                                        (IF)                     (FAF)            (SDF)
+                                                                                                                             VOR/DME
+                                                       OSNIX      SM182         SM181             SM180                        SMU                      MISSED APPROACH
+                                                                                                                                                        No turn before MAPt.
+                                                                                                                            (MAPt)                      Speed restricted to MAX IAS
+                                                                                                                                                        210 KT until after turn.
+                                                                                                                                                        At MAP!, turn left climb on track
+                                                                                                                                                        155 ° to 2000 FT, then turn left to
+
+                               I   TA 11000   I                                                                                                         SMU VOR at minimum 4000 FT
+                                                                                                                                                        and hold or as directed by ATC.
+
+                               ELEV 43 FT
+                              (THR RWY17)
+                                                        13.0            10.4      7.8              4.2        3.1            0.5   0             DME FM VOR/DME
+
+                                                        12.5            9.9       7.3              3.7        2.6             0                  NM FM THR
+         t---------,---------------r------"""T---.-----r------.-----,----.-------1
+                                                                                                                 5D
+!s                    OCNH
+         t---------+- ------------+--------+
+                                                   C        Distance (SMU)      FAF        7D        6D
+                                                                                                         -+- _ _ ---1- -
+                                                                                                                            4D         3. 1 D
+���                                                                           - - _ _ __ _ _ 5_ __ _ -         - 5 5         - -     +-- - - ----t
+
+
+
+
+      CHANGE: MAG VAR.
+                                                                                2 400      2 14     1830       1 1         1200         920
+                   Straight- in                             Altitude (Height)
+                                              920 (87?)                        (23 57)    (2 10 2) (17 87)    (147 2)     (1157)       (877)
+                    Ap proach
+         I---------+----------------<
+                                                               Ground S peed        knot     70    90      100       120         140     160
+w�       S  Circ ling* (OC H AAL)            1 400 (1336)
+� o:: >- 1---------�----------------< Rate of Descent
+                                                          t---------+---+-----1---+---+-----1---+-------1
+                                                                                   ft/min 369      47 4    5 27      63 2      737        8 43
+� � �      • FOR CIRCLING RESTRICTION S SEEVERSO.                   5. 2%
+U�O .______________________._________,____,___..____,____,___..____,___�
+

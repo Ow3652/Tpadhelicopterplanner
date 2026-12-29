@@ -1,0 +1,157 @@
+                                                    APP : 123.35 , 284.0
+                                                    TWR : 119.65 , 236.6
+                                                    ATIS : 128.25
+
+
+
+                              ELEV, ALT AND HGT IN FEET
+                              DIST IN NM
+                              BRG ARE MAG
+                              VAR 1° 9' W (2025)
+                              ANNUAL CHANGE 0° 1' E
+
+
+
+
+CHANGE: FREQUENCY. MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 529 FT APP: 123.35 , 284.0 SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH HEIGHTS RELATED TO TWR : 119.65 , 236.6
+CHART - ICAO AERODROME ELEV ATIS « 128.25 RNP RWY23
+| | VT D64
+Area 1
+ELEV, ALT AND HGT IN FEET ALT 6000 ft
+DIST IN NM REQUIRED GND
+729. 2000 BRG ARE MAG
+_ ™~ VAR 1° 9' W (2025) IRICA
+sean Se, ANNUAL CHANGE 0° 1' E ALT 3000 Sc
+yi Cave S VANON
+*0,: ys Pe (IAF)
+474 MSA 25 NM >) SS ALT 4000
+ARP om Ro wv \
+20° ree (269.32°T) \
+N 792 Pas ui232 770" res
+MNM AL Ae (FAF) a4 10.2 NV
+‘Min meets 5 Poa LAMMO
+MAX IAS 230 KT i een Ue)
+[wis] 099° Ui231 eg ALT 2500
+: (MAP) PP > MAX IAS 230 KT
+NAKEE \ SIVA
+(IAF) 1719 959 x ‘
+(430)°* Baro-VNAV not authorized
+— = XK
+17 > 996/N. | A
+10' S (487) \
+N |. b N a
+& 2 VT R66 a
+$e ALT 6000 ft \ a
+om s f eens \ Missed Approach
+¥ Vs — MAX IAS 200 KT
+& Cy ‘ 7
+05: }
+wm e171 son
+18 SCALE 1:5
+in 00 000
+s7°hog e161 10 5 10 KM vr ped
+00' iS a ri} I nae Area 2
+NL & 1041 2 3 4 5 6NM ALT 6000 ft
+’ GND
+oi y
+MASIO & wi ) 4
+(IAF) 955 174 33 S Gj
+A See 4 aos a = WA Ye, = = 10367) als q
+103° 50' E 104° 00'E 104° 10'E 104° 20'E
+. UI231
+MISSED APPROACH : MADt Wen ona
+Speed restricted to NAY only FAF IF 2500
+MAX IAS 200 KT until after turn. 2000 | -(1971)
+At MAPt, turn left direct to «aie 276-1
+LAMMO at 2500 FT, eo O2 a
+and hold or as directed by ATC. ~~ 5990 —
+“= =22 i TA 11000
+0.80.85 2.8 44— THR RWY23
+3 NM FM THR 0 081.6 45 8.9 ; y
+<
+S
+fs OCA/H AB | C | D | NMtoNEXT WPT 1.6NM| 2NM | 3NM 4.NM | FAF
+w t
+=) ; ; 1080 | 1210 | 1525 | 1845 | 2000
+1170 (641
+= | enavnay nuns oany | (08 | 210 | ae ats | an
+oc
+i LNAV 1080 (551) Ground speed knot | 70 90 | 100 | 120 | 140 160)
+Zz
+< Circling (OCH AAL) 1500 (971) Keele oom | (fumin) | 369 | 47a 527 | 632/737 | 843
+oO .
+
+#OCR2
+INSTRUMENT AERODROMEELEV529FT APP : 123.35, 284.0          SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH      HEIGHTS RELATED TO      TWR : 119.65 , 236.6
+CHART - ICAO       AERODROME ELEV        ATIS * 128.25                                              RNP RWY23
+|                                                                               ee                                Area 1
+r                                      ara een MOE CuIN =a                                ALT 6000 ft
+fs                                                                          REQUIRED                                  GND
+|       729. 2000         BRG ARE MAG
+L          ™~ gs           VAR 1° 9' W (2025)                             IRICA
+ANNUAL CHANGE 0° 1'E
+c         3200 ™y                                                    _     a AE             VANON
+r                                                                   FO      4
+-                                                                                                  70,0. y) FSP                  (IAF)
+ai          MSA 25 NM                                                   “                                   ao KS eo  6                ALT 4000
+20°)               satel                                       eX                                                tg     (269.32°T)         ay
+N                      792                    gs             uI232                      270°»
+MNM ALT 4009                                    10°                             (FAF)                 oA.             10.2 NV
+Apel                                                         ALT 2000 o's LAMMO  oe
+MAX IAS 230 KT                                                                            \,        we (IF)
+[wis]              099°                                                                   a              & ALT 2500
+|                          :                                                              (MAP) PP >          MAX IAS 230 KT
+NAKEE                                                             \ Say A
+(IAF)                           1719                        959 ra  %                     ————
+(430)°*                                           Baro-VNAV not authorized
+    —      S       x
+17                                         >              9964. |       A
+10'                                                      c                   (487)
+N                                                      ‘                                \        J
+‘“
+L              ee                        2              VT R66         ne
+L                     PS & =                                   f                      ALT 6000 ft              \ Missed Approach
+gs Pig                                                         —                   MAX IAS 200 KT
+~                              .
+053                                              {
+ies                                                 e17i.,.                         sow
+                                      \     18                 SCALE         1: 500 000
+31161                                                         10      5      10 KM
+17°                                                                                                                                                              VT D64
+00"                 Ree                                                                    a                nea? —
+N  be                                                        &                                101 2 3 4 5 6NM          ALT 6000 ft
+                                                                                                                                     GND
+A                                                                                                        ¥
+MASIO 2                                                                                                                                     ‘
+(AF). 1955          17%,
+ALT 7000                                                                                     033
+Loot | WSS Sin eS al Ne ee Lee eer AG
+103° 50'E                         104° 00'E                         104° 10'E                       104° 20'E
+.                                     uI231
+MISSED APPROACH :                                                abt                       Wen                       ona
+Speed restricted to                                         ny)                 FAP                        IF   2500
+MAX IAS 200 KT until after turn.                                                            2000                 | -(1971)
+At MAPt, turn left direct to                                                                                   (1471)         —_—-
+ai                  226
+LAMMO at 2500 FT,                                                           ph Or)                                             —
+and hold or as directed by ATC.            ~~                     5990                                            [RDH 60 FT|
+aR [08 {08; 28 44             (THR RWY23)
+>                                                                     |
+O                                          NM PM TAR       0 0.81.6                45                   8.9
+<
+=
+>                                                T
+om      OCA/H        AB | C | D | NMto NEXT WPT  1.6NM| 2NM | 3NM  4.NM | FAF
+Ww   e—_ ss = _ _                                                                                             t
+>             1080 | 1210 | 1525 | 1845 | 2000
+1170 (641
+| tnavnay     nuns oany | (08 | 210 | ae ats | an
+LL
+i                  LNAV                        1080 (551)                Ground speed           knot | 70  90 | 100 120 | 140 | 160
+Zz
+S _ Gircling (OCH AL)                1500 (971)              Keele oom      |   (fumin) | 369 | 47a 527 | 632/737 | 843

@@ -1,0 +1,144 @@
+                   INSTRUMENT                AERODROME ELEV 815 FT                                                                          APP : 119.3                                                                 LAMPANG / Lampang (VTCL)
+                   APPROACH                   HEIGHTS RELATED TO                                                                            TWR : 122.3, 236.6
+                   CHART - ICAO              THR RWY 18 ELEV 792 FT                                                                         ATIS : 128.65                                                                                                VOR RWY18
+
+
+
+                            DME                                                 (IAF)
+                          REQUIRED                                            UBCOX
+                                                                                                                                                                                                                     ELEV, ALT AND HGT IN FEET
+                                                                          R-338 / 17.8D LPN
+                                                                   1                                                                                                                                                 DIST IN NM
+                                                    3815         5. 34        ALT 6000
+                                                                   0
+                                                                     NM °                                                (IF)                                                                                        BRG ARE MAG
+18°                                                                                                                                                                                                                  VAR 0°55' W (2025)
+30'                                    CL184                                                                          OTLET
+ N                                R-346 / 13.3D LPN                                                              R-359 / 10.0D LPN                                                                                   ANNUAL CHANGE 0°2' E
+                                                                                13                 2300
+                                      ALT 4700                                 4.
+                                                                                 2    4°
+                                                                                     NM
+                                                                                                                     ALT 3500
+                                  4505
+
+                                                                                                                                       AR
+                                                                                                                                            C1
+
+
+                                                                                              179° 179°
+                                                                                          1.9 NM
+                                                       CL183                                                        LPN
+                                                                                                                                              0 .0
+                                                                                                                                                       D                             CL185
+                                                  R-359 / 8.1D LPN                                                R-010
+                                                                                                                                                                                R-061 / 10.0D LPN
+                                                     ALT 2900                                                                                              LP
+                                                                                          3.1 NM
+                                                                                                                                                             N                      ALT 6000
+                                                                                                                                                                      2373
+                                                       (FAF)                                                                                                                                  W1
+                                                       CL182                                                                                                                                     5
+18°
+20'
+                                                  R-359 / 5.0D LPN
+ N                                                   ALT 2400                                             179°     1048
+                                             LAMPANG                                                               (256)
+
+                                              VOR/DME
+                                                                                                                                              3006                                          (IAF)
+                                                                                                                     959
+                                              114.7 MHz                                                             (167)
+                                                                                                                                                                                           BIXEB
+                                               CH 94X                                                                                    W13                                          R-104 / 14.0D LPN
+                                              LPN                                                          1007                                                                           ALT 7000
+                                                                                                           (215)                                                             1998
+
+                                                                                                                                                                                             MNM        283°
+                                                                                                                                                                                              ALT 7
+                                                                                                                                                                                            1       000
+                                                                                                                                                                                        MAX MIN
+18°                                                                                                                          W2                                                            IAS 2 3468
+                                                                                                                                                                                                30 KT
+                                                                                                                                   3
+10'                                                                                                                                                                                       10       3°
+ N
+                         Missed Approach
+                         MAX IAS 200 KT                                        10                                                                                GUTSU                                3770
+                                                                                                                                                                                                                                                             10
+                                                                                           NM                                                                                                                                                                   N
+                                                                                                                                                            R-154 / 12.0D LPN                                                                     15
+                                                                                                                                                                                                                                           00                      M
+                                                                                                                              1923
+                                                                                                                                                                ALT 7000                                                               47               0°
+                                                       PN
+                                                                                                                                                                                                                                           100°
+                                                    1L
+                                                  21                                                                                                      4°                                                                                        4300
+                                                 R-
+                                                                                                                                       3603
+                                                                                                                                                     363.2 NM
+                                                                                                                                                                         MN                                                                       6000
+18°                                                                                                                                                              MA            0
+                                                                                                                                                                     4°     00         4 °
+                                                                                                                                                                   15 ALT 7
+00'                                                                                                                                                                XI                                                                       MSA 25 NM
+ N
+                          EGOMA                            AR                                                                                                                      33                                                           LPN VOR
+                                                                                                                                                                                 T
+                                                                 C 20
+                                                                                                                                                                    M MIN
+                                                                                                                                                                   3
+                                                                                                                                                                              0K
+                      R-211 / 20.0D LPN                                 .0 D L                                                                                                                                                    SCALE 1:500 000
+                                                                                                                                                                                        NM
+                                                                               P     N
+                          ALT 4000                                                                                                                                     1   23       6.8
+
+                                                                                                                                                                         AS 34°
+                                                                                                                                                                                                                                 0              5               10 KM
+
+                                                            VASGA                                                                        (IAF)
+                                                                                                          3904
+                                                       R-184 / 20.0D LPN                                                                IGNUM                                                      VENAG                         0     1    2       3    4     5    NM
+
+                                                           ALT 5500                                                                R-154 / 18.2D LPN                                          R-154 / 25.0D LPN
+                                                                                                                                       ALT 7000                                                   ALT 7000
+
+
+                                             099° 20' E                                            099° 30' E                                                   099° 40' E                                          099° 50' E                                      100° 00' E
+                                   (IF)                                               (FAF)                                                            (MAPt)                                        MISSED APPROACH:
+                                  OTLET                CL183                          CL182                                                            CL181                                         No turn before MAPt.
+                             3500                                                                                                                                                                    Speed restricted to
+                                                 2900                                                                                                           VOR/DME
+                                                                          2400                                                                                                                       MAX IAS 200 KT until after turn.
+                                                                                                                                                                  LPN
+                                                179°                                                                                                                                                 At MAPt, turn right climb to intercept
+                                                                     179°                                    5.2%                                                                                    outbound R-211 LPN VOR to EGOMA and
+                                                                                                                          (3.0°
+                       TA 11000                                                                                  179°          )
+                                                                                                                                                                      211°                           follow ARC 20.0D LPN to VASGA, then to
+                                               2500                                                                                                                                                  IGNUM at minimum 7000 FT and hold
+                                                                    1980
+                      ELEV 792 FT                                                                                         OCA                                                                        or as directed by ATC.
+                     (THR RWY 18)
+                                    10.0                   8.1                            5.0                                               1.5            0.1 0                 DME FM VOR
+                                       9.9                 8.0                            4.9                                               1.4             0                        NM FM THR
+
+
+                          OCA/H                        A                  B                                C                           D                   Distance (LPN)                      FAF                 4D            3D                 2D                 1.5D
+
+
+
+
+CHANGE: MAG VAR.
+                       Straight - in                                                                                                                                                          2400                 2075      1760                 1440                 1280
+                                                                              1280 (488)                                                                   Altitude (Height)
+                        Approach                                                                                                                                                             (1608)               (1283)     (968)                (648)                (488)
+
+                    Circling* (OCH AAL)                                       1500 (685)                                                                   Ground speed                      knot            70         90   100            120              140         160
+
+                                                                                                                                                           Rate of descent
+                     * FOR CIRCLING RESTRICTIONS SEE VERSO.                                                                                                                                  ft/min      369          474        527        632              737         843
+                                                                                                                                                                5.2 %
+

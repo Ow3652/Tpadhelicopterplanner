@@ -1,0 +1,98 @@
+               INSTRUMENT            AERODROME ELEV 9 FT                                                                 BANGKOK / Don Mueang Intl (VTBD)
+               APPROACH              HEIGHTS RELATED TO
+               CHART-ICAO           THR RWY21R - ELEV 7FT                                                                                        ILS or LOC z RWY21R
+                                                                                                                                                                       CAT II
+
+
+
+
+                       VT D8F
+                        6000
+                        GND
+
+
+
+
+                                                                                                                                                         MSA25 NM
+14°                                                        VT D6A
+                                                                                                                                                           ARP
+10'                                                         5000
+                                                            GND
+   N                                                   GND
+
+                                1.RNAV1REQUIRED                                                                          208.7
+                                2. GNSS or DME/DME/IRU REQUIRED                                                               °
+
+                                3.RADAR REQUIRED
+                                4.DME REQUIRED
+
+
+
+14°
+00'
+N                                                                        VT R81
+                                                                                                                      RENIL
+                                                                          6000                                      (FAP/FAF )
+                                                                          GND                                       5.1D IBKK
+                                                                                                                     ALT 1600
+                                  VT D6B
+                                   5000
+                                   GND
+
+
+
+
+                                                                                                                              VT R1
+13°                                                                                                                           3000
+50'                                                                     VT R83                                                GND
+N                                                                        6000
+               L..-4.'-<---t-�•                                          GND
+                                                                    VT R82
+                                                                                                                                   SCALE            1 : 500 000
+                                                                     6000                     VT R80                                  1 0        5        10 KM
+
+
+
+                                                %
+                                                   3000,             GND                       6000                                   11 I I I I I I I I I I
+                                                                                               GND                                  I' 1 I I I I I I
+                                                                        VT R2                                                       1 0 1 2 3 4 5 6NM
+                                                                        6000
+                                                                        GND
+
+                                    100°20'E                         100°30'E                                   100°40'E                                  100°50'E
+                                                                       MAP!                             RENIL                          8D111
+                MISSED APPROACH                                 GP/DME (LOG only)                      (FAP/FAF)                        (IF)
+                No turn before MAPt                                                                                                             2600
+                (for LOC only).                                                                                  1600                          (2593)
+                                                                                                                (1593)
+                Climb on track 209° to BD188,
+                then turn right to 8D177,                                                                                                               IRDH 54 FTI
+                then proceed to HOLYA at 3000 F�..................
+                and hold or as directed by ATC.
+                                                                                                                                                        I TA 11000 I
+                                                                                                                                                      ELEV 7 FT
+                                                                                                                                                    (THR RWY21R)
+                                      DME FM GP/DME                      0 0.2          1.5               5.1                          10.4
+                                      NM FMTHR                              0           1.3               4.9                          10.2
+
+                       OCA/H                   A       B        C        D        1-          Distance (IBKK)       1.5D          2D        3D          4D    5D       FAF
+                                                                                  ::J
+                                              220 (213)
+                Straight - in CAT I
+                                                                                  0
+                                                                                                                     470 625 940 1260 1575 1600
+                                       _ _ _ _ _ _ � - _ _ _ _ __,
+                                                                                  (/)         Altitude (Height)
+                 Approach 1--CA- T-  _12 0 (1 1 3 ) 1 50 ( 1 4 3 )                (!)                               (463) (618) (933) (1253) (1568) (1593)
+
+
+CHANGE: PDR.
+                                  11
+
+
+                      LOC only                        470 (463)                         Ground speed                     knot          70       90 100 120 140 160
+                                                                                        Rate of descent
+                 Circling (OCH AAL)            700 (691)                                                             (ft/min )         369 474 527 632 737 843
+                                                                                            (5.2%)
+

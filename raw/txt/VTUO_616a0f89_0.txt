@@ -1,0 +1,158 @@
+                                               APP : 125.55
+                                               TWR : 118.05, 236.6
+                                               ATIS : 127.05
+
+
+
+
+CHANGE : ATIS FREQUENCY.
+
+
+
+
+                           CHART : NEW CHART
+
+#OCR
+INSTRUMENT AERODROME ELEV 590 FT J app - 12555 BURI RAM / Buri ram (VTUO)
+APPROACH HEIGHTS RELATED TO TWR : 118.05, 236.6
+CHART - ICAO THR RWY04 - ELEV 590 FT [ATIS: 127.05 VOR RWY04
+15°
+30' ELEV, ALT, AND HGT IN FEET y
+N DIST IN NM —YY
+BRG ARE MAG YG
+VAR 0° 44’ W (2016) —W VT D44
+ANNUAL CHANGE 1'W ? FL 200
+{ GND
+VT D30 40NM
+DME
+GND 4000
+415° BURIRAM 4) LLLLLL SLLLLLLLLLLLLLLLLL.
+20' VOR/DME Missed Approach
+N 117.2 MHz MAX IAS 200 KT
+CH 119 X en
+BRM s=3° 7 NY
+7 } W4
+e 647\ 4 7 Y
+699 (57) Z J)
+AS LLLLL (FAF) SLL LL Lf 9699 s
+45° Lif LLL LLL LLL LLL R-218/5.2D BRM — Pe < (IAF)
+410! ALT 1900 ge OTBET
+(IF) ES R-121/15.0D BRM
+N Vv &
+UNTAB lee ALT 4000
+R-215/11.0D BRM Ss Jeo _ wt |
+ALT 3000 SS We o Turn Initiation
+(IAF) a 2 /f & | 2 within 11.0 BRM
+RAMEI CW
+R-232/18.5D BRM ; Ud
+ALT 4 13
+000 yee g ow
+SS 43,09
+15° cwt | & © ABs
+00" Sp
+. (
+978 e ) MNM ALT 3000 VT D46
+1 MIN
+SCALE 1: 500000 MAX IAS 230 KT ao
+0 5 10 KM
+prep
+012 3 4 5 6 NM
+44° _ — 7 7 777) MSA 25 NM
+50! Ussslsitithtnts Uiisisitttsttttthh y BR en 8 NM
+N 103° 00'E 103° 10'E 103° 20'E
+(IF) (FAF) (MAPt)
+UNTAB MISSED APPROACH:
+Speed restricted to
+3000 1900 MAX IAS 200 KT until after turn.
+(2410) (1310) 1050 VOR/DME climb straight ahead to 1100 FT,
+035° 5.20, (460) then turn right to intercept outbound
+a wes (3.9%) >, R215 BRM VOR and proceed to IF
+_
+TA 11000 VW 35° -035° ond hold or as directed by ATC
+98 4.0 13 0 NM FM THR
+3 11.0 52 2'5 12 0 DME FM VOR/DME
+Zz
+uu
+3 OCA/H A B Cc D Distance (BRM) FAF 5D 4D 3D 2.5D
+uw
+[ag
+ri Altitude (Height) 1900 1840 | 1525 1210 | 1050
+(7) . .
+F Straight in 1050 (460) (1310) | (1250) | (935) | (620) | (460)
+Af Ground speed| knot | 70 90 | 100 | 120 | 140 | 160
+oO
+Zz
+# | Circling (OCH AAL) | 1100 (510) 1300 (710) — | Rate oF scent) tmin | 369 | 474 | 527 | 632 | 737 | 843
+
+#OCR2
+INSTRUMENT AERODROME ELEV 590 FT | app - 125.55           BURI RAM / Buri ram (VTUO)
+APPROACH        HEIGHTS RELATED TO      TWR : 118.05, 236.6
+CHART -ICAO THR RWY04 - ELEV 590 FT | ATIS: 127.05                                  VOR RWY04
+15°                                                                             Wy
+30'       ELEV, ALT, AND HGT IN FEET                                                     y
+N        DIST IN NM                                                                     —YY
+BRG ARE MAG                                                                           YG
+VAR 0° 44’ W (2016)                                                                          —W                  VT D44
+ANNUAL CHANGE 1' W                                                                      ?                 FL 200
+{                GND
+DME                                 EAST                                                                    40NM
+REQUIRED            nL              (IAF)                          ,
+ONG               ALT 4000
+-                    GND       BURIRAM                NLudl JLLLLLLLLLLLLLLLLL
+20'                                                          VOR/DME                                  Missed Approach
+N                                                                  117.2 MHz                               VA IAS 200 KT
+CH 119 X                 en
+BRM s=3°               7     NY
+/       } W4
+e                         647\ 4       7 Y
+699                      (57)           Z  J)
+CL (ERR) SLLLLL Lio  9699           =
+45° Lif LLL LLL LLL LLL   R-218/5.2D BRM —  Pe                        < (IAF)
+410!                                             ALT 1900                 ge                                    OTBET
+N                                    UNtaB                              ss                                 R-121/15.0D BRM
+ee                          ALT 4000
+R-215/11.0D BRM   Ss J] o        _                  Te eee WAI
+ALT 3000                    SS We  o    Turn Initiation
+(IAF)                            a      2 /f & | 2 within 11.0 BRM
+RAMEI                                      Na 233
+R-232/18.5D BRM                   .                   Tf
+ALT 4                         13)
+000  yee    g                             oa’
+Ss     3              ARC 13 gv
+00"                                              & p
+;                (
+| 978 |          Hola
+978 e )      MNM ALT 3000                        VT D46
+1 MIN
+SCALE 1 : 500000                       MAX IAS 230 KT                   ao
+0      5      10   KM
+rrr d tt tt ttt
+eeuysums dididididildisdddidididdiilididdd           MSA 25.NM
+J
+N                   103° 00'E               103° 10'E               103° 20'E
+(IF)                (FAF)                  (MAPt)
+UNTAB                                                     MISSED APPROACH:
+Speed restricted to
+3000                       1900                                                                  MAX IAS 200 KT until after turn.
+(2410) WK       (1310)            1050                  VOR/DME _ Giimb straight ahead to 1100 FT,
+035°             5.20,    (460)                           ~           then turn right to intercept outbound
+co                                 E>, R-215 BRM VOR and proceed to IF
+on          t 3000 FT
+TA 11000       Uf,  LEEDS         5°. \      -935        a
+1200  Gy,                                    1                          and hold or as directed by ATC.
+mevsor 200 god
+(THR RWY04)              '
+9.8                        4.0                 1.3            0                       NM FM THR
+3                          11.0                       52                 25           12            0    DME FM VOR/DME
+7
+uu
+3            OCA/H               A           B           Cc           D         Distance (BRM)      FAF      5D       4D       3D      2.5D
+uw
+[ag
+iL                                                                Altitude (Height     1900 | 1840 | 1525 | 1210 | 1050
+2        Straight - in                    41050 (460)                   itude (Height) | (4340) | (1250) | (935) | (620) | (460)
+<         approach
+At                                                              Ground speed| knot | 70    90 | 100 | 120 | 140 | 160
+oO
+Zz
+ Circling (OCH AAL) | 1100 (510)         1300 (710) Rate or scent tmin | 369 | 474 | 527 | 632 | 737 | 843

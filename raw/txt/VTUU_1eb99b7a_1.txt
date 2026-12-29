@@ -1,0 +1,56 @@
+INSTRUMENT                    AERODROME ELEV 411 FT                                                                               UBON RATCHATHANI /
+APPROACH                        HEIGHT RELATED TO                                                                               Ubon Ratchathani (VTUU)
+CHART - ICAO                  THR RWY05 - ELEV 411 FT                                                                                       RNP RWY05
+
+
+
+
+    TABULAR DESCRIPTION
+
+     RNP RWY05
+
+
+      Serial       Path                                            Course         Magnetic    Distance     Turn      Altitude   Speed   VPA/       Navigation
+                              Waypoint Identifier     Flyover
+     Number      Descriptor                                        °M(°T)         Variation     (NM)     Direction     (FT)      (KT)   RDH       Specification
+
+       010             IF        (IAF) AREVU              -           -             +1.2         -           -        -5000       -        -       RNP APCH
+       020             TF         (IF) ARARA              -     143°(141.4°)        +1.2        7.0          -       +3000      -230       -       RNP APCH
+
+
+       010             IF        (IAF) TOGOK              -           -             +1.2         -           -        -7000       -        -       RNP APCH
+       020             TF         (IF) ARARA              -     102°(100.4°)        +1.2        12.0         -       +3000      -230       -       RNP APCH
+
+
+       010             IF         (IAF) GOPVI             -           -             +1.2         -           -        -7000       -        -       RNP APCH
+       020             TF         (IF) ARARA              -     087°(086.0°)        +1.2        11.1         -       +3000      -230       -       RNP APCH
+
+
+       010             IF        (IAF) SADUP              -           -             +1.2         -           -       +5000        -        -       RNP APCH
+       020             TF         (IF) ARARA              -     323°(321.5°)        +1.2        8.0          -       +3000      -230       -       RNP APCH
+
+
+       010             IF         (IF) ARARA              -           -             +1.2         -           -       +3000      -230       -       RNP APCH
+       020             TF         (FAF) SAPIL             -     053°(051.5°)        +1.2        5.0          -       @2000        -        -       RNP APCH
+       030             TF     (MAPt @THR05) UU050        Y      053°(051.5°)        +1.2        4.9          -        @461        -     -3.0/50    RNP APCH
+       040             CA              -                  -     053°(051.5°)        +1.2         -           -       +1500        -        -       RNP APCH
+       050             DF         (IF) ARARA              -           -             +1.2         -          L        +3000      -210       -       RNP APCH
+       060             HM         (IF) ARARA             Y      053°(051.5°)        +1.2      1 minute      R        +3000      -230       -       RNP APCH
+
+
+
+
+    WAYPOINT LIST
+
+     RNP RWY05
+
+
+      Waypoint Identifier                             Coordinates
+             ARARA                         15° 08' 21.24'' N 104° 43' 31.30'' E
+             AREVU                         15° 13' 50.98'' N 104° 39' 00.56'' E
+             GOPVI                         15° 07' 35.15'' N 104° 32' 07.43'' E
+             SADUP                         15° 02' 04.20'' N 104° 48' 40.50'' E
+               SAPIL                       15° 11' 30.25'' N 104° 47' 35.60'' E
+             TOGOK                         15° 10' 31.60'' N 104° 31' 19.04'' E
+             UU050                         15° 14' 34.17'' N 104° 51' 33.53'' E
+

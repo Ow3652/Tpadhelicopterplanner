@@ -1,0 +1,55 @@
+STANDARD DEPARTURE CHART -                          LAMPANG / Lampang (VTCL)
+INSTRUMENT (SID) - ICAO                                         RNAV RWY36
+
+                                                          IGNAX1C KABMU1C
+                                                          OMDIL1C OTBAD1C
+                                                                  VENAG1C
+
+
+
+
+        WAYPOINT LIST
+
+
+
+
+                                      NO CIRCLING
+
+
+                             177°
+
+
+
+
+                               357°
+
+#OCR
+STANDARD DEPARTURE CHART - LAMPANG / Lampang (VTCL)
+INSTRUMENT (SID) - ICAO RNAV RWY36
+IGNAX1C KABMU1C
+OMDIL1C OTBAD1C
+VENAG1C
+WAYPOINT LIST
+ee
+D NO CIRCLING
+
+#OCR2
+STANDARD DEPARTURE CHART -                                                                                 LAMPANG / Lampang (VTCL)
+INSTRUMENT (SID) - ICAO                                                                                                                        RNAV RWY36
+IGNAX1C KABMU1C
+OMDIL1C OTBAD1C
+VENAG1C
+WAYPOINT LIST
+RNP RWY36
+Waypoint Identifier                  Coordinates
+DER RWY36        18° 16' 41.85" N 099° 30' 12.82" E
+BIXEB           18° 13' 31.99" N 099° 44' 29.79" E
+IGNAX            17° 51' 43.51" N 099° 33' 39.45" E
+IGNUM           18° 00' 19.42" N_ 099° 38' 43.93" E
+KABMU            18° 27' 38.58" N 099° 32' 47.05" E
+MEBGO          18° 21'17.83" N 099° 29' 49.67" E
+OMDIL            18° 11'06.76" N 099° 55' 46.23" E
+OTBAD           18° 15' 14.17" NN 099° 56' 22.32" E
+PEDKA           18° 22'01.72"N 099° 43' 28.66" E
+VENAG            17° 54 11.39" N 099° 41' 57.78" E
+o           NO CIRCLING

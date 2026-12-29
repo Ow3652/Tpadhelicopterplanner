@@ -1,0 +1,92 @@
+INSTRUMENT                AERODROME ELEV 148 FT                                                            PHITSANULOK / Phitsanulok (VTPP)
+APPROACH                    HEIGHT RELATED TO
+CHART - ICAO              THR RWY32 - ELEV 148 FT                                                                                      RNP RWY32
+
+
+
+TABULAR DESCRIPTION (1)
+
+RNP RWY32
+
+  Serial     Path                                         Course        Magnetic    Distance     Turn        Altitude   Speed   VPA/     Navigation
+                        Waypoint Identifier   Flyover
+ Number    Descriptor                                     ° M (° T)     Variation    (NM)      Direction       (FT)      (KT)   TCH     Specification
+
+   010         IF          (IAF) GOKON           -            -           +1.1         -           -          -8000       -      -       RNP APCH
+
+   020        TF              PP324              -      253° (251.7°)     +1.1        10.0         -          +5000       -      -       RNP APCH
+
+   030        TF           (IF) PUGAN            -      253° (251.7°)     +1.1        13.5         -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF          (IAF) REMER           -            -           +1.1         -           -          -8000       -      -       RNP APCH
+
+   020        TF             ELBAX               -      216° (214.8°)     +1.1        24.0         -          +5000       -      -       RNP APCH
+
+   030        TF           (IF) PUGAN            -      235° (234.0°)     +1.1        7.0          -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF          (IAF) GOSTA           -            -           +1.1         -           -          +9000       -      -       RNP APCH
+
+   020        TF              PP323              -      183° (182.3°)     +1.1        23.3         -          +9000       -      -       RNP APCH
+
+   030        TF             ELBAX               -      145° (143.9°)     +1.1        15.8         -          +5000       -      -       RNP APCH
+
+   040        TF           (IF) PUGAN            -      235° (234.0°)     +1.1        7.0          -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF          (IAF) NIROP           -            -           +1.1         -           -          +9000       -      -       RNP APCH
+
+   020        TF              PP323              -      166° (164.5°)     +1.1        24.4         -          +9000       -      -       RNP APCH
+
+   030        TF             ELBAX               -      145° (143.9°)     +1.1        15.8         -          +5000       -      -       RNP APCH
+
+   040        TF           (IF) PUGAN            -      235° (234.0°)     +1.1        7.0          -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF          (IAF) POLOB           -            -           +1.1         -           -          +9000       -      -       RNP APCH
+
+   020        TF              PP323              -      141° (139.8°)     +1.1        26.8         -          +9000       -      -       RNP APCH
+
+   030        TF             ELBAX               -      145° (143.9°)     +1.1        15.8         -          +5000       -      -       RNP APCH
+
+   040        TF           (IF) PUGAN            -      235° (234.0°)     +1.1        7.0          -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF           (IAF) PIBIK          -            -           +1.1         -           -          +9000       -      -       RNP APCH
+
+   020        TF              PP323              -      134° (133.0°)     +1.1        27.6         -          +9000       -      -       RNP APCH
+
+   030        TF             ELBAX               -      145° (143.9°)     +1.1        15.8         -          +5000       -      -       RNP APCH
+
+   040        TF           (IF) PUGAN            -      235° (234.0°)     +1.1        7.0          -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF          (IAF) IGPOP           -            -           +1.1         -           -          +9000       -      -       RNP APCH
+
+   020        TF              PP322              -      106° (104.7°)     +1.1        22.4         -          +9000       -      -       RNP APCH
+
+   030        TF             OLRER               -      145° (143.9°)     +1.1        15.8         -          +5000       -      -       RNP APCH
+
+   040        TF           (IF) PUGAN            -      055° (053.9°)     +1.1        7.0          -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF          (IAF) PIBAN           -            -           +1.1         -           -          -9000       -      -       RNP APCH
+
+   020        TF             OLRER               -      070° (068.9°)     +1.1        22.8         -          +5000       -      -       RNP APCH
+
+   030        TF           (IF) PUGAN            -      055° (053.9°)     +1.1        7.0          -          +3200      -230    -       RNP APCH
+
+
+
+   010         IF          (IAF) PEBLI           -            -           +1.1         -           -          -9000       -      -       RNP APCH
+
+   020        TF           (IF) PUGAN            -      022° (021.0°)     +1.1        20.8         -          +3200      -230    -       RNP APCH
+

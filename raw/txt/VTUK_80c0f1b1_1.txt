@@ -1,0 +1,103 @@
+                   INSTRUMENT       AERODROME ELEV 681 FT         KHON KAEN /
+                   APPROACH          HEIGHTS RELATED TO       Khon Kaen (VTUK)
+                   CHART - ICAO     THR RWY21 - ELEV 671 FT
+                                                                   RNP RWY21
+
+
+
+
+                       TABULAR DESCRIPTION
+
+
+
+
+CHANGE: REVISED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 681 FT KHON KAEN /
+APPROACH HEIGHTS RELATED TO Khon Kaen (VTUK)
+CHART - ICAO THR RWY21 - ELEV 671 FT
+6 RNP RWY21
+TABULAR DESCRIPTION
+RNP RWY21
+Serial Path Course Magnetic] Distance] Turn | Altitude | Speed | VPA/| Navigation
+Waypoint Identifier Flyover
+Number | Descriptor °M(°T)  |Variation| (NM) |Direction| (FT) (KT) | TCH | Specification
+camenmer | = || eso = |= imo] =| - | mares
+com |= [mien 10 | see | [aon || | mare
+sew [= [ewes | via [er [= [som [= [= [raves
+ee ee eee
+ee ee ed ee
+caso | = [awame | via wa [ [som [= | - [mares
+sua |= fawieway | vio [ veo [= [som [=| = | raves
+Too [oe [mace |= [away | si0[ 70 |< [sso] = |= | anon
+woe | [ete [= [= | tom [=| [mane
+maser | [arama ie | wa | [oswo) - | - [waren
+women [eof = | = | ame |= |= [anes
+wae |= | eaeiey | vs0 [es | - [vawo| — | - [maven
+cmon | [fete f= | an [| | arc
+wo [= [oswteseey [10 | 70 | - |eamoo[ =| | rowares
+owes [= [eevee [10 | ve | - | somo | | | romanen
+Toe [we [mace = [rari [sie [70 [= [sso | [= [aren
+was [= [- sve) - | = [wo] = |= [wanes
+eanuvees | - [awarzey | eso [ 0 | - ame] | = | marc
+no ee oe ee
+wace |= [aweas ie [ | ¢ [vawe| — | [wearer
+Toe [we | wma scare) | +10 [rmt| | ven [| - | rae
+a
+Ww
+2)
+Ss
+Ww
+[ag
+uw
+O
+Zz
+<x
+I
+Oo
+
+#OCR2
+INSTRUMENT          AERODROME ELEV 681 FT                                                  KHON KAEN /
+APPROACH               HEIGHTS RELATED TO                                                   Khon Kaen (VTUK)
+CHART - ICAO         THR RWY21 - ELEV 671 FT
+6                                                                                      RNP RWY21
+TABULAR DESCRIPTION
+RNP RWY21
+Serial      Path                                           Course     Magnetic Distance Turn Altitude Speed VPA/ Navigation
+Waypoint Identifier       Flyover
+Number | Descriptor                                               °M(°T) Variation (NM) Direction (FT)      (KT) TCH Specification
+010    |     IF             (IAF) EMRUT             -             -           +1.0       -         -      +11000      -        -     RNP APCH
+020     |     TF                   AGIMI                   -        036°(035.1°)     +1.0      33.8         -        +8000        -         -      RNP APCH
+030     |     TF                  SUSMI                   -        034°(032.9°)     +1.0       8.7         -        -5000        -         -      RNP APCH
+040         TF             (IF) ELGEV              -       304°(302.9°)    +1.0      7.0        -       +3400       -        -     RNP APCH
+010    |     IF             (IAF) SEDNO             -             -           +1.0       -         -       -7000       -        -     RNP APCH
+020     |     TF                  EGISO                  -        319°(318.4°)     +1.0      11.8         -        -6000        -         -      RNP APCH
+030     |     TF                  SUSMI                   -        319°(318.4°)     +1.0      12.0        -        -5000        -         -      RNP APCH
+040    |     TF              (IF) ELGEV             -       304°(302.9°)    +1.0      7.0        -       +3400       -        -     RNP APCH
+010     |      IF               (IAF) AKRET               -               -            +1.0        -           -        -7000        -         -      RNP APCH
+020    |     TF             (IF) ELGEV              -       267°(265.8°)    +1.0     13.8       -       +3400       -        -     RNP APCH
+010     |      IF                (IAF) ALGIT               -               -            +1.0        -           -        -7000        -         -      RNP APCH
+020    |     TF             (IF) ELGEV              -       153°(151.8°)    +1.0     15.5       -       +3400       -        -     RNP APCH
+010    |     IF             (IAF) ONUVI              -             -           +1.0       -         -       +9000       -        -     RNP APCH
+020     |     TF                  MAKVO                  -        064°(064.9°)     +1.0       7.0         -       @s8000       -         -      RNP APCH
+030     |     TF                   ONIBU                  -        064°(062.9°)     +1.0      16.2         -        -5000        -         -      RNP APCH
+040    |     TF             (IF) ELGEV              -       124°(122.9°)    +1.0      7.0        -       +3400       -        -     RNP APCH
+010    |     IF             (IF) ELGEV              -             -           +1.0       -         -       +3400       -        -     RNP APCH
+020    |     TF             (FAF) UK621              -       214°(212.9°)     +1.0      7.0        -      @2500      -        -     RNP APCH
+030    |     TF       (MAPt @ THR21) UK721       Y      214°(212.9°)     +1.0      5.6        -       @721       -     -3.0/50 RNP APCH
+040     |     CA                      -                      -               -            +1.0        -           -        +1500        -         -      RNP APCH
+050    |     DF             (IF) ELGEV              -       214°(212.9°)    +1.0       -         L      +3400       -        -     RNP APCH
+060    |    HM            (IF) ELGEV             Y      214°(212.9°)    +1.0 1 minute     R      +3400      -        -     RNP APCH
+a
+Ww
+2)
+Ss
+Ww
+[ag
+uw
+O
+Zz
+<x
+I
+oO

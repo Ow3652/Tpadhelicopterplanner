@@ -1,0 +1,159 @@
+                           INSTRUMENT                                   AERODROME ELEV 451 FT                                                                                APP : 125.4                                                                   ROI ET / Roi Et (VTUV)
+                           APPROACH                                      HEIGHTS RELATED TO                                                                                  TWR : 119.75 , 236.6
+                           CHART - ICAO                                 THR RWY36 - ELEV 451 FT                                                                              ATIS : 128.275
+                                                                                                                                                                                                                                                                                          RNP RWY36
+
+
+                            NOT TO SCALE
+                                          DOTUS                                    R4
+                                                                                                                                    ELEV, ALT AND HGT IN FEET
+                                                                                                                                    DIST IN NM
+                             SEDNO ALT 8000
+                                                                                      70
+                                                                                         /W                                         BRG ARE MAG
+                                                                                                  Y2
+                                                                                                    1                                                         568                                     RNP APCH
+                            ALT 8000                                                            4/                                  VAR 1° 2' W (2025)
+                                                                                         ° T)
+                                                                                                                                                                                                                                             UV303                                           °   T)
+                                                                                                                                                                                                                                                                                          5.1
+                                                                  168°M            (166.8
+                                       W5                       19.3                                                                ANNUAL CHANGE 0° 1' E                                                                                                                           (24
+                                         /Y2                                                                                                                                                                                                ALT 8000                                         °
+                                            2
+                                                 (1 1
+                                                                 N
+                                                                                                                                                                                                             676                                                                          246NM
+                                                        0 .4°                                                                  R4                                                                                                                                                            1
+                                                                                                                                                                                                                                                                                          14.
+                                                 111 T)                                                                             70                                                       Missed Approach                                                                                      RURAR
+                                               1 5.
+                                                  4
+                                                    °                                                                               /W
+                                                      NM
+                                                                                                 UV301                                                                                       MAX IAS 200 KT                                                                                       ALT 8000
+                                                                                                                                         21
+                                                                                                ALT 8000                              4/Y
+                                                                                                                                                                                                                                                                                      NOT TO SCALE
+   16°                                                                                                                                                                                                 60
+                                                                                                                       W5
+                                                                                                                            /Y 2                                                                  B4
+   10'                                                                                                                          2
+    N                                                                 (182.4° T)   183°  9.0 NM
+                                                                                                                                                                                                                                                   (182.5° T)
+                                                                                                                                                                              (MAPt)
+                                                                                                                                                                              UV306                                                                             184° 10.9 NM
+
+                                                                                                                                                                                                                               10 N M
+                                        535
+                                                                637                                                                                                           617
+                                                                                                                                                                             (166)
+                                                                                                                                                  004°    4.1 NM
+                                                UV302
+                                                                                                                                                                                                                                                                            UV304
+                                               ALT 6000
+                                                                                                                                                                                                                                                                           ALT 6000
+                                                584                                                                                                                              (FAF)            R4                                                                       640
+
+                                                                 (182.4° T)
+                                      VT D77                                                                                                                                     UV305                 70
+                                                                              183°    7.0 NM
+                                                                                                                                                                                                            /W
+                                                                                                                                                                                                                                              (182.5° T)
+   16°
+                                                                                                                                                                                                                                                           184°   7.0 NM
+                                                                                                                                                                                ALT 1800                         4/
+                                                                                                                                                     (002.5° T)
+                                     ALT 6000
+                                                                                                                60                                                                                                    W
+   00'                                 GND                                                                B4                (IF)                            004°    6.3 NM
+                                                                                                                                                                                                                          5/
+                                                                                                                                                                                                                               Y2
+    N                                                                                                                     BEPSI                                                                                                  1/
+                                                                                                                                                                                                                                   Y2
+                                                                                                           657           ALT 3000                                                                                                    2
+                                                                                                                                                                                                                                                                            KATBU
+                                                554                                                                    MAX IAS 230 KT
+                                                                                                                                                                             (3
+                                                                                                                                                                               13
+                                                                                                                                                                                                                 742                                                       ALT 5000
+                                                                                                                                                                                                                                   )
+                                                                                                                                                                                      184°
+                                                                                                          (11                                                                    .8                                              °T
+                                                            ATNOD                                               9.
+                                                                                                                                                                           3 ° T)                                         2. 5
+                                                                                                          1 7° T)                           0 3.7°                      7. 15
+                                                                                                                                                                                                                  (24        34°
+                                                                                                        10 21°                                                                                                            24 1 N M
+                                                           ALT 5000                                                                      7. 45 T)                             °
+                                                                                                                                                             004°
+                                                                                                          .6                                                              0
+                                                                                                                                             NM °
+                                                                                                           NM                        (0                                       N                                                  .
+                                                                                                                                        4  0                                   M                                           10
+                            BODUR                                                                                                                                                                                                                                                                R4
+                                                                                                                                                                                                                                                                                                     7
+                            ALT 8000      60                                  (083.9° T)
+                                                                                                                                                                                                                                                                                                 / Y 0/ W
+                                        B4                                                                                                                                                                                           (279.8°
+                                                                                                                                                                                                                                             T)
+                                                                                                                                                                                                                                                                                                    21 4
+                                                                                                                                                                                                                                                                                                       /Y /W
+                                                                                   085°                                                                                                                                               281°
+                                                                                                                                                                                                                                                                                                         22 5
+
+                                                                               18.9 NM                                                (IAF)                                                 (IAF)                                18.8 N
+                                                                                                                                                                                                                                       M
+                                                                                                                                     TEROX                                                 AGIRO
+                                                                                                                   0 3.7°
+                                                                                                                13 45 T)
+                            NOT TO SCALE                                                                   (0                       ALT 4000                                              ALT 4000
+                                                                                                   W3                  M
+                                                                                                                     N °
+                                                                                                             4
+                                                                                                     8            .9              MAX IAS 230 KT                                      MAX IAS 230 KT                                                                                        ENTEK
+                                                                                                                                                                                                                                 VT D44
+                                0°                                                                                                                                                                                                   FL 200                                                ALT 8000
+                              15                                                                                                                                                                                                      GND
+                                       2400                                                                                                   HOLDING                                                                                                                                 NOT TO SCALE
+                                                                                                                                            MNM ALT 3000
+                                          30                                                                                                    1 MIN                                                                                               SCALE                           1 :          500 000
+                              1800           0°
+                                                                                                                                            MAX IAS 230 KT                            Baro-VNAV not authorized                                       0                         5                 10      KM
+                                                                                    ANKID                                                                                                   below +10°C
+                                                                                                                                                                                                                                                     0           1         2    3     4      5           NM
+                               MSA 25 NM                                           ALT 8000
+                                 ARP
+
+                                               103° 30' E                                                             103° 40' E                                                 103° 50' E                                                104° 00' E
+                                                                                                                                                                                (MAPt)
+                                                                           (IF)                                             (FAF)                                              LNAV only                                                MISSED APPROACH :
+                                                                          BEPSI                                             UV305                                               UV306                                                   No turn before MAPt.
+                                                                                                                                                                                                                                        Speed restricted to
+                                                         3000                                                         1800
+                                                                                                                                                                                                                                        MAX IAS 200 KT until after turn.
+                                                        (2549)                                                       (1349)
+                                                                                                                                                                                                                                        Climb on track 004° to 1500 FT,
+                                RDH 50 FT                                                                004°                                                                                                                           then turn right direct to BEPSI
+                                                                                                                                     5.2%
+                                                                                                                                            (3.0                                                                                        at minimum 3000 FT and
+                                TA 11000                                                                                                 00 4° °)
+                                                                                                                                                                                                                                        hold or as directed by ATC.
+                                                                                                          1200                                                                                 004°
+                               ELEV 451 FT                                                                                                         OCA
+                              (THR RWY36)                                                                   6.3                             2.6                               1.5
+                                                                                   10.4                                       4.1                                 1.5                 0           NM FM THR
+
+
+
+
+CHANGE: MAG VAR. COURSE.
+                                     OCA/H                                              A                       B             C              D                     NM to NEXT WPT                            FAF                        4 NM                     3 NM                2 NM 1.5 NM
+                                                                                                                                                                                                             1800   1765                                         1450                1135                970
+                                LNAV/VNAV                                                                        800 (349)                                           Altitude (Height)
+                                                                                                                                                                                                            (1349) (1314)                                        (999)               (684)              (519)
+
+                                     LNAV                                                                        970 (519)                                        Ground Speed                 knot          70                       90            100                        120          140           160
+                                                                                                                                                              Rate of Descent
+                             Circling (OCH AAL)                                                                 1200 (749)                                    FAF-MAPt 5.2% ft/min                          369                      474            527                        632          737            843
+

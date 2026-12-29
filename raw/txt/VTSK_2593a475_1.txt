@@ -1,0 +1,64 @@
+                   RNP RWY08
+
+
+                    Serial       Path                                         Course         Magnetic    Distance     Turn      Altitude   Speed   VPA/    Navigation
+                                            Waypoint Identifier   Flyover
+                    Number     Descriptor                                     ° M (° T)      Variation    (NM)      Direction    (FT)       (KT)   TCH    Specification
+
+                     010             IF        PATAA (IAF)           -            -           + 0.2         -           -       @3500        -      -      RNP APCH
+
+                     020             TF         AMPIO (IF)           -      176°(176.1°)      + 0.2        7.0          -       @2700        -      -      RNP APCH
+
+
+
+                     010             IF        BOODU (IAF)           -            -           + 0.2         -           -       @5000        -      -      RNP APCH
+
+                     020             TF         AMPIO (IF)           -      115°(114.5°)      + 0.2        11.7         -       @2700        -      -      RNP APCH
+
+
+
+                     010             IF        TARNY (IAF)           -            -           + 0.2         -           -       @5000        -      -      RNP APCH
+
+                     020             TF         AMPIO (IF)           -      356°(356.2°)      + 0.2        10.0         -       @2700        -      -      RNP APCH
+
+
+
+                     010             IF         AMPIO (IF)           -            -           + 0.2         -           -       @2700        -      -      RNP APCH
+
+                     020             TF       PANWF (FAF)            -      086°(086.2°)      + 0.2        6.1          -       @1400        -      -      RNP APCH
+
+                     030             TF       PAN08 (MAPt)          Y       086°(086.2°)      + 0.2        3.9          -        @750        -      -      RNP APCH
+
+                     040             CA              -               -      086°(086.2°)      + 0.2         -           -       + 2000       -      -      RNP APCH
+
+                     050             DF        PATAA (IAF)           -            -           + 0.2         -          L        + 3500       -      -      RNP APCH
+
+                     060             HM        PATAA (IAF)          Y       176°(176.1°)      + 0.2      1 minute      L        + 3500     - 230    -      RNP APCH
+
+
+
+
+                   RNP RWY08
+
+
+
+                     Waypoint Identifier                      Coordinates
+
+
+                             PATAA             06° 53' 26.76" N          100° 58' 19.94" E
+
+                             BOODU             06° 51' 17.61" N          100° 48' 07.49" E
+
+                             TARNY             06° 36' 24.20" N          100° 59' 28.85" E
+
+                             AMPIO             06° 46' 25.71" N          100° 58' 48.33" E
+
+                             PANWF             06° 46' 50.39" N          101° 04' 55.39" E
+
+                      PAN08 (THR 08)           06° 47' 06.12" N          101° 08' 50.08" E
+
+
+
+
+CHANGE : COURSE.
+

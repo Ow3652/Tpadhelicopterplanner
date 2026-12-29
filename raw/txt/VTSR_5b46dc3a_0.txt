@@ -1,0 +1,162 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT APP : 125.1 RANONG / Ranong (VTSR)
+APPROACH HEIGHTS RELATED TO TWR : 122.25 , 236.6
+CHART -ICAO_ ~—- THR RWY02 - ELEV 40 FT ATIS : 126.475 VOR RWY02
+y Y
+, SR002 a 4700
+ELEV, ALT AND HGT IN FEET Missed Approach R-009 / 5.0 D RAN
+DIST IN NM MAX IAS 210 KT ALT 2000 ~<—270°
+BRG ARE MAG Li MAX IAS 170 KT }
+VAR 0° 30' W (2025) X74 wes / 5700
+ANNUAL CHANGE 0° 2'E / ¢ §
+09° Va a ° MSA 25 NM
+Ve ° 2085
+50' fi e ® RAN
+1345 Ss (IAF) a
+N 4 ge P94 1655 » ALT 6000 SME
+° RANONG REQUIRED
+2927 VOR/DME
+113.4 MHz
+5 CH81X e VT D59
+90\ RAN om Area
+yr 08 A =° UNL
+99 GND
+09 SOE! 2 eS
+40' annie A: % * 5199
+N n° p e
+ol Vv 507
+%® (FAF)
+UNE) ~ SRO26
+SUDEX // % &&  -° R-203/7.6 D RAN *2541 (IAF)
+R-251/17.0DRAN © y We 2
+ALT 5000 NG 73 ALT 2300 wh
+— y, ss R-140 / 17.0 D RAN
+/ oe ALT 7000 ¢
+Turn Initiation v4 ec 2510
+09° within 13.0D RAN vA a : e
+' / « 2100
+30 ;
+N / ; SRO28 +
+(IF) SR027 R-165 / 15.0 D RAN Z,
+L MY, BUGLI ol, R-180 / 15.0 D RAN % ALT 7000
+Y R-203 / 13.0 D RAN S B ALT 5500 MAX IAS 200 KT
+Andaman Sea aie "> Saehe ert
+MAX IAS 200 KT ?
+(IAF) \ ~ a
+; ADLIX 3
+ne R-190 / 22.1 D RAN j i 2362
+N SCALE 1 : 500 000 ALT 600g ~>
+0 8 10 KM
+pL tiiit i Fi J
+012 3 4 5 6 5 4
+val as P ait
+098° 10'E 098° 20'E 098° 30'E 098° 40'E 098° 50'E
+(IF) (FAF) (MAPt)
+BUGLI SR026 SRO003 SR002 MISSED APPROACH :
+No turn before MAPt.
+Speed restricted to
+VOR/DME MAX IAS 170 KT until after turn.
+3500 h RAN At MAPt, turn left climb to intercept
+3300 R-009 RAN VOR and proceed to
+023¢ =— ~~ SRO02 at minimum 2000 FT,
+\ 5.20, 1000 yy Then turn left to intercept outbound
+TA 11000 02302 \ 009 aT R-251 and proceed to SUDEX at
+° | | 5000 FT and hold or as directed by
+2300 + ATC.
+ELEV 40 FT OCA
+(THR RWY02) ed
+13.0 7.6 35 21 060 5.0 DME FM VOR/DME
+12.4 7.0 29 15 O NM FM THR
+L OCAJH A B Cc D | Distance (RAN) | FAF | 7D | 6D | 5D | 4D | 35D
+<
+<= . . . : 2300 2110 1795 1480 1165 1000
+oO — *
+a Apa ach 1000 (960) Altitude (Height) | (9560) | (2070) | (1755) | (1440) | (1125) | (960)
+2 Ground Speed knot 70 90 100 | 120 | 140 | 160
+Lu + +
+Circling (OCH AAL R f D n .
+if 9( ) NOT AUTHORIZED ae en ftimin) 369 | 474 | 527 | 632 | 737 | 843
+O
+2 NOTE: * OCA/H 560 (520) FT of VOR procedure can be achieved for all aircraft categories
+5 which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT            APP : 125.1                    RANONG / Ranong (VTSR)
+APPROACH         HEIGHTS RELATED TO               TWR : 122.25 , 236.6
+CHART -ICAO_ ~—- THR RWY02 - ELEV 40 FT              ATIS : 126.475                                     VOR RWY02
+                                                                                    SR002                    ™       4700
+ELEV, ALT AND HGT IN FEET              Missed Approach                R-009 / 5.0 D RAN
+DIST IN NM                                      MAX IAS 210 KT                        ALT 2000              Pa                         —<—270"
+BRG ARE MAG                                                         =       MAX IAS 170 KT                                      }
+VAR 0° 30' W (2025)                                                              X74                         wes                    / 5700
+ANNUAL CHANGE 0° 2'E                                                             /                     ¢                         §
+09°                                                                          Va                    AN        °                                            MSA 25 NM
+°           2085
+50'                                                                             e        ®                                                   RAN
+e                           8                    (IAF) 4
+1345
+N                                              12                 P +4 1655 » ALT 6000                  SME
+°       RANONG                    REQUIRED
+2927       VOR/DME
+113.4 MHz
+CH81X                       VT D59
+90\                                                                                                     RAN om”                      Area
+7 000                                                            f                                     =<                      UNL
+99                                                      ND
+09°               KY "rtNag vay                     2                    gy           3                                      S
+40'                nh?                               D          4                       3199
+N                   ov                                           507
+(IAF)        %N   (FAF)
+suDEx//                       SS - R2   v7.6 D RAN                ..         IAF
+R-251/17.0DRAN 2 |            gs        703 17-6 DI                    eae
+ALT 5000              »   /                    oe                ALT 2300                                    U
+—               y,                                                       ss           R-140 / 17.0 D RAN
+/                                        oe                     ALT 7000 ¢
+Turn Initiation              VA                           ec                                       2510
+09°                                      within 13.0D RAN            vA                                a                            .               e
+'                                                             /                                                          x          2100
+30                                                             y,
+N                                                            /                                        ;         SRO28 &
+(IF)                       SR027             R-165 / 15.0 D RAN
+_    WY,                         BUGLI        ol, R-180/15.0DRAN \,     ALT 7000
+Qi                         R-203 / 13.0 D RAN S a        ALT 5500            ‘MAX IAS 200 KT
+Andaman Sea                                  ALT 3500        2,°     RAS IAS 200m
+MAX IAS 200 KT                             ?
+(IAF)                           ~             a
+;                                                       ADLIX                                                                        Fl
+ne                                        R-190 / 22.1 D RAN         j              i                             2362
+N               SCALE 1 : 500 000                                     ALT 600g                 ~e                 .
+0        5        10 KM                                                                         ¥)
+En                a
+012 3 4 5 6                                                                                      4
+vai             :   >          AS /
+098° 10'E                 098° 20'E                 098° 30'E                 098° 40'E                 098° 50'E
+(IF)                         (FAF)                (MAPt)
+BUGLI                              SR026                    SRO003                                  SR002 MISSED APPROACH :
+No turn before MAPt.
+Speed restricted to
+VOR/DME                           MAX IAS 170 KT until after turn.
+3500 h                                                    RAN                           At MAPt, turn left climb to intercept
+0            3300                                                                       R-009 RAN VOR and proceed to
+23°        —                                                           ~~      SRO002 at minimum 2000 FT,
+\      5.20,       1000                                            yy      Then turn left to intercept outbound
+2 (3.0%)                              -_—          R-251 and proceed to SUDEX at
+TA 11000                                       023°?       R009       a                 5000 FT and hold or as directed b
+SoS                     and hold or as directed by
+2300                       +                                      ATC.
+ELEV 40 FT                                              OCA
+(THR RWY02)
+13.0                            7.6              35 21 060                     5.0      DME FM VOR/DME
+12.4                           7.0              29 15      0                                 NM FM THR
+L           OCAJH          A       B       Cc       D Distance (RAN) | FAF | 7D | 6D | 5D | 4D | 35D
+<
+<=                     .      .                                                                     .              :            2300       2110       1795       1480       1165       1000
+oO                    —                                   *
+a            Apa ach                    1000 (960)                 Altitude (Height) | (9560) | (2070) | (1755) | (1440) | (1125) | (960)
+2                                                                                      Ground Speed      knot      70       90       100 | 120 | 140 | 160
+Lu        +   +
+Circling (OCH AAL                                           R      f D      n         .
+if             9(           )          NOT AUTHORIZED             ae en ftimin) 369 | 474 | 527 | 632 | 737 | 843
+2      NOTE: * OCA/H 560 (520) FT of VOR procedure can be achieved for all aircraft categories
+a               which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.

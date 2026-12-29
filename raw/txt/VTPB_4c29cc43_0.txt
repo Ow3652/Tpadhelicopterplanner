@@ -1,0 +1,127 @@
+                            INSTRUMENT                  AERODROME ELEV 450 FT                                                                                          PHETCHABUN / Phetchabun (VTPB)
+                                                                                                                   APP :           126.7
+                            APPROACH                     HEIGHTS RELATED TO                                        TWR :           122.3 , 236.6
+                            CHART-ICAO                  THR RWY36 - ELEV 449 FT                                                                                                                  RNAV (GNSS) RWY36
+                  ° ,--,----.--------.-----....--------------,--,--,------------.----.---------.-,--..-----,
+17
+                                                                                 �                                                                                                                                          �
+ 00
+  N                               ELE , Al , ND HGT IN F ,
+                                  DIST IN NM                                                                                                                                           • 2789
+                                  BRG AREMAG
+
+                                                                                                                                   --- '
+                                                                                                                                                                                                             • 3320
+                                  VAR 0.76 ° W (2016)
+                                  ANNUAL CHANGE 0.00 ° E
+                                                                                                                           /
+                                                                                                                               /   .         �
+                                                                                                                                             . \
+                                                                                                                       I                              \
+
+                                                                                                                    t _.-_.-
+                                                                                                                      / ALT..-1500 _.                                                                                       •
+16°                                                                                          •                                                            \
+50'                                                                                          2739                                                          I                                                                3297
+                                                                                                                                     .                      \
+N                                                                                                                           I .:                                                      2897 •
+                                                                                                                                                             I
+
+
+
+                                                                                                                                                           l
+                                                                                                                            I . .                             I
+                                                                                                                  .
+                                                                                                                                                                       EMREX
+                                                                                                                  600_         : _.·
+                                                                                                                 (151)"-
+                                                                                                                              ·.
+                                                                                                                               _                                  MAX IAS 220 KT
+                                                                                  ••. . • .. . .
+                                                                                      2789       • · • · • · · - . . � c. _  •   THR36
+                                                                                                               .
+                                                                                                                   • • I .·"(MAF>t)
+                                                                                                                             ·
+                                                                                                                                   ........ I ....... ;;' ....................
+                                                                                                                                                        I                   ;z                   •
+                                                                                                                                                      � I
+                                                                                                                                                                                                                             •
+                                                                                                                                                                                                 3652
+                                                                                                                                                      f- I::::;
+
+                                                                                                                                                          ro��
+                                                                                                                                                      ;;co�
+                                                                                                                                                      O      O    Z
+                                                                                                                                                                                                                             2871
+16°                                                                                                                                                                                    •3583
+40'                                                                                                                                                   :S-1
+N
+
+
+
+                                                                                                                                                                                                      3104
+                                                                                                                                                                                                           •
+                                                                                                                                                                                                                  •4085
+
+16 °                                                                                                                                                                                             •4298
+30'
+N
+                                                                                                                                                              MAX IAS 230 KT
+                                                                                                                                                                                                                  3530
+                                                                                                                                                                                                                       •
+
+
+                                                                                                                                                                  .2241                        3786
+                                                                                                                                                                                                      •
+                                                                                                                                                                                       SCALE 1 : 500 000
+                                                                                                                                                                                                                                  3907
+16 °                                                                                                                                                                                    0       5      10 KM                      •
+                                        Area2                                                                                                                                           11 I I I I I I I I I I
+20'                                                                                                                                                                                    1, 1 r 1 1 1 1
+                                         UNL                                                                                                                                           1 0 1 2 3 4 5                   NM
+N
+
+                                100° 50' E                   101° 00' E                                 101° 10' E                                            101° 20' E                                  101° 30' E
+                                                                                                                THR36
+                                                LUKTO                     PB036                                  MAPt                                    MISSED APPROACH:
+                                                  IF                       FAF                                LNAV only                                  No turn before MApt.
+                                                                                                                                                         Speed restricted to
+                                          3800
+                                         (3351 \                  2200                                                                                   MAX IAS 200 KT until after turn.
+                                                                 (1751)                                                                                  Climb on track 001° to 1500 FT,
+                                                         001 0            ""                                                                             then turn right direct to EMREX.
+                             IRDH 50 FTI                                                                                                                 Continue to EKVIP at 6000 FT
+
+                             I TA 11000 I                                      /l,---;r--r:rr,rrr-rrr7",o.,.,,-?"r7+--
+                                                                                                                                       ---:::.--
+                                                                                                                                             __ ,r-=-;r- and hold or as directed by ATC.
+                                                                                                                               -:::.-:::.--00'\
+                                                                                                                                                  0
+
+
+                            E LE V 449 FT
+
+
+
+
+CHANGE : OCA (LNAV/VNAV).
+                            (THR RWY36)                                                                                                                   NM FM THR
+                                                 12.4                      5.4                              1.1            0
+
+                                       OCA/H             A          B              C             D
+                                                                                                           NM toNEXT W PT                             FAF             5NM         4NM            3NM             2NM        1.1 NM
+                                  LNAV / VNAV                       800 (351)                                                                      2200                2080        1765          1445            1130        850
+                                                                                                               Altitude (H eight)
+                                                                                                                                                  (1751)              (1631)      (1316)         (996)           (681)      (401)
+                                       LNAV                         850 (401)
+                                                                                                              Ground speed                        knot                70         90        100            120         140       160
+                             Circling (OCH ML )                    1200 (750)
+                                                                                                             R ate of descent
+                                   * FOR CIRCL INGRES TR ICT IONS SEE VERSO                                                                  (ft/min)                 369        474       527            632         737        843
+                                                                                                                  (5.2%}
+                            OCT 2017
+
+
+
+                              The Civil Aviation Authority of Thailand                                                                                                                                          AIP AMDT 1/18
+

@@ -1,0 +1,116 @@
+                                                                    1
+
+
+
+
+                                                          LOC/DME       INKP   17 22 20.61 N   104 39 05.05 E
+
+
+                                                          VOR/DME       NKP    17 23 17.87 N   104 38 18.05 E
+
+
+
+
+CHANGE : (IAF) OPAAR RADIAL. LOC/DME AND VOR/DME ADDED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 587 FT NAKHON PHANOM / Nakhon Phanom
+APPROACH HEIGHTS RELATED TO (VTUW)
+CHART -ICAO THR RWY15- ELEV 587 FT ILS or LOC RWY15
+FIX/POINT COORDINATES
+(IAF) R-251/12.0D NKP| 1719 12.67 N 104 26 29.87 E
+OPAAR
+(IF)
+VACOB 44.2D INKP 17 31 32.46 N 104 3219.51
+(FAF) 5.8D INKP 17 27 06.66N 104 35 34.95E
+MAPt
+(Loc ony) 4.5D INKP 17 23 34.95 N 104 38 10.44E
+LOC/DME INKP 17 22 20.61 N 104 39 05.05 E
+VOR/DME NKP 17 23 17.87 N 104 38 18.05 E
+a
+Ww
+ja)
+ja)
+z
+Ww
+s
+a
+jag
+O
+>
+ja)
+Zz
+Z
+Ww
+s
+a
+O
+5
+-_!
+5
+z
+ja)
+z
+jag
+$
+ia
+o
+c
+x
+Lu
+(e)
+Zz
+Z
+x=
+O
+
+#OCR2
+INSTRUMENT AERODROME ELEV 587 FT                                NAKHON PHANOM / Nakhon Phanom
+APPROACH          HEIGHTS RELATED TO                                                                            (VTUW)
+CHART -ICAO THR RWY15- ELEV 587 FT                                                       ILS or LOC RWY15
+FIX/POINT                             COORDINATES
+(IAF) R-251/12.0D NKP| 1719 12.67 N    104 26 29.87 E
+OPAAR
+(IF)
+VACOB     44.2D INKP     17 31 32.46 N    104 3219.51
+(FAF)           5.8D INKP          17 27 06.66N        104 35 34.95E
+MAPt
+(Loc ony)        4.5D INKP          17 23 34.95 N        104 38 10.44E
+LOC/DME            INKP              17 22 20.61 N        104 39 05.05 E
+VOR/DME            NKP             17 23 17.87 N       104 38 18.05 E
+a
+Ww
+ja)
+ja)
+z
+Ww
+s
+a
+jag
+O
+>
+ja)
+Zz
+Z
+Ww
+s
+a
+O
+5
+-_!
+5
+z
+ja)
+z
+jag
+$
+ia
+o
+c
+x
+Lu
+(e)
+Zz
+Z
+x=
+O

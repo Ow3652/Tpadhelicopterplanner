@@ -1,0 +1,156 @@
+                                                 APP : 125.55
+                                                 TWR : 118.05, 236.6
+                                                 ATIS : 127.05
+
+
+
+
+CHANGE : ATIS FREQUENCY.
+
+
+
+
+                           CHANGE : NEW CHART.
+
+#OCR
+INSTRUMENT AERODROME ELEV 590 FT | app - 495.55 BURI RAM / Buri ram (VTUO)
+APPROACH HEIGHTS RELATED TO TWR : 118.05, 236.6
+CHART - ICAO THR RWY22- ELEV 561 FT [| ATIS: 127.05 VOR RWY22
+ELEV, ALT, AND HGT IN FEET (AF)
+DIST IN NM R-030/20.80 BRM
+BRG ARE MAG ° .
+VAR 0° 44’ W (2016) AT 4000 Holding
+45° ANNUAL CHANGE 1' W W MNM ALT 3000
+; VT D30 Ne fe 1 MIN
+30 EAST Y Ys MAX IAS 230 KT
+N DME VS
+REQUIRED UNE (IF) —Y~ . a
+GND MARMU Y VT D44
+R-038/11.0D BRM y ° 3s FL 200
+ALT 3000 We AS a “GND”
+(IAF) 40NM MY, &
+ALT 4000 A
+BURIRAM Oo y
+° VOR/DME ; JLLLLLLLLLLLLLLLLLLLL
+18 117.2 MHz (FAF) OS) Turn Initiation
+20' CH 119 X R-038/4.0D BRM VS iS > Within 11.0 D BRM
+N BRM fst ALT 1900 x, S& ee 2,
+FP >
+Cons 2
+NN we * y 2
+°699 647 4 z
+(86)
+A Ls 699 WW,
+Lill iLL LLL LLL se 2
+15° DLL LLLLLLLLL LL ‘ A ® (IAF)
+/ / VASPA
+" ny R-116/17.0D BRM
+\+-7 \ Missed Approach ALT 4000
+MAX IAS 200 KT
+Ak
+15°
+00" SCALE 1 : 500000
+N 0 5 10 KM
+pot
+[978 | 012 3 4 5 6 NM
+[978 |) e MSA 25 NM
+BRM VOR/DME
+103° 00'E 103° 10'E 103° 20'E
+MISSED APPROACH : (MAPt) (FAF) (IF)
+Speed restricted to MARMU
+MAX IAS 200 KT until after turn. | 1900 3000
+Climb straight ahead to 1100 FT, VOR/DME 1050 (1339) (2439)
+then turn left to intercept outbound (489) (39) 2A8°
+R-038 BRM VOR and proceed to IF cr ae
+at 3000 FT ~--2 A
+and hold or as directed by ATC. 18°_ — 2 Z TA 11000
+MA 1080. ELEV 561 FT
+a I (THR RWY22)
+NM FM THR 0 0.1 1.4 A 11.1
+5 DME FM VOR/DME 0 1'3 4.0 11.0
+Zz
+uw
+| OCA/H A B Cc D Distance (BRM) 1.3D 2D 3D FAF
+uw
+ce ; 1050 1275 1590 1900
+os Altitude (Height)
+Oo a
+F Straight - in 1050 (489) (489) (714) | (1029) | (1339)
+< approach
+Lu Ground speed} knot | 70 90 | 100 | 120 | 140 | 160
+oO
+Zz
+< | Circling (OCH AAL) 1100 (510) 1300 (710) | Rate ot scent’ tmin | 369 | 474 | 527 | 632 | 737 | 843
+oO . ‘0
+
+#OCR2
+INSTRUMENT AERODROME ELEV 590 FT | app - 125.55           BURI RAM / Buri ram (VTUO)
+APPROACH        HEIGHTS RELATED TO       TWR : 118.05, 236.6
+CHART - ICAO THR RWY22 - ELEV 561 FT | ATIS: 127.05                                  VOR RWY22
+CNM
+ELEV, ALT, AND HGT IN FEET                                      (IAF)
+DIST IN NM                   R-030/20,80 BRM
+BRG ARE MAG                                                            °        .
+VAR 0° 44’ W (2016)                                                         AT 4000                        Holding
+45°        ANNUAL CHANGE 1'W                                                          W                          MNM ALT 3000
+;                               VT D30                        Ne     fe           1 MIN
+30                                                EAST                                     Y         eS            MAX IAS 230 KT
+N              DME                                                                            VS
+REQUIRED                       UNE                      (IF)           —Y~       .        4
+GND                    MARMU           Y                                        VT D44
+R-038/11.0D BRM   y       °         3s                        FL 200
+ALT 3000       We  AS      a                        “GND”
+(IAF)                    40NM            MY,         &
+ALT 4000                  A
+BURIRAM                                                 Oo                                        y
+°                                    VOR/DME                              ;                    JLLLLLLLLLLLLLLLLLLLLL
+15                                         117.2 MHz               (FAF)           Noe                           Turn Initiation
+20'                                          CH 119 X          R-038/4.0D BRM    VS    iS                > Within 11.0 D BRM
+N                                        BRM ses3°            ALT 1900  x, & WA qo°            2,
+Sy               >
+SYK                           S
+NN    we *      y,                      2
+°699                         647                      4                       z
+(86)
+A               WW,
+/      (0699 (444
+lll iLi iil LLL LLL po          z
+gg, LLLLLLLL EE                /    A             5          (IAF)
+                                                             /        /                                            VASPA
+"                                                                  \        /                                          R-116/17.0D BRM
+\+-7  missed Approach                                 ALT 4000
+MAX IAS 200 KT
+Ak
+15°
+00°                                                                                                 SCALE     1 : 500 000
+N                                                                                           0        5       10    KM
+|  | |  | i  | ,  I |  | |
+[978 |                                                  012 3 4 5 6 NM
+[978 |) e )                                                                               MSA 25 NM
+BRM VOR/DME
+103° 00'E               103° 10'E               103° 20'E
+MISSED APPROACH :                     (MAPt)                 (FAF)              (IF)
+Speed restricted to                                                                                                 MARMU
+MAX IAS 200 KT until after turn.                            |                                       1900                        3000
+Climb straight ahead to 1100 FT,                       VOR/DME      1050              (1339)         et (2439)
+then turn left to intercept outbound                                           (489)     (39)             2A8°
+R-038 BRM VOR and proceed to IF     cr                               ae O° "ye
+at 3000 FT                                ~~" 21g0                   /  en                                      TA 11000
+and hold or as directed by ATC.                         ~~“                              GF 4       Z        |
+M50 (1200     cieV 901 Ft
+1          (THR RWY22)
+NM FM THR             0 0.4    1.4          A             11.1
+5                              DME FM VOR/DME                      0        1'3                 4.0                       11.0
+Ww
+|            OCA/H               A           B           Cc           D         Distance (BRM)       1.3D        2D         3D        FAF
+uw
+[ag
+ce                                                                Altitude (Height)     1050     1275     1590     1900
+o              a
+F         Straight - in                        1050 (489)                                             (489)      (714) | (1029) | (1339)
+<          approach
+Lu                                                                            Ground speed| knot | 70     90 | 100 | 120 | 140 | 160
+(6)
+Zz
+<= Circling (OCH AAL)       1100 (510)           1300 (710) Rate or scent tymin | 369 | 474 | 527 | 632 | 737 | 843
+(6)                                                                                  2%

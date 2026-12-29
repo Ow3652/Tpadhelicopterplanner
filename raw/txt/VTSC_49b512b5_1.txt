@@ -1,0 +1,134 @@
+                                          INSTRUMENT         AERODROME ELEV 23 FT     NARATHIWAT / Narathiwat (VTSC)
+                                          APPROACH            HEIGHTS RELATED TO
+                                          CHART - ICAO       THR RWY02 - ELEV 23 FT
+                                                                                                         RNP RWY02
+
+
+
+
+                                            TABULAR DESCRIPTION
+
+
+
+
+                                            WAYPOINT LIST
+
+
+
+
+CHANGE : PROCEDURE FROM WP BIKSA ADDED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 23 FT NARATHIWAT / Narathiwat (VTSC)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY02 - ELEV 23 FT
+RNP RWY02
+TABULAR DESCRIPTION
+Serial Path . -_ ong fo Magnetic Distance Turn . Navigation
+A
+AO
+Os OO
+a
+0
+sO
+ee [| npencPnan [oe [eo [i [a [Yr
+a
+Og TO
+a
+a
+me [me [esos [eer [vee [ee [= [em [=| [marc
+eo [| mmmanennsca |v [eermsey [a [ae | [ae [| 0m [marc |
+sO
+a
+sO
+WAYPOINT LIST
+RNP RWY02
+BIKSA 06° 41'42.51"N 101° 21'41.65" E
+ERVES 06° 12'07.88"N 101° 28' 53.20" E
+LADET 06° 14' 40.58" N 101° 30' 56.96" E
+LAXIN 06° 24'15.00"N 101° 26'41.66"E
+MEGOV 06° 33'57.05"N 101° 28'51.75" E
+a NUBKA 06° 54' 33.58" N 101° 34' 25.82" E
+a
+a PIPAK 06° 18'41.73"N 101° 39'11.78"E
+<x
+g $C023 06° 25'05.99"N 101° 41'57.99" E
+= SC024 06° 30' 26.88" N 101° 44' 16.86" E
+=
+{o)
+a
+uw
+Ww
+a
+2
+a
+Ww
+6)
+{o)
+a
+a
+Ww
+0)
+Zz
+<
+xr
+(S)
+
+#OCR2
+INSTRUMENT       AERODROME ELEV 23 FT                                                NARATHIWAT / Narathiwat (VTSC)
+APPROACH            HEIGHTS RELATED TO
+CHART - ICAO       THR RWY02 - ELEV 23 FT
+RNP RWY02
+TABULAR DESCRIPTION
+RNP RWY02
+Serial         Path                 .       -_                              ong fo      Magnetic     Distance       Turn         .                                      Navigation
+Number    Descriptor      Waypoint Identifier       Flyover    Course °M (°T)   Variation      (NM)     Direction  Altitude (FT) Speed (KT)   VPA/ TCH   Specification
+010            IF                (IAF) BIKSA                 -                -              +0.2            -              -       |    +8000           -              -         RNP APCH
+020            TF                   LAXIN                    -          166° (165.4°)        +0.2           18.0            -       |    @6000         -230            -         RNP APCH
+030            TF                 (IF) PIPAK                  -          113° (113.2°)        +0.2           14.0            -       |    +3800         -210            -         RNP APCH
+010            IF                (IAF) NUBKA                -                -              +0.2            -              -       |    +8000           -              -         RNP APCH
+020            TF                  MEGOV                   -          195° (195.1°)        +0.2          21.2            -       |    +8000           -              -         RNP APCH
+030            TF                   LAXIN                    -          195° (195.1°)        +0.2           10.0            -       |    @6000         -230            -         RNP APCH
+040            TF                 (IF) PIPAK                 -          113° (113.2°)        +0.2           14.0            -       |    +3800         -210            -         RNP APCH
+010            IF                (IAF) ERVES                -                -              +0.2            -              -       |    @g9000           -              -         RNP APCH
+020            TF                   LADET                   -          039° (039.0°)        +0.2           3.3             -       |    -7600            -              -         RNP APCH
+030            TF                 (IF) PIPAK                  -          064° (064.0°)        +0.2           9.1             -           +3800         -210            -         RNP APCH
+010            IF                 (IF) PIPAK                  -                -              +0.2            -              -       |    +3800         -210            -         RNP APCH
+020            TF               (FAF) SC023                -          024° (023.4°)        +0.2           6.9             -       |    @1900           -              -         RNP APCH
+030            TF         (MAPt @ THRO2) SC024          Y         024° (023.4°)        +0.2           5.8             -       |     @73            -           -3.0/50      RNP APCH
+040           CA                      -                       -          024° (023.4°)        +0.2            -              -       |    +1800           -              -         RNP APCH
+050           DF                   LAXIN                    -                -              +0.2            -              L       |    @6000           -              -         RNP APCH
+060           HM                  LAXIN                   Y         113° (113.2°)       +0.2        1 minute         R      |    +6000         -230            -         RNP APCH
+WAYPOINT LIST
+RNP RWY02
+Waypoint Identifier                             Coordinates
+BIKSA               06° 41'42.51"N 101° 21'41.65" E
+ERVES                  06° 12'07.88"N 101° 28' 53.20" E
+LADET                  06° 14' 40.58" N 101° 30' 56.96" E
+LAXIN                   06° 24'15.00"N 101° 26'41.66"E
+MEGOV                  06° 33'57.05"N 101° 28'51.75"E
+a                      NUBKA                   06° 54' 33.58" N 101° 34' 25.82" E
+a
+a                      PIPAK                   06° 18'41.73"N 101° 39'11.78"E
+<x
+g                         $C023                     06° 25'05.99"N 101° 41'57.99" E
+$                      $C024                   06° 30' 26.88" N 101° 44' 16.86" E
+=
+{o)
+a
+uw
+Ww
+a
+2
+a
+Ww
+6)
+{o)
+a
+a
+Ww
+0)
+Zz
+<
+xr
+oO

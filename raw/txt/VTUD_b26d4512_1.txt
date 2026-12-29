@@ -1,0 +1,70 @@
+                                                                          INSTRUMENT     AERODROME ELEV 579 FT                                          UDON THANI / Udon Thani (VTUD)
+                                                                          APPROACH        HEIGHTS RELATED TO
+                                                                          CHART - ICAO      AERODROME ELEV                                                                  VOR RWY12
+
+
+
+
+                                                                                                   Fix / Point                                 Corrdinates
+
+                                                                                          (IAF)
+                                                                                                           R-226 / 17.0D UDN     17° 11' 07.02" N       102° 33' 49.07" E
+                                                                                         ATMOB
+
+                                                                                          (IAF)
+                                                                                                           R-341 / 17.0D UDN     17° 39' 08.16" N       102° 40' 29.65" E
+                                                                                          BIGDI
+
+                                                                                           (IAF)
+                                                                                                           R-098 / 22.8D UDN     17° 20' 09.96" N       103° 10' 11.12" E
+                                                                                          IDRON
+
+                                                                                          (IAF)
+                                                                                                           R-180 / 17.0D UDN     17° 06' 00.16" N       102° 46' 44.42" E
+                                                                                         MULVA
+
+                                                                                           (IAF)
+                                                                                                           R-275 / 17.0D UDN     17° 24' 09.53" N       102° 28' 45.58" E
+                                                                                          POKIR
+
+                                                                                          UD129            R-283 / 15.0D UDN     17° 26' 13.14" N       102° 31' 09.61" E
+
+                                                                                           (IF)
+                                                                                                           R-306 / 13.0D UDN     17° 30' 32.93" N       102° 35' 21.36" E
+                                                                                          UD122
+
+                                                                                          (FAF)
+                                                                                                            R-306 / 6.1D UDN     17° 26' 36.19" N       102° 41' 14.99" E
+                                                                                          UD121
+
+                                                                                          (MAPt)
+                                                                                                            R-306 / 0.2D UDN     17° 23' 12.70" N       102° 46' 18.53" E
+                                                                                          UD120
+
+                                                                                           (IAF)
+                                                                                                                 UDN             17° 23' 05.16" N       102° 46' 29.77" E
+                                                                                           VOR
+
+
+
+
+                                                                                                                  NO CIRCLING
+
+
+
+
+                                                                                                                        298
+                                                                                                                           °
+
+
+
+
+                                       VOR, UD120 AND UD121 COORDINATE.
+                                                                                                                                118
+
+
+
+
+CHANGE: CORRECT WAYPOINT NAME UD129.
+                                                                                                                                   °
+

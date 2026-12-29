@@ -1,0 +1,133 @@
+AIP                                                                                                                                                                                                                                                             AD 2-VTUD-8-3
+THAILAND                                                                                                                                                                                                                                                            21 APR 22
+
+
+
+
+                                     INSTRUMENT                     AERODROME ELEV 579 FT                                                                                                       UDON THANI / Udon Thani (VTUD)
+                                                                                                                                      APP : 126.2, 265.9
+                                     APPROACH                        HEIGHTS RELATED TO                                               TWR : 122.5, 355.4
+                                     CHART - ICAO                      AERODROME ELEV                                                 GND : 121.9, 275.8                                                                                            VOR RWY30
+                                                                                                                                      ATIS : 127.6
+
+
+          17°
+          40'
+           N                            ELEV, ALT, AND HGT IN FEET
+                                        DIST IN NM                                                                                                                                                                        DME                            VT D64
+                                        BRG ARE MAG                                                     A R C 15 . 0 D U D                                                                                                                                UNL
+                                        VAR 0.87° W (2016)
+                                                                                                                                      N                                                                                 REQUIRED
+                                                                                   715                                                                                                                                                                    GND
+                                        ANNUAL CHANGE 0.01° W
+                                                                          (IAF)
+                                                                         BIGDI                                                                       (IAF)
+                                                                                                                                                                                                                                  180°
+                                                                                               0                                                   ALT 5000
+                                                                                           R4 7
+                                                                   R-341 / 17.0D UDN
+                                                                                                                                                 UDON THANI                                                             3000             2000
+                                                                       ALT 5000
+                                                                                                                                                  VOR/DME                                                       090°                           270°
+          17°
+                                                                                                                                                  114.3 MHZ
+          30'                                                                                                                                                                                                                 3500
+                                                                                                                                                    CH 90X
+           N                                     833
+                                                                                                                                                      U
+                                                   (IAF)                                                                                          UDN D
+                                                                                                                                                      N                                                                 MSA 25 NM
+                                                 POKIR                                                                                                                                                                  UDN VOR
+                                            R-275 / 17.0D UDN                                                                                               (FAF)
+                                                ALT 6500                                                                                                    UD301
+                                                                                                                                 907
+                                                                    W15                                                         (328)                  R-112 / 7.4D UDN                                        UD303
+                                                                                                                                                           ALT 2500                                       R-098 / 17.8D UDN
+                                                                                                 827                                                                                       11                 ALT 5000
+          17°
+                                            850
+                                                                                                (248)                803                    292                                       Lea 2°
+                                                                                                                                      R-           °                               R-10 d
+                                                                                                                    (224)                   11                                         4 UD                                    278°
+          20'                                                                                                                    R-           9U                                            N          °
+           N
+                                                                                                                                   13              DN                     29                        247NM                     5.0 NM                      W15
+                                          1854
+                                                                                                                                        2
+                                                                                                                                            UD           CA
+                                                                                                                                                                 TA     5.6 2°                      6.1
+                                                                                                                                                                            NM                                                      (IAF)
+                                                        AR                                                                                    N
+                                                                                                                                                  CA
+                                                                                                                                                                   ,B                                         778
+                                                                                                                                                                                                292                               IDRON
+                                                            5 .0
+                                                                                                                                                    T
+                                                                                                                                                        C,                                            °
+                                                          C1                                                                                                 D                                                               R-098 / 22.8D UDN
+                                                              D                                                                                                                                                                  ALT 5000
+                                                               UD                                                                                                                           R- Lea
+                                                                                                                                                                                              12 d
+                                                                   N                                                                                                                            0U
+                                                                                                                                                                                                   D      N
+                                                                                              10 N
+                                                                                                   M                      Turn Initiation                                                 (IF)                                  HOLDING
+                                                                                                                        within 13.0D UDN
+                                                                            1768                                                                                                       UD302                                  MNM ALT 3500
+                                                                                                           W5/Y22
+          17°                                                                                                                                                                     R-112 / 13.0D UDN                               1 MIN
+          10'                                                 (IAF)                       2218                                                                                        ALT 3500                                MAX IAS 230 KT
+           N                                                ATMOB                                                                                        (IAF)
+                                                       R-226 / 17.0D UDN                                                                              DUBMO
+                                                                                       1821
+                                             21            ALT 5000                                                                               R-144 / 17.0D UDN
+                                            W                                                      360°
+                                                                                   2014                                                               ALT 5000
+                                                                                           MNM ALT 5000
+                                                                                                                               (IAF)                                                           /W                   SCALE                    1 :    500 000
+                                                                                               1 MIN                         MULVA                                                          70
+                                           VT D63                                                                                                                                         R4                        0                5               10 KM
+                                            Area 1                                         MAX IAS 230 KT               R-180 / 17.0D UDN                                                       4/Y
+                                             UNL                                                                            ALT 5000                                                                21              0    1    2          3     4    5    NM
+          17°                               GND                                              180°
+          00'
+           N
+                                         102° 30' E                         102° 40' E                                  102° 50' E                                                  103° 00' E                                                103° 10' E
+
+                                       MISSED APPROACH :                                                                                                                (FAF)                                        (IF)
+                                                                                                                     (MAPt)                                             UD301                                       UD302
+                                       No turn before MAPt.
+                                       Climb straight ahead to 1500 FT,                            VOR/DME                                                                          2500                                           3500
+                                                                                                     UDN                                                                           (1921)                                         (2921)
+                                       then turn right to intercept outbound                                                    1070
+                                                                                                                                                                       °)                        292°
+                                       R-112 UDN VOR, then proceed to                                                           (491)                            (3.0
+                                                                                                                                                   5.2%             °
+                                       UD302 at minimum 3500 FT and                                                                                              292                                                                                TA 11000
+                                       hold or as directed by ATC.                                                                                                                          1400
+                                                                                                                                                  1070                                                                                             ELEV 579 FT
+                                                                                                                                                                                                                                               (THR RWY30)
+                                                                            DME FM VOR/DME                0             1.5             2.9                                 7.4                                     13.0
+
+                                                                                   NM FM THR                                0           1.4                                 5.9                                     11.5
+
+
+
+
+           CHANGE: POKIR ALTITUDE.
+                                            OCA/H                      A       B            C             D                 Distance (UDN)                             2.9D         3D           4D             5D                6D                7D        FAF
+
+                                          Straight - in                                                                                                                1070        1100         1420           1735   2050   2365   2500
+                                                                               1070 (491)                                   Altitude (Height)                          (491)       (521)        (841)         (1156) (1471) (1786) (1921)
+                                           Approach
+
+                                      Circling* (OCH AAL)                      1300 (721)                                   Ground Speed                                knot        70              90         100             120                  140         160
+                                                                                                                            Rate of Descent
+                                       *FOR CIRCLING RESTRICTIONS SEE VERSO                                                                                            ft/min       369         474            527             632                  737         843
+                                                                                                                                 5.2%
+
+
+
+
+The Civil Aviation Authority of Thailand                                                                                                                                                                                                                  AIRAC AMDT 04/22
+

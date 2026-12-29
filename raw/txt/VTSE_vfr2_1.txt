@@ -1,0 +1,41 @@
+VFR EXIT        AERODROME ELEV 18 FT                                                      CHUMPHON /
+PROCEDURE        HEIGHT RELATED TO                                                     Chumphon (VTSE)
+CHART             AERODROME ELEV                                                              RWY 24
+
+
+
+
+       DEP-RWY24 (  To North)
+       After departure right turn heading 317° to S POINT, then heading 049° to N3 POINT, then
+       heading 017° to N4 POINT, then proceed to destination.
+       DEP-RWY24 (  To South)
+       After departure left turn heading 150° to L POINT, then heading 199° to S3 POINT, then
+       heading 192° to S4 POINT, then proceed to destination.
+
+
+
+
+                                                                           Coordinates
+       Reporting points       Landmark          Radial / DME
+                                                                    Latitude        Longitude
+
+      L POINT             Lam Tan Cape        R-180 / 3.4D CPN 10° 39' 17.80'' N099° 21' 56.20'' E
+
+
+      N3 POINT            Bang Waen           R-018 / 11.6D CPN 10° 53' 47.98'' N099° 25' 26.66'' E
+                          (Road Intersection)
+
+      N4 POINT            Bang Saphan Noi     R-017 / 23.3D CPN 11° 05' 04.86'' N099° 28' 49.98'' E
+
+
+      S POINT             Sahakorn           R-303 / 6.3D CPN 10° 46' 06.90'' N099° 16' 31.90'' E
+                          Prachanukul School
+
+      S3 POINT            Koh Samed           R-195 / 16.6D CPN 10° 26' 30.72'' N099° 17' 39.01'' E
+                          Chumphon Island
+
+      S4 POINT            Koh Kula Island     R-194 / 28.0D CPN 10° 15' 19.50'' N099° 15' 24.90'' E
+
+
+      CPN VOR/DME                  -                  -          10° 42' 40.21'' N099° 21' 56.03'' E
+

@@ -1,0 +1,53 @@
+INSTRUMENT        AERODROME ELEV 148 FT                               PHITSANULOK / Phitsanulok (VTPP)
+APPROACH            HEIGHT RELATED TO
+CHART - ICAO         AERODROME ELEV                                                         VOR RWY14
+
+
+
+
+                        Fix/Point                                Coordinates
+
+                (IAF)
+                                     PSL           16° 46' 13.27" N         100° 17' 28.95" E
+                VOR
+
+                (IAF)
+                               R-097 / 17.0D PSL   16° 44' 24.79" N         100° 35' 05.73" E
+               VELDI
+
+                (IAF)
+                               R-065 / 17.0D PSL   16° 53' 47.82" N         100° 33' 21.71" E
+               DAMRI
+
+                (IAF)
+                               R-010 / 17.0D PSL   17° 03' 04.27" N         100° 20' 19.14" E
+               LAGUX
+
+                (IAF)
+                               R-356 / 17.0D PSL   17° 03' 13.58" N         100° 15' 55.67" E
+               ENLAX
+
+                (IAF)
+                               R-279 / 17.0D PSL   16° 48' 26.33" N         099° 59' 54.50" E
+               NIVUS
+
+                (IAF)
+                               R-328 / 22.8D PSL   17° 05' 28.31" N         100° 04' 31.92" E
+               VIRUM
+
+                (IAF)
+                               R-335 / 22.3D PSL   17° 06' 15.35" N         100° 07' 03.69" E
+               RUTEX
+
+                (IF)
+                               R-322 / 13.0D PSL   16° 56' 23.08" N         100° 08' 58.26" E
+               SALOK
+
+               (FAF)
+                                R-322 / 7.8D PSL   16° 52' 19.59" N         100° 12' 22.32" E
+               PP141
+
+               (MAPt)
+                                R-322 / 1.8D PSL   16° 47' 39.41" N         100° 16' 16.88" E
+               PP140
+

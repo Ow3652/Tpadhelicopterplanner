@@ -1,0 +1,85 @@
+                                                                                                                                      RATCHASIMA                                              KHORAT
+                          VFR EXIT                                 AERODROME ELEV 765 FT                                                                                              APP : 129.75, 349.0                                                      NAKHON RATCHASIMA/
+                                                                                                                                APP : 123.6
+                          PROCEDURE                                 HEIGHTS RELATED TO                                                                                                TWR : 122.2, 240.5                                                    Nakhon Ratchasima (VTUQ)
+                                                                                                                                TWR : 119.8, 236.6
+                          CHART                                       AERODROME ELEV                                            ATIS : 126.6                                          GND : 121.75, 257.8                                                                  RWY 06/24
+                                                                                                                                                                                      ATIS : 390.6
+
+
+
+                            ELEV, ALT AND HGT IN FEET                                                                                                                                                                                             VT D30
+                            DIST IN NM                                                                                                                                                                                                          EAST (Area2)
+                            BRG ARE MAG                                                                                                                             U POINT                                                                        UNL
+                            VAR 0° 50' W (2025)                                                                                                                 R-355 / 16.4D NKR                                                                  GND
+                            ANNUAL CHANGE 0° 2' E
+                    15°
+                    10'                                                                                                                                NAKHON
+                     N
+                                                                                                                                                     RATCHASIMA
+                                                                                                                                                       VOR/DME
+                                                                                     VT D30
+                            VT D43                                                 WEST (Area1)
+                                                                                                                                                      110.2 MHz                          C POINT
+                            FL 350                                                                                                                      CH 39X
+                                                        1910                          UNL                      KHORAT                                                                R-027 / 7.8D NKR
+                             GND                                                      GND                                                             NKR K
+                                                                                                                                                            N                                                               J POINT                                          M POINT
+                                                                                                               VOR/DME                                      R
+                                                                                                               113.7 MHz                                                                                                R-055 / 7.1D NKR                                 R-083 / 30.7D NKR
+                    15°                                                                                         CH 84X                                                                                                                             R
+                    00'                     2500                                                                   K
+                     N                                                                                         KRT R
+                                                                                                                   T                                                                                           R                                 091°
+                                                                                                                                                                                                                     5°                      24.6 NM
+                                                 2441                                                                                                                                                              05
+                                                                      2261
+                                                                                                                                                            VTUN
+
+                                                                                                                                                                                                         E POINT
+                                                          2481                                                                    VT D32              909                                            R-150 / 4.0D NKR
+                    14°                                                                                                         ALT 5500 FT                                                 903
+                    50'           2369
+                                                                                                                                   GND
+                     N
+                                                 GIANT                                                                                                                                                                                    SCALE 1 : 650 000
+                                                                                                                                                                                 R      °
+                                            R-255 / 50.8D NKR                                                                                                                         209                                           0       5          10     15         20   KM
+
+                                                                                                                                                                                                                                    0 1 2          5               10         NM
+                                                                                       2566
+                                                                            268°                                                                                                                                                                 LEGEND
+                                K POINT
+                    14°                                                  48.5 NM                      2540
+                    40'     R-252 / 61.0D NKR                                                                                                                                                                                   R
+                                                                                                                                                                                                                                            Visual fligth path compulsory with
+                     N                                                                                                                                                                                                                      radio communication equipment
+                                                                              R                                                                                   P POINT
+                                                                                              L POINT                                    R                                                                                                  Compulsory VFR reporting point
+                                                                                                                                                              R-209 / 19.5D NKR
+                                                                                          R-232 / 34.6D NKR
+                                                                                                                                          258°                                                                                              Military recovery exit point
+                                                                            2241
+                                          2661
+                                                   VT R84                                                                                                                                                                                   Aerodrome traffic circuit
+                                                                                                                                                 M
+                                                                                                                                         18.3 N
+                                                 ALT 7500 FT                                            2648
+                                                    GND                                                                                                                                                                                     City
+                    14°
+
+
+
+
+CHANGE : MAG VAR.
+                    30'                                                                                                                                      1736         VT D46                                                            Military land aerodromes
+                                 3747             2796                                                                         2500
+                     N                                                                                                                                                    FL 200
+                                                                                                                                                                           GND                                                              Railroad
+                                                                  4351                                                                                                                                                                      Road
+                                                                                                                                  2694
+                                          4433
+
+
+                             101° 20' E                        101° 30' E                101° 40' E               101° 50' E                  102° 00' E            102° 10' E                    102° 20' E                 102° 30' E                     102° 40' E               102° 50' E
+

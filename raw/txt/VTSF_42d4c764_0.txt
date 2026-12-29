@@ -1,0 +1,147 @@
+CHANGE : CHART TITLE.
+
+#OCR
+INSTRUMENT AERODROME ELEV. 13 ft el ae — NAKHON SI THAMMARAT /
+APPROACH HEIGHTS RELATED TO GND i 1219 sine: Nakhon Si Thammarat (VTSF)
+CHART - ICAO AERODROME ELEV. an ey RNP RWY19
+J S.BRGARE MAG (IAF)
+ELEV, ALT AND HGTIN FEET (IF) FMS, RP ARC
+DIST IN NM Bae (IAF) NSTNI TAWIT Required
+VAR 0° 27' W (2010) BENSY ALT 3000 to Fue
+Annual Change 1 wes ALT 5000 Max IAS 210 Kt ns), Max IAS 230 Kt
+PUYOL: Max IAS 230 Kt VS Baro-VNAV not authorized
+ALT 9000 ~~ 08786 o” 095.99° below 0°C
+8° 097° =
+On 08 097 a eer
+<6 Taal HAVAS
+YY), vy —— ALT 4000
+by ae. 802 Max IAS 230 Kt
+08" 85 &Ss (FAF) 2
+40 = <i NSTNF = ed
+N “<< ALT 1600 joe
+pA age eno G4)
+E RAMOZ <> Ca. Yee 0
+EB ALT 7000 espe 091
+-o5 MNM ALT
+—S MAPt
+_ SCALE 1; 500000 ( ) 7 4000
+) 5 10. KM (14) RO 1 MIN
+wi 1 2 3 4 5 6 NM 196 / zQ5 271
+S = (183) nN Gy =e
+08° e1 o> \ | 346 JELRY
+30° 2 [6020 | eS I of (333) & ALT 4000
+N Ss eR al , < Max IAS 230 Kt
+_ VT D61 < 04982 %
+ALT 7000 ft RS ' y
+& GND nw ! Ze —
+2 | S$
+7 = ere ae Of:
+7) £ \ Me | ae
+\ Y ZEYAS BQe
+55 / NLL Ls ALT 7000 | PEDOR |,
+08° = e 4 Max IAS 230 Kt ALT anoo dt
+q {, a» . 719 NOT TO SCALE || Le TO SCALE
+S| Dd 091 G@) 23 ‘A G)
+ay MNM ALT bi 2
+7500 1500 | peg \ soz | | :
+oY 3 a4 | sry GIFBY” | 2338 | “\P WADEZ
+MSA 25 NM (2) £\ ALT 4000 ALT 4000 , = (3) & ALT 8000
+FROM ARP OFn 5 ee da 7) | Lnortoscate
+99° 50'E 100° 00'E
+(FAF) (IF)
+MISSED APPROACH : (MAPt) NSTNF NSTNI
+No turn before MAPt
+1600 3000
+Climb on track 187°, 450 30° (1587) 4 (2987)
+at 2000 ft turn left direct to Pa (437) isons Al
+JELRY at 4000 ~ 5. oe RDH 50 FT
+and hold or as directed by ATC. 1870_ Ag! L TA 11000
+| (THR RWY 19)
+NM FM THR 19 0 1.2 49 11.9
+uj
+E OCA/H A B Cc D NM toTHR19 | MAPt | 2NM | 3NM | 4NM | FAF
+- 450 | 695 | 1010 | 1325 | 1600
+ac LNAV / VNAV 350 (337) Altitude (Height) | (437) | (632) | (a97) | (1312) | (1887)
+<=
+S LNAV 450 (437) ee Sgr | knot | 100 | 120 | 140 | 160 | 180 | 200
+Ww
+Q | Circling (OCH AAL) 740 (727) Rate of descent |(ft/min)| 530 | 630 | 740 | 845 | 950 | 1055
+t
+rs)
+
+#OCR2
+INSTRUMENT AERODROME ELEV. 13 ft    el ae —         NAKHON SI THAMMARAT /
+APPROACH     HEIGHTS RELATED TO       GND i 1219 ee        Nakhon Si Thammarat (VTSF)
+CHART - ICAO AERODROME ELEV.         eee                                RNP RWY19
+ere      ———
+BRGAREMAG                                                                            (IAF)
+Pe ALT AND vara                                         (IF)                                        TAWIT               FMS, RNP APCH
+DIST IN NM Bae            (IAF)                NSTNI                                                     Required
+ALT 5000
+~, VAR 0° 27’ W (2010)                    BENSY               ALT 3000         to                       =——
+Annual Change 1 wes           ALT 5000         Max IAS 210 Kt ns),          Max IAS 230 Kt
+PUYOL:  = .                Max IAS 230 Kt                        VS                    |  Baro-VNAV not authorized  |
+ALT 9000 ~  688°   o”                   6%                                                         below 0°C
+On 08                        mth                    Se_ A (Ia)
+NZ                                            7.0 NM                  HAVAS
+2A             vy                                    aes                          jk           ALT 4000
+by       ae.           802                  Max IAS 230 Kt
+08°                   Se 5          895         (FAF) » 3
+40’                      e                           6 Oe                                      YY                                             VT D60
+=                        <i NSTNF           Ss
+N                                         “<< ALT 1600                         oe mt
+~    ALT a0        LO
+KY                                              %y oO oO
+RAMOZ                     i 3                               |               2                              :
+:                     ALT Zo09                      she                               091
+-o5                              |                                      MNM ALT
+—                        MAPt                            ||
+_ SCALE 1 : 500000                     (      )        ie                |                             4000
+-  Piviitiaiaey           oy    80          MIN
+mY           268                                  )
+ eeeeee      28     <3          ar
+08° = ea                                  NI. 346    Yy                         JELRY
+30° 2     [6020 |                         |  + (983)     &              ALT 4000
+N   eS                                                             ey                  <x                     Max IAS 230 Kt
+_ VT D61                   982       cS                  KY
+> ‘ALT 7000 ft           '                  | Kj,
+& GND                   A                |                           |      . ZG        —
+2          °                 StS                  J       2                            Xd                   S    |
+oa         4478                          iors                 &                 D4                                                                     &
+)                                          ve               = \                      A                           |                    BE         |
+\            Fea              ZEYAS                 gQs
+=                       55   Yj                       NLL Ls                ALT 7000  |      PEDOR |,      |
+08°                      —e                 Max IAS 230 Kt“                                                 ALT anoo dt
+q       {, a»  7                           71 "Not 10 SCALE                  ||                                 NOT rostas
+S|          Dd                   091         G@) 23                            ‘A             G)
+]                  MNM ALT                  bi                            2
+7500 yy 1900 } >                   \.         ron           |                      |    is                    |
+S$ Ne                                                     :                      ZNG                  ze
+QV Ee     2H     |    JELRY        GIFBY” =  |     S70        |         WADEZ     |
+E\           ALT 4000           ALT 4000 , =                    (3)                  & ALT 8000
+MSA 25 NM              =               4000            a000's                                           =
+FROM ARP  q   ¢g   |                        |                                            |
+a       |           |__Notto scate_|
+99° 50'°E                100° 00'E
+(FAF)                  (IF)
+MISSED APPROACH :                             (MAPt)            NSTNF                NSTNI
+No turn before MAPt
+1600                   3000
+Climb on track 187°,                                               450            ©          1587                       (2987)
+at 2000 ft tum left direct to           a         (437) vpAS°      (71987) yg?
+JELRY at 4000                           Ss  1                       52 ae                     RDH 50 FT
+and hold or as directed by ATC.               “18     _ je
+7°_        oe    Yy  MY       TA 11000
+450.0 800     mete 19
+|                       | (THR RWY 19
+NM FM THR 19           0     1.2            49             11.9
+ul
+E         OCA/H           A        B         Cc         D        NMtoTHR19 | MAPt | 2NM | 3NM | 4NM | FAF
+b         450 | 695 | 1010 | 1325 | 1600
+&      LNAV / VNAV                   350 (337)                  Altitude (Height) | (437) | @ga) | @97) | (1312) | (1687)
+S          LNAV                       450 (437)                ee Sgr | knot | 100 | 120 | 140 | 160 | 180 | 200
+uw
+Q Circling (OCH AL)                740 (727)                Rate of descent |(ft/min)| 530 | 630 | 740 | 845 | 950 | 1055
+xt
+x=
+©

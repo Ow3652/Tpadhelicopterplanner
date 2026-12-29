@@ -1,0 +1,142 @@
+                                                                                                INSTRUMENT              AERODROME ELEV 815 FT                                                                                     APP : 119.3                                                                      LAMPANG / Lampang (VTCL)
+                                                                                                APPROACH                 HEIGHTS RELATED TO                                                                                       TWR : 122.3, 236.6
+                                                                                                CHART - ICAO            THR RWY 18 ELEV 792 FT                                                                                    ATIS : 128.65                                                                                                   RNP RWY18
+
+
+
+                                                                                                                                         2753
+
+                                                                                                                                                                CL102
+                                                                                                                      (IAF)                        )           ALT 4700                                                                                                                                           ELEV, ALT AND HGT IN FEET
+                                                                                                                                                 °T
+                                                                                                                                               .3 °
+                                                                                                                    UBCOX                    34              MAX IAS 210 KT                                                                                                                                       DIST IN NM
+                                                                                                                                           (1 35NM
+                                                                                          18°                      ALT 6000                    1 .0
+                                                                                                                                                 5                                                                                                                        086°                                    BRG ARE MAG
+                                                                                          30'                    MAX IAS 230 KT                                                                                                                               MNM ALT 5000                                        VAR 0°55' W (2025)
+                                                                                                                                                                                                                                                                                           3452
+                                                                                                                                                                    )                                                                                             1 MIN
+                                                                                           N                                                                     °T
+                                                                                                                                                               .3 °                                                                                                                                               ANNUAL CHANGE 0°2' E
+                                                                                                                                                             34 5                                                                                             MAX IAS 230 KT
+                                                                                                                                                           (1 13 NM                                                   (265.4°T)
+                                                                                                               4505                       (IF)                      9
+                                                                                                                                                                 3.
+                                                                                                                                                                                                                        266°                                                     266°
+                                                                                                                                        ATKIM                                                                                                                                         (IAF)                                   RNP APCH
+                                                                                                                                                                                                                        8.0 NM
+
+                                                                                                                                                                                            (175.4°T)
+                                                                                                                                       ALT 3500                                                                                                                                     UNTIM
+                                                                                                                                     MAX IAS 200 KT             3.0 NM
+                                                                                                                                                                                   176°                                                                                            ALT 5000                        Baro-VNAV not authorized
+                                                                                                                                                                                           2300                                                                                  MAX IAS 230 KT                          below +10° C
+                                                                                                                                                 CL112
+
+                                                                                                                                                                                               (175.4°T)
+                                                                                                                                                ALT 2900
+                                                                                                                                                                  3.0 NM               176°
+                                                                                                                                                                                                                                               (004.5°T)   005°     11.1 NM
+                                                                                          18°                                                     (FAF)
+
+                                                                                                                                                                                                        (175.4°T)
+                                                                                          20'
+                                                                                                                                                                                           176°
+                                                                                                                                                  CL122
+                                                                                                                                                                         4.0 NM
+                                                                                                                                                                                                                                                                                                                  W1
+                                                                                           N                                                                                                                                                                                                                        5
+                                                                                                                                                 ALT 2100
+                                                                                                                                                                                                          1048
+                                                                                                                                                     (MAPt)                                               (256)
+                                                                                                                                                                                                          959                                                            CL162
+                                                                                                                                                     CL132                                               (167)                      3006
+                                                                                                                                                                                                                                                                        ALT 4100                                                      3058
+
+
+                                                                                                                                                                   1007
+                                                                                                                                                                   (215)                                                                                                                1998
+
+
+
+
+                                                                                                                                                                                                                                   (004.5°T)
+                                                                                                                                                                                                                                                                                                                        W13
+                                                                                                                                                                                                (175.4°T)
+                                                                                                                                                                                                                                               005°        8.0 NM
+                                                                                          18°                                                                                     8.9 NM
+                                                                                                                                                                                       176°                                                                                                                3468
+
+                                                                                          10'
+                                                                                           N
+                                                                                                                                                                                                                                                                   CL152
+                                                                                                                                                     CL142                                                          (085.4°T)                                     ALT 3000
+                                                                                                                                                                                                                                                                                                3091
+                                                                                                                                                    ALT 2300                                                         086°                                       MAX IAS 200 KT
+                                                                                                                                                                                                                     5.0 NM
+                                                                                                                                                  MAX IAS 200 KT
+                                                                                                                                                                                                                        1923
+
+
+                                                                                                                                                                                                                           3770
+
+                                                                                                                        10
+                                                                                                                           N                        2281
+                                                                                          18°                     15
+
+
+
+
+CHANGE: MAG VAR. COURSE ATKIM TO CL112, CL112 TO CL122, CL122 TO CL132, CL132 TO CL142,
+                                                                                                            00             M
+                                                                                          00'             47       0°
+                                                                                                                                                                                                                                                 2911
+                                                                                           N               100°
+                                                                                                                                                                                                                                                                              W2
+                                                                                                                  4300                                                                                                                                                           3
+                                                                                                                                                                                                           3413
+                                                                                                                  6000                                                                                                                                                                                                         SCALE 1:500 000
+
+                                                                                                            MSA 25 NM                                                                                                                                                                                                            0            5             10 KM
+                                                                                                                  ARP
+                                                                                                                                                                                                                                                                                                                                 0    1   2       3   4     5   NM
+
+                                                                                          17°
+                                                                                          50'
+                                                                                           N                            099° 20' E                              099° 30' E                                                                                                099° 40' E                         099° 50' E                 100° 00' E
+                                                                                                                                                                                                                                                                                                       MISSED APPROACH:
+                                                                                                                   (IF)                                       (FAF)                                                                                         (MAPt)                                     No turn before MAPt.
+                                                                                                                  ATKIM              CL112                    CL122                                                                            LNAV only                                               Speed restricted to
+                                                                                                                                                                                                                                                CL132                                                  MAX IAS 200 KT until after turn.
+                                                                                                          3500                 2900                                                                                                                                                                    Climb on track 176° to CL142 at minimum
+                                                                                                                                                     2100
+                                                                                                                           176°                                                                                                                                                                        ALT 2300 ft, then turn left to CL152 at
+                                                                                                   RDH 50 FT                                     176°                                                                                                                            °                     minimum ALT 3000 ft, then turn left to
+                                                                                                                                                                                           5.2%
+                                                                                                                                                                                                               (3.0                                                           176
+
+
+
+
+        CL142 TO CL152, CL152 TO CL162, CL162 TO UNTIM, UNTIM TO ATKIM.
+                                                                                                    TA 11000                                                                               176° °)                                                                                                     CL162 at minimum ALT 4100 ft. Finally,
+                                                                                                                           2800                                                                                                                                                                        proceed to UNTIM at minimum ALT 5000 ft
+                                                                                                                                                  1600                                                                                                                                                 and hold or as directed by ATC.
+                                                                                                   ELEV 792 FT                                                                                                OCA
+                                                                                                  (THR RWY 18)
+                                                                                                                               3.0                  3.0                                                      2.7                                   1.3
+                                                                                                                  10.0                   7.0                    4.0                                                               1.3                                  0                        NM FM THR
+
+
+                                                                                                       OCA/H                         A               B                               C                                        D                            NM to NEXT WPT                        FAF               3NM               2NM                  1.3NM
+                                                                                                    LNAV/VNAV                                                                                                                                                                                    2100              1790              1475                   1250
+                                                                                                                                                        1250 (458)                                                                                             Altitude (Height)
+                                                                                                                                                                                                                                                                                                (1308)             (998)             (683)                  (685)
+                                                                                                       LNAV
+                                                                                                                                                                                                                                                                    Ground speed               knot      70        90      100        120             140       160
+                                                                                                 Circling* (OCH AAL)                                    1500 (685)
+                                                                                                                                                                                                                                                              Rate of descent
+                                                                                                  * FOR CIRCLING RESTRICTIONS SEE VERSO.                                                                                                                                      ft/min                    369       474      527        632             737       843
+                                                                                                                                                                                                                                                              FAF-MAPt 5.2%
+

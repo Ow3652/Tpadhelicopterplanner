@@ -1,0 +1,84 @@
+           RNP RWY04
+
+
+             Serial      Path                                            Course       Magnetic      Distance     Turn      Altitude   Speed   VPA/       Navigation
+                                      Waypoint Identifier    Flyover
+            Number     Descriptor                                        ° M (° T)    Variation      (NM)      Direction    (FT)       (KT)    TCH      Specification
+
+              010          IF            EMTOB (IAF)            -            -          +0.4              -        -        -5000      -230      -       RNP APCH
+
+              020         TF              METIN (IF)            -      034°(033.3°)     +0.4          7.0          -       +3200       -210      -       RNP APCH
+
+
+
+              010          IF            MULRO (IAF)            -            -          +0.4              -        -        -5000      -230      -       RNP APCH
+
+              020         TF              METIN (IF)            -      341°(340.9°)     +0.4          7.0          -       +3200       -210      -       RNP APCH
+
+
+
+              010          IF            VARSA (IAF)            -            -          +0.4              -        -       +5100       -230      -       RNP APCH
+
+              020         TF              METIN (IF)            -      135°(134.1°)     +0.4          9.0          -       +3200       -210      -       RNP APCH
+
+
+
+              010          IF            VELRA (IAF)            -            -          +0.4              -        -        -5000      -230      -       RNP APCH
+
+              020         TF              METIN (IF)            -      315°(314.2°)     +0.4          7.0          -       +3200       -210      -       RNP APCH
+
+
+
+              010          IF             METIN (IF)            -            -          +0.4              -        -       +3200       -210      -       RNP APCH
+
+              020         TF                SB404               -      045°(044.2°)     +0.4          2.1          -       +2700        -        -       RNP APCH
+
+              030         TF             SB403 (FAF)            -      045°(044.2°)     +0.4          3.6          -       @2200        -        -       RNP APCH
+
+              040         TF             SB402 (SDF)            -      045°(044.2°)     +0.4          4.0          -        @930        -        -       RNP APCH
+
+              050         TF            SB401 (MAPt)           Y       045°(044.2°)     +0.4          2.7          -        @70         -     -3.0/50    RNP APCH
+
+              060         CA                   -                -      045°(044.2°)     +0.4              -        -       +1200       -200      -       RNP APCH
+
+              070         DF               URBAT                -            -          +0.4              -       R           -        -200      -       RNP APCH
+
+              080         TF             VELRA (IAF)            -      225°(224.2°)     +0.4          17.5         -        -5000      -230      -       RNP APCH
+
+              090         TF              METIN (IF)            -      315°(314.2°)     +0.4          7.0          -       +3200       -210      -       RNP APCH
+
+              100         HM              METIN (IF)           Y       045°(044.2°)     +0.4        1 minute      R        +3200       -210      -       RNP APCH
+
+
+
+
+           RNP RWY04
+
+
+
+                Waypoint Identifier                         Coordinates                        Pronunciation
+
+
+                       EMTOB                  08° 52' 35.41" N      098° 54' 58.65" E             EM - TOB
+
+                       METIN                  08° 58' 27.96" N      098° 58' 51.85" E             ME - THIN
+
+                       MULRO                  08° 51' 49.15" N      099° 01' 10.50" E             MUN - RO
+
+                       SB401                  09° 07' 22.19" N      099° 07' 33.72" E                 -
+
+                       SB402                  09° 05' 25.44" N      099° 05' 39.62" E                 -
+
+                       SB403                  09° 02' 32.46" N      099° 02' 50.62" E                 -
+
+
+
+MAG VAR.
+                       SB404                  08° 59' 58.79" N      099° 00' 20.53" E                 -
+
+                       URBAT                  09° 06' 09.76" N      099° 16' 14.93" E             ER - BAT
+
+                       VARSA                  09° 04' 45.80" N      098° 52' 20.21" E             VA - SA
+
+                       VELRA                  08° 53' 34.01" N      099° 03' 56.30" E             VEL - RA
+

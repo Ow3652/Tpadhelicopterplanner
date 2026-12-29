@@ -1,0 +1,109 @@
+                     INSTRUMENT     AERODROME ELEV 8 FT      BANGKOK / Suvarnabhumi Intl (VTBS)
+                     APPROACH        HEIGHTS RELATED TO
+                     CHART - ICAO   THR RWY02R - ELEV 4 FT                        RNP RWY02R
+
+
+
+
+                      TABULAR DESCRIPTION
+
+
+
+
+                      WAYPOINT LIST
+
+
+
+
+CHANGE: LOSDO ALT.
+
+#OCR
+INSTRUMENT AERODROME ELEV 8 FT BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAQ) =THRRWY02R - ELEV 4 FT RNP RWY02R
+TABULAR DESCRIPTION
+RNP RWY02R
+Serial Path Course Magnetic | Distance Turn Altitude | Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor °M (° T) Variation (NM) Direction (FT) (KT) TCH Specification
+ceo [ese | fase) vor | oe | | | ao | mraren |
+Soe wsiee esr sor fone | an |
+See wien ewan ser [90 | goin | rac |
+corn cura |v frien) vor | rma |e | wai | aso || eran
+WAYPOINT LIST
+RNP RWY02R
+LASAM 13° 24' 36.87" N 100° 39' 58.11" E
+LOSDO 13° 29' 28.72" N 100° 41' 14.66" E
+BS680 13° 35' 30.85" N 100° 42' 49.82" E
+BS681 13° 40' 16.60" N 100° 44' 04.79" E
+DE02R 13° 42'13.21"N 100° 44' 35.44" E
+BS302 13° 52' 08.34" N 100° 44' 00.95" E
+BS303 13° 57' 33.10" N 100° 45' 26.43" E
+BS304 13° 57' 27.77" N_ 100° 57' 05.85" E
+BS305 13° 51' 04.56" N 101° 00' 55.88" E
+BS306 13° 42' 21.17" N 100° 58' 36.57" E
+GUXAR 13° 26' 13.00" N 100° 54' 19.34" E
+K
+a
+<
+[e)
+a
+7)
+[e)
+a
+wi
+1}
+Zz
+<
+a
+Ss)
+
+#OCR2
+INSTRUMENT      AERODROME ELEV 8 FT                                   BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH          HEIGHTS RELATED TO
+CHART -ICAQ) =THR RWY02R - ELEV 4 FT                                                                        RNP RWY02R
+TABULAR DESCRIPTION
+RNP RWY02R
+Serial          Path                                                Course     Magnetic Distance     Turn     Altitude Speed      VPA/      Navigation
+Waypoint Identifier       Flyover
+Number     Descriptor                                           °M (° T)     Variation     (NM)     Direction     (FT)        (KT)       TCH    Specification
+010              IF                  (IAF) LASAM               -              -             +0.7            -             -          +4000        -220           -         RNP APCH
+020              TF                  (IF) LOSDO                -        015°(014.4°)      +0.7          5.0            -          +3000          -             -         RNP APCH
+030              TF                 (FAF) BS680               -        015°(014.4°)       +0.7          6.2            -          @1600          -             -         RNP APCH
+040              TF          (MAPt @ THRO2R) BS681        Y       015°(014.4°)       +0.7          4.9            -           @54           -          -3.0/50      RNP APCH
+050              TF                     DE02R                  Y       015°(014.4°)       +0.7          2.0            -             -             -             -         RNP APCH
+060              TF                     BS302                   -        357°(356.8°)       +0.7          9.9            -             -           -210           -         RNP APCH
+070              TF                     BS303                   -        015°(014.4°)       +0.7          5.6            -             -             -             -         RNP APCH
+080              TF                     BS304                   -        091°(090.4°)       +0.7         11.3           -             -             -             -         RNP APCH
+090              TF                     BS305                   -        150°(149.6°)       +0.7          74            -             -             -             -         RNP APCH
+100              TF                     BS306                   -        195°(194.6°)       +0.7          9.0            -          +4000          -             -         RNP APCH
+110              TF                    GUXAR                  -        195°(194.6°)       +0.7         16.6           -          +4000          -             -         RNP APCH
+120            HM                 GUXAR               Y      195°(194.6°)      +0.7      1 minute       L         +4000       -230          -        RNP APCH
+WAYPOINT LIST
+RNP RWY02R
+Waypoint Identifier                          Coordinates
+LASAM                     13° 24' 36.87" N 100° 39' 58.11" E
+LOSDO                    13° 29' 28.72" N 100° 41' 14.66" E
+BS680                     13° 35' 30.85" N 100° 42' 49.82" E
+BS681                     13° 40' 16.60" N 100° 44' 04.79" E
+DE02R                     13° 42'13.21"N 100° 44' 35.44" E
+BS302                     13° 52' 08.34" N 100° 44' 00.95" E
+BS303                     13° 57' 33.10" N 100° 45' 26.43" E
+BS304                     13° 57' 27.77" N_ 100° 57' 05.85" E
+BS305                     13° 51' 04.56" N 101° 00' 55.88" E
+BS306                     13° 42' 21.17" N 100° 58' 36.57" E
+GUXAR                    13° 26' 13.00" N 100° 54' 19.34" E
+KE
+a
+<
+[e)
+ja)
+7)
+[e)
+a
+ui
+oO
+Zz
+<
+a
+(6)

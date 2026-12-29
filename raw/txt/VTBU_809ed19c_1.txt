@@ -1,0 +1,50 @@
+INSTRU MENT                                      AERODROME ELEV 59 FT                                   RAYONG / U-TAPAO RAYONG
+ APPROACH                                         HEIGHTS RELATED TO                                         PATTAYAINTL (VTBU)
+ CHART-ICAO                                        AERODROME ELEV
+                                                                                                                           VOR RWY18
+
+
+
+
+                                                           Fix/ Point                           Coordinates
+
+                                                PIWAT
+                                                            R-343 / 16.0D BUT   12 55 16.58 N             100 54 56.50 E
+                                                 (IAF)
+
+                                                 VITYA
+                                                  (IF)      R-008 I 11.8D BUT   12 51 42.99 N             101 01 30.24 E
+
+
+                                                 UTP18
+                                                 (FAF)      R-008 I 6.8D BUT    12 46 43.34 N             101 00 52.49 E
+
+
+                                                UTSDF
+                                                            R-008 I 4.9D BUT    12 44 49.70 N             101 00 38.17 E
+                                                 (SDF)
+
+
+                                                 MAPt           1.8D BUT        12 41 45.04 N             101 00 14.93 E
+
+
+                                               THR RWY18            -           12 41 44.26 N             101 00 22.66 E
+
+
+                                                 VOR
+                                                                  BUT           12 40 00.00 N             101 00 01.70 E
+                                                 (IAF)
+
+
+                                                 SAMIT      R-182 / 3.6D BUT    12 36 20.17 N             100 59 55.90 E
+
+
+                                                 IFONE
+                                                            R-090 I 18.0D BUT   12 40 11.24 N             101 18 26.44 E
+                                                  (IAF)
+
+
+
+
+ CHANGE: MAG VAR. (IAF) PIWAT RADIAL FM VOR.
+

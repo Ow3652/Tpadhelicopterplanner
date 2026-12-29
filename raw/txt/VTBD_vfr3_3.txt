@@ -1,0 +1,82 @@
+VFR ENTRY AND EXIT AERODROME ELEV 9 FT                                       BANGKOK/Don Mueang Intl (VTBD)
+PROCEDURE           HEIGHTS RELATED TO                                                       RWY 21L/21R
+FOR HELICOPTER       AERODROME ELEV
+CHART
+
+
+
+
+ SOUTHEASTBOUND
+  -  KOH SICHANG [ALT1500] - BANG PAKONG [ALT1500] or KOH SICHANG [ALT1500] - BANGPU [ALT1000] -
+     PAKNAM [ALT1000] - BHUMIBOL BRIDGE [ALT1500] - BANG KHAE [ALT1500] - RAMA V BRIDGE [ALT1000] -
+     KOH KRET [ALT1000] - BANG KHU WAT [ALT1000] - 5 NM WEST [ALT1000] - 3 NM WEST [ALT1000]
+  -  KOH SICHANG [ALT1500] - BANG PAKONG [ALT1500] or KOH SICHANG [ALT1500] - BANGPU [ALT1000] - PAKNAM
+     [ALT1000] - BHUMIBOL BRIDGE [ALT1500] - KHLONG CHAN [ALT1500] - MINBURI [ALT1000] - 3 NM EAST [ALT1000]
+
+ EASTBOUND
+  -  BANG NAM PRIAO [ALT1500] - LAM LUK KA [ALT1000] - MINBURI [ALT1000] - KHLONG CHAN [ALT1500] -
+     RAMA V BRIDGE [ALT1000] - KOH KRET [ALT1000] - BANG KHU WAT [ALT1000] - 5 NM WEST [ALT1000] -
+     3 NM WEST [ALT1000]
+  -  BANG NAM PRIAO [ALT1500] - LAM LUK KA [ALT1000] - 3 NM EAST [ALT1000]
+
+ NORTHEASTBOUND
+  -  HIN KONG [ALT1500] - SANAP TUEP [ALT1500] - PRATUNAM PHRA IN [ALT1000] - PATHUMTHANI [ALT1000] -
+     5 NM WEST [ALT1000] - 3 NM WEST [ALT1000]
+  -  HIN KONG [ALT1500] - SANAP TUEP [ALT1500] - BUENG BA [ALT1000] - LAM LUK KA [ALT1000] -
+     3 NM EAST [ALT1000]
+
+                                                                                         Coordinates
+     Reporting points                                        Radial / DME
+                                     Landmark
+                                                            from BKK VOR                             Longitude
+                                                                                 Latitude
+
+  MUEANG THONG            Impact Arena Building              R-290 / 3.0D     13° 54' 35.00'' N   100° 32' 35.00'' E
+
+
+  KOH KRET                Wat Poramai Yikawas, Koh Kret      R-280 / 6.5D     13° 54' 41.00'' N   100° 29' 03.00'' E
+
+
+  10 NM WEST              Kanchanapisek Rd. Crossing
+                                                             R-300 / 10.5D    13° 58' 43.00'' N   100° 26' 18.00'' E
+                          Pra-u-dom canal
+
+
+  BANG KHU WAT            Flora Ville Golf Course            R-313 / 7.3D     13° 58' 37.00'' N   100° 30' 10.00'' E
+
+
+                          Pathumthani Bridge (Crossing
+  PATHUMTHANI                                                R-338 / 8.6D     14° 01' 33.00'' N   100° 32' 25.00'' E
+                          Chaopraya River)
+
+                          Riverdale Golf Club,
+  5 NM WEST                                                  R-325 / 5.9D     13° 58' 51.00'' N   100° 32' 24.00'' E
+                          Bangkradee, Pathumthani
+
+                          Armed Forces Development
+  3 NM WEST                                                  R-333 / 3.8D     13° 56' 17.00'' N   100° 34' 13.00'' E
+                          Command (Dome shape) Si kan
+
+
+  BANGYAI                 Kanchanapisek Rd. Crossing
+                                                             R-249 / 11.6D    13° 49' 25.46'' N   100° 24' 35.89'' E
+                          Rattanathibet Rd.
+
+                          Rama 5 Bridge (Crossing
+  RAMA V BRIDGE                                              R-237 / 6.6D     13° 49' 58.00'' N   100° 29' 43.00'' E
+                          Chaopraya River)
+
+
+  BANG KHAE               Bang Khae Interchange              R-226 / 15.4D    13° 42' 48.00'' N   100° 24' 27.00'' E
+
+                          Industrial Ring Rd. Interchange
+  BHUMIBOL BRIDGE         between Bhumibol 1-2 Bridge        R-194 / 14.0D    13° 40' 03.00'' N   100° 32' 09.00'' E
+                          near Lat Pho Canal
+
+  HUAI KHWANG             Train Repairing Center             R-173 / 8.5D     13° 45' 55.00'' N   100° 35' 13.00'' E
+
+
+                          2nd Cavalry Division Helipad
+  CAVPAD                                                     R-186 / 7.8D     13° 46' 20.00'' N   100° 32' 38.00'' E
+                          (Sanam Pao)
+

@@ -1,0 +1,96 @@
+                               VFR ENTRY            AERODROME ELEV 18 FT                                    APP : 122.6                                                   CHUMPHON /
+                               PROCEDURE             HEIGHT RELATED TO                                      TWR : 122.15 , 236.6                                       Chumphon (VTSE)
+                               CHART                  AERODROME ELEV                                        ATIS : 128.45                                                   RWY 06/24
+
+
+                         11°
+                         10'      ELEV, ALT AND HGT IN FEET                                                1795
+                          N       DIST IN NM
+                                  BRG ARE MAG                                                       1528                  1371
+                                  VAR 0° 30' W (2025)
+                                                                           R
+                                                                          FI
+                                  ANNUAL CHANGE 0° 2' E               ON           FI R          1624
+                                                                   NG
+                                                                           NG                           1909                                                              N2 POINT
+                                                                 YA          KO                                                                                           R-028 / 24.4D CPN
+                                                                                                                      VT TRA 5
+                                                                               K          1499
+                                                                         BA                                             6500
+                                                                                                                       GND
+                                                                                                   1073                                                          R    5°
+                                                                                                                                                                     21    NM
+                         11°
+                         00'                                                                                                                                           6.0
+                                                                                                                            N1 POINT
+                          N                                                                                              R-026 / 18.5D CPN
+                                                     2598                        1243
+
+                                                  2592                   1323               1129
+
+                                                                                                                                 R
+                                                                                                                                       7°
+                                                                 1394                                                                22          NM
+                                                                                                                                             3
+                                                                                                                                      1   2.
+                                                                                            A POINT
+                         10°                                                           R-354 / 8.3D CPN
+                                                    VT D59
+                         50'                         Area1
+                          N                          UNL
+                                                     GND                                                   R    192°    M
+                                                                                                                       5.2 N
+                                                                                        W POINT                                      CHUM PHON
+                                                                                R-327 / 3.7D CPN                                      VOR/DME
+                                                                                                                                      110 MHz
+                                                                                                                                       CH37X
+                                                                                                  14                                                                      VT D58
+                                                                                                    7°                               CPN                                  FL 390
+                                        1346                                                                                                                               GND
+
+
+                                                                                                                       360°
+                         10°       1818
+                         40'
+                          N
+                                                                                                                    L POINT
+                                                                                                                 R-180 / 3.4D CPN
+                                1526
+
+                                                                                                    R
+                                                                                                            5°
+                                                                                                          03      NM
+                                                                                                               10
+                                                                                                                 .2
+
+                                                                                                                                                           SCALE 1 : 40000
+                         10°                                                                  S1 POINT
+                         30'                                                               R-207 / 13.1D CPN                                          0          5         10 KM
+                          N
+                                                                                                                                                      0 1 2 3 4 5               NM
+
+
+                                                                    R         4°                                                                                 LEGEND
+                                                                          04       N
+                                                                                     M
+                                                                                .2
+                                                                                                                                                  R       Visual flight path
+                                                                              12                                                                          compulsory with radio
+                                                                                                                                                          communication requirement
+                                                                                                                                                          Compulsory VFR reporting point
+
+
+
+
+CHANGE : MAG VAR. PDR.
+                                                                                                                                                          Aerodrome traffic circuit
+                         10°                   S2 POINT
+                                 1348                                                                                                                     Railroad
+                         20'                   R-215 / 25.0D CPN
+                          N                                                                                                                               Road
+
+
+
+
+                               099° 00' E                   099° 10' E                              099° 20' E                                    099° 30' E                          099° 40' E
+

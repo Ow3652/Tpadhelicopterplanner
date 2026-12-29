@@ -1,0 +1,117 @@
+                   INSTRUMENT                    AERODROME ELEV 18 FT                                   APP : 122.6                                                CHUMPHON / Chumphon (VTSE)
+                   APPROACH                       HEIGHTS RELATED TO                                    TWR : 122.15 , 236.6
+                   CHART - ICAO                  THR RWY24 - ELEV 18 FT                                 ATIS : 128.45                                                                                 ILS or LOC y RWY24
+  11°
+  00'                                                                                                                                                                                                   (IAF)
+   N                                                              1243                                                                                                                                LERBU
+                            2598                                                                                                                                                                  R-043/21.5D CPN
+                           2592                                                                                                                                                                      ALT 4000
+                                                                             1129                                                 Turn Initiation
+                                                                                                                                                                                W34
+
+                                                                                                                                                                                            9. 1 N
+                                                                                                                                                                                                                          (IF)
+                                                                                                                                                                                     196°
+                                                                                                                                within 14.0D CPN
+
+                                                                                                                                                                                                  M
+                                                                   ELEV, ALT AND HGT IN FEET                                                                                                                            IGAKO
+                                                                                                                                                                                                                      14.9D ICPN
+                                                                   DIST IN NM
+                                              1394                                                                                                                                                                 R-060/14.0D CPN
+                                          °                        BRG ARE MAG                                                                                                                                         ALT 3000
+                                     2 00                          VAR 0° 30' W (2025)
+                          3700                                     ANNUAL CHANGE 0° 2' E                                                  C,
+                                                                                                                                             D
+ 10°                                                                                                                                                   B                                                            N
+                                                                                                                                                                                                                  CP
+                                                                                                                                                  A,
+                                                                                                                                   CA
+                                          2000                                                                                                                                                               67
+ 50'                                                                                                                                 T        T                                                       R -0
+                              °                                                                                                            CA
+  N                      0 70                                                  (IAF)
+                                                                             ALT 4000                                     CP
+                           3200
+                                   360°
+                                                                                                                            N        N
+                                                                           CHUMPHON                                                CP              1°
+                                                                                                                                                 24 NM
+                                                                                                                       04
+                                                                             VOR/DME
+                                                                                                                          3    2
+                                                                                                                   R-       05
+                              MSA 25 NM                                  110.0 MHz CH37X                                 R-                       7 .8                                                                Holding
+                                CPN                                            CPN                                                                                                                                  MNM ALT 3000
+                                                                                                                              (FAP/FAF)                                                                                1 MIN
+                                                                                          198
+                                                                                725
+                                                                               (707)     (180)                                  SE242                                                                              MAX IAS 230 KT
+                             VOR, DME                                                                                         7.1D ICPN
+                                                     10 N M
+                             REQUIRED                                                                    158                   ALT 1900
+                                                                                                        (140)
+                                                                                                     LOC/DME                                                               VT D58
+ 10°                                                                                                                                                                       FL 390
+ 40'                                                                                                 109.9 MHz
+                                                                                                      CH 36X                                                                GND
+  N                                                                           1123
+                                                                                                       ICPN
+
+
+                                                                                                                                           NM
+                                                                                                 VT D59                                   10
+                                                                                                  Area1
+                                                                                                  UNL                                                                               PN
+                                                                                                  GND                                                                              C
+                                                                                                                                                                               D
+                             (IAF)                                                                                                                                     16
+                           MAGMI                                                                                                                                       C
+ 10°
+                                                                                                                                                                   R
+                       R-220/18.0D CPN                                                                                                                         A
+ 30'
+  N                       ALT 4000
+
+                                                                                                                                                   SCALE                             1 : 500 000
+                                                                                                                                                       1 0                     5                10 KM
+                                  W34
+                                                                                                                                                   1       0       1       2    3       4     5       6 NM
+
+
+
+
+                                        099° 10' E                                     099° 20' E                                          099° 30' E                                                                099° 40' E
+                   MISSED APPROACH :                                         MAPt                                               (FAP/FAF)                                                                     (IF)
+                                                                   LOC/DME (LOC only)
+                   No turn before MAPt.                                                                                                                                                                                  3000
+                                                                                                                                                   1900                                                                 (2982)
+                   Climb straight ahead to 1500 FT,                                                                                               (1882)
+                                                                                                                                     %)                                        241°
+                   then turn left to intercept                                                                                (5.2
+                                                                                                     540               3.0°
+                   outbound R-060 CPN VOR,                                                                        GP                                                                                                       RDH 50 FT
+                                                                                                    (522)                   °
+                   then proceed to IF at 3000 FT                                                                        24 1
+                                                                                                                                                                                                                           TA 11000
+                   and hold or as directed by ATC.                                                                                                                             700
+                                                                                                                  540                                                                                                     ELEV 18 FT
+                                                                                                                                                                                                                         (THR RWY24)
+                                              DME FM LOC/DME             0                1.3               2.8                           7.1                                                                 14.9
+                                                          NM FM THR                        0                1.5                           5.8                                                                 13.6
+
+
+
+
+CHANGE: MAG VAR.
+                           OCA/H                              A      B         C            D                Distance to ICPN 2.8 D 3 D                                                      4D               5D           6D     FAF
+                                                                                                     GS
+                    Straight - in                                                                    out                                                    540 605 920 1235 1550 1900
+                                          CAT I                     390 (372)                                   Altitude (Height)
+                     Approach                                                                                                                              (522) (587) (902) (1217) (1532) (1882)
+
+                          LOC only                                  540 (522)                               Ground speed                                    knot                   70         90 100 120 140 160
+                                                                                                        Rate of descent
+                     Circling (OCH AAL)                            1500 (1482)                                                                             ft/min 369 474 527 632 737 843
+                                                                                                                  (5.2%)
+

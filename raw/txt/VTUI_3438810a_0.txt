@@ -1,0 +1,144 @@
+                                                 APP : 123.35 , 284.0
+                                                 TWR : 119.65 , 236.6
+                                                 ATIS : 128.25
+
+
+
+                              ELEV, ALT AND HGT IN FEET
+                              DIST IN NM
+                              BRG ARE MAG
+                              VAR 1° 9' W (2025)
+                              ANNUAL CHANGE 0° 1' E
+
+
+
+
+CHANGE: FREQUENCY. MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 529 FT| APP : 123.35, 284.0 | SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH HEIGHTS RELATED TO TWR : 119.65 , 236.6
+CHART - ICAO AERODROME ELEV ATIS «128.25 VOR RWY23
+|
+ELEV, ALT AND HGT IN FEET VT D64
+vay DIST IN NM aaa
+30'— /729. 2000 BRG ARE MAG L
+N r GND
+os ~~ VAR 1° 9' W (2025)
+7 ~S ANNUAL CHANGE 0° 1' E ARC 15 D Sky /— Holding
+7 3200 “% é “ MINM ALT 2500
+Ce 1 MIN
+= MAX IAS 230 KT
+= BEERA Tum initiation S
+MSA 25 NM /X R-320/15.0D SKN within 13.0D SKN yy
+i SKN ALT 3000 oe
+IL DME [*
+io REQUIRED (IF) ~~
+17° TARAE
+20'\— x R-046/13.0D SKN =
+N}- 2792 ALT 4000 SF 2 ALT 2500 =
+MNM ALT 4009 MAX IAS 220 KT SY ff —-MAXIAS 220 KT
+id 1 MIN > SAKON NAKHON & Vv
+MAX | VOR/DME
+AS 230 KT y 114.2 CHB9X | ne
+099°. SKN
+~~] [wis] beg =~ (FAF) R-071/17.0D SKN
+js (430) R-046 / 3.7D SKN ALT 4000
+ye > 1719 996 3 .
+rN ALT 2000
+(IAF) Se 67) 17 15 24.01N
+17° NAKEE 4 p 7 | 104 1057.83E
+40'|— R-279/17.0D SKN c ; I y,
+NL ALT 4000 A sen ge iC Meas
+Z aX =~ 4 bir , \ Missed Approach
+pr ) MAX IAS 200 KT
+i yw Lito i GND
+lie ge. (IAF) 818 SCALE 4: 500 000
+17° S [—1161 PAYON 10 5 10 KM VT D64
+ool & R-241/17.0D SKN © tft ptt ys Area 2
+i “NP ALT 4000 & 1041 2 3 4 5 6NM ALT 6000 f
+Lan A on AN), i 1 AN Po i i
+103° 50° E 104° 00'E 104° 10'E 104° 20'E
+MISSED APPROACH : SAG
+Speed restricted to Mert tag IF 2500
+MAX IAS 200 KT until after turn. | 2000 (1971)
+At MAPt, turn left to intercept outbound von / (1471) 226-— 1
+R-046 SKN VOR, then proceed to oo” 1080, 44,39) ee |
+TARAE at 2500 FT, a (651) 2928
+and hold or as directed by ATC. >--~ Vie | TA 11000 |
+Pe 7 1080 | 1200 | ELEV 526 FT
+g DME FM VOR/DME 0 08 37 13.0 (THR RWY23)
+g NM FM THR 0 08 1.6 45 13.8
+s OCA/H A}/B C.D Distance toSKN 08D 1D | 2D | 3D | FAF
+im a es ee ee eS ae ae
+> ; ; 1080 | 1150 | 1465 | 1780 | 2000
+a Straight - in | Altitude (Height) | (551) | (621) | (936) (1251) (1471)
+te 1080 (551) |
+u Approach |
+ui Ground speed knot | 70 | 90 | 100 | 120 140 | 160
+$ | Circling (OCH AAL) | 1500 (971) | Rate om (fumin) 369 | 474 | 527 632 737 843
+3 .
+
+#OCR2
+INSTRUMENT AERODROME ELEV529FT APP : 123.35, 284.0 SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH          HEIGHTS RELATED TO       TWR : 119.65 , 236.6
+CHART - ICAO       AERODROME ELEV       ATIS «128.25                                        VOR RWY23
+ee es                Y                    |          j
+ELEV, ALT AND HGT IN FEET                                               VT D64
+ale                           DIST IN NM                                                         aaa
+30'— /729, 2000          BRG ARE MAG                                                             ALT ome                  _
+N                                               r                                                                           GND
+re        ~~               VAR 1° 9' W (2025)
+-                »            ANNUAL CHANGE 0° 1'E         ARC 15 D Skyw                                 — Holding
+L             3200 “%                                                                                                                               é                      “ MINM ALT 2500
+Ce                       1MIN
+I                                                                                                                                                                                                   MAX IAS 230 KT
+i                  =                                                              BEERA                         Tum initiation                                S
+L          MSA 25 NM                               /X R-320/15.0D SKN           within 13.0D SKN                      yy             |
+L         SKN                             ALT 3000                                        oe
+L             DME                                                                                                    ix
+i         REQUIRED                                                                                                   (IF) ~~
+17°                                                                                                                        TARAE
+20'                                                                                                                    x              R-046/13.0D SKN                 =|
+N ;-                        2792                                            ALT 4000                                 SF 2             ALT 2500                   =
+:            MNM ALT 4009                                   MAX IAS 220 KT                         ff ——- MAXIAS 220 KT
+P                   1 MIN                                       > SAKON NAKHON-—                     &       v
+MAX |                                             VOR/DME
+ie                   AS 230 KT y                                114.2 CH89X      |          ne
+          099°.               /                               SKN
+                 [wis]                           beg             > (FAF)               R-071/17.0D SKN
+E                        je                                                            (430)                  R-046 / 3.7D SKN                ALT 4000
+i        2 ~el719                   eee 7               ALT 2000
+         (IAF)                wy                       467) 7                17 15 24,01 N
+17°            NAKEE                    4                               p                     7 |      104 1057.83E
+40'|— R-279/17.0D SKN                     ¢                  ,              (        y,                                                     _|
+/
+Nu      ALT 4000                \           ero        —_—                                        |
+L                     es                    é                   VT R66                    \ Missed Approach
+pe                                              ALT 6000 ft                     MAX IAS 200 KT
+-               yw nati                    i                   GND
+b               a                    eii7.,.
+ball                 ge (IAF)                                    18                 SCALE         4: 500 000
+azo. 1161             PAYON                                  10      5      10 KM         Whines       |
+ool ©                 R-241/17.0D SKN                                             tft ptt ys                  Area2
+N        “NP         ALT 4000     &                     1041 2 3 4 5 6NM      ALT 6000 f
+v7, an a       l_¢        cL AN) ae       Lid 4 attr rped
+103° 50'E                         104° 00'E                         104° 10'E                         104° 20'E
+MISSED APPROACH :                                                                                                                  TARAE
+Speed restricted to                                       Mert                   tag                        IF  2500
+MAX IAS 200 KT until after turn.                               |                              2000                    (1971)
+At MAPt, turn left to intercept outbound                     von                        / (1471)    226-— 1
+R-046 SKN VOR, then proceed to           oo”                1080, 44,39) ee
+TARAE at 2500 FT,                             a                 (651) 2928
+and hold or as directed by ATC.                   >--~      Vie                                                 | TA 11000 |
+eo                                                             :              _            1080           1200              | ELEV 526 FT
+g                                                           DMEFMVORIDME 9 gg                     37                             43.9 (THR RWY23)
+g                                          NM FM THR       0 0.8 1.6               45                     13.8
+s               OCA/H              A}/B C.D          Distance toSKN 08D 1D | 2D | 3D | FAF
+Ww |                                 ee SS 000 a
+ss)                                                                                 ;             1080 | 1150 | 1465 | 1780 | 2000
+a          Straight - in                                          |       Altitude (Height)      |  (551) | (621)  |  (936) (1251) (1471)
+a                                              1080 (551)                   |
+u            Approach                                                                                       |
+ui                                                                               Ground speed         knot | 70 | 90 | 100 | 120 140 | 160
+$~ | Circling (OCH AAL)   |          1500 (971)          |       Rate oom cent      (fumin) 369 | 474 | 527 632 737 843

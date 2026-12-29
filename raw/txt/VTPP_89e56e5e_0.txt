@@ -1,0 +1,137 @@
+               INSTRUMENT                      AERODROME ELEV 148 FT                                                                       APP : 120.7, 284.0                              PHITSANULOK / Phitsanulok (VTPP)
+               APPROACH                          HEIGHT RELATED TO                                                                         TWR : 118.9 , 236.6
+                                                                                                                                           GND : 121.9
+               CHART - ICAO                       AERODROME ELEV                                                                           ATIS : 127.4
+                                                                                                                                                                                                                                                 VOR RWY14
+
+
+
+
+17°
+10'
+ N                                                                     3                     (IAF)                            W22                                W29                                             ELEV, ALT AND HGT IN FEET
+                                                                     W2                     RUTEX                                                                                                                DIST IN NM
+                                                    W                                                                                                                                                            BRG ARE MAG
+                                                    9
+                                                                                       R-335 / 22.3D PSL     (IAF)                                                                                                                      1909
+                                                                                                                                                                                                                 VAR 1.00° W (2022)
+                                                                                           ALT 5000         ENLAX                                                                                                                                                1759
+                                  (IAF)                                                                                                                                                                          ANNUAL CHANGE 0.04° W
+                                                                                                       R-356 / 17.0D PSL                                                                        1476
+                                 VIRUM                                                                     ALT 5000                                                          (IAF)
+                                                                              10.0 N
+                                                                                  171°
+                            R-328 / 22.8D PSL                                                                                                                               LAGUX
+                                ALT 5000                       15 NM            M                                                                                      R-010 / 17.0D PSL                                         DME
+                                                                  0      6°
+                                                               10.                                                                                                         ALT 5000                                            REQUIRED
+                                                                                              0P
+17°                                                                                         33
+                                                                                         R-
+00'                     HOLDING                                                               SL                                                                                      AR
+                                                                                                                                                                                           C
+ N                   MNM ALT 3200 FT                                                                                                                                                           15
+                                                        R-
+                                                                              14                                                            Turn initiation within                                .0
+                                                                                                                                                                                                     D                 (IAF)            1991
+                          1 MIN                            3                     2°                                                                                                                      PS 1939
+                                                               14                                                                               13.0D PSL                                                             DAMRI
+                      MAX IAS 230 KT                                PS                                                                                                                                    L
+                                                                      L                                                                                                                                          R-065 / 17.0D PSL
+                                                                                                                                                                                                                                      7
+                                                                                                                         R-3                                                                                         ALT 5000      W2
+
+                                                                                                                                    AT C
+                                                                                                             R-
+                                                         32
+                                                                                                2°             9P                                                    (IAF)
+                                                                                                                               SL C
+                                                                                             5.
+                                                               2°                             142 NM         32
+                                                                                                                                                                   ALT 5000
+                                                                                                                           43 P
+                                                                                                                  SL
+                            (IAF)                                                                                                                                                                         1909
+                           NIVUS                                                                                      TA                                         PHITSANULOK
+                                                                (IF)                                                CA              ,D                             VOR/DME
+                      R-279 / 17.0D PSL                                                                                  ,B
+16°                                                          SALOK                                                                                                 114.1 MHz
+                          ALT 5000                      R-322 / 13.0D PSL
+                                                                                                              6.    2°                                              CH 88X
+50'                                                                                                               140 NM                                                     P                                                                                1329
+ N                                                          ALT 3200                                                                         460                   PSL L
+                                                                                                                                                                       S
+                          W26                                                                                                               (312)                                                                                              VT TRA 46
+                                                                          (FAF)                                                                                                                                                                     6500
+                                                                          PP141                                                                                                                                                                     GND
+                                                                     R-322 / 7.8D PSL                                                                                                                                                            1804
+                                                                        ALT 2100
+
+                                                                                                                                                                                           10 N                  1736
+                                                                                                                                                                                                                                                      W26
+                  VT D461                                                                                                                                                                       M
+                   6500
+                                                                                                                                                                                                                                (IAF)                          1952
+
+                   GND                                                                                                                                                                                                         VELDI
+                                                                                                                                                                                                                          R-097 / 17.0D PSL
+16°                                                                                            N
+                                                                                            10                                                                                                                                ALT 5000
+40'                                                                                                M
+                                165°
+                                                                                                                                               W9/Y28
+ N                                                                                                                                                                                                                                  1535
+
+                                       4500
+                            1600
+                                       32
+                                        0°                                                                                                                                                                            SCALE             1 : 500 000
+                                                                                                                                                                                                                      0             5            10 KM
+                            MSA 25 NM
+                             PSL VOR                                                                                                                                                                                  0    1    2    3     4    5     NM
+
+
+                                                                                                                                                                                                                                                                     1102
+
+
+                                  100° 00' E                                             100° 10' E                                                     100° 20' E                                       100° 30' E                                        100° 40' E
+
+                                         (IF)                                                      (FAF)                                                 (MAPt)
+                                        SALOK                                                      PP141                                                 PP140
+                                                                                                                                                                                                          MISSED APPROACH :
+                                                                                                                                                                                                          No turn before MAPt.
+                                                                                                                                                                  VOR/DME                                 Climb straight ahead to 3000 FT,
+                                   3200                                                  2100                                                                                                             then turn right to intercept
+                                                                                                                                                                    PSL
+                                                                     142°                                                                                                                                 outbound R-322 PSL VOR and
+                                                                                                                  5.2%
+                                                                                                                         (3.0
+                                                                                                                                  °)
+                                                                                                                                                                                                          continue climb to SALOK
+                                                                                                                   142°
+                                                                                                                                                                 142°                                     at minimum 3200 FT
+                    TA 11000                                                                                                                                                                              and hold or as directed by ATC.
+                                                                         900
+                  ELEV 148 FT                                                                                                OCA
+                  (THR RWY14)
+                                             13.0                                                      7.8                                   3.3           1.8           0     DME FM VOR/DME
+
+                                             11.2                                                   6.0                                     1.5             0                  NM FM THR
+
+
+                     OCA/H                          A                     B                    C                    D                      Distance (PSL)                     FAF               7D               6D             5D               4D           3.3D
+
+                                                                                                                                                                              2100          1840               1525             1210             890           670
+                                                                                                                                           Altitude (Height)
+                    Straight-in                                                                                                                                              (1952)        (1692)             (1377)           (1062)           (742)         (522)
+                                                                              670 (522)
+
+
+CHANGE: PDR.
+                    Approach
+                                                                                                                                            Ground Speed                     knot          70               90            100           120          140       160
+
+                                                                                                                                           Rate of descent
+                Circling (OCH AAL)                                            1000 (852)                                                                                     ft/min    369                 474            527           632          737       843
+                                                                                                                                                5.2%
+

@@ -1,0 +1,102 @@
+                        INSTRUMENT     AERODROME ELEV 64 FT            SURAT THANI / Samui (VTSM)
+                        APPROACH        HEIGHTS RELATED TO                            RNP RWY35
+                        CHART - ICAO   THR RWY35 - ELEV 56 FT                           CAT A, B
+
+
+
+
+                                            WAYPOINT LIST
+                                             RNP RWY35
+
+
+
+
+                                                         NO CIRCLING
+
+
+
+
+CHANGE : CHART TITLE.
+
+#OCR
+INSTRUMENT AERODROME ELEV 64 FT SURAT THANI / Samui (VTSM)
+APPROACH HEIGHTS RELATED TO RNP RWY35
+CHART - ICAO THR RWY35 - ELEV 56 FT CAT A,B
+WAYPOINT LIST
+RNP RWY35
+ATNES 09° 20' 27.55" N 100° 04' 57.30" E
+DORNA 09° 24' 58.70" N 099° 46' 14.10" E
+ENRAG 10° 02' 23.31" N 100° 09' 31.07" E
+ENTID 09° 19' 33.96" N 099° 55' 40.38" E
+KILEP 09° 21' 08.06" N 100° 12' 00.28" E
+MESEM 09° 07' 19.05" N 099° 48' 15.85" E
+RUMVA 09° 17 16.93" N 100° 15' 59.72" E
+SM350 09° 32! 27.55" N 100° 03' 47.31" E
+SM351 09° 26' 33.55" N 100° 04' 21.78" E
+SM352 09° 12' 29.52" N 099° 54' 49.95" E
+SM353 09° 31' 09.79" N 100° 11' 24.06" E
+SM354 09° 48' 20.10" N 100° 10' 21.97" E
+SM355 09° 31' 25.18" N 100° 22' 53.12" E
+SMg901 09° 35' 27.55" N 100° 03' 29.78" E
+UPNEP 09° 42' 13.10" N 100° 29' 36.40" E
+NO CIRCLING
+&
+o
+a
+%
+,
+E
+F
+kb
+[ag
+ed
+xr
+()
+wi
+(0)
+Zz
+a
+xr
+()
+
+#OCR2
+INSTRUMENT           AERODROME ELEV 64 FT                                                  SURAT THANI / Samui (VTSM)
+APPROACH              HEIGHTS RELATED TO                                                                      RNP RWY35
+CHART - ICAO          THR RWY35 - ELEV 56 FT                                                                              CAT A, B
+WAYPOINT LIST
+RNP RWY35
+Waypoint Identifier                                      Coordinates
+ATNES                    09° 20' 27.55" N           100° 04' 57.39" E
+DORNA                  09° 24' 58.70" N          099° 46'14.10"E
+ENRAG                    10° 02'23.31"N           100° 09' 31.07" E
+ENTID                     09° 19' 33.96" N           099° 55' 40.38" E
+KILEP                   09° 21' 08.06" N          100° 12' 00.28" E
+MESEM                   09° 07' 19.05" N           099° 48' 15.85" E
+RUMVA                 09° 17 16.93" N          100° 15'59.72" E
+SM350                   09° 32' 27.55" N           100° 03' 47.31" E
+SM351                     09° 26' 33.55" N           100° 04' 21.78" E
+SM352                    09° 12' 29.52" N           099° 54' 49.95" E
+SM353                    09° 31' 09.79" N           100° 11'24.06"E
+SM354                  09° 48' 20.10" N          100° 10'21.97"E
+SM355                    09° 31' 25.18" N           100° 22' 53.12" E
+SM901                     09° 35' 27.55" N           100° 03' 29.78" E
+UPNEP                    09° 42' 13.10" N           100° 29' 36.40" E
+NO CIRCLING
+a
+%
+a
+%
+uj
+E
+-F
+kb
+a
+<x
+xr
+()
+uw
+o)
+Zz
+<x
+xr
+()

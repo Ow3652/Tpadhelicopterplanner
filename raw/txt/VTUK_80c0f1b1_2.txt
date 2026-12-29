@@ -1,0 +1,115 @@
+                                                 INSTRUMENT          AERODROME ELEV 681 FT         KHON KAEN /
+                                                 APPROACH             HEIGHTS RELATED TO       Khon Kaen (VTUK)
+                                                 CHART - ICAO        THR RWY21 - ELEV 671 FT
+                                                                                                    RNP RWY21
+
+
+
+
+                                                     WAYPOINT LIST
+
+
+
+
+CHANGE: THR RWY21 ELEV. UK621 AND UK721 ADDED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 681 FT KHON KAEN /
+APPROACH HEIGHTS RELATED TO Khon Kaen (VTUK)
+CHART - ICAO THR RWY21 - ELEV 671 FT RNP RWY21
+WAYPOINT LIST
+RNP RWY21
+AGIMI 16° 28' 05.65"N 102° 55! 45.34" E
+AKRET 16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT 16° 52' 59.94" N 102° 46! 54.83" E
+UK721 16° 28' 37.40" N 102° 47' 26.35" E
+EGISO 16° 26' 25.36" N 103° 08' 58.18" E
+ELGEV 16° 30' 14.85" N 102° 54' 33.11" E
+EMRUT 16° 00' 19.64" N 102° 35' 33.26" E
+UK621 16° 33' 20.85" N_ 102° 50' 36.04" E
+MAKVO 16° 35' 40.27" N 102° 33' 24.33" E
+ONIBU 16° 43' 03.71" N 102° 48' 25.59" E
+ONUVI 16° 32' 28.21"N 102° 26' 55.02" E
+SEDNO 16° 17' 33.31" N_ 103° 17' 07.18" E
+SUSMI 16° 35' 25.80" N 103° 00' 40.39" E
+a
+Ww
+Qa
+Q
+t
+N
+KR
+x
+2
+Q
+Zz
+tf
+&
+x
+2
+>
+Ww
+pm
+Ww
+:
+ag
+ag
+rc
+=
+ti
+(0)
+Zz
+tf
+x=
+oO
+
+#OCR2
+INSTRUMENT         AERODROME ELEV 681 FT                                                 KHON KAEN /
+APPROACH              HEIGHTS RELATED TO                                               Khon Kaen (VTUK)
+CHART - ICAO         THR RWY21 - ELEV 671 FT                                                      RNP RWY21
+WAYPOINT LIST
+RNP RWY21
+Waypoint Identifier                           Coordinates
+AGIMI                    16° 28' 05.65" N 102° 55' 45.34" E
+AKRET                 16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT                   16° 52' 59.94" N 102° 46' 54.83" E
+UK721                    16° 28' 37.40" N 102° 47' 26.35" E
+EGISO                   16° 26' 25.36" N 103° 08' 58.18" E
+ELGEV                 16° 39' 14.85" N 102° 54' 33.11" E
+EMRUT                 16° 00' 19.64" N 102° 35' 33.26" E
+UK621                    16° 33' 20.85" N 102° 50' 36.04" E
+MAKVO                   16° 35' 40.27" N 102° 33' 24.33" E
+ONIBU                   16° 43' 03.71" N 102° 48' 25.59" E
+ONUVI                    16° 32' 28.21" N 102° 26' 55.02" E
+SEDNO                 16° 17' 33.31" N 103° 17' 07.18" E
+SUSMI                   16° 35' 25.80" N 103° 00' 40.39" E
+a
+Ww
+Q
+ra
+t
+A
+KR
+x
+2
+Qa
+Zz
+tf
+&
+4
+2
+>
+Ww
+pm
+Ww
+:
+x
+oc
+rc
+=
+Wi
+O)
+Zz
+tf
+x=
+O

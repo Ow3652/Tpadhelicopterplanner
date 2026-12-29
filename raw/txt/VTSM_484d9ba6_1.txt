@@ -1,0 +1,46 @@
+                               INSTRUMENT    AERODROME ELEV 64 FT                                      SURAT THANI / Samui (VTSM)
+                               APPROACH       HEIGHTS RELATED TO                                                      VOR RWY17
+                               CHART-ICAO    THR RWY17 - ELEV 43 FT                                                         CAT C
+
+
+
+
+                                                     Fix/ Point                         Coordinates
+
+                                             (IAF)
+                                                       R-011 / 21.7D SMU    09 ° 54' 11.99" N   100 ° 07' 54.35" E
+                                            TEPAD
+
+                                             (IF)
+                                                       R-354 / 13.0D SMU    09 ° 45' 48.80" N   100 ° 02' 19.70" E
+                                            OSNIX
+
+                                            SM182      R-354 / 10.4D SMU    09 ° 43' 12.94" N   100 ° 02' 36.22" E
+
+
+                                            (FAF)
+                                                       R-354 / 7.8D SMU     09 ° 40' 37.07" N   100 ° 02' 52.74" E
+                                            SM181
+
+                                            (SDF)
+                                                       R-354 / 4.2D SMU     09 ° 37' 00.86" N   100 ° 03' 15.65" E
+                                            SM180
+
+
+                                            MAPt       R-354 / 0.5D SMU     09 ° 33' 19.09" N   100 ° 03' 39.13" E
+
+
+                                            (IAF)
+                                                             SMU            09° 32' 49.34" N    100° 03' 42.26" E
+                                            VOR
+
+
+
+
+                                                              NO CIRCLING
+
+
+
+
+CHANGE: VOR/DME COORDINATES.
+

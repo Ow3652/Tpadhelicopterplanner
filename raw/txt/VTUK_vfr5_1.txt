@@ -1,0 +1,81 @@
+                                    AERODROME ELEV 681 FT
+                                     HEIGHTS RELATED TO
+                                       AERODROME ELEV
+
+
+
+
+                                                            16° 28' 15.29" N 102° 47' 16.79" E
+
+
+
+
+          CHANGE: VOR COORDINATE.
+CHANGE: AD ELEV.
+
+#OCR
+VFR EXIT AERODROME ELEV 681 FT KHON KAEN /
+PROCEDURE HEIGHTS RELATED TO Khon Kaen (VTUK)
+CHART AERODROME ELEV RWY21
+(SOUTH)
+DEP-RWY21 (South-East)
+After departure turn left proceed eastbound (heading 120°) until 2.5 DME then heading 105° to
+D POINT, and heading 114° to J POINT.
+DEP-RWY21 (South)
+After departure turn left proceed eastbound (heading 120°) until 2.5 DME then heading 105° to
+D POINT, heading 191° to P POINT, heading 234° to O POINT, and heading 204° to N POINT.
+|
+Reporting points Landmark pe eKN VOR
+rom Latitude Longitude
+"J" or JULIETT Point Ma Ha Sa Ra Kham R-118 / 30.0D 16° 14' 33.17" N |103° 15' 03.57" E
+University
+"O" or OSCAR Point Ban Phai R-190 / 25.0D 16° 03' 27.30" N | 102° 42' 57.50" E
+(Road Intersection)
+KHON KAEN KHON KAEN 16° 28' 15.29" N 102° 47' 16.79" E
+VOR/DME (KKN) VOR/DME Station
+>
+4
+Ww
+Q
+xt
+wi
+)
+Zz
+xt
+x=
+Oo
+
+#OCR2
+VFR EXIT          AERODROME ELEV 681 FT                                                KHON KAEN /
+PROCEDURE        HEIGHTS RELATED TO                                           Khon Kaen (VTUK)
+CHART                 AERODROME ELEV                                                            RWY21
+(SOUTH)
+DEP-RWY21 (South-East)
+After departure turn left proceed eastbound (heading 120°) until 2.5 DME then heading 105° to
+D POINT, and heading 114° to J POINT.
+DEP-RWY21 (South)
+After departure turn left proceed eastbound (heading 120°) until 2.5 DME then heading 105° to
+D POINT, heading 191° to P POINT, heading 234° to O POINT, and heading 204° to N POINT.
+:                          Coordinates
+Reporting points           Landmark        pe eKN VOR
+rom                    Latitude         Longitude
+"D" or DELTA Point          Wang Yang Weir          R-124 /11.0D     16° 22' 07.00" N 102° 56' 50.60" E
+"J" or JULIETT Point        Ma Ha Sa Ra Kham      R-118 / 30.0D     16° 14' 33.17" N 103° 15'03.57" E
+University
+"N" or NOVEMBER Point | Mueang Pol               R-196 / 40.7D     15° 48'44.90"N 102° 36' 26.90" E
+"O" or OSCAR Point         Ban Phai                   R-190 / 25.0D     16° 03' 27.30" N 102° 42'57.50"E
+(Road Intersection)
+"P" or PAPA Point           Khon Sak Creek          R-156 /17.7D     16° 12'04.70"N 102° 54' 53.80" E
+KHON KAEN               KHON KAEN                   -           16° 28' 15.29" N 102° 47' 16.79" E
+VOR/DME (KKN)             VOR/DME Station
+>
+4
+Ww
+Q
+xt
+wi
+)
+Zz
+xt
+x=
+(oy

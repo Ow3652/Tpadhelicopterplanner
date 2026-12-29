@@ -1,0 +1,49 @@
+                                            INSTRUMENT AERODROME ELEV 84 FT                                                PHUKET / Phuket INTL (VTSP)
+                                            APPROACH      HEIGHTS RELATED TO
+                                            CHART - ICAO THR RWY09 - ELEV 22 FT                                                          RNP y RWY09 (AR)
+
+
+
+
+                                            WAYPOINT LIST
+                                            RNP y RWY09 (AR)
+
+                                                                                                           RF Arc Centre
+                                            Waypoint Identifier                Coordinates                   Identifier
+                                                                                                                                           Coordinates
+
+                                                  KALIM           08° 05' 06.26" N     098° 01' 08.02" E      RHK87         08° 09' 02.66" N        098° 14' 48.29" E
+
+                                                  HK 450          08° 05' 27.85" N     098° 04' 55.35" E      RHK68         08° 03' 32.13" N        098° 15' 19.66" E
+
+                                                  SAMON           08° 06' 25.28" N     098° 15' 03.23" E      RHK49         08° 03' 12.65" N        098° 23' 50.18" E
+
+                                                 MODON            08° 30' 16.00" N     098° 37' 28.53" E
+
+                                                  TUNAA           08° 13' 17.58" N     098° 15' 55.81" E
+
+                                                  HK 870          08° 11' 06.60" N     098° 13' 09.79" E
+
+                                                  SAABA           07° 59' 02.48" N     098° 16' 05.16" E
+
+                                                  HK 680          08° 01' 20.77" N     098° 13' 25.29" E
+
+                                                  SP 801          07° 48' 13.31" N     098° 28' 34.94" E
+
+                                                  HK 680          08° 01' 20.77" N     098° 13' 25.29" E
+
+                                              RWY09 (THR09)       08° 06' 43.05" N     098° 18' 11.90" E
+
+                                                  HK491           08° 06' 56.34" N     098° 20' 33.13" E
+
+                                                  HK495           08° 07' 12.72" N     098° 23' 27.48" E
+
+                                                  HK497           08° 04' 45.79" N     098° 27' 33.35" E
+
+                                                  GENOA           07° 52' 47.77" N     098° 32' 34.83" E
+
+
+
+
+CHANGE : AERODROME ELEV. THR RWY 09 ELEV.
+

@@ -1,0 +1,141 @@
+               INSTRUMENT                 AERODROME ELEV 1036 FT                                                      APP : 129.6 , 305.4                                                 CHIANG MAI / Chiang Mai Intl (VTCC)
+                                                                                                                      TWR : 118.1 , 236.6
+               APPROACH                     HEIGHTS RELATED TO
+                                                                                                                      GND : 121.9 , 275.8
+               CHART - ICAO               THR RWY36 - ELEV 1007 FT                                                    ATIS : 127.425 , 301.5                                                                       ILS or LOC z RWY36
+      19°
+      00'
+                                                                                                                                                          1/W                                                                                          22
+       N                                                                                                                                                     20                                               4229                  8000                  0°
+                  ELEV, ALT AND HGT IN FEET                                                                                                         A5
+                  DIST IN NM                                                                                                                           8                                                                   100°                            8800
+                                            4748                                                                                                                                                   VT D41A                               7600
+                  BRG ARE MAG                                                                                                                                                          2520                                                                  280°
+                                                                                                                      (090.0° T)                                                                    FL 460                 10600
+                  VAR 0°55' W (2025)            LOC                                      CC004                                                                                                       GND
+                                                                                                                                                                                                                                         0
+                                                                                                                                                                                                                                         1
+                                                                                                                                                                                                                                             NM A R
+                                                                                                                                                                                                                                                      P
+
+                  ANNUAL CHANGE 0°2' E       109.9 MHz                            MAX IAS 200 KT                            091°                                                                                                04
+                                                                                                                                                                                                                                   0°
+                                                                                                                        5.0 NM                                                                                                                   6600
+                                                                                                                                                                     CC204
+                                                          ICMA                                                                                              MAX IAS 200 KT
+                                                                                         1274
+                                         4505      W9                                                                                                                                                                               MSA 25 NM
+                                                                                         (267)
+      18°                                                                                                                                                                                                                             ARP
+                                                                  5568
+      50'                                       VT R5                           36
+                                              ALT 12000                       /W
+       N                                                                    07                                                                                                      Y36
+                                                GND                       R2
+                                                                                  1398                   1180                                                                   R207/W12
+                                                          3111                                           (173)                                                                                                                           4128
+
+                4597                            GP/DME
+                                               333.8 MHz                 (MAPt)
+                                                                                                 1130                                                                                                          3189
+                                                CH 36X                   CC361                   (123)
+                                 3586
+                                              ICMA                                                                                                                                              REMARKS:
+      18°
+                                                                                         001°
+                                                                  (FAP/FAF)                                                                                                W1                     1. RNAV1 REQUIRED
+
+                                                                                                                                      (180.2° T)
+      40'                                                                                                                                                                       5
+
+                                                                                                                                                          26.0 NM
+                                                                                                                                                                                                3344
+                                                                                                                                                                                                  2. GNSS or DME/DME/IRU
+                                                                                                                                                                                                                    3226 REQUIRED
+                                                                                                                                                   181°
+       N                                                            CC362
+                                                                                                                                                                                                  3. RADAR REQUIRED
+                                                                  7.3D ICMA
+                                                                                                                                                                                                  4. DME REQUIRED
+                  3327                                             ALT 3300                                                                                                                                                                                    3540
+                               3639                                                             001°     2.9 NM
+                                                                     LASOX                                                                                                                                                              3937
+                                                                   10.2D ICMA
+                                                                    ALT 3700
+                                                                                                                                                                                                  3511
+      18°                                              (IF)                                                                                                         W
+                                                                           7                                                                                         9
+                                                     RIGTA
+                                                                         A581/W
+                                                                                                9.3 NM
+      30'
+                                                                                         001°
+                               VT D41B
+                                                   19.5D ICMA                                                                     4
+                                                                                                                               A46
+       N                        FL 460
+                                 GND                ALT 6600                                                          Y26
+                                                                                                                                                                                                                      4528
+                                                  MAX IAS 210 KT
+
+
+                                                                 (090.1° T)                                                 (270.2° T)                                (IAF)
+                                            (IAF)
+                                                                   091°                                                       271°                                   PUKAT
+                                           ENRIS
+                                                                                                                       181°
+                                                                  7.0 NM                                                      7.0 NM                                ALT 8000
+                                          ALT 8000
+                                                                                                                                                          MAX IAS 220 KT
+                                        MAX IAS 220 KT                                                                                3596
+      18°                                                                                001°                                                                                              3189
+      20'                                                                                                                       HOLDING
+       N                                                                                                                                                                                                           SCALE 1 : 500 000
+                                                                                                                              MNM ALT 6600
+                                                                                                                                  1 MIN                                                                        0              5               10          KM
+                                                                                                                              MAX IAS 210 KT
+                                                                                                                                                                         3353                                  0     1    2     3    4       5     6
+
+
+
+
+               098° 40' E                        098° 50' E                              099° 00' E                                                            099° 10' E                                  099° 20' E                            099° 30' E
+
+                                                                                                                       (MAPt)
+                                                                                                                      LOC only (FAP/FAF)                                                                            (IF)
+                MISSED APPROACH :                                                    GP/DME                            CC361     CC362 LASOX                                                                       RIGTA
+                No turn before MAPt.                                                                                                                                                                                                    6600
+                Speed restricted to
+                MAX IAS 200 KT until after turn.                                                                                                                                          3700
+                                                                                                                                                                        3300                             °
+                At MAPt, turn right Direct to CC004                                                                                                                                                  001
+                then turn right to CC204,                                                                                                                                      °
+                continue to PUKAT, then proceed to RIGTA                                                                                °                                  001
+                                                                                                                                    3.0
+                at minimum 6600 FT                                                                                               GP 2%)                                                                                                 RDH 54 ft
+                                                                                                                                  (5.           °
+                and hold or as directed by ATC.
+                                                                                                                                            001                                                                                         TA 11000
+                                                                                                                                                                        3100                        3100
+                                                                                                                                      OCA                                                                                           ELEV 1007 FT
+                                                                                                                                                                                                                                    (THR RWY36)
+                                                        DME FM GP/DME                                    0 0.2                2.0                             7.3               10.2                                     19.5
+
+                                                                 NM FM THR                                        0           1.8                              7.1              10.0                                     19.3
+
+                       OCA/H                      A           B             C            D                        Distance (ICMA)                                        2D            3D           4D       5D           6D             7D                FAF
+                 Straight-in
+                                      CAT I                   1420 (413)                                                                                                1630         1940 2260 2575 2890 3205 3300
+
+
+
+
+CHANGE: PDR.
+                 Approach                                                                                         Altitude (Height)
+                                                                                                                                                                        (623)        (933) (1253) (1568) (1883) (2198) (2293)
+                     LOC only                                 1630 (623)
+                                                      2030             2220   2420                                Ground Speed                                          knot              70        90       100          120            140               160
+               Circling* (OCH AAL)
+                                                      (994)           (1184) (1384)                               Rate of Descent
+               * FOR CIRCLING RESTRICTION SEE VERSO                                                                    5.2%                                             ft/min            369      474       527          632            737               843
+

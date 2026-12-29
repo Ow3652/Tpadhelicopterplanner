@@ -1,0 +1,165 @@
+                            AERODROME ELEV 681 FT
+                             HEIGHTS RELATED TO
+                              AERODROME ELEV.
+
+
+
+
+                                                    ELEV, ALT AND HGT IN FEET
+                                                    DIST IN NM
+                                                    BRG ARE MAG
+                                                    VAR 0° 59' W (2025)
+                                                    ANNUAL CHANGE 0° 1' E
+
+
+
+
+CHANGE: MAG VAR, AD ELEV,
+
+#OCR
+VFRENTRY AERODROME ELEV 681 FT | APP : 123.4, 240.0 KHON KAEN /
+PROCEDURE HEIGHTS RELATEDTO | IWR: 122.26, 236.6 Khon Kaen (VTUK)
+CHART AERODROME ELEV. GND: 121.9 RWY03/21
+ATIS: 126.85 (SOUTH)
+16° l
+, Z
+N | Z © ELEV, ALT AND HGT IN FEET
+[~ DIST IN NM
+VT R68 NAMPHONG BRG ARE MAG
+FL 150 AERODROME VAR 0° 59" W (2025)
+“GND ANNUAL CHANGE 0° 1'E
+KHON KAEN VT D65
+VOR/DME FL 150
+114.9 MHZ M POINT GND
+CH 96X R-112 / 4.1D KKN
+16° KKN =:7 ; L POINT 1 |
+30° lia R-106 / 7.8D KKN
+N / Y b895 ee 280°
+=
+VT D75 / A 3.7.1NM =x K POINT
+| “ND i; / OAR A vel 10.5NM R102 / 18.3D KKN
+NZ as ee {R) aN
+KHONMKAEN CITY (R) ° L\
+NR *e ‘e y,
+oy NSO ° Se &
+; Y, A D POINT ONG
+16 e R-124/11.0D KKN (R) Vy
+20' y e
+N °5 .
+efS e °.
+STA(RY .
+: sPoint Z\
+: R-118 / 30.0D KKN
+A P POINT
+16° as 2 R-156/17.7D KKN
+10 WAS Aa
+N nd? ° VT D76
+(R) ALT 6000
+° GND
+rs O POINT
+¢ R-190 /25.0D KKN
+16° i f}
+00' J
+N ° VID77 \
+° . ALT 6000
+y e
+V/s GND
+®
+2 (R)
+2g SCALE 1 : 500000
+g 0 5 10 KM
+f Py
+15° “ 012345 NM
+50" e
+NE pownt vr 930
+s R-196 / 40.7D KKN Area 2 ®e Visual flight path
+Wu compulsory with radio
+id ONG communication requirement
+o A Compulsory VFR reporting point
+4 A On request VFR reporting point
+> ——- Aerodrome traffic circuit
+1o) °
+x 15 Railroad
+= '
+7 40 y Road
+o Np
+Zz
+3
+x=
+O
+102° 40°E 102° 50°E 103° OO'E 103° 10°E
+
+#OCR2
+VFRENTRY AERODROME ELEV681FT APP : too, on                KHON KAEN /
+PROCEDURE HEIGHTSRELATEDTO = IWR: 122.26, 236.             Khon Kaen (VTUK)
+CHART               AERODROME ELEV.          GND: 121.9                                    RWY03/21
+ATIS: 126.85                 (SOUTH)
+1 — rasa]!                               |                               |                               |               —
+40 -                                                                        ©                        ELEV, ALT AND HGT IN FEET
+N_                                                  [~                          DIST IN NM
+5                                                                 VT R68 NAMPHONG                 BRG ARE MAG
+FL150 AERODROME                VAR 0° 59" W (2025)
+z                                                  “GND                           ANNUAL CHANGE 0° 1'E
+~~                   KHON KAEN                                                  VT D65
+5                    VOR/DME                                                FL 150
+-                     114.9 MHZ                            M POINT             “GND_                                              /
+_                        CH 96X                         R-112 / 4.1D KKN                                                               1)
+16°-                    KKN S37       ;                 L POINT
+30' >                                 lia                   R-106 / 7.8D KKN
+N 4                                             3 bert      280°
+/            280      =<                    280°
+-        VT D75                 /         Nex     3.7.1NM              =x           K POINT
+fo ND            7  OMAR A JTS RNM_ R102 / 18.30 KKN
+_                             NZ            as             ee {R) eon
+-                                  KHONMKAEN CITY         (R)                                 L\
+oy NSO      °                                   Se           &
+-                                                    Y           A    D POINT                          3 No
+16°-                                                      %           .                                     voy
+e R-124/11.0D KKN            (R) yy
+20'—                                                                e                                                          —
+N -                                                                  °5                                             e
+_                                                       ef .                                               °.
++ Laz     4                                               °
+-                                                      OALN                                                        °
+-                                                Z    “     Ss  (R)                                                   ..
+c                                  Y          :                                 ypoint Z\
+-                                                J             :                                         R-118 / 30.0D KKN
+-                                                7
+-                                     J        A P POINT
+16°-                        as        2 R-156/17.7D KKN
+10" —                                        8    RY     e e                                                                            aS
+N-                                 o?     e                              VT D76                       Y
+-                                                 R                                           ALT 6000                             Y
+_                                           Wy                                        GND
+e           Yj
+—                                   e e              V4
+-                              .                7
+A     ;
+-                            Z~ O POINT       Z
+-                 ¢ R-190 /25.0D KKN
+1  o—                       fh
+oy            d                 LLLALALLLLALLAL LALLA
+N-                 of                                                                              VT D77
+-         °            °                                                                                                      ALT 6000
+yy         °
+- V/s.                                                                                                    GND
+-           fo)
+—  /8Q)
+_            2                                                                            SCALE 1 : 500000
+7    Ke                                  0... ,9.,,,10 KM
+15°-  a                    012345 NM
+50'— fe                                                                                                                     =
+N —\. wont                                  VT D30                                       LEGEND
+.     7 R496 / 40.7D KKN                     pees                  --@> Visual flight path
+Wu        ra                                                                                                    compulsory with radio
+id                                                                    ONG                                     communication requirement
+o        _                                                                                            A    Compulsory VFR reporting point
+4        -                                                                                                  A    On request VFR reporting point
+a           -                                                                                                                     ——= Aerodrome traffic circuit
+x 15°F                                                                                             Railroad
+5 40                                                                                               _                            —
+N
+g
+t        zZ
+(@)           |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |   1   1   1   1   |
+102° 40'E                   102° 50'E                  103° OO'E                   103° 10°'E

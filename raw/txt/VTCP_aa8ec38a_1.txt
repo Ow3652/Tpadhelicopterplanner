@@ -1,0 +1,83 @@
+INSTRUMENT                AERODROME ELEV 540 FT                                                                                  PHRAE / Phrae (VTCP)
+APPROACH                   HEIGHTS RELATED TO
+CHART - ICAO              THR RWY01 - ELEV 540 FT
+                                                                                                                                                   RNP RWY01
+
+
+
+
+  TABULAR DESCRIPTION
+   RNP RWY01
+
+    Serial     Path                                            Course       Magnetic    Distance   Turn      Altitude   Speed         VPA/      Navigation
+                            Waypoint Identifier   Flyover
+   Number    Descriptor                                       ° M (° T)     Variation     (NM)   Direction    (FT)       (KT)         TCH      Specification
+
+    010           IF             OTBAD               -            -           +1.2            -      -       +8000         -            -      RNP APCH
+
+    020           TF              CP114              -      176° (174.5°)     +1.2           6.6     -       +8000         -            -      RNP APCH
+
+    030           TF          (IAF) ANUMO            -      176° (174.5°)     +1.2           10.0    -       +6000         -            -      RNP APCH
+
+    040           TF           (IF) SENOW            -      127° (125.5°)     +1.2           7.0     -       +5000       -200           -      RNP APCH
+
+
+
+    010           IF             IDKOR               -            -           +1.2            -      -       -7000         -            -      RNP APCH
+
+    020           TF           (IAF) PIPID           -      356° (355.0°)     +1.2           11.1    -       +6000         -            -      RNP APCH
+
+    030           TF           (IF) SENOW            -      307° (305.5°)     +1.2           9.0     -       +5000       -200           -      RNP APCH
+
+
+
+    010           IF             SUNGO               -            -           +1.2            -      -       +10000        -            -      RNP APCH
+
+    020           TF              CP116              -      187° (185.6°)     +1.2           7.0     -       +10000        -            -      RNP APCH
+
+    030           TF              CP115              -      187° (185.6°)     +1.2           13.0    -       @7000         -            -      RNP APCH
+
+    040           TF              AIZAK              -      187° (185.6°)     +1.2           10.2    -          -          -            -      RNP APCH
+
+    050           TF           (IAF) PIPID           -      248° (246.5°)     +1.2           9.3     -       +6000         -            -      RNP APCH
+
+    060           TF           (IF) SENOW            -      307° (305.5°)     +1.2           9.0     -       +5000       -200           -      RNP APCH
+
+
+
+    010           IF           (IF) SENOW            -            -           +1.2            -      -       +5000       -200           -      RNP APCH
+
+    020           TF          (FAF) CP113            -      037° (035.5°)     +1.2           8.5     -       @2500         -            -      RNP APCH
+
+    030           TF          (SDF) CP112            -      007° (005.5°)     +1.2           2.2     -       @1800         -            -      RNP APCH
+
+    040           TF       (MAPt@THR01)CP111        Y       007° (005.5°)     +1.2           3.8     -       @1000         -            -      RNP APCH
+
+    050           CA                 -               -      007° (005.5°)     +1.2            -      L       +2500       -200           -      RNP APCH
+
+    060           DF           (IF) SENOW            -            -           +1.2            -      -       +5000       -200           -      RNP APCH
+
+    070           HM           (IF) SENOW           Y       127° (125.5°)     +1.2      1 minute     R       +5000       -200           -      RNP APCH
+
+
+
+
+  WAYPOINT LIST
+   RNP RWY01
+
+   Waypoint Identifier                       Coordinates                    Waypoint Identifier                     Coordinates
+
+          AIZAK              17° 53' 02.46" N        100° 20' 40.03" E            CP116             18° 16' 12.36" N           100° 23' 02.65" E
+
+          ANUMO              17° 58' 37.99" N        099° 58' 02.92" E            IDKOR             17° 38' 09.69" N           100° 12' 43.33" E
+
+          CP111              18° 07' 31.51" N        100° 09' 50.38" E            OTBAD             18° 15' 14.17" N           099° 56' 22.32" E
+
+          CP112              18° 03' 43.68" N        100° 09' 27.26" E               PIPID          17° 49' 18.23" N           100° 11' 42.21" E
+
+          CP113              18° 01' 31.77" N        100° 09' 13.89" E           SENOW              17° 54' 33.15" N           100° 04' 01.59" E
+
+          CP114              18° 08' 37.58" N        099° 57' 02.41" E            SUNGO             18° 23' 11.99" N           100° 23' 45.83" E
+
+          CP115              18° 03' 13.02" N        100° 21' 42.60" E
+

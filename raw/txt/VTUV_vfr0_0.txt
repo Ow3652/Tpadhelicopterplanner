@@ -1,0 +1,95 @@
+                                                              AERODROME ELEV 451 FT                                    APP : 125.4                                          ROI ET /
+                                  VFR ENTRY
+                                  PROCEDURE                     HEIGHT RELATED TO                                      TWR : 119.75 , 236.6                            Roi Et (VTUV)
+                                  CHART                          AERODROME ELEV                                        ATIS : 128.275                                    RWY 18/36
+
+
+
+
+                                    ELEV, ALT AND HGT IN FEET                                                                                                                   1378
+                            16°                                                                                                                          1558
+                            40'     DIST IN NM                                                           728
+                             N      BRG ARE MAG                                           810
+                                                                                                                                                                       1073
+                                    VAR 1° 2' W (2025)                                                                       673
+                                                                                                                                                                                  1942
+                                    ANNUAL CHANGE 0° 1' E
+
+                                                        577
+                                                                                                                                                 Z POINT
+                                                                                                                                       R-033 / 30.0D ROT                        1558
+                            16°     718     735                                                                   604                        604
+                            30'                         738
+                             N                                                                                              1198
+
+                                                                                                                              1264
+
+                                                                                                                                                            R    °
+                                                                                                                                                                202     NM
+                            16°                        VT D77                                                                                                         20.3
+                            20'                       ALT 6000
+                             N      J POINT                                                         ROI ET
+                                    R-285 / 31.0D ROT   GND                                                                            568
+                                                                                                   VOR/DME
+                                                   574      105°                                   111.2 MHz
+                                                         21.6                                       CH 49X                                   676
+                                                              NM
+                                                                                                  ROT                                                                              535
+                                                               R                                                                                        B POINT
+                            16°
+                            10'                                                                                                                         R-054 / 10.8D ROT
+                             N                                                                                                                     4°                                  628
+                                                                         T POINT                                                              23
+                                                                R-286 / 9.4D ROT
+                                                                                                 106°
+                                                                   535                                                                              S POINT
+                                                                                    637
+                                                                                                               064
+                                                                                                                   °                 29             R-119 / 11.0D ROT
+                                                  666                      584
+                                                                                                                                        9°
+                            16°                                                                                                                                   640
+                                                                                                       C POINT
+                            00'                                      7°                                R-244 / 7.8D ROT
+                             N                                  04
+                                      663                                      NM                                                                                            32
+                                                                           4
+                                                                     2   1.               657                                                                         18
+                                                                                                                                                                       .5
+                                                                                                                                                                                1°
+                                                                                R                                                                  742
+                                                                                                                                                                  R        NM
+
+                                                                                           R    017°     NM
+                            15°
+                            50'                                                                         22.0           VT D44
+                             N                                                                                         FL 200
+                                                        H POINT                                                         GND
+                                                                                                                                                                   Y POINT
+                                                        R-231 / 29.0D ROT                                                                                R-132 / 29.0D ROT
+
+                                                                                          L POINT
+                            15°                                                           R-209 / 28.0D ROT
+                            40'
+                             N
+
+
+
+
+CHANGE : MAG VAR. COURSE.
+                                                                                                                                        LEGEND
+
+                                                                                                                        R          Visual flight path compulsory with
+                                                                                                                                   radio communication requirement
+                                                                   SCALE 1 : 600 000
+                                                                                                                                   Compulsory VFR reporting point
+                            15°                                    0           5     10 KM
+                                                                                                                                   Aerodrome traffic circuit
+                            30'                                    0 1 2 3 4 5            NM
+                             N                                                                                                     Road
+
+
+
+
+                                             103° 20' E              103° 30' E                 103° 40' E                    103° 50' E                 104° 00' E               104° 10' E
+

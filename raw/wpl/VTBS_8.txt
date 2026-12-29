@@ -1,0 +1,126 @@
+                                    STANDARD DEPARTURE CHART -   BANGKOK/Suvarnabhumi Intl (VTBS)
+                                    INSTRUMENT (SID) - ICAO                       RNAV RWY02R
+                                                                                   (PROPELLER)
+                                                                   ALBOS1S BLAFF1S BUT1S DOSBU1S
+                                                                  GOMES1S HOTEL1S KASNI1S LIPLI1S
+                                                                  NOBER1S NUNLI1S REGOS1S RYN1S
+                                                                                 SELKA1S SEMBO1S
+
+
+
+
+CHANGE: CHART TITLE. BLAFF ADDED.
+
+#OCR
+STANDARD DEPARTURE CHART - BANGKOK/Suvarnabhumi Intl (VTBS)
+INSTRUMENT (SID) - ICAO RNAV RWY02R
+(PROPELLER)
+ALBOS1S BLAFF1S BUT1S DOSBU1S
+GOMES1S HOTEL1S KASNI1S LIPLI1S
+NOBER1S NUNLI1S REGOS1S RYN1S
+SELKA1S SEMBO1S
+WAYPOINT LIST
+RNAV RWY02R
+DER RWY02R 13° 42'13.21"N 100° 44'35.44"E
+ALBOS 14°44'41.70"N 101°01'41.88"E
+BLAFF 15° 16'33.45"N 100°17'51.11"E
+12°49 0002" N 101°00 017" E
+DOSBU 13° 52' 40.26" N 101° 50'01.98" E
+GOMES 13° 24' 06.10" N 101° 35'05.70" E
+HOTEL 13° 00'06.20"N 100° 19' 48.30" E
+KASNI 13° 04'50.17"N 100° 40' 41.88" E
+LIPLI 14° 10'27.65"N 101° 57'56.34" E
+NOBER 15° 16' 35.60" N 100° 40' 06.00" E
+NOKUK 13° 04' 55.65" N 100° 48' 53.99" E
+NUNLI 14° 51'27.45"N 099° 23' 03.60" E
+PAGSU 13° 42'55.95"N 101°07'13.22"E
+PEBKO 14° 47' 13.17" N 100° 48'55.91" E
+PILOV 14° 15'49.64"N 101° 10' 13.23" E
+POVUP 14° 31'41.46"N 101° 05' 32.47" E
+PS010 13° 42' 11.18" N 100° 55' 54.57" E
+PUBAL 14° 05'12.31"N 101° 13' 20.95" E
+REGOS 12° 00' 06.50" N 100° 34' 54.30" E
+SAMVA 13° 33' 10.56" N 101° 03' 27.30" E
+SELKA 14° 20' 20.06" N 101° 53'10.73" E
+SEMBO 14° 53' 59.16" N 100° 15' 47.92" E
+a
+ra SUPIS 13° 38' 43.46" N 101° 04'58.79" E
+Q
+< SUSVU 13° 20' 33.99" N 100° 59' 59.73" E
+ie
+xt
+a
+a
+wi
+po
+FE
+=
+—
+oc
+xt
+x=
+o)
+uw
+o)
+Zz
+xt
+x=
+o)
+
+#OCR2
+STANDARD DEPARTURE CHART -                                                       BANGKOK/Suvarnabhumi Intl (VTBS)
+INSTRUMENT (SID) - ICAO                                                                                                         RNAV RWY02R
+(PROPELLER)
+ALBOS1S BLAFF1S BUT1S DOSBU1S
+GOMES1S HOTEL1S KASNI1S LIPLI1S
+NOBER1S NUNLI1S REGOS1S RYN1S
+SELKA1S SEMBO1S
+WAYPOINT LIST
+RNAV RWY02R
+Way point Identifier                             Coordinates
+DER RWY02R            13° 42'13.21"N 100° 44' 35.44" E
+ALBOS                14° 44'41.70"N 101° 01' 41.88" E
+BLAFF                15° 16'33.45"N 100° 17'51.11"E
+BUT             12° 40' 00.02" N 101° 00'01.71" E
+DOSBU                  13° 52' 40.26" N 101° 50'01.98" E
+GOMES                  13° 24' 06.10" N 101° 35'05.70" E
+HOTEL                 13° 00'06.20"N 100° 19' 48.30" E
+KASNI                   13° 04'50.17"N 100° 40' 41.88" E
+LIPLI                  14° 10'27.65"N 101° 57'56.34" E
+NOBER                 15° 16' 35.60" N 100° 40' 06.00" E
+NOKUK                  13° 04' 55.65" N 100° 48' 53.99" E
+NUNLI                   14° 51'27.45"N 099° 23' 03.60" E
+PAGSU                  13° 42'55.95"N 101°07'13.22"E
+PEBKO               14° 47' 13.17" N 100° 48'55.91" E
+PILOV                14° 15'49.64"N 101° 10' 13.23" E
+POVUP                  14° 31'41.46"N 101° 05' 32.47" E
+PS010                13° 42' 11.18" N 100° 55' 54.57" E
+PUBAL               14° 05'12.31"N 101° 13' 20.95" E
+REGOS                  12° 00' 06.50" N 100° 34' 54.30" E
+RYN                     12° 46' 48.30" N 101° 40'41.70"E
+SAMVA               13° 33' 10.56" N 101° 03' 27.30" E
+SELKA                  14° 20' 20.06" N 101° 53'10.73" E
+SEMBO                14° 53' 59.16" N 100° 15' 47.92" E
+a
+ra                              SUPIS                   13° 38' 43.46" N 101° 04'58.79" E
+Q
+<                             SUSVU                  13° 20' 33.99" N 100° 59' 59.73" E
+ie
+xt
+a
+a
+ui
+po
+FE
+=
+—
+oc
+xt
+x=
+ro)
+ui
+©)
+Zz
+xt
+x=
+S)

@@ -1,0 +1,101 @@
+                                 STANDARD DEPARTURE CHART -                KHON KAEN /
+                                 INSTRUMENT (SID) - ICAO               Khon Kaen (VTUK)
+                                                                           RNAV RWY21
+                                                               AKRET1B ALGIT1B EMRUT1B
+                                                              NEMTE1B ONUVI1B SEDNO1D
+
+
+
+                                     WAYPOINT LIST
+
+
+
+
+CHANGE: DER RWY21 COORDINATES.
+
+#OCR
+STANDARD DEPARTURE CHART - KHON KAEN /
+INSTRUMENT (SID) - ICAO Khon Kaen (VTUK)
+RNAV RWY21
+AKRET1B ALGIT1B EMRUT1B
+NEMTE1B ONUVI1B SEDNO1D
+WAYPOINT LIST
+RNAV RWY21
+DER RWY21 16° 27' 26.35" N 102° 46' 38.84" E
+AKRET 16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT 16° 52' 59.94" N 102° 46' 54.83" E
+EMRUT 16° 00' 19.64" N 102° 35' 33.26" E
+LEKAM 16° 13' 55.19" N 102° 56' 40.12" E
+MOVMI 16° 22' 18.49" N 102° 43' 13.03" E
+NEMTE 16° 03' 44.79" N 102° 29' 12.78" E
+ONUVI 16° 32' 28.21" N 102° 26' 55.02" E
+OSRUS 16° 34' 33.39" N 102° 42' 44.08" E
+RIKVU 16° 21' 20.39" N 103° 01' 38.23" E
+SEBMI 16° 26' 06.97" N 102° 37' 05.78" E
+SEDNO 16° 17' 33.31" N 103° 17' 07.18" E
+UKMED 16° 15' 44.50" N 103° 06' 53.56" E
+2)
+Ww
+=
+<¢
+Zz
+ra
+a
+12)
+O
+oO
+:
+a
+a
+Ww
+ja)
+ui
+O)
+Zz
+=?
+L
+oO
+
+#OCR2
+STANDARD DEPARTURE CHART -                                                                         KHON KAEN /
+INSTRUMENT (SID) - ICAO                                                                       Khon Kaen (VTUK)
+RNAV RWY21
+AKRET1B ALGIT1B EMRUT1B
+NEMTE1B ONUVI1B SEDNO1D
+WAYPOINT LIST
+RNAV RWY21
+Waypoint Identifier                         Coordinates
+DER RWY21                16° 27' 26.35" N 102° 46' 38.84" E
+AKRET            |     16° 40' 16.00" N 103° 08' 55.51" E
+ALGIT                   16° 52' 59.94" N 102° 46' 54.83" E
+EMRUT            |     16° 00' 19.64" N 102° 35' 33.26" E
+LEKAM                16° 13' 55.19" N 102° 56' 40.12" E
+MOVMI                 16° 22' 18.49" N 102° 43' 13.03" E
+|            NEMTE            |     16° 03' 44.79" N 102° 29' 12.78" E
+ONUVI                   16° 32' 28.21" N 102° 26' 55.02" E
+OSRUS                  16° 34' 33.39" N 102° 42' 44.08" E
+RIKVU             |      16° 21' 20.39" N 103° 01' 38.23" E
+SEBMI                   16° 26' 06.97" N 102° 37' 05.78" E
+SEDNO           |     16° 17' 33.31" N 103° 17' 07.18" E
+UKMED           |     16° 15' 44.50" N 103° 06' 53.56" E
+7)
+Ww
+=
+xt
+Zz
+ra
+a
+e)
+‘e)
+e)
+:
+i
+oc
+uw
+Q
+Ww
+o)
+Zz
+tf
+x=
+re)

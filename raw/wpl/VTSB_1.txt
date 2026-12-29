@@ -1,0 +1,39 @@
+RNAV RWY22
+
+
+
+   Waypoint Identifier              Coordinates                 Pronunciation
+
+
+      DER RWY22          09° 07' 22.19" N   099° 07' 33.72" E         -
+
+         ADLAL           09° 18' 10.00" N   099° 31' 06.46" E    ADD - LAN
+
+        EMVEL            08° 44' 37.58" N   099° 21' 21.67" E     EM - VEL
+
+         IDNAR           08° 43' 43.73" N   099° 15' 23.83" E     ID - NHA
+
+        LAMUL            08° 48' 17.52" N   098° 52' 08.16" E    LAH - MUL
+
+         LUTBA           08° 59' 56.82" N   099° 10' 10.29" E     LUT - BA
+
+         NIXET           09° 25' 17.11" N   099° 26' 13.25" E     NIG - SET
+
+        REPEL            09° 09' 44.80" N   099° 00' 01.21" E    RAE - PEL
+
+         SB207           09° 18' 57.33" N   098° 55' 06.76" E         -
+
+         SB208           09° 14' 47.53" N   099° 04' 57.05" E         -
+
+         SB209           09° 17' 21.94" N   099° 10' 09.99" E         -
+
+         SB210           09° 08' 41.82" N   099° 18' 43.70" E         -
+
+        SEGRA            08° 53' 00.22" N   099° 28' 31.31" E    SAE - GRA
+
+         TAVAT           08° 42' 56.59" N   099° 04' 15.52" E     TA - VAT
+
+         TOGIM           09° 26' 59.13" N   098° 51' 48.08" E     TO - GIM
+
+         VEMIX           09° 04' 50.85" N   099° 05' 05.81" E     VE - MIX
+

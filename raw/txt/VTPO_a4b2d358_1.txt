@@ -1,0 +1,80 @@
+                                                         INSTRUMENT                  AERODROME ELEV 184 FT                                                                             SUKHOTHAI / Sukhothai (VTPO)
+                                                         APPROACH                     HEIGHTS RELATED TO                                                                                                          RNP RWY36
+                                                         CHART - ICAO                THR RWY36 - ELEV 183 FT
+
+
+                                                                 TABULAR DESCRIPTION
+
+                                                                 RNP RWY36
+                                                                   Serial           Path                                   Course        Magnetic    Distance     Turn      Altitude    Speed     VPA/       Navigation
+                                                                                            Waypoint Identifier Flyover
+                                                                  Number       Descriptor                                  ° M (° T)     Variation    (NM)      Direction    (FT)        (KT)     TCH       Specification
+
+                                                                    010              IF        (IAF) VEGTO         -           -           +0.9         -          -        +5200         -         -        RNP APCH
+
+                                                                    020             TF            ATPAT            -      168°(167.0°)     +0.9        19.8        -        +5200         -         -        RNP APCH
+
+                                                                    030             TF          (IF) VASBI         -      092°(091.1°)     +0.9        7.0         -        +3000         -         -        RNP APCH
+
+
+
+
+                                                                    010              IF        (IAF) IGEMU         -           -           +0.9         -          -        +5200         -         -        RNP APCH
+
+                                                                    020             TF           GOSRU             -      184°(183.4°)     +0.9        25.2        -        +3500         -         -        RNP APCH
+
+                                                                    030             TF          (IF) VASBI         -      272°(271.2°)     +0.9        7.0         -        +3000         -         -        RNP APCH
+
+
+
+
+                                                                    010              IF         (IAF) KIMET        -           -           +0.9         -          -        +7000         -         -        RNP APCH
+
+                                                                    020             TF          (IF) VASBI         -      019°(018.4°)     +0.9        13.3        -        +3000         -         -        RNP APCH
+
+
+
+
+                                                                    010              IF         (IF) VASBI         -           -           +0.9         -          -        +3000         -         -        RNP APCH
+
+                                                                    020             TF         (FAF) PO101         -      002°(001.1°)     +0.9        5.1         -        @2300         -         -        RNP APCH
+
+                                                                    030             TF      (MAPt@THR36) PO102    Y       002°(001.1°)     +0.9        6.5         -         @233         -     -3.0 / 50    RNP APCH
+
+                                                                    040             CA               -             -      002°(001.1°)     +0.9         -          -        +3700         -         -        RNP APCH
+
+                                                                    050             DF         (IAF) VEGTO         -           -           +0.9         -          L        +5200       -210        -        RNP APCH
+
+                                                                    060             HM         (IAF) VEGTO        Y       168°(167.0°)     +0.9      1 minute      R        +5200       -230        -        RNP APCH
+
+
+
+
+                                                                WAYPOINT LIST
+
+
+
+
+CHANGE: AD ELEV. THR ELEV. MAG VAR. PO102 COORDINATES.
+                                                                 RNP RWY36
+
+
+                                                                   Waypoint Identifier                           Coordinates
+
+
+                                                                            ATPAT                 17° 02' 13.61" N          099° 41' 32.84" E
+
+                                                                            GOSRU                 17° 01' 57.14" N           099° 56' 09.39" E
+
+                                                                            IGEMU                 17° 27' 13.10" N           099° 57' 44.02" E
+
+                                                                            KIMET                 16° 49' 27.60" N           099° 44' 29.32" E
+
+                                                                            PO101                 17° 07' 10.05" N           099° 48' 57.31" E
+
+                                                                            PO102                 17° 13' 41.56" N           099° 49' 05.30" E
+
+                                                                            VASBI                 17° 02' 05.51" N           099° 48' 51.12" E
+
+                                                                            VEGTO                 17° 21' 33.09" N           099° 36' 53.92" E
+

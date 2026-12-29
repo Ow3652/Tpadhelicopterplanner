@@ -1,0 +1,100 @@
+                    INSTRUMENT                 AERODROME ELEV 64 FT                                   AP P : 129.6                          SURAT THANI / Sam ui (VTSM)
+                    APPROACH                    HEIGHTS RELATED TO                                    TWR : 118.9                                          RNP RWY17
+                                                                                                      GND : 121.9
+                    CHART-ICAO                 THR RWY17 - ELEV 43 FT                                 ATIS : 128.6                                                CAT C
+
+
+
+
+  09 °
+  50'
+   N                      VAR 0° 26' W (2025)
+                          ANNUAL CHANGE 0° 2' E                                                                                                                              MSA25 NM
+                                                                                                                                                                               ARP
+
+
+
+
+                                                                                                                                                                          --f-
+                                                                                                                                                                  UKOM
+                                                                                                                                                            (IAFtlF) �                    I
+  09          °                                                                                                                                            ALT3300                        i
+                                                                                                                                                         MAX IAS210 KT
+                                                                                                                                       ALT2000                                            I
+                                                                                                                              I MAX IAS210 KT 111a
+                                                                                                                                                •    I;,.::;,
+                                                                                                                                                   r!!ll <t;,
+                                                                                                                                                                          <:t ·•:
+
+
+                                                                                                                                                                             SM172
+                                                                                                                                                                  _;::-    ALT2200
+
+  09 ° -
+                                                                   Missed Ap pro ach
+                                                                   MAX IAS210 KT
+                                                                                                                                       SM173
+                                                                                                                                  ALT2000
+                                                                                                                                                                ;&�
+                                                                                                                                                               � (y�
+  20' -                                                                                                                                              /
+   N -                                                                                                                                    (144.5° T)                SM171
+                                                                                                                                           145 °                      (FAF)
+                                                                                                                                           2.0NM                 ALT1400
+                                                          CAUTION:
+                                                          1. Operate under VMC only                                                                          .,,.�__,
+                                                                                                                                                                 -::;:
+                                                                                                                                                             :_..-.I�
+                                                          2. Reduce max cross wind by 10 KT                                                                  zo,q  0
+                                                             from manufacturer's limitation                                                                                         G)
+                                                                                                                                                  SM17:  .::! 697
+  09 °
+                                                                    SC ALE 1 : 600 000                                                            (MAPt) i •
+  10'
+   N                                                                0       5           10   KM                                                        376 A
+                                                                    I' 111 11111111111 NM                                                            ------
+                                                                                                                                                     J333) ,., _J
+                                                                                                                                 I I
+                                                                    0 1 2 3 4 5
+                                                              I     I   I           I        I           I                                       1               I     I I
+                                      099 ° 50' E           100 ° 00' E                       100 ° 10' E                 100 ° 20' E                          100 ° 30' E
+
+                                             SM171                      SM170
+                                                                                                                      SM900
+                                              FAF                        MAPt
+                                                                                                                                         MISSED APPROACH
+                                                                                                                                         No turn before MAPt.
+                                                                                                                                         Speed restricted to MAX IAS
+                                      1400
+                                                                                                                                         210 KT until after turn.
+                                                                                                                                         At MAP!, turn left climb on tr ack 155 °
+
+                       I TA 11000 I
+                                                                                                                                         to SM900, then turn left direct to
+                                                                                                                                          PUKO M at minimum 3300 FT and
+                                                                                                                                         hold or as directed by ATC.
+                        ELEV43 FT
+                       (THR RWY17)                                                                     5.0
+
+                                                4.1       2.9                   0                                          5.0         NM FM THR
+
+
+�rnQ1-------""T"-------------r--------""T""----....------.-------,-----�
+
+
+
+
+ CHANGE: MAG VAR.
+                                                       4 NM                             NM to NEXT WPT               FAF                                        3 NM                2.9 NM
+��� ...___o_c_N_H__-+-______c______-+---------+-----+-----  1------+----�
+                                                                                                                      1400               1355                   1040                1000
+                           LNAV                       1000 (957)                        Altitude (Height)
+                                                                                                                     (1357)             (1312)                  (997)               (957)
+��o 1--------t--------------+---------+---�-........,--�-'---r---......,.---,---�
+   1- Circling* (OCH AAL) 1400 (1336) Ground Speed knot 70 90 100 120  140    160
+w�Ol--------'--------------+---------+---+----1---+---+---+----+--�
+                                                                                         Rate of Descent
+                     * FO R C IRC LING RESTRIC TIO NS SEE VERSO.                                                 ft/min     369          474           527        632         737        843
+tl�0._____________________.__________.___.._____.__......1.___.___.__.......__�
+                                                                                         FAF - MAPt 5.2%
+

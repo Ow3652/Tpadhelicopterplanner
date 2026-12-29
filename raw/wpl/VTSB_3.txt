@@ -1,0 +1,43 @@
+RNAV RWY22
+
+
+
+   Waypoint Identifier              Coordinates                 Pronunciation
+
+
+         ADLAL           09° 18' 10.00" N   099° 31' 06.46" E    ADD - LAN
+
+        BAVOR            09° 17' 41.42" N   099° 24' 14.48" E     BA - VER
+
+        BEVLA            09° 22' 06.23" N   099° 12' 06.12" E    BAVE - LA
+
+        ELNON            09° 12' 17.88" N   099° 22' 15.18" E     EL - NON
+
+        EMVEL            08° 44' 37.58" N   099° 21' 21.67" E     EM - VEL
+
+        GULNA            09° 17' 12.09" N   099° 17' 10.72" E     GUN - NA
+
+        GUPES            09° 24' 11.43" N   099° 16' 23.39" E     GU - PES
+
+         IBIGA           09° 07' 23.59" N   099° 27' 19.50" E     I - BI - GA
+
+         IDNAR           08° 43' 43.73" N   099° 15' 23.83" E     ID - NHA
+
+         IKERA           09° 31' 46.39" N   099° 15' 32.00" E    I - KEH - RA
+
+        LAMUL            08° 48' 17.52" N   098° 52' 08.16" E    LAH - MUL
+
+         SB203           09° 24' 56.69" N   099° 00' 17.92" E          -
+
+         SB204           08° 56' 22.76" N   099° 28' 14.47" E          -
+
+         SB205           08° 59' 28.43" N   099° 19' 34.44" E          -
+
+         SB206           08° 52' 05.20" N   099° 12' 43.56" E          -
+
+        SEGRA            08° 53' 00.22" N   099° 28' 31.31" E    SAE - GRA
+
+         TAVAT           08° 42' 56.59" N   099° 04' 15.52" E     TA - VAT
+
+         TOGIM           09° 26' 59.13" N   098° 51' 48.08" E     TO - GIM
+

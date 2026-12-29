@@ -1,0 +1,77 @@
+                         VFR EXIT             AERODROME ELEV 148 FT                                                      PHITSANULOK /
+                         PROCEDURE              HEIGHT RELATED TO                                                      Phitsanulok (VTPP)
+                         CHART                   AERODROME ELEV                                                                   RWY 14
+
+
+                         DEP-RWY14 (To North)
+                         After departure left turn heading 063° to WT POINT, then heading 328° to WB POINT, then heading 348° to
+                         NI POINT, then proceed to destination.
+                         DEP-RWY14 (To North - West)
+                         After departure left turn heading 063° to WT POINT, then heading 328° to WB POINT, then heading 304° to
+                         BT POINT, then proceed to destination.
+                         After departure right turn heading 288° to PM POINT, then heading 307° to KK POINT, then heading 339° to
+                         BS POINT, then proceed to destination.
+                         DEP-RWY14 (To East)
+                         After departure left turn heading 100° to BP POINT, then heading 160° to NP POINT, then proceed to
+                         destination.
+                         DEP-RWY14 (To South)
+                         After departure right turn heading 199° to SN POINT, then heading 162° to WK POINT, then proceed to
+                         destination.
+                                                                                                                   Coordinates
+                                     Reporting points         Visual Reference       Radial / DME
+                                                                                                           Latitude           Longitude
+
+                                                            Wat Nam Pat,
+                          "BP" or BRAVO - PAPA Point        Ban Nam Pat community R-103 / 17.0D PSL     16° 42' 30.77'' N 100° 34' 43.59'' E
+
+
+                                                            Bueng Yai
+                          "BS" or BRAVO - SIERRA Point                              R-308 / 28.9D PSL   17° 04' 10.76'' N 099° 53' 49.35'' E
+                                                            Ban Suan district
+
+
+                                                            Bridge, Ban Thung Pa
+                          "BT" or BRAVO - TANGO Point                               R-327 / 30.4D PSL   17° 11' 39.79'' N 099° 59' 57.75'' E
+                                                            Krathin
+
+
+                          "KK" or KILO - KILO Point         Wat Kong Krailat        R-297 / 21.6D PSL   16° 55' 58.33'' N 099° 57' 20.73'' E
+
+
+
+                          "NI" or NOVEMBER - INDIA Point    Ridge near Na-In        R-355 / 30.0D PSL   17°16' 12.50'' N   100° 14' 47.31'' E
+
+
+
+                          "NP" or NOVEMBER - PAPA Point     Noen Maprang Junction   R-121 / 23.2D PSL   16°34' 01.58'' N   100° 38' 06.30'' E
+
+
+
+                          "PM" or PAPA - MIKE Point         Wat Pong Mo Khao        R-279 / 7.6D PSL    16°47' 27.25'' N   100° 09' 40.51'' E
+
+
+                                                            Bridge
+                          "SN" or SIERRA - NOVEMBER Point                           R-198 / 16.5D PSL   16° 30' 26.88'' N 100° 12' 14.18'' E
+                                                            Samngam district
+
+
+                                                            Wat Bot, Khwae Noi
+                          "WB" or WHISKY - BRAVO Point                              R-005 / 13.6D PSL   16° 59' 50.32'' N 100° 18' 47.19'' E
+                                                            River bend
+
+
+
+
+CHANGE : REVISED CHART
+                                                            Wat Yang Khao
+                          "WK" or WHISKY - KILO Point                               R-180 / 29.8D PSL   16° 16' 15.31'' N 100° 17' 17.11'' E
+                                                            Sutthawat
+
+
+                          "WT" or WHISKY - TANGO Point      Wang Thong Junction     R-067 / 8.6D PSL    16° 49' 32.39'' N 100° 25' 47.00'' E
+
+
+                          PHITSANULOK                       PHITSANULOK
+                                                                                            -           16° 46' 13.27'' N 100° 17' 28.95'' E
+                          VOR/DME (PSL)                     VOR/DME Station
+

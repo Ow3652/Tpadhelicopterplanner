@@ -1,0 +1,45 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT RANONG / Ranong (VTSR)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAO —- THR RWY02 - ELEV 40 FT VOR RWY02
+(IAF) : ° 391 " ° Ag 0"
+UPMIK R-140/ 17.0 D RAN 09° 33' 39.84" N | 098° 46'07.94" E
+SRO027 R-180 / 15.0 D RAN 09° 31'39.00"N | 098° 35'02.11" E
+SRO028 R-165 / 15.0 D RAN 09° 32'09.78"N | 098° 38'57.87"E
+(IAF) : ° 94! " ° a41 0"
+ADLIX R-190 / 22.1 D RAN 09° 24'47.12"N | 098° 31'21.66"E
+(IAF) : ° Ag! " ° 491 0"
+SUDEX R-251/ 17.0 D RAN 09° 40'52.31"N | 098° 18'51.61"E
+(IF) R-203 / 13.0 D RAN 09° 34'38.90"N | 098° 30'00.61"E
+BUGLI : ‘ ‘
+(FAF) : ° 39! " ° 391 0"
+SRO26 R-203 / 7.6 D RAN 09° 39' 39.80" N | 098° 32' 05.80" E
+(MAPt) : ° Aa " ° a4! 0"
+SRO03 R-203 / 2.1 D RAN 09° 44'46.18"N | 098° 34' 13.38" E
+SRO02 R-009 / 5.0 D RAN 09° 51'41.64"N | 098° 35'44.41"E
+(IAF) ° AG " ° art 0"
+VOR RAN 09° 46'40.71"N | 098° 35' 01.36" E
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT                                              RANONG / Ranong (VTSR)
+APPROACH         HEIGHTS RELATED TO
+CHART - ICAO     THR RWY02 - ELEV 40 FT                                                                  VOR RWY02
+Fix / Point                                         Coordinates
+(IAF)           _                         0 4a      "          ° yg      "
+UPMIK       R-140 / 17.0 D RAN    09° 33' 39.84" N   098° 46' 07.94" E
+SR027          R-180 / 15.0 D RAN     09° 31' 39.00" N     098° 35'02.11" E
+SR028          R-165 / 15.0 D RAN     09° 32' 09.78" N     098° 38' 57.87" E
+(IAF)           _                         ° a4"      "          oa4n      8
+ADLIX         R-190 / 22.1 D RAN     09° 24' 47.12" N    098° 31' 21.66" E
+(IAF)           _                         ° an      "          ° 41      8
+SUDEX       R-251 / 17.0 D RAN    09° 40' 52.31" N   098° 18'51.61" E
+(IF)            R-203 / 13.0 D RAN      09° 34' 38.90" N     098° 30' 00.61" E
+BUGLI                   :                        :                     ‘
+(FAF)           -                        ° aq)      "          ° 491      1
+SRO26       R-203 / 7.6 D RAN    09° 39' 39.80" N   098° 32' 05.80" E
+(MAPt)           -                        oat      "          o ayn      8
+SRO03       R-203 / 2.1 D RAN    09° 44' 46.18" N   098° 34' 13.38" E
+SRO02          R-009 / 5.0 D RAN      09° 51' 41.64" N     098° 35' 44.41" E
+(IAF)                                     ye      "          oar      8
+VOR                 RAN             09° 46' 40.71" N    098° 35' 01.36" E

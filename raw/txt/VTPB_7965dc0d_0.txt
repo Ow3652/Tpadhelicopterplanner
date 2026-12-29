@@ -1,0 +1,119 @@
+         AIP                                                                                                                                                    VTPB AD 2-15
+         THAILAND                                                                                                                                                   4 JAN 18
+
+         INSTRUMENT                  AERODROME ELEV 450 FT                                                           PHE TCHABUN / Phetchabun (VTPB)
+                                                                                 APP :   126.7
+         APPROACH                      HEIGHTS RELATED TO                        TWR :   122.3 , 236.6
+         CHART-ICA O                 THR RWY36 - ELEV 449 FT                                                                                                        VORRWY36
+
+
+
+17 ° ,--,----.--------.-----....--------------,--,--,------------.----.---------.-,--..-----,
+                                                      �                                                                                                                   �
+00
+ N          ELE , Al , N D HGT IN F ,
+            DIST IN NM                                                                                                               • 2789
+            BRG AREMAG
+                                                                                                                                                           • 3320
+
+                                                                                                                             '�\o
+             VAR0.76 ° W (2016)                                                                                            �0
+            ANNUA L CHANGE0.00 ° E
+                                                                                                                                                         v
+                                                                                                                                              .               /,
+                                                                                                                                     \-0
+                                                                                                                                      \()
+                                                                                                                                       \dl        2444        /,
+16 °                                                                                                                                    \
+                                                                                                                                         \
+                                                                                                                                                               /
+                                                                                                                                                                          •
+                                                                                                                                                                          3297
+50'                                                                                                                                  2897 �            (IAF)
+ N                                                                                                                                                   SABOR
+                                                                                                                                             �   R-094/ 15.0D PCB
+                                                                                                                                             1      ALT6000
+                                                                                                                                                          --
+                                                                                                                                              I )
+
+                                                                                                                                        ....-L...r-�.274 0            ..... W26
+                                                                                                                                        3652 •
+                                                                                                                                           MNM ALT6000
+                                                                                                                                                1 MIN                     •
+                                                                                                                                                                           2871
+16   °
+                                                                                                                                      •    MAX IAS 230 KT
+                                                                                                                                                   094"-1111--
+40'                                                                                                                              ti:, 3583
+ N
+
+                         5500                                                                                              "'
+
+
+                                                                                                                                                          •
+                                                                                                                       0
+
+                                                                                                                                                    3104
+                                                                                                              �
+               MSA25 NM PCB                                                                               PB :                                                  •4085
+                                                                                                      R-153/ ��OD PCB
+                                                                                                                <?:- " 1
+                                                                                                           t"r6000
+                                                                                                         )
+16 °            DME                                                                                                             •              •4298
+30'                                                                                               Turn i!illiation
+ N
+              REQUIRED                                             i                             within 1'3D PCB                 3363
+                                                                  ���                                                                                           3530
+                                                                                                                                                                      •
+                                                                  o_,'?    (IF)
+             vr D34                                                     PADPU
+                                                                   R-182 / 13.0D PCB
+                                                                       ALT3900
+
+                                                                                                               .
+                                                                                                                2241                         3786
+                                                                                                                                                    •
+                 V... D.:l4                                                                                                           SCALE 1 : 500 000
+                 Area2
+                                                                                                                                                                               •
+                                                                                                                                                                               3907
+16 °              UNL                                                                                                                   0           5          10 KM
+                                                                                                                                      !11 I rI I 1I I ,I I, I I, I
+20'               GND                                                                                                                1,
+                                                                                                                                     1 0 1 2 3 4 5 NM
+ N
+
+           100 ° 50' E                    101 ° 00' E               101 ° 10' E                          101 ° 20' E                                    101 ° 30' E
+
+
+                 ------------------::7
+                                                                                       (IAF)
+                           (IF)                     (FAF)                           VOR/DME
+                          PADPU                     PB136                              PCB                                 MISSED APPROACH:
+                                                                                            7000                           No turn before MAPt.
+                                                                                           (6551)                          Speed restricted to
+                                                                                 (MAPt)
+                                                                                                                           MAX IAS 200 KT until after turn.
+                                                                                                               Climb straight ahead to 1500 FT,
+                                                                           850                            � then turn right to intercept outbound
+                                                                          (401)                             _) R-017 PCB VOR proceed to 15DME
+
+         I TA 11000 I                                                                        ---
+                                                                                                 - _ _ _ __    PCB.Follow arc 15DME PCB to
+                                                                                                               SABOR at 6000 FT and hold or as
+                                                                                                               directed by ATC.
+          ELEV 449 FT
+         (THR RWY36) 13.0                           6.0                   1.7     0.6    0           DME FM VOR/DME
+                               --------------
+                              12.4                  5.4                    1.1     0                 NM FM THR
+                OCA/H                 A        B          C   D            Distance (PCB)             FAF            5D              4D            3D           2D        1.7D
+             Straight - in                                                                           2200         1890           1575             1260          940        850
+              Approach
+                                              850 (401)                    Altitude (Height)
+                                                                                                    (1751)       (1441)         (1126)            (811)        (491)      (401)
+          Circling (OCH AAL)                 1200 (750)                     Ground speed             knot        70             90        100            120        140       160
+                                                                           Rate of descent
+            * FOR CIRCLING RESTRICTIONS SEE VERSO                                                   (ft/min)    369          474          527            632        737       843
+                                                                               (5.2%}
+

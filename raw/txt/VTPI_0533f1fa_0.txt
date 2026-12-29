@@ -1,0 +1,152 @@
+MILITARY USE ONLY
+
+#OCR
+INSTRUMENT AERODROME ELEV 103 FT ; NAKHON SAWAN/Takhli (VTPI)
+APPROACH HEIGHTS RELATED TO eR 13325 081 6 ILS or LOC y RWY18
+CHART-ICAO THR RWY18 - ELEV 103 FT GND | 121.75, 2578
+ELEV, ALT, AND HGT IN FEET
+DIST IN NM =
+BRG ARE MAG
+15° VAR 0.67°W (2017) < 3200
+40' Annual change 0.00°E OMBIN
+N (IAF) : A™,
+1. RNP1 Required ALT 4000 , 2 on0077
+2.DME Required —— S
+MNM ALT S200 (177.8°T) (IF) MSA 25 NM
+1 MIN 178° ATRIL ARP
+. [2247 MAX IAS 230 KT 7.0NM 12.0 D ITKL
+ALT 3200
+e ° Q
+15° 90 (091.3°T) S & (271.3°T) VAPNO
+' : o = 3°
+*° MUDOR¢>-092° 272-—> (IAF)
+(IAF) = _7.0NM s 7.0NM ALT 4000
+ALT 4000 az a
+Po
+S (FAF)
+P1002
+4 6.0 D ITKL
+—_&% %
+- ALT 2000 1598
+. 1823.17.11 N °
+15° 3 © 100 17 54.25 E 1634
+20' ~ 728° =
+N 12306
+853 202
+e ae
+(189) 256 ° 1198
+9823 ? ey
+oy 1004
+va * 869 oe
+Loc. | a
+663 "4 108.7 MHz |
+19 ITKL Some |
+10 ommoo {|
+foo |
+\- }
+N /
+_ oy ~ U7
+Z ‘ OTT, SCALE 1 : 500,000
+7 a 012345678910 km
+. os oan St
+15° . 012 34 5 NM
+00° be f =
+N 100° 00'E 100° 10'E 100° 20'E 100° 30'E
+TA 11000
+a Missed Approach : 3200
+a No turn before MAPt (for LOC only).
+< | Climb on track 182° to 3000 FT, (3097) (if)
+© | then turn right direct to IF at 3200 FT GP/DME (FAF) 2000 \
+< .
+z and hold or as directed by ATC. MAPt ofa) (1897) 5
+Q a wm. 040 ge 62") ge 182
+BE a7 cP’
+o ( (LOC only) (437) 6
+3 ~~ ~1622_ Le
+@ | cLeviosrt ~~
+< (THR RWY 18) NM FM THR 0 0.5 1.2 58 11.8
+ww
+e) DME FM GP / DME 00.2 0.7 1.4 6.0 12.0
+Ww .
+| [em Ta Te [e [fg
+g Straight ih approach 310 (207) (Height) (437) (617) (937) (1252) (1567) (1897)
+: Feonssnes [wer [mm [0 [mo | a | wo
+Ww
+2 Circling 1380 (1277) 30°) | (tmin) | 372 | 478 | 531 | 637 | 743 | 849
+z (OCH AAL)
+October 2018
+MILITARY USE ONLY
+
+#OCR2
+INSTRUMENT AERODROME ELEV 103 FT         APP: 124.0. 325.0      NAKHON SAWAN/Takhli (VTPI)
+APPROACH     HEIGHTS RELATED TO             TWR - 13325 2415                  ILS or LOC y RWY18
+CHART-ICAO THR RWY18 - ELEV 103 FT          GND . 121.75, 2578
+~      ELEV, ALT, AND HGT IN FEET
+-       DIST IN NM                                              =
+—       BRG ARE MAG
+45° — VAR O.67°W (2017)                       =                              3200
+40' —— Annual change 0.00°E                 OMBIN
+N                        .                   (AF) 0:                                            A™,
+_       1.RNP1 Required              ALT 4000      ,                                             &      Po,
+7       2.DME Required                  —                                                  3 2400
+7                                     an eNS                  (177.8°T)                (IF)                MSA 25 NM
+NS                                       1 MIN                    178°              ATRIL                  ARP
+© (2241                   MAX IAS 230 KT        7ONM       12.0 D ITKL
+_                                                          {                                ALT 3200
+_                               e                ,           3                       —
+15° —                                 860   oot i        &      aM VAPNO
+30" —                                        31)          7          37                                        _
+ann                           MUDOR¢)>~092° =|             272°—¢> (IAF)
+_                                  (IAF) 7ONM                  s ( 70NM “ALT 4000
+7                            ALT 4000                      VF
+Po
+—                                                             S                              (FAF)
+—                P1002
+A                                                                                          6.0 D ITKL
+—_&% Be
+7                                     ALT 2000          1598
+-                                                                                     15 23 17.11 N       e
+15° —                        BS)                    |                     e,  100 17 54.25 E       1634
+20°. —4                     SS              728°   ;                     ZS                    eo
+N —                                               953        |           12306
+a                                          @ 292 X
+_                                                             (189)”*                                    @ 1198
+_                               823                       ?              0896
+— Day                 1004
+_                        AI   * 869         I °
+~                                      Loc}                     oa
+—                       663 "4      108.7 MHz |
+15°  ~                                ITKL Som)
+10° ——                                               Phiry ||                                                       —
+_                                 \                    y
+—                              aN                 y
+_                            oy     \         Pe
+A                                        ‘                 ITT,                                                                     SCALE 1 : 500,000
+¢                    -                                                      O12 Pa BOT PIO Km
+15° —      _                 01234 5 NM
+ao 4 ilirii beri beri lava her Pela hia Pye
+N         100° OO'E                    100° 10°'E                    100° 20'E                    100° 30'E
+TA 11000
+a      Missed Approach :                                                                                              |       2        |
+a      No turn before MAPt (for LOC only).                                                                                3200
+< Climb on track 182° to 3000 FT,                                                                                             (3097) (if)
+© then turn right direct to IF at 3200 FT               GP/DME                             (FAF) 2000                   \
+$       and hold or as directed by ATC                                                                          189
+Z                                  .                         MAPt 54g        ye ‘b)     US    7)   4822——
+3                             ae     (LOC only) (437)  re
+2 | ILSRDH50FT|                  ~~-182°_       Lew’
+6 ELEV 103 FT                                              To        540                               1100
+<     (THR RWY 18)                             NMEMTHRS nO 0.5 1.2                          58                                 118
+re)                                             DME FM GP / DME         002 07 1'4                             6.0                                    12.0
+9                                                     _    Distance
+8               OCA/H             A    |    B    |    c    |    D3        (ITKL)          14D        2D         3D         4D         5D        FAF
+a                                                     wn     Altitude      540      720      1040     1355     1670     2000
+5   Straight ih approach          310 (207)          o    (Height)      (437)     (617)     (937)    (1252)    (1567)    (1897)
+8                                                      Ground Speed     knot      70     90 100 120 140 160
+5           LOC Only                 540 (437)
+Ww
+8           _                                       Rate of descent (tjmin) 372 478 531 +637~«743.~=«B4Q
+<        (OCH AAL)               1380 (1277)                (3.0°)
+[e)
+October 2018
+MILITARY USE ONLY

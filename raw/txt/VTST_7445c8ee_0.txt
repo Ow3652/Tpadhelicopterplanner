@@ -1,0 +1,164 @@
+                                         LOC/DME
+                                     110.3 MHz CH 40X
+                                            ITRN
+
+
+
+
+                            07 30 32.11 N
+                           099 37 33.71 E
+
+
+
+
+CHANGE: MSA.
+        VOR COORDINATES.
+
+#OCR
+INSTRUMENT AERODROME ELEV 67 FT APP 1253 TRANG / Trang (VTST)
+APPROACH HEIGHTS RELATED TO TWR : 118.4 , 236.6
+CHART - ICAO THR RWY08 - ELEV 67 FT ILS or LOC RWY08
+° [ ad Tw = —
+a6 (IAF) ia is ALT AND HGT IN FEET
+SULEZ DIST IN NM
+N es g |X? R-344/19.0D iA igh BRG ARE MAG
+_) KEEDO N : eae 9
+R-313/19.0D TRN <> aS (IAF)
+ALT 7000 aS Fi; { NAKAR _,
+, \ & =; /e2657\, R-018/19.0D TRN
+))/) ~~ NECON N Yy ) 7, \ ) WALT 8000”
+R-295/25.0D TRN \\ Cat « Es .
+13 45
+o7 | AL 7000 ry via , ( © VOR, DME
+40’ ws | é) (iar) 19 ie REQUIRED
+N A PIONY esi
+R-295/19.0D TRN 650 : 009
+e S
+swag | Vorag. ALT 1103 eM sox [LENS Bie
+R-280/17.0D TRN  TRN WS)
+ALT 4000 \.
+(IF) /\ 354 —— 2
+TANYO y ° 9 2248 224|
+07° |. 15-2D ITRN..~¥ 8 __e Cree
+39’ | R:262/15.0D TRN R-270 - ~\ 1 4430 ~
+ALT 3000 1480 081° A 262, \ fa ~ \
+N INS N58” ‘3.8 NM 388 ° | ; 05
+082° 5.3. NM 4 0! (321) / 2
+bs Ny 00 y Missed Approach
+anny ALT 3000 52 633) Ae ANG MAX/IAS 230 KT |= q
+\ 1 Na Qo KT (FAF) . =
+WAKA TN Se GAD ITRN? VOR/DME Se
+G2 Y9.9D ITRN Lats 4900 TRN 116.6 MHz i143
+ALT 2600 47 99 40.34N CH 113 X (IAF) ~—S
+° Ke 099 31 39.50E 07 30 32.11 N HUNNY ‘“S) | g95,
+or 9 Wh 099 3733.71E | R-128/19.0D TRN \*
+20 fe, ZCUBA | ALT 7000 2a4
+N << R-181/19.0D TRN Mo
+*° ALT 3000 VTR51 \ |
+4000 » OTTO SC S
+729. { No seas ALT 5000 FT are
+we ( GND 7
+5500
+snen \ SCALE. 1 7 500000 " = 2 ROZER >| 1
+3 0 5 10 KM SkzzO R-153/17.0D TRN LF
+? 3822 ALT 5500 =
+MSA 25 NM 012 3 4 5 6 NM a 8 Ss vw PB
+TRN VOR y , A
+099° 20'E 099° 30'E 099° 40'E 099° 50'E
+(IF) MISSED APPROACH :
+TANYO TSTW1 (FAF) (MAPt) Speed restricted to MAX IAS 230 KT
+3000_ | (2533) | 1900 | LOC only LOC/DME unti after turn.
+2933) \— (1833) | 710: Climb straight ahead to 1000 FT
+( 087° ( , ‘
+| 1 GP (643) | | then turn right to intercept outbound
+RDH 58 FT 7 a ~ 35°60 ~~, R-181 TRN VOR
+GH, 0876. %)\ | | 4° =<" and continue climb
+TA 11000 -03) to ZCUBA at 3000 FT
+ELEV 67 FT Zi YY {MALE | and hold or as directed by ATC.
+(THR RWY08)
+13.9 8.6 48 1.6 0 NM FM THRO8
+g 15.2 9.9 64 29 13 0 DME FMLOC/DME
+<
+z2
+a
+3 OCA/H A B Cc D |] Distance (ITRN) | FAF | 6D | 5D | 4D | 3D |2.9D
+fe) fe)
+© {Straight - in 570 580 590 600 lal... 1900 | 1860 | 1490 | 1120 | 750 | 710
+S [approach | CAT! | (603) | (613) | (623) | (633)_[O] AMtude Hels) (1839)|(1793)|(1423) (1053)| (683) | (643)
+ui LOC Only 710 (643) Ground speed| knot | 70 | 90 | 100 | 120 | 140 | 160
+Zz
+x Circling (OCH AAL) 1100 (1033) Rate of descent |(ft/min), 432 | 556 | 618 | 741 | 865 | 988
+
+#OCR2
+INSTRUMENT AERODROME ELEV 67 FT              APP - 1253                      TRANG / Trang (VTST)
+APPROACH     HEIGHTS RELATED TO                  TWR : 118.4 , 236.6
+CHART - ICAO THR RWY08 - ELEV 67 FT                                                              ILS or LOC RWY08
+oe,            ~             a=\    .                      Lv YY RS        |
+oF a                        {   (IAF)   |    *                     |                   ELEV, ALT AND HGT IN FEET
+50               G          2      SULEZ \__                            f          DIST IN NM
+N ~                                       R-344/19.0D TRN 2A                                     WN              BRG ARE MAG
+Ar.                 "                                          ba t<A9                    2491
+..                                     .                         ae Sz               nnual Change 1'
+-          © >. KEEDO          v           5 Anny       9
+—             R-313/19.0D TRN            <oy                       oy        (IAF)
+_                ALT 7000          A iS            .                  A J           ~ NAKAR _,
+-~         ee                                            (626571, R-018/19.0D TRN
+))/) ~ NECON               AR Y      )                                7         \    ) (GLatt 8000”
+R-295/25.0DTRN \ \-,                                                   «               A |
+I                            QAk      ,                           .                                       =
+ove HA  ALT 7000      1 5    “               ,                te        © vor, pe
+40'  Vg        é   (IAF).          sor                            REQUIRED     _
+N —              A             PIONY ~-.                  Nw                     =
+=    SIKAO        i ee          he        .         110.3 MHz CH 40x      Peer
+~ R-280/17.0D TRN                    oe              me                  ~TTRN
+ALT 4000 \              te       se,     B        —       i
+Z      (IF)         L\                        Wig,    Met              354         mig ~S
+__TANYO       y                                re            °         90 Zou          2)
+07° — 15-2D ITRN                         )               mln     __            (go? 248          2
+, R-262/15.0D TRNC R270                                   -       aN          ) =, 14430
+30'              =         1480                 °                      .           \            Ve     7
+ve  ALT 3000                =      031          A        "+, 282    \          Cae 3
+QA   081       3g)          388         “8 I)         Nige [G
+=                              5        y         00                     a \ missed Approach’ 7
+=           yan ALT 300°                                     52             633)            hb                      ".. MAX/AS 230 KT [7 \\              (
+\       AMIN                            (FAR)               RANG           cn, ee
+=       MAX IAS 230       A TSTW1        6.1D ITRN?           VOR/DME              %,              > =
+,                    62\/C ‘S990 ITRN Jn + 4900         TRN 116.6 MHz  nme
+a                             "a  ALT 2600 47 99 40.34 N        oy ge             (IAF) 5 See SN
+of                      099 31 39.50 E                 HUNNY ‘S\\ 9976
+ae  =                               Sp                 Wh               099 3733.71E | R-128/19.0DTRN\C®
+—                                                N                                                      ~~, 3816—
+N -                                    C7!                 ZCUBA                                     ALT 7000          > a _ Se
+5                  :              > R-181/19.0D TRN   o                                          \. en et
+4000                     fy       ALT 3000       NOT TO SCALE w=                    VI RSt
+"20     ve                                  |                  |            ALT 5000 FT <=
+wa                (|                              |                        A           enn
+5500                                           z =                     a>          “7
+S800 \            SCALE 1 ° 500.000          me |            = 2              ROZER                GZ
+%       0. \Rey,, 10, kM       S322 | R-153/17.0D TRN
+:             Pip Reet tT |                        |             S235        ALT 5500
+MSA 25 NM     0123 4 5 6 NM               Ae §)   |    ej) vw     re)
+TRNVOR     Lil 11 tad AA eA |
+099° 20'E                   099° 30°E                   099° 40'E                   099° 50°E
+(IF)                                                MISSED APPROACH :
+TANYO TSTW1 (FAF)                    (MAPt)                  Speed restricted to MAX IAS 230 KT
+3000_ |     (2533)  | 1900 |                    LOC only LOC/DME unti after turn.
+(2933) ~9g  ,   |   (1833)  |               710:          Climb straight ahead to 1000 FT
+|       1     Pcp        (643) |             |                      then turn right to intercept outbound
+     yy                  3.5° (6 1/\ |           ~~,    R-181 TRN VOR
+Yt          876.  “ |               |          Ae ~—~ and continue climb
+               2100-1900                                      1-08)           to ZCUBA at 3000 FT
+ELEV 67 FT                Yb    WALI MILL 110              !           and hold or as directed by ATC.
+(THR RWY08)          po
+13.9          8.6         4.8                1.6           0                   NM FM THRO8
++                        cc |
+tt                          15.2          9.9         6.1                2.9          1.3           0     DME FM LOC/DME
+3
+a
+&          OCAVH            A         B         Cc         D 55 Distance (ITRN) | FAF | 6D | 5D | 4D | 3D |2.9D
+e)                                                                  [e)
+© Straight - in               570       580       590      600 7 ay.         .       1900 | 1860 | 1490 | 1120| 750 | 710
+& approach} CAT! | (693) | (513) | (523) | (533) © Altitude (Height) |(4333)|(4793)|(1423)|(1053)| (683) | (643)
+uy         LOC Only      |               710 (643)                Ground speed| knot | 70 | 90 | 100 | 120 | 140 | 160
+Zz
+x    Circling (OCH AAL) |              1100 (1033)               Rate of descent |(ft/min)| 432 | 556 | 618 | 741 | 865 | 988

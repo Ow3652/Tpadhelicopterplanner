@@ -1,0 +1,95 @@
+                           INSTRUMENT                  AERODROME ELEV 451 FT                                                                      ROI ET / Roi Et (VTUV)
+                           APPROACH                     HEIGHTS RELATED TO
+                           CHART - ICAO                THR RWY36 - ELEV 451 FT                                                                      ILS or LOC z RWY36
+
+
+
+                           TABULAR DESCRIPTION
+                           ILS or LOC z RWY36
+
+                             Serial     Path                                           Course       Magnetic    Distance     Turn      Altitude   Speed   VPA/       Navigation
+                                                     Waypoint Identifier   Flyover
+                            Number    Descriptor                                       ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)    RDH      Specification
+
+                              010         IF              ANKID               -            -          +1.0         -           -       -8000        -        -         RNP 1
+
+                              020        TF            (IAF) TEROX            -      045°(043.7°)     +1.0        13.9         -       +4000      -230       -         RNP 1
+
+                              030        TF              (IF) BEPSI           -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -         RNP 1
+
+
+
+                              010         IF              BODUR               -            -          +1.0         -           -       -8000        -        -         RNP 1
+
+                              020        TF            (IAF) TEROX            -      085°(083.9°)     +1.0        18.9        L        +4000      -230       -         RNP 1
+
+                              030        TF              (IF) BEPSI           -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -         RNP 1
+
+
+
+                              010         IF              SEDNO               -            -          +1.0         -           -       +8000        -        -         RNP 1
+
+                              020        TF               UV301               -      111°(110.4°)     +1.0        15.4        R        +8000        -        -         RNP 1
+
+                              030        TF               UV302               -      183°(182.4°)     +1.0        9.0          -       -6000        -        -         RNP 1
+
+                              040        TF               ATNOD               -      183°(182.4°)     +1.0        7.0         L        -5000        -        -         RNP 1
+
+                              050        TF            (IAF) TEROX            -      121°(119.7°)     +1.0        10.6        L        +4000      -230       -         RNP 1
+
+                              060        TF              (IF) BEPSI           -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -         RNP 1
+
+
+
+                              010         IF              DOTUS               -            -          +1.0         -           -       +8000        -        -         RNP 1
+
+                              020        TF               UV301               -      168°(166.8°)     +1.0        19.3        R        +8000        -        -         RNP 1
+
+                              030        TF               UV302               -      183°(182.4°)     +1.0        9.0          -       -6000        -        -         RNP 1
+
+                              040        TF               ATNOD               -      183°(182.4°)     +1.0        7.0         L        -5000        -        -         RNP 1
+
+                              050        TF            (IAF) TEROX            -      121°(119.7°)     +1.0        10.6        L        +4000      -230       -         RNP 1
+
+                              060        TF              (IF) BEPSI           -      045°(043.7°)     +1.0        7.0          -       +3000      -230       -         RNP 1
+
+
+
+                              010         IF              ENTEK               -            -          +1.0         -           -       -8000        -        -         RNP 1
+
+                              020        TF            (IAF) AGIRO            -      281°(279.8°)     +1.0        18.8        R        +4000      -230       -         RNP 1
+
+                              030        TF              (IF) BEPSI           -      315°(313.8°)     +1.0        7.0          -       +3000      -230       -         RNP 1
+
+
+
+                              010         IF              RURAR               -            -          +1.0         -           -       +8000        -        -         RNP 1
+
+                              020        TF               UV303               -      246°(245.1°)     +1.0        14.1        L        +8000        -        -         RNP 1
+
+                              030        TF               UV304               -      184°(182.5°)     +1.0        10.9         -       -6000        -        -         RNP 1
+
+                              040        TF               KATBU               -      184°(182.5°)     +1.0        7.0         R        -5000        -        -         RNP 1
+
+                              050        TF            (IAF) AGIRO            -      244°(242.5°)     +1.0        10.1        R        +4000      -230       -         RNP 1
+
+                              060        TF              (IF) BEPSI           -      315°(313.8°)     +1.0        7.0          -       +3000      -230       -         RNP 1
+
+
+
+
+CHANGE: MAG VAR. COURSE.
+                              010         IF             (IF) BEPSI           -            -          +1.0         -           -       +3000      -230       -         RNP 1
+
+                           TRANSITION TO ILS or LOC
+
+                              020        TF          (FAP/FAF) UV305          -      004°(002.5°)     +1.0        6.3          -       @1800        -        -          ILS
+
+                              030        TF        (MAPt@THR36) UV306        Y       004°(002.5°)     +1.0        4.1          -       @501         -     -3.0/50       ILS
+
+                              040        CA                   -               -      004°(002.5°)     +1.0         -           -       +1500      -200       -         RNP 1
+
+                              050        DF              (IF) BEPSI           -            -          +1.0         -          R        +3000      -200       -         RNP 1
+
+                              060        HM              (IF) BEPSI          Y       004°(002.5°)     +1.0      1 minute      R        +3000      -230       -         RNP 1
+

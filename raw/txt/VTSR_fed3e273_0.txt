@@ -1,0 +1,157 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT APP : 125.1 RANONG / Ranong (VTSR
+g
+APPROACH HEIGHTS RELATED TO TWR: 122.25 , 236.6
+CHART -ICAO = THR RWY02 - ELEV 40 FT ATIS : 126.475 ILS or LOC z RWY02
+V,
+o ELEV, ALT AND HGT IN FEET enKU 4700
+DIST INNM
+N BRG ARE MAG ALT 9000 ~<—270"
+VAR 0° 30' W (2025) }
+ANNUAL CHANGE 0° 2'E /) i a 5700
+xe v
+YANGON FIR VYKT oF = I
+10° YN Ss MSA 25 NM
+00" BANGKOK FIR ARP
+N se LOC 3291
+110.5 MHz SR002 DME REQUIRED
+IRAN 2° ALT 2000 wr 5 eA
+me fp — wax las 170 KT. 346 a RNP4
+GP/DME Yj . - $s
+09° 329.6 MHz Va ° © 5085 g Gs
+50 a a ie ae
+N IRAN .=° g 1224 vez e i,
+eT KN 2927
+Db por (FAP/FAF) SR021
+. ay" ALT 5000 erat SRO22 2.4 D IRAN
+na ta, in, 127° 7.2DIRAN ¢ x - VT Ds
+N agit O, 5.5NM ALT 2300 3199 &é & = UNL
+a) EVs GND
+O>. > Y/ 713 Pe os a e
+SRO VY °77q.7 SF 2541
+ALT 5000 “9M, ° 6
+° U 93 >. BIGDA e
+30' OLBUN © _ 20m, a * 2100
+N ALT 3500 g .
+Andaman Sea MAX IAS 200 KT ® a a “Mia, 299 7° 7
+Ly Ss ey 000 688° (IAF)
+SRO01 /Ag Eo 60m, ,
+7146 230 <0; TOGIM
+ALT 5500 a, ALT 7000
+09° SCALE 1 : 650 000 a ;
+20' 0 5 10 KM (385.4° T) oe uf
+N Hee 356° JPUT 2352
+0123456 5.0 NM ALT 7000
+: die | of
+098° 10'E 098° 20'E 098° 30'E 098° 40'E 098° 50'E 099° 00'E
+(MAPt)
+(IF) (FAP/FAF) LOC only
+OLBUN $R022 SR021 $R002 MISSED APPROACH :
+No turn before MAPt.
+GP/DME (for LOC only.)
+MAX IAS 170 KT until after turn.
+3500 At MAPt, turn left Climb on track 013°
+= a 2300 to SROO2 at minimum 2000 FT, Then
+RDH 50 ft 0240 \ GP 3 0° turn left directed to SUDEX at 5000 FT
+5 ae 6285 5 and hold or as directed by ATC.
+TA 11000 0240. eo
+2300 ot
+ELEV 40 FT OCA te
+(THR RWY02) el
+12.6 7.2 3.1 2.4 0.2 0 5.4 DME FM GP/DME
+12.4 7.0 2.9 2.2 0 NM FM THR
+Distance
+OCA/H A B Cc D 5 (IRAN) FAF 7D 6D 5D 4D 3.1D
+— oO
+Straiahtin CATI 700 (660) * o Altitude 2300 | 2240 | 1920 1605 1290 1000
+E oO (Height) (2260) | (2200) | (1880) | (1565) | (1250) | (960)
+ig wk
+< LOC only 1000 (960) Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+oO
+adi Rate of Descent F
+= | Circling (OCH AAL) NOT AUTHORIZED are ftimin| 369 | 474 | 527 | 632 | 737 | 843
+Zz
+rT NOTE: * OCA/H 450 (410) FT of ILS procedure can be achieved for all aircraft categories
+o) which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+2 ** OCA/H 610 (570) FT of LOC only procedure can be achieved for all aircraft categories
+5 which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT            APP : 125.1                     RANONG / Ranong (VTSR)
+APPROACH        HEIGHTS RELATED TO              TWR: 122.25 , 236.6
+.                      .                       ATIS : 126.475
+CHART - ICAO     THR RWY02 - ELEV 40 FT                                                         ILS or LOC z RWY02
+Y
+o        = fa. AND HGT IN FEET                                                             enKU                        4700
+N          BRG ARE MAG                                                                                     ALT 9000                                 ~<—270"
+VAR 0° 30' W (2025)                                                                                                                              }
+ANNUAL CHANGE 0° 2'E                                  1)                                           ~                              d    5700
+xe                         v
+YANGON FIR                          VYRT.                          sys                 <
+=m      i £4    l      to      #                    vNes           MSA 25 NM
+10°              I                I                 I                 |                I                                                                ~                                 ARP
+00"                            BANGKOK FIR
+N               se                                 LOC                                              3291
+110.5 MHz                     SR002                            on               DME REQUIRED
+IRAN o=°                             ALT 2oot            Pa         ate ass
+me    fp — wx las 170 KT. “34@ Pn                             RNP4
+GP/DME       Yj           :          dees
+09°                              329.6 MHz           Va            °     nog OVS
+50!                                   CH42x Ve         e,       1 1685            >
+N                  IRAN cm (7   fos    o. ZR
+me              SON         @
+LS    N               2927
+°              4p     = (126.777)  SRO22         2.4 D IRAN
+na                ta,  in,              127° 7.2DIRAN ¢         x -                                               VT Ds
+N                      agit O,           5.5NM ALT 2300          3199   &é & =                                            UNL
+a)                                                      EVs                                             GND
+O>. Ap    Y/       713 Pe     os                 a         e
+SR025 Y ~ 774. 2 @ gs                                   2541
+ALT 5000 “9M,           °   6
+°                                                          U          93 >.          BIGDA                          e
+30'                                            OLBUN ©          _  20m,               a        *      2100
+N                                                    ALT 3500            g                                            .
+Andaman Sea  Ly           MAX IAS 200 KT  ® a a         Ma oe ae 7° 7)
+CL TT                       SS ty 00   Jao               (IAF)
+SRO001                T1qo 380 P  [4170        Mi                   TOGIM
+ALT 5500                              rr gral                                     ALT 7000
+09°            SCALE 1 : 650 000                                                                      a             ;
+20'       0     5     10 KM                  (385.4° T)          oe                             uf
+N      ey                  356°          LPUT    3091                 2352
+0123456                     5.0 NM          ALT 7000
+a A                     J
+my               a    b>      SA
+098° 10'E           098° 20'E           098° 30'E           098° 40'E           098° 50'E           099° 00'E
+(MAPt)
+0 (IF)                  ret             LOC only
+LBUN                     R022                 SR021                           $R002     MISSED APPROACH :
+No turn before MAPt.
+GP/DME                             (for LOC only.)
+MAX IAS 170 KT until after turn.
+3500                                                                                                          At MAPt, turn left Climb on track 013°
+= a           2300                                                                      to SROO2 at minimum 2000 FT, Then
+RDH 50 ft              0240           \      GP 3 0°                                                        turn left directed to SUDEX at 5000 FT
+5                                    dip (5.2%                                                           and hold or as directed by ATC.
+ig                                  013° —_—
+TA 11000                                     124°                        —
+2300                Mp TT
+ELEV 40 FT                          OCA      ae
+(THR RWY02)
+12.6                     7.2             3.1 2.4     0.2 0                 5.4       DME FM GP/DME
+12.4                     7.0             2.9 2.2      0                                NM FM THR
+Distance
+OCA/H           A       B       Cc       D     5      (IRAN)       FAF     7D     6D     5D     4D | 3.1D
+Oo          :
+Straightin | Gary               700 (660) *               o      Altitude       2300 | 2240 | 1920 | 1605 | 1290 | 1000
+e        Approach                                                      © — (Height) | (2260) | (2200) | (1880) | (1565) | (1250) | (960)
+ig                                                       wk
+<            LOC only                    1000 (960)                  Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+oO
+adi                                                            Rate of Descent        F
+= Circling (OCH AAL)          NOT AUTHORIZED             are         ftimin| 369 | 474 | 527 | 632 | 737 | 843
+<      NOTE: * OCA/H 450 (410) FT of ILS procedure can be achieved for all aircraft categories
+ui
+o)               which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.
+2               ** OCA/H 610 (570) FT of LOC only procedure can be achieved for all aircraft categories
+5               which can commence a missed approach climb gradient of 5.0% (304 FT/NM) until after turn.

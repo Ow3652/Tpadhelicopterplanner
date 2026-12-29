@@ -1,0 +1,187 @@
+AIP                                                                  AD 2-VTPM-8-3
+THAILAND                                                                 26 DEC 24
+
+
+
+
+                                           APP : 120.65
+                                           TWR : 118.35 , 236.6
+                                           ATIS : 126.65
+
+
+
+
+                CHANGE: ATIS FREQ.
+
+
+
+
+The Civil Aviation Authority of Thailand                          AIRAC AMDT 13/24
+
+#OCR
+AIP AD 2-VTPM-8-3
+THAILAND EC 24
+INSTRUMENT AERODROME ELEV 693 FT APP : 120.65 TAK / Mae Sot (VTPM)
+APPROACH HEIGHTS RELATED TO TWR : 118.35 , 236.6 RNP RWY27
+CHART - ICAO THR RWY27 - ELEV 681 FT ATIS : 126.65
+© 3143
+ELEV, ALT AND HGT IN FEET 8
+DIST IN NM, . =
+BRG ARE MAG : ei | 6000
+47° VAR 0.94° W (2022) ; 2
+ANNUAL CHANGE 0.04° W 7500 Ke
+00' ; 2 §
+N %
+Ey 3015 ye ny)
+e &
+. 2458 3524
+; 0 e MSA 25 NM
+ENLON LARAK ARP
+MAX. IAS 200 KT ALT 5700
+. (089.1 °T) —
+a rN
+. 8.9 NM
+2589 &,
+© oe, 3363
+fl “Re (IAF)
+16° &S$ KADAV a
+50 / acd (IAF) ALT 7000 wos
+N <> ENDOB ENRAD MAX IAS 240 KT
+au IAS 200 KT ALT 5700 | 1a L ;
+288 2-8 e
+Zoey. 2
+/. 2714 oe eS ik.
+Missed Approach /. e ee = CEKEME
+MAX IAS 180 KT {- (SDF). - | 090° ALT 6000
+(2e02"T) — PM202 oe
+\ > (MAPt) 270°.» eae s HOLDING
+\ PM200,. 27Nt = ALT 3060 . 2 MNM ALT 5700
+yQ.: (269.2 °T) 270° 1 MIN
+—_ Q<<4p=<<p=<pp—=< 270
+=~—. —- LP aes (iF) MM eso ye «MAX IAS 200 KT © ~ -Ly30 _}
+on ° 2°T) 276° *
+16° Spr) 7222 oe (FAF) NODS 2 \
+40’ sua01 jaw tssw RIDGU ALT 5700 nm \
+N 3070 .@ ~~. ALT 3600 MAX IAS 200 KT "3%, (IAF)
+; BKK Fp ALT 2270 aoag = 288, on
+ANGon FIR = . yo ALT 7000
+(IAF) We
+oe, ait TORAN —
+SCALE. 1: 500000 Y ALT 7000 ——
+< 4095 / Gs
+0) 5 10 KM 5 VT D33 e =
+3350
+16° UNL
+30 012 3 4 5 NM GND 5798
+N e
+098° 30'N 098° 40' N 098° 50'N 099° 00'N
+CAUTION : Missed approach procedure shall be within BKK FIR only
+(FAF) (IF)
+RIDGU NUDSI
+MISSED APPROACH : (MAPt) (SDF) (SDF)
+No turn before MAPt. PM200 PM201 PM202
+Speed restricted to MAX IAS 180 KT until after turn. 5700
+At MAPt, turn right climb to ENDOB, then to ENLON — /
+then turn right to LARAK, then turn right to ENRAD =| (| ~ .
+at minimum ALT 5700 ft, then proceed to Jna%0) / a0: Z10
+NUDSI at minimum ALT 5700 FT ~~ 5or 70° TAY
+and hold or as directed by ATC. ma I 1256/2900) Yy
+ZOCA LL LZ Wh ELEV 681 FT
+(THR RWY27)
+NM FM THR 0 1.6 2.7 4.3 6.5 8.0 15.3
+uw
+[ava
+1m! F F 1700 | 1805 | 2165 | 2270 | 2525 | 2880 | 3060 | 3240 | 3600
+ke
+x
+ui Ground speed knot 70 100 | 120 | 140 | 160
+) Circli
+2 ircling NOT AUTHORIZED
+<= OCH AAL Rate of descent :
+z ( ) FAF - MAPt5 9% ft/min 418| 538 |597|717 |836 | 956
+The Civil Aviation Authority of Thailand s—(iti‘“‘is‘“‘“‘ié;OOOO TAIRA AMDT 13/24
+
+#OCR2
+AIP                                                                                                                                                                                      AD 2-VTPM-8-3
+THAILAND                                                                                                                                                                     26 DEC 24
+INSTRUMENT             AERODROME ELEV 693 FT             APP : 120.65                 TAK / Mae Sot (VTPM)
+APPROACH                   HEIGHTS RELATED TO                 TWR : 118.35 , 236.6                         RNP RWY27
+CHART - ICAO            THR RWY27 - ELEV 681 FT             ATIS : 126.65
+aS                                   |                             @ 3143                                           |
+—/“ELEV, ALT AND HGT IN FEET                                                                                                     8
+DIST IN NM,                                       .                                                                                    =
+7 BRG ARE MAG                                        :           7                                                                             | 6000
+47° — VAR 0.94° W (2022)                               ;                                                                                                 2
+ANNUAL CHANGE 0.04° W                                                                                                      7500   Ke
+00' —                       ;                                                                                                        Seo —
+N                                                                                                 %
+E                                            Ey                  3015                                                Lv nd
+E                                                               e                                                  S
+.        2458                        3524
+~                                                           :             0                                     e                                     MSA 25 NM
+~                                         ENLON                          LARAK                              ARP
+_—                                                  MAX. IAS 200 KT                             ALT 5700
+.                   (089.1 °T)                        —
+-                          a rN
+.               8.9 NM
+~                                                    2589                    oe
+_                   ©                           oe, 3363
+ee                                     Ge           (IAF)
+16° ~                                      &S$                                                   KADAV                      _
+50! —                               /            acd               (IAF)            ALT 7000          wos    _—
+N                                    <> Enpos                          ENRAD          MAXIAS 240 KT
+-                                               au IAS 200 KT                            ALT 5700 |) 3            L     .
+288 2-8      e
+_                                                        2 oe
+/-             2714              LS BASS  mm
+~            Missed Approach      /.                    e             ee                  =     OBKED_
+_           MAX IAS 180 KT     {-                  (SDF). - |               090°         ALT 6000
+-                                                                                     (2e02"T) — PM202                                                ee
+\- (MAPt) 270°. |                     V oes              HOLDING
+_                                              \ PM200. .  2.7NM      ALT 3060                    .                 2                  MNM ALT 5700
+yQ.:                                     (269.2 °T)                270°             1 MIN
+—                                   270
+-                                 =~ 6<$<« $<} =<—  Pomp) Memo MAXIAS 200KT | 30 }
+_                                       me,            °    9.2 °T)                           276°    x
+16°                                                                                             Spr) 7222   oem     (FAF)               NODS]               2               \
+40' —                                          a0  Zin 16x RIDGU      ALT 5700        =       \                    =
+N                                                                357) @ ~~. ALT 3600 MAX IAS 200KT *%,                IAF
+-                        ,       BKK Fig ALT 2270 gqg                33,         URGUM
+=                       ANGon FIR                                 =           ey       ALT 7000
+¥                    __    Vim” Le, © ae, Oe,
+we                                                          (IAF) We
+ak           TORAN          =
+7      SCALE 1. 500000                                                         ALT 7000                a
+-                                                                     4095      / Gs
+_      0)        5       10 KM                                                =         VT D33            e                   =
+16° —    pepe EE!                                   3350      ares?
+30 — © 123 4 5 NM                                    GND            5798      =
+N _                                                                                                                e
+ioc Wem | AP Ll i |
+098° 30'N                              098° 40' N                              098° 50'N                              099° 00'N
+CAUTION : Missed approach procedure shall be within BKK FIR only
+(FAF)             (IF)
+RIDGU          NUDSI
+MISSED APPROACH :                                              (MAPt) (SDF) (SDF)
+No turn before MAPt.                                                         PM200 PM201 PM202
+Speed restricted to MAX IAS 180 KT until after turn.                                                                        5700
+At MAPt, turn right climb to ENDOB, then to ENLON                                                         —              /
+then turn right to LARAK, then turn right to ENRAD                                     a    ~      .
+at minimum ALT 5700 ft, then proceed to                                                    Jna%0)  / a0:             Z10
+NUDS] at minimum ALT 5700 FT                                     fe                  8° 710°    TAY
+and hold or as directed by ATC.                                          ma  I 1256/2900)            Yy
+ZOCA       LL     LZ             YW  ELEV 681 FT
+(THR RWY27)
+1.6 p11. 2.2 —— — 1 5 — 7.3
+NM FM THR                 0      1.6 2.7    4.3         6.5       8.0                   15.3
+uw
+[ava
+1m!                                                               F          F       1700 | 1805 | 2165 | 2270 | 2525 | 2880 | 3060 | 3240 | 3600
+ke
+x
+ui                                                             Ground speed           knot          70        100 | 120 | 140 | 160
+U)        Circli
+Z             ircling                NOT AUTHORIZED
+<x       OCH AAL                                         Rate of descent              F
+z      (            )                                         FAF - MAPt5 9%         ft/min        418| 538 |597|717 |836 | 956
+The Civil Aviation Authority of Thailand                                                                                                                              AIRAC AMDT 13/24

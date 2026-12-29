@@ -1,0 +1,51 @@
+                                             INSTRUMENT      AERODROME ELEV 681 FT                                                     KHON KAEN /
+                                             APPROACH         HEIGHTS RELATED TO                                                   Khon Kaen (VTUK)
+                                             CHART - ICAO    THR RWY21 - ELEV 671 FT
+                                                                                                                                        VOR RWY21
+
+
+
+
+                                                                     Fix / Point                        Coordinates
+
+                                                             (IAF)
+                                                                        R-061 / 20.0D KKN   16° 38' 15.95" N   103° 05' 18.75" E
+                                                            ISLAR
+
+                                                             (IAF)
+                                                                        R-111 / 20.0D KKN   16° 21' 16.12" N   103° 06' 46.71" E
+                                                            KABVI
+
+                                                             (IAF)
+                                                                        R-203 / 20.0D KKN   16° 09' 38.08" N   102° 39' 27.17" E
+                                                            VAMTA
+
+                                                             (IAF)
+                                                                        R-283 / 20.0D KKN   16° 32' 28.21" N   102° 26' 55.02" E
+                                                            ONUVI
+
+                                                             (IAF)
+                                                                        R-360 / 20.0D KKN   16° 48' 19.55" N   102° 46' 59.27" E
+                                                            NIVAD
+
+                                                             (IF)
+                                                                        R-031 / 13.0D KKN   16° 39' 33.86" N   102° 54' 00.59" E
+                                                            UPVEM
+
+                                                             (FAF)
+                                                                        R-031 / 6.0D KKN    16° 33' 28.20" N   102° 50' 22.67" E
+                                                            AKBEM
+
+                                                            (MAPt)
+                                                                        R-031 / 0.4D KKN    16° 28' 36.52" N   102° 47' 27.99" E
+                                                            UK921
+
+                                                             (IAF)
+                                                                               KKN          16° 28' 14.73" N   102° 47' 16.07" E
+                                                             VOR
+
+
+
+
+CHANGE: THR RWY21 ELEV. UK921 COORDINATES.
+

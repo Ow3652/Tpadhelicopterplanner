@@ -1,0 +1,102 @@
+                     INSTRUMENT       AERODROME ELEV 8 FT     BANGKOK / Suvarnabhumi Intl (VTBS)
+                     APPROACH          HEIGHTS RELATED TO
+                     CHART - ICAO     THR RWY19 - ELEV 4 FT                          RNP RWY19
+
+
+
+
+                      TABULAR DESCRIPTION
+
+
+
+
+                      WAYPOINT LIST
+
+
+
+
+CHANGE: LAVOG ALT.
+
+#OCR
+INSTRUMENT AERODROME ELEV 8 FT BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY19 - ELEV 4 FT RNP RWY19
+TABULAR DESCRIPTION
+RNP RWY19
+Serial Path Course Magnetic | Distance Turn Altitude | Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor °M(°T) Variation (NM) Direction (FT) (KT) TCH Specification
+oo tom | roscoe vor [so | vaio | || mon |
+Soe owe ver Fan ac |
+Soo cos ores) vor [es | | wom | || memon |
+ote oor |v fotos) | vor | amma || soi | aso || ewan
+WAYPOINT LIST
+RNP RWY19
+Waypoint Identifier Coordinates
+LETMA 14° 00'57.99"N 100° 50'47.13"E
+LAVOG 13° 56'06.19"N 100° 49' 30.23" E
+LOTMU 13° 51'14.39"N 100° 48' 13.38" E
+BS790 13° 46'14.41"N 100° 46'54.45"E
+BS791 13° 41'30.17"N 100° 45' 39.72" E
+DE019 13° 39'24.11"N 100° 45' 06.59" E
+BS604 13° 36'23.96"N 100° 46'55.46"E
+BS605 13° 43'15.45"N 100° 58'51.48"E
+OBDIP 13° 53'03.74"N 101°01'28.52"E
+E
+-!
+x
+oO
+S
+=x
+aa
+wi
+oO
+Zz
+<x
+x
+(Ss)
+
+#OCR2
+INSTRUMENT       AERODROME ELEV 8 FT                                          BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH       HEIGHTS RELATED TO
+CHART - ICAO       THR RWY19 - ELEV 4 FT                                                                                     RNP RWY19
+TABULAR DESCRIPTION
+RNP RWY19
+Serial           Path                                                          Course      Magnetic Distance      Turn       Altitude Speed        VPA/       Navigation
+Waypoint Identifier       Flyover
+Number     Descriptor                                           °M(°T)     Variation     (NM)     Direction     (FT)        (KT)       TCH    Specification
+010              IF                  (IAF) LETMA               -              -             +0.7            -             -          +4000        -220           -         RNP APCH
+020              TF                  (IF) LAVOG                -        195°(194.4°)      +0.7          5.0            -          +3000          -             -         RNP APCH
+030              TF                    LOTMU                   -        195°(194.4°)       +0.7          5.0            -          +2000          -             -         RNP APCH
+040              TF                 (FAF) BS790               -        195°(194.4°)       +0.7          5.1            -          @1600          -             -         RNP APCH
+050              TF           (MAPt @ THR19) BS791         Y       195°(194.4°)       +0.7          4.9            -           @54           -          -3.0/50      RNP APCH
+060              CF                     DE019                   Y       195°(194.4°)       +0.7          2.2            -             -             -             -         RNP APCH
+070              DF                     BS604                   -              -              +0.7           -             L             -           -210           -         RNP APCH
+080              TF                     BS605                   -        060°(059.5°)       +0.7         13.5           -           -4000           -             -         RNP APCH
+090              TF                     OBDIP                   -        015°(014.6°)       +0.7         10.1            -          +5000          -             -         RNP APCH
+100            HM                  OBDIP                Y      015°(014.6°)      +0.7      1 minute       R        +5000       -230          -        RNP APCH
+WAYPOINT LIST
+RNP RWY19
+Waypoint Identifier                          Coordinates
+LETMA                        14° 00'57.99"N 100° 50'47.13"E
+LAVOG                        13° 56'06.19"N 100° 49' 30.23" E
+LOTMU                        13° 51'14.39"N 100° 48' 13.38" E
+BS790                         13° 46'14.41"N 100° 46'54.45"E
+BS791                         13° 41'30.17"N 100° 45' 39.72" E
+DE019                        13° 39'24.11"N 100° 45' 06.59" E
+BS604                         13° 36'23.96"N 100° 46'55.46"E
+BS605                         13° 43'15.45"N 100° 58'51.48"E
+OBDIP                         13° 53'03.74"N 101°01'28.52"E
+E
+-!
+x
+oO
+S
+=x
+aa
+wi
+oO
+Zz
+<x
+x
+{S)

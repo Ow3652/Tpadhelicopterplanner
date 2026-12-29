@@ -1,0 +1,51 @@
+                                NAKHON SI THAMMARAT /
+                                Nakhon Si Thammarat (VTSF)
+                                RNAV (GNSS) RWY 19
+
+
+
+
+                        fa dentifer        WGS-84 Coordnates               Path                         Course              Turn                      Speed           Magnett                    Navgatbn
+                                                                        ·--- ---····- Flyover ·-· ··--· •·-· ··----•·- --·-···--,•·.,..... Attude   · ··--·· ·--·•-   -�----·   ···•- - .   .. _______________
+                                                                                                                                                                                            ,,
+
+
+
+
+               (Waypont name)            Lattude        Longtitude      desc�tor                       o M (o T)         di"ectbn                       rnt           variatbn performance
+
+                          PUYOL        084505.88 N     0993926.35 :          IF            -        088°(087.86° )            L         +9000              -             0.5                       RNPl
+
+                          PEDOR        080342.01 N     0994750.96 ,:         IF            -        004°(003.81 °)            L         +8000              -             0.5                       RNPl
+
+                          WADEL        080325.22 N     1000448. 33 c         IF            -        001°(000.31° )            R         -+8000             -             0.5                       RNPl
+
+                          RAMOZ        083722.03 N     0995006.16 E         TF             -        007 °(006.00° )           R          +7000                           0.5                       RNPl
+
+                          ZEYAS        082052.17 N     1000453. 96 E        TF             -        001° (000.31° )                      +7000             -              0.5                      RNPl
+
+                          GIFBY        083224.27 N     1002.71,l.)6 �       TF             -        271°(270.22.0 )           R          +4000             -              0.5                      RNPl
+
+                           JELRY       083227.17 N     1001315.10 l:         TF            -        325° (324.80° )           R          +4000              -             0.5                      RNPl
+
+                        BENSY (!AF)    084531.41 N     0995057.74 E        IF,TF           -         097°(095.99° )           R          +5000           2.30             0.5                      RNPl
+
+                        TAWIT (!AF)    085042.75 N     1000521.15 E        IF,TF            -        232°(231.02° )            R         +5000           230              0.5                      RNPl
+
+                        HAVAS (IAF)    084403.11 N     100050 l.60 E        IF,TF           -        277°(276.02° )            L         +4000            230             0.5                      RNPl
+
+                         NSTNI (IF)    084447.33 N     0995759.70 E          TF                      187° ( 186.00° )        L, R        +3000            210             0.5                      RNPl
+
+                        NSTNF (FAF)    083750.54 N     0995715.66 E          TF                -     187°(186. 00° )            -          1600                -          0.5                      RNP0.3
+
+                            MApt       083408.66 N     0995652.23 E            -            y        187°(186.00° )               -        450                 -           0.5                     RNP0.3
+
+                                                                              CA               -     187°(186.00° )               L       +2.000          230              0.5                      RNP1
+
+                        JELRY (MAHF)    0832.27.17 N    1001315.10 I:         OF                -             -                   -       +4000            230             0.5                      RNPl
+
+
+
+
+CHANGE : CHART TITLE.
+

@@ -1,0 +1,110 @@
+               INSTRUMENT AERODROME ELEV 9 FT                                                                                  BANGKOK / Don Mueang Intl (VTBD)
+               APPROACH     HEIGHTS RELATED TO
+               CHART- ICAO THR RWY21L - ELEV 7 FT                                                                                                              ILS or LOC z RWY21L
+
+
+
+
+                      VT D8F
+                       6000
+                       GND
+
+
+
+
+                                                                                                                                ./,;)
+                                                     °
+                                                                       °
+
+
+
+
+                                                         VT D6A                                                                [;) /.-.�r'ir 9)                    MSA25 NM
+14        °
+                                                                                                                                                                     ARP
+10'                                                       5000
+                                                          GND
+ N                                                                                                                           r,�jJ�AWAN
+                                                                                                              (
+                                                                                                                  1
+                                                                                                                      �i;·��       , (IAF)
+                               1. RNAV1 REQUIRED                                                                  7.0 NM   1;'9> � ALT 3000
+                                                                                                                                208
+                                                                                                                                �et,·�<
+                                                                                                                                   .7°
+                               2. GNSS or DME/DME/IRU REQUIRED                                                                        �
+                               3. RADAR REQUIRED                                                                                                  BD111
+                               4. DME REQUIRED                                                                                       -(IF)
+
+
+
+
+                                                                                                                                                   l
+                                                                                                                                           10.4D IDMG
+                                                                                                                                           ALT 2600
+                                                                                                                                         MAX IAS 190 KT
+14 °
+00'
+                                                                                                                                 LUGSO
+ N                                                                          VT R81
+                                                                                                                               (FAP/FAF)
+                                                                             6000                                              5.1D IDMG
+                                                                             GND                                                ALT 1600
+                                  VT D6B
+                                   5000                                                                                     c
+
+
+                                                                                                               ------ ·..
+                                   GND                                                                                      MHz                          c5
+                                                                                                                              • ••                       z
+                                                                                                                                                         ;::
+
+
+
+                                                                                                                                         VT R1
+                                                                                                                                         3000
+                                                                           VT R83                                                        GND
+                                                                            6000
+                                                                            GND
+                                                                                                                                            SCALE                  1 : 500 000
+                                                                      VT R82
+                                                                       6000                      VT R80                                         1 0         5        10 KM
+                                             LT 3000.                  GND                        6000                                          111 I I I I I I I I I I
+                                                                                                  GND                                         I'      I I I I I I
+                                                                           VT R2                                                                    0      1    2 3 4 5 6NM
+                                                                                                                                              1
+                                                                           6000
+                                                                           GND
+                                                 �
+                                   100 ° 20' E                        100 ° 30' E                                      100 ° 40' E                                 100 ° 50' E
+                                                                           MAP!                            LUGSO                              8D111
+                                                                  GP/DME (LOG only)                       (FAP/FAF)                               (IF)
+                 MISSED APPROACH                                                                                                                         2600
+                 No turn before MAPt                                                                                   1600                             (2593)
+                 (for LOC only).                                                                                      (1593)
+                 Climb on track 209 ° to B0199,
+                                                                                                                                                                  IRDH 53 FTI
+                 then turn right to B0177,
+                 then proceed to HOLYA at 3000 FT, �............                                                                                                  I TA 11000 I
+                 and hold or as directed by ATC.                 ......
+                                                                                                                                                                   ELEV 7 FT
+                                                                                                                                                                 (THR RWY21L)
+                                       DME FM GP/DME                        0 0.2          1.5               5.1                                  10.4
+                                       NM FMTHR                                0           1.3               4.9                                  10.2
+
+                        OCA/H                    A       B        C         D        1-
+                                                                                     ::J
+                                                                                                 Distance (IDMG)           1.5D          2D         3D           4D      5D      FAF
+                                                                                     0
+                Straight - in                                                                                                470 625     940 1260 1575 1600
+                                   CAT I                 220 (213)                   (/)          Altitude (Height)
+                 Approach                                                            (!)                                    (463) (618) (933) (1253) (1568) (1593)
+
+
+
+CHANGE: PDR.
+                       LOC only                          470 (463)                          Ground speed                       knot           70           90 100 120 140 160
+                                                               800 1100                    Rate of descent
+                 Circling (OCH ML)            700 (591)                                                                      (ft/min)         369 474 527 632 737 843
+                                                              (791) (1091)                     (5.2%)
+

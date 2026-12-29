@@ -1,0 +1,56 @@
+                                                        INSTRUMENT        AERODROME ELEV 860 FT                                                         LOEI / Loei (VTUL)
+                                                        APPROACH            HEIGHT RELATED TO
+                                                        CHART - ICAO         AERODROME ELEV                                                                  VOR RWY19
+
+
+
+
+                                                                                Fix / Point                                Corrdinates
+
+                                                                        (IAF)
+                                                                                               LOY           17° 26' 49.35" N       101° 43' 23.18" E
+                                                                        VOR
+
+                                                                        (IAF)
+                                                                                         R-245 / 15.0D LOY   17° 20' 13.68" N       101° 29' 17.58" E
+                                                                       RIBDO
+
+                                                                        (IAF)
+                                                                                         R-263 / 15.0D LOY   17° 24' 47.68" N       101° 27' 50.87" E
+                                                                       UPMEN
+
+                                                                       IKITA             R-312 / 13.0D LOY   17° 35' 20.75" N       101° 33' 05.54" E
+
+                                                                        (IAF)
+                                                                                         R-094 / 15.0D LOY   17° 25' 55.41" N       101° 59' 02.73" E
+                                                                       SWENI
+
+                                                                       NOGAD             R-055 / 20.0D LOY   17° 38' 33.69" N       102° 00' 20.87" E
+
+                                                                        (IAF)
+                                                                                         R-055 / 15.0D LOY   17° 35' 37.80" N       101° 56' 06.27" E
+                                                                       GUDNU
+
+                                                                        (IAF)
+                                                                                         R-019 / 11.0D LOY   17° 37' 19.65" N       101° 46' 54.81" E
+                                                                       ENSUP
+
+                                                                       UL003             R-019 / 6.9D LOY    17° 33' 25.00" N       101° 45' 35.97" E
+
+                                                                       (FAF)
+                                                                                         R-019 / 4.4D LOY    17° 31' 01.65" N       101° 44' 47.84" E
+                                                                       UL002
+
+                                                                       (SDF)
+                                                                                         R-019 / 2.5D LOY    17° 29' 12.71" N       101° 44' 11.28" E
+                                                                       UL001
+
+                                                                       (MAPt)
+                                                                                         R-019 / 0.1D LOY    17° 26' 55.08" N       101° 43' 25.10" E
+                                                                       UL008
+
+
+
+
+CHANGE : VOR, WP UL003, FAF, SDF AND MAPt COORDINATE.
+

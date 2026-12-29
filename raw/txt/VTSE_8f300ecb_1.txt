@@ -1,0 +1,43 @@
+                                      INSTRUMENT       AERODROME ELEV 18 FT                             CHUMPHON / Chumphon (VTSE)
+                                      APPROACH          HEIGHTS RELATED TO
+                                      CHART-ICAO       THR RWY24 - ELEV 18 FT                                      ILS or LOC y RWY24
+
+
+
+
+                                                             FIX/POINT                        COORDINATES
+
+                                                     (IAF)
+                                                               R-043 / 21.5D CPN   10 ° 58' 37.01" N   099 ° 36' 35.66" E
+                                                    LERBU
+
+                                                     (IAF)
+                                                               R-220 I 18.0D CPN   10 ° 28' 46.08" N   099 ° 10' 14.75" E
+                                                    MAGMI
+
+                                                      (IF)
+                                                                  14.9D ICPN       10 ° 49' 46.39" N   099 ° 34' 10.81" E
+                                                    IGAKO
+
+                                                   (FAP/FAF)
+                                                                   7.10 ICPN       10 ° 45' 51.86" N   099 ° 27' 18.51" E
+                                                     SE242
+
+                                                 (MAPt)
+                                               THR RWY24
+                                                                   1.3D ICPN       10 ° 42' 57.41" N   099 ° 22' 12.14" E
+
+
+                                                   LOC/DME           ICPN          10° 42' 18.33" N    099 ° 21' 03.61" E
+
+
+                                                      GP             ICPN          10° 42' 49.28" N    099° 22' 05.86" E
+
+
+                                                     VOR             CPN           10° 42' 40.25" N    099° 21' 56.06" E
+
+
+
+
+CHANGE: LOC/DME AND GP COORDINATES.
+

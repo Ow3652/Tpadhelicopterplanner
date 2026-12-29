@@ -1,0 +1,119 @@
+                           INSTRUMENT                  AERODROME ELEV 411 FT                                     APP : 123.5, 257.8                               UBON RATCHATHANI /
+                           APPROACH                      HEIGHT RELATED TO                                       TWR : 119.9, 274.5                             Ubon Ratchathani (VTUU)
+                                                                                                                 GND : 121.9, 275.8
+                           CHART - ICAO                THR RWY23 - ELEV 397 FT                                                                                              VOR RWY23
+                                                                                                                 ATIS : 128.2
+
+
+
+
+                            ELEV , ALT AND HGT IN FEET
+                            DIST IN NM                                                 VT D54                                                         VT D55
+                            BRG ARE MAG                                                 UNL                                                            UNL
+                                                                                        GND                                                            GND
+                            VAR 1.11° W (2022)
+15°                         ANNUAL CHANGE 0.05° W                                                                                                                  (IF)
+30’                                                                                                                                                             DUGIL
+ N                                                                                                                                                         R-049 / 11.3D UBL
+                                                 (IAF)
+                                                                                                                                                               ALT 3000
+                                               PEGBI                                                  B
+                                                                                               13.0D U L                                                                                         UB
+                                                                                                                                                                                                   L
+                                                                                           ARC                                                                                              58
+                                                                                                                                                  UB
+                                          R-311 / 15.0D UBL                                                                                  R-
+                                                                                                                                                    L
+                                                                                                                                                                                        R-
+                                                                                                                                                                                           0
+
+                                              ALT 5000                                                                                         04
+                                                                                                                                                 0
+                                                                                                                                                                 9°
+                                       (IAF)                                                                    10 NM
+                                                                                                                                                               22                     HOLDING
+                                                                                                                                                                                    MNM ALT 3000 FT
+                                     BINEK                                                                (FAF)                                                                         1 MIN
+                                R-298 / 15.0D UBL                                                        MALOL                                                                      MAX IAS 230 KT
+15°                                                         R4
+                                    ALT 5000                   70                                                                         2                             9°
+20’                                                               /       W                          R-049 / 6.1D UBL                 5. 29
+                                                                                                                                        2 N °
+                                                                                                                                            M                         04
+                                                                           4/                           ALT 2000
+ N                                                                            W
+                                                                                5/                                                                                                                          A1
+                                           VT D44                G4               Y2
+                                                                   73                 1/                 918
+                                           FL 200                                       Y2               487              9°        A ,B
+                                            GND                                             2                           22      CAT                                               (IAF)
+                                                                                                     448 (89)                57
+                                                                                                431 (50)             R-
+                                                                                                                        0
+                                                                                                                               AT C
+                                                                                                                                    ,D
+                                                                                                                                                                                GUNEP
+                                                                                                                          71 C                     11.3D UBL
+                                                                                                                      R-0
+                                                                                                (33)                                                                       R-077 / 15.0D UBL
+                                   (IAF)                                                                                                                                       ALT 5000
+                                                             W1/Y20
+                                 POVIV                                                                                                        VT R15
+15°
+                            R-266 / 15.0D UBL                                                                                                ALT 8000
+10’                                                                                                                                            GND
+                                ALT 5000                    Missed Approach
+ N                                                          MAX IAS 210 KT                   (IAF)
+                                   A1            (IAF)                                     ALT 5000
+                                              NOGEK                                    UBON RATCHATHANI
+                                          R-256 / 15.0D UBL                                VOR/DME
+                                              ALT 5000                                     112.7 MHz
+                                                                                            CH 74X                                                                                             2000
+                                                                                           UBL
+15°
+00’
+                            SCALE        1 : 500 000
+ N                                                                                                                        VT D45
+                            0        5       10 KM                                                                                                                                  MSA 25 NM
+                                                                                                                           UNL                            DME
+                                                                                                                         ALT 3000                                                    UBL VOR
+                            0 1 2 3 4 5          NM
+                                                                                                                                                        REQUIRED
+
+                            104° 30’ E                    104° 40’ E                            104° 50’ E                                 105° 00’ E                              105° 10’ E
+                            MISSED APPROACH:                          VOR/DME                                                          (FAF)                                     (IF)
+                            No turn before MAPt.                        UBL                                                           MALOL                                     DUGIL 3000
+                                                                                       (MAPt)                                                                                                    (2603)
+                            Speed restricted to                                        UU231                                                      2000
+                            MAX IAS 210 KT until after turn.                                                                                     (1603)
+                                                                                                                                                           229°
+                            Climb straight ahead to 1500 FT,
+                                                                                                                                0°)
+                            then turn right to intercept                                              950                (3.
+                                                                                                                    . 2 % °
+                            outbound R-049 UBL VOR           229°                                    (553)        5      29
+                                                                                                                         2
+                            and proceed to DUGIL                                                                                                                                                 TA 11000
+                            at minimum 3000 FT
+                                                                                                               OCA                                         1100
+                            and hold or as directed by ATC.                                                                                                                                 ELEV 397 FT
+                                                                                                                                                                                           (THR RWY 23)
+                                                       DME FM VOR/DME 0                    1.2           2.8                               6.1                                     11.3
+                                                       NM FM THR                            0            1.6                               4.9                                     10.1
+
+
+
+
+ CHANGE : REVISED CHART.
+                                        OCA/H               A         B           C              D       Distance (UBL)                    2.8 D        3D             4D          5D            6D          FAF
+
+                                                                                                                                            950       1015            1330 1650 1965 2000
+                                                                                                        Altitude (Height)
+                                   Straight - in                                                                                           (552)      (618)           (933) (1253) (1568) (1603)
+                                                                      950 (553)
+                                    Approach
+                                                                                                         Ground speed                      knot      70             90       100    120               140        160
+                                                                                                        Rate of descent
+                                Circling (OCH AAL)                 1400 (989)                                           ft/min 369                              474          527    632               737        843
+                                                                                                             5.2%
+

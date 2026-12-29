@@ -1,0 +1,31 @@
+KRABI/Krabi (VTSG)
+VORRWY32
+
+
+
+
+                                  Fix/ Point                     Coordinates
+
+                           ZIGKO
+                            (IAF)              KBI     08 06 27.19 N     098 58 39.07 E
+
+                           ROSIC           R-187/
+                            (IAF)                      07 48 17.81 N     098 56 45.33 E
+                                          18.2 D KBI
+                           MUNIA           R-141/
+                            (IF)                       07 56 35.16 N     099 06 52.74 E
+                                          12.8 D KBI
+                                          R-141/
+                            FAF                        08 00 26.86 N     099 03 39.55 E
+                                          7.8 D KBI
+                                          R-141/
+                           MAPt                        08 04 00.17 N     099 00 41.60 E
+                                          3.2 D KBI
+
+                            VOR                KBI     08 06 26.99 N     098 58 39.02 E
+
+
+
+
+CHANGE : VOR COORDINATE.
+

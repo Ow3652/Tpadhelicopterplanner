@@ -1,0 +1,148 @@
+                                    INSTRUMENT                                       AERODROME ELEV 860 FT                                                                                    APP : 122.55
+                                                                                                                                                                                                                                                                      LOEI / Loei (VTUL)
+                                    APPROACH                                           HEIGHT RELATED TO                                                                                      TWR : 118.35 , 236.6
+                                    CHART - ICAO                                        AERODROME ELEV                                                                                        ATIS : 126.25                                                                      VOR RWY19
+
+
+
+17°
+50'
+ N                                                                            2529                                                                                                                                HOLDING                         ELEV, ALT AND HGT IN FEET
+                                                                                                                                       DME                                                                                                        DIST IN NM
+                                                                                                                                                                                                                MNM ALT 3900
+                                                                                                                                     REQUIRED                                                                                                     BRG ARE MAG
+                                                                                                                                                                                                                    1 MIN                         VAR 0.82° W (2016)
+                                                         FIR                                                                                                                          2060
+                                                    NE                                                                                                                                                          MAX IAS 230 KT                    ANNUAL CHANGE 0.0° E
+                                                 IA
+                                           E   NT
+                                         VI
+                                                                                                VTD63                                                                                                                   (IF)                                    2280
+
+                                                                                                                                                                                 R-010 LO
+                                                                                                Area 1                                                                                                               ENSUP
+                                                                                                                                   Turn initiation within
+                                                                                                 UNL                                                                                                            R-019 / 11.0D LOY                                                         18
+                                                                                                                                                                                         Y
+17°                                                                                             GND
+                                                                                                                                       11.0D LOY                   019°                            199°                                                                                 B2
+                                                               IR                                                                                                                                                   ALT 3900
+40'                                                          KF
+                                                        KO
+ N                                                   NG                                                                        Y
+                                                                                                                                                                         2602
+                                                BA                                                                        LO
+                                                                                                                                                                                                                                           2838
+                                                                     IKITA                                         .0 D                                                                                                                                  5°       NOGAD
+                                                               R-312 / 13.0D LOY                                13                                                                                                                                    23 M
+                                                                                                            C                                                                                                                                               N
+                                                                                                    A
+                                                                                                        R                                                                                                                                                 .0 R-055 / 20.0D LOY
+                                                                   ALT 6400                                                                                                           199     NM            OY                                          5
+                                                                                                                                                                                         °                 8L
+                                                                                                                                                                                                                                                                 ALT 7000
+                                          3668                                                                                                                                               4.1
+                                                                                                                                                                                                          02
+                                                                                                                                                                                                                                                       (IAF)
+                                                                                                                                                                                                                            2766
+                                                                                                                 UL003                                                                                                                               GUDNU
+                                                                                                                                                                     CAT C, D
+                                                                                                                                                                                                     R-
+
+                                                                                                                                                           R-356 LOY
+                                                                               2379
+                                                                                                            R-019 / 6.9D LOY                                                                                                                    R-055 / 15.0D LOY
+                                                                                                               ALT 2800                                                                                        (FAF)                                ALT 6000
+                                                                                                                                                                                     NM                                                          AR
+                                                                                                                                                                                                               UL002
+                                                                                                                                                           R-007 LO              2.5
+                                                                                                                                                                                                                                                  C 13
+17°                                     4478                                                                                                   1617                Y CAT A,                               R-019 / 4.4D LOY
+                                                                                                                                                                            B                                                                         .0 D L
+                                                                                                                 (SDF)
+30'                                                                                      2572                                                                                                                ALT 2500
+                                                                                                                 UL001
+ N                                                                                                                                                                                                                                                      OY
+                                                                      3960                                  R-019 / 2.5D LOY                                                                                                             2028
+                                                (IAF)                                                                        1170
+                                                                                                               ALT 1800      (310)
+                                              UPMEN                                                                                                                                                                  (IAF)
+                                         R-263 / 15.0D LOY
+                                                                                                                    2517
+                                                                                                                                                                                     1722
+                                                                                                                                                                                                   176°            ALT 7000                                                       W15
+                                             ALT 8000                                                                                                                                                          MAX IAS 230 KT                        (IAF)
+                                                                                       4341                         2842                                                  1451
+                                                                                                                                                                                                                     LOEI                          SWENI
+                                                W15
+                                                                                                                                                                                                                   VOR/DME                    R-094 / 15.0D LOY
+                                                                                                                                                                      356°                                         115.9 MHz                      ALT 8000 2178
+                                               (IAF)                                                                                                                                                                CH 106X
+                                                       4947
+17°                                          RIBDO                                                                  Missed Approach                                                                              LOY Y
+                                                                                                                                                                                                                     O     L
+20'                                     R-245 / 15.0D LOY                                                           MAX IAS 200 KT
+ N                                          ALT 8000                                                                                                                                                             HOLDING                                               13
+                                                                                                                                                       2113                                                                                                              0°
+                                                           7                                                                                                                                                   MNM ALT 7000
+                                       4288              W2                                                                                                                                                                                                                      3900
+                                                                                                                                                                                                                   1 MIN
+                                                                                                                                                           10 N M                                                                                                      6400
+                                                                                                                                                                                                               MAX IAS 230 KT
+                                                                                                                                                                                                                                                                                   0°
+                                                                                              5329                39                  SCALE            1 : 500 000                                                                                                               33
+                                                                                                                W
+                                                                                                                                                                                                       8
+                                                                                                                                                                                                   B 21
+                                                                    3176                                                              0            5                   10 KM                                        1896
+                                                                                                                                                                                                                                                                        MSA 25 NM
+                                                                                                                                                                                                                                                                         LOY VOR
+                                                                                                                                      0    1   2    3        4       5          NM
+                                                                                      5154
+
+
+
+
+                                                                           101° 30' E                                                 101° 40' E                                                            101° 50' E                                            102° 00' E
+
+                                        Descent Gradient not coincident with PAPI (3.0°)
+                                                                                                                                                           (MAPt)                                   (SDF)              (FAF)                                             (IF)
+                                       MISSED APPROACH :                                                                                                   UL008                                    UL001              UL002               UL003                        ENSUP
+                                       No turn before MAPt.                                                                                                                                                                                              2800                     3900
+                                       Speed restricted to MAX IAS 200 KT                                                                   VOR/DME
+                                                                                                                                                                                                                   1800            2500                 (1940)                   (3040)
+                                       until after turn.                                                                                      LOY
+                                       Climb straight ahead to 2000 FT, then turn left                                                                                1430                                         (940)          (1640)
+                                                                                                                                                                                                                                                                199°
+                                                                                                                                                                      (570)
+                                       to intercept outbound R-019 LOY VOR and
+                                                                                                                                                                                                          (3.5°)                       199°
+                                       continue climb to ENSUP at minimum 3900 FT                                                                                                            6.1%                  199°
+                                                                                                                                                                                                                                                               2800                     TA 11000
+                                       and hold or as directed by ATC.                                                                                                                                                             2300
+                                                                                                                                                                                                                 1800
+                                                                                                                                                                                1430                                                                                                  ELEV 860 FT
+                                                                                                                                                                                                                                                                                   (THR RWY19)
+
+
+
+
+CHANGE : MAPt NAME. SDF ALTITUDE.
+                                                                                                DME FM VOR/DME                                         0       0.1                1.5                     2.5              4.4                  6.9                       11.0
+
+                                                                                                                  NM FM THR                                      0                1.4                     2.4              4.3                  6.8                       10.9
+
+
+                                               OCA/H                           A                B                              C                   D                            Distance (LOY)                                   1.5D            2D              3D              4D            FAF
+
+                                                                                                                                                                                                                                 1430           1615             1985          2355         2500
+                                                                                                                                                                                Altitude (Height)
+                                         Straight - in                                                                                                                                                                           (570)          (755)           (1125)        (1495)       (1640)
+                                                                                                1430 (570)
+                                          Approach
+                                                                                                                                                                         Ground Speed                              knot          70        90              100          120       140          160
+
+                                                                                                                                                                      Rate of descent
+                                      Circling (OCH AAL)                                        2400 (1540)                                                                                                      ft/min          432       556             618          741       865          988
+                                                                                                                                                                           6.1%
+

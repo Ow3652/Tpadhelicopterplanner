@@ -1,0 +1,130 @@
+                                                                                                                      APP : 129.6 , 305.4
+               INSTRUMENT                 AERODROME ELEV 1036 FT                                                      TWR : 118.1 , 236.6
+                                                                                                                                                                                     CHIANG MAI / Chiang Mai Intl (VTCC)
+               APPROACH                     HEIGHTS RELATED TO                                                        GND : 121.9 , 275.8
+               CHART - ICAO                  AERODROME ELEV                                                           ATIS : 127.425 , 301.5
+                                                                                                                                                                                                                                       VOR a RWY18
+
+
+                                                                                                                                                         R-0                                                                                               0°
+                                                                                                                                                            21 C                                                                         8000          22
+                             ELEV, ALT AND HGT IN FEET                                                (IF)                                                      MA
+                                                                                                                                                                                                                                100°                       8800
+                             DIST IN NM                                                             POTIV                                                            AR
+                                                                                                                                                                                                        20
+                  5991                                                                                                                                                                                1/W                                       7600            280°
+                             BRG ARE MAG                                                      R-016 / 17.0D CMA                                                           C
+                                                                                                                                                                              19              A5                                10600      10          A
+                             VAR 0°55' W (2025)                                                                                                                                  .   0D          8                                              NM CM
+                                                                                                  ALT 5500                                                                                                             3298
+                             ANNUAL CHANGE 0°2' E                                                                                                                                         C                                       04
+                                                                                                                                                                                                                                       °
+                                                                                                        MAX IAS 210 KT                                                                        M                                      0           6600
+                                                                                                                                                 M                                                A
+                                                                                                                                       196°
+                                                                                                                                               4.9 N
+                                                4676
+                                                                                                                                                                                      3157
+                                                                                              CC083                                                                                                            VT D41A
+      19°                                                                                                                                                 3107                                                                         MSA 25 NM
+                                                                                        R-016 / 12.1D CMA                                                                                                       FL 460                 CMA VOR
+      00'                                          R2                                       ALT 4100                                                                                                             GND
+       N                                                   36
+                                                         /W
+                                                       07
+                                                                                        (FAF)
+                                                                                                                               196°  3.9 N                                                     UPLAS                                     DME
+                                                                           4748                                                            M
+                                                                                        CC082                                                                                             R-050 / 17.0D CMA                            REQUIRED
+                                                                                   R-016 / 8.2D CMA                                                                                           ALT 8000
+                                        W9
+                                                                                       ALT 3400
+                                                                                                                                                              A                                                                                   6004
+                                                                                                                                                         CM
+                                                                                                          1274     196°                              0
+                                                 4505                                                                                             05
+      18°
+                                                                                 5568                     (238)                                 R-         (IAF)
+                                                     VT R5                                                          1264                                                                                             Y36
+      50'        4000                                                                                               (228)
+                                                                                                                                                         ALT 8000
+                                                   ALT 12000    options
+       N                                                                                                 1398                                          CHIANG MAI
+                                                     GND
+                                                                                                                                                        VOR/DME
+                                                                                                                                                        116.9 MHz                                                   R207/W12
+                                                                          3111                                                                                                                                                                          4128
+                                                                                                                                                         CH116X
+                        4597
+                                                                                                0°                                                     CMA
+                                                                                              05                                                                                                                              3189
+                                                                                                                          0°
+                                         3586                                                                        23
+      18°
+      40'                                                                                                                                                                            W1
+                                                                                                                                                                                          5                  3344
+                                                                                                                                                                                                                                                3226
+       N                                                    HOLDING
+                                                          MNM ALT 8000
+                                                                                                                          C
+                                                                                                                    R-170
+                 3731
+                                                              1 MIN
+                                                          MAX IAS 230 KT
+                                    3639                                                         7
+                                                                                               A581/W                  MA                                W
+                                                                                                                                                           9                                                                                       3937
+
+                                        VT D41B                                                                                  A46
+                                         FL 460                                                                                      4
+                                          GND                                                                                                                                                                3511
+      18°
+      30'             SCALE 1 : 500 000                  Missed Approach
+       N          0             5         10    KM
+                                                         MAX IAS 200 KT
+                                                                                                                                                                                                                                     4528
+                  0     1   2   3   4    5     6 NM                                                                             Y26
+
+
+
+
+                   098° 40' E                             098° 50' E                                          099° 00' E                                             099° 10' E                                        099° 20' E
+
+                                     (IF)                 (SDF)                     (FAF)                                                 (MAPt)
+                                                                                                                                                                                     MISSED APPROACH :
+                                    POTIV                 CC083                     CC082                                                 CC009
+                                                                                                                                                                                     No turn before MAPt.
+                            5500                   4100                                                                                                VOR/DME                       Speed restricted to
+                                                 196°                        3400                                                                        CMA                         MAX IAS 200 KT until after turn.
+                                                                                                                                                                                     At MAPt, turn left to intercept outbound
+                                                                          196°                                                                                                       R-170 CMA VOR, then proceed to 4000 FT
+                                                                                                        5.2
+                                                                                                              %
+                                                                                                             (3                                                                      and turn right to CMA at minimum 8000 FT
+                                                                                                          196 .0°)                                                    °
+                                                                                                             °                                                    170                and hold or as directed by ATC.
+                                                 4100
+                  TA 11000                                                 2700
+                                                                                                                  OCA
+                ELEV 1036 FT
+                (THR RWY18)
+                                        17.0                12.1                        8.2                                    3.9               0.9         0       DME FM VOR/DME
+
+                                        16.1                11.2                        7.3                                    3.0                 0                 NM FM THR
+
+                      OCA/H                       A             B                  C               D              Distance (CMA)                                  FAF                8D                 7D          6D         5D           4D             3.9 D
+
+                   Straight-in                                                                                                                                  3400 3330 3015 2695 2380 2065 2030
+
+
+
+
+CHANGE: PDR.
+                                                         NOT AUTHORIZED                                           Altitude (Height)
+                   Approach                                                                                                                                    (2364) (2294) (1979) (1659) (1344) (1029) (994)
+
+                                                       2030                       2220   2420                     Ground Speed                                    knot               70                 90          100        120          140             160
+               Circling* (OCH AAL)
+                                                       (994)                     (1184) (1384)                    Rate of Descent
+               * FOR CIRCLING RESTRICTION SEE VERSO                                                                    5.2%                                       ft/min             369                474         527        632          737             843
+

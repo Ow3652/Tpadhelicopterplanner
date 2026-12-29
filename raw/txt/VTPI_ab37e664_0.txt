@@ -1,0 +1,167 @@
+MILITARY USE ONLY
+
+#OCR
+INSTRUMENT AERODROME ELEV 103 FT ; NAKHON SAWAN/Takhli (VTPI)
+APPROACH HEIGHTS RELATED TO eR 13325 081 6 ILS or LOC z RWY18
+CHART-ICAO THR RWY18 - ELEV 103 FT GND : 121.75. 2578
+ELEV, ALT, AND HGT IN FEET :
+DIST IN NM
+(IAF)
+BRG ARE MAG
+15° VAR 0.67°W (2017) BRAS TE TARO DTK 3200
+40' Annual change 0.00°E — NY :
+N A A™:,
+2. Po,
+NDB, DME ou 5 2400
+; HOLDING os
+Required MNM ALT 3200 z i MSA 25 NM
+4 MIN TL NDB
+MAX IAS 230 KT
+Se |2247|
+(IF)
+e °
+45° 860 als SY BRG-182 TL / 12.0 D ITKL
+30' Se Ter ALT 3200
+12.0D a
+N Tk. ~~ RY
+re s (FAF)
+S 2 6.0 D ITKL
+“3 ALT 2000
+__ 15 2317.11N
+\ 100 17 54.25 E
+Z A\
+oe 1598
+ad ; e
+45° 3 *o a 1634
+20' S 728° 1230
+N | 853 °
+(IAF) © 202M 1198
+400078)" | -  B ysse °
+ds A
+9823 TAKHLI a oe >, orn a
+NDB Be Y. 1004
+350 kHz | 869 ae e
+e f |
+15° 663 + | \
+10' 7 Loc }| HOLDING
+N 7 | 108.7 MHz |) MNM ALT 4000
+fo lite See | 1 MIN
+a omnoe i MAX IAS 230 KT
+A /
+_ Q \ 7
+y ‘ Sree SCALE 1 : 500,000
+7 a 012345678910 km
+. San Sas So So So
+15° . 012 34 5 NM
+00’ --4 t +—}
+N 100° OO'E 100° 10°'E 100° 20'E 100° 30'E
+mn Act “AF)
+Missed Approach : 4000 NDB TA 11000
+a No turn before MAPt (for LOC only).
+& | Climb straight ahead to 3000 FT, (3897) 3200
+s then turn right to intercept inbound (3097) (IF)
+a BRG-001 TL NDB, then proceed to GPIDME 2000
+< (FAF)
+Zz IF at 3200 FT and hold MAPt 5 (1897) i)
+& | oras directed by ATC. a MM. 540 6) yt 482°
+E 7 cP 3
+(0) ( (LOC only) (437) 6
+z S102 Ne
+S| Lev 1oaFt ie
+& | (THRRWY 18) NM FM THR 0 0.51.2 58 11.8
+a a a as |
+S DME FM GP / DME 00.2 0.7 1.4 6.0 12.0
+Q Dist
+S| ocwn | ic |
+% i¢p) Altitude 540 720 1040 1355 1670 2000
+Q Straight-in approach 310 (207) o (Height) (437) (617) (937) (1252) (1567) (1897)
+= CATI
+canine [wt | 7 [0] m0] | 1.
+5 LOC Only 540 (437)
+pen}
+8 —_ Rate of descent | (timiny | 372 | 478 | 531 | 637 | 743 | 849
+2 Circling 1380 (1277) (3.0°)
+= (OCH AAL)
+October 2018
+MILITARY USE ONLY
+
+#OCR2
+INSTRUMENT AERODROME ELEV 103 FT               ;                  NAKHON SAWAN/Takhli (VTPI)
+APPROACH HEIGHTS RELATED TO              eR 13325 081 6                   ILS or LOC z RWY18
+CHART-ICAO THR RWY18 - ELEV 103 FT          GND . 121.75 2578
+—      ELEV, ALT, AND HGT IN FEET
+—-       DIST INNM
+(IAF)
+—       BRG ARE MAG
+15° — — VARO.67°W (2017) BRG-T80 FEI AA DIKE                                      3200
+40' —— Annual change 0.00°E                —  NY :                                                    ~
+N -                                                        A                                           A    WZ
+—                                                                                                      Ge)        O,
+NDB, DME                                ba us                                          = 2400
+~           Required              HOLDING           ZO
+7                                               MNM ALT 3200             z   °                                                        MSA 25 NM
+Zan                                        41MIN                                                                     TL NDB
+MAX IAS 230 KT
+8 |2247|
+_                                                                                      (IF)
+e                          °
+15° —                                      860               nla SY                   BRG-182 TL / 12.0 D ITKL
+30° —                                               Sey        ALT 3200                     _
+12.0D           a
+N -—                                       Tk. ~~ RY
+_                                                          2                        (FAF)
+-                                                        & 2                      6.0 D ITKL
+_                                                           “68                        ALT 2000
+\                                                                                         15 23 17.11N
+Z\                                                                                            \~ 100 17 54.25 E
+Z%                                                   oe    ,                                                    1598
+_                                                    S                             .                       e
+15° —                              =                       mn                          e                        1634
+20' —~                          S                  728°\ |:                    1230                          —
+N —                             /               ‘
+_                                   (IAF) 853
+@ 292 XK] Gm
+~                                                4000      (189% qe        2 .856
+_                                  4000         SEE      A
+9823   TAKHLI  a oe    >, orn a
+=                      NDB         Se           “Oy          1004
+_                   350 kHz      |    869            ae   e
+_                  TL Tiece     |                       LLLLLLL
+_                                 e         f            |
+15° —                               663 +               |           \
+10° ——                                    7       Loc }|             HOLDING                                 —_
+N                        /  .  108.7 MHz T       MNM ALT 4000
+_                              | ITKL Som]            1 MIN
+{.       omnoe i       MAX IAS 230 KT
+_                            Q     \              7
+A                                         ‘                Sree                                                                SCALE 1 : 500,000
+¢                    .                                                      OL REA ESTE PIO Hm
+15° =  |    |   |    |    |    |    arena NM
+OD
+N         100° OO'E                    100° 10°'E                    100° 20'E                    100° 30'E
+mn Act “AF)
+Missed Approach :                    4000   NDB                                                | TA 11000 |
+a       No turn before MAPt (for LOC only).             >I
+& Climb straight ahead to 3000 FT,          (3897)                                                                              3200
+s     then turn right to intercept inbound                                                                   (3097) (IF)
+a       BRG-001 TL NDB, then proceed to                   GP/DME                           FAF) 2000
+$ IF at 3200 FT and hold                                                                  (FAF)  (1897)                      >
+2       or as directed by ATC.                         > a            NM     540      30" or    p< 482°
+5                             (—         (LOC only) (437)  oe
+S                                           ee    ©                      A
+Z | ILS RDH 50 FT|                                   12 gee
+QO — ELEV 103 FT                                              a     a        540                               1100
+3 (THRRWY 18)                             NM FM THR nd 05 112                          58                                 11.8
+S                                             DME FM GP / DME         o02 07 '4                             6.0                                    12.0
+Q                                                    Dist
+8               OCAIH                  c         |        D          3        (ITKL)        14D        2D         3D         4D         5D        FAF
+a)       7    ;                                        6     Altitude      540      720      1040     1355     1670     2000
+Q   Straight ih approach          310 (207)                (Height)      (437)     (617)     (937)    (1252)    (1567)    (1897)
+8                                                      Ground Speed     knot      70     90    100 120 140 160
+5           LOC Only                 540 (437)
+pen}
+8           _                                       Rate of descent (tjmin) 372 478 531 +637~«743.~=«B4Q
+z          Circling                 1380 (1277)                (3.0°)
+Fa         (OCH AAL)
+October 2018
+MILITARY USE ONLY

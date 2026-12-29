@@ -1,0 +1,22 @@
+VFR ENTRY AND EXIT AERODROME ELEV 9 FT                             BANGKOK/Don Mueang Intl (VTBD)
+PROCEDURE           HEIGHTS RELATED TO                                             RWY 03L/03R
+FOR HELICOPTER       AERODROME ELEV
+CHART
+
+
+
+
+                                                                               Coordinates
+     Reporting points                              Radial / DME
+                                  Landmark
+                                                  from BKK VOR                             Longitude
+                                                                       Latitude
+
+  BANG LUK SUA          Pradhana Vanalai Studio    R-070 / 28.3D    14° 03' 26.00'' N   101° 03' 05.00'' E
+
+
+  SAMUT SAKHON          Thachalom Roundabout       R-222 / 28.4D    13° 32' 17.00'' N   100° 16' 20.00'' E
+
+
+  KOH SICHANG           Koh Sichang                R-165 / 47.4D    13° 07' 45.00'' N   100° 48' 40.00'' E
+

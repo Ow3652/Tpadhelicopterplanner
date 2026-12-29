@@ -1,0 +1,93 @@
+               INSTRUMENT AERODROME ELEV 9 FT                                                                   BANGKOK / Don Mueang Intl (VTBD)
+               APPROACH      HE IGHTS RELATED TO
+               CHART - ICAO THR RWY21 L - ELEV 7 FT                                                                                                 RNP RWY21L
+
+
+
+
+                     VT D8F
+                      6000
+                      GND
+
+
+
+
+14 °
+                                                         VT D6A
+10'                                                       5000
+ N                                                        GND
+
+                                     RNPAPCH                                                                      .7°
+                                                                                                                 208
+                              Baro-VNAV not authorized
+                                    below +15 ° C                                                                    BD111
+                                                                                                        f:',,     � (IF)
+                                                                                                       l¢y �        ALT2600
+
+
+
+                                                                                             J
+                                                                                                       [:2 CV<o'? MAX IAS 190 KT
+14 °
+00'                                                                                          �           LUGSO
+ N                                                                                          ;z o          (FAF)
+                                                                                           if!
+                                                                   VT R81
+
+                              VT D6B
+                                                                    6000                                 ALT1600
+                                                                    GND
+                               5000                                                            ..,..
+                               GND
+
+
+
+                                                                                                                  VT R1
+                                                                                                                   3000
+                                                                                                                  GND
+13 °
+50'                                                             VT R83
+ N                                                               6000
+                                                                 GND
+                                                          VT R82
+                                                                                                                           SCALE                 1 : 500 000
+                                                           6000                   VT R80                                       1 0          5         10   KM
+                                                           GND                     6000
+                                                                                                                               \11 I I I I I I I I I I
+                                                                VT R2
+                                                                                   GND                                      I'       I I I I I I
+                                                                                                                           1     0   1    2 3 4 5 6NM
+                                                                6000
+                                                                GND
+
+                                100 ° 20'E                      100 ° 30'E                     100 ° 40'E                                        100 ° 50'E
+                                                                          RW21L
+                                                                                              LUGSO                                  B0111
+                                                                           MAPt
+                                                                                                   FAF                                 IF
+                                                                         LNAVonly
+                MISSED APPROACH                                                                                                              2600
+                No turn before MAPt.                                                                                                        (2593)
+                Climb on track 209 ° to 8D199,
+                then turn right to 8D177,                                                                                                         IRDH 50 FTI
+                then proceed to HOLYA at 3000 FT,
+                and hold or as directed by ATC.                                                                                                   I TA 11000 I
+                                                                                                                                                   ELEV? FT
+                                                                                                                                                 (THR RWY21 L)
+
+
+                     OCA/H                A        B        C               D    NM to NEXTWPT 1.3 NM 2 NM                               3 NM      4 NM         FAF
+
+                                           350 (343)                                                       470             690           1005      1320        1600
+                       _ _N_N_AV_ _--+-____ _ _ _ _ ___ -----; Altitude (Height)
+               t---L _NAV                                                                                 (463)           (683)          (998)    (1313)      (1593)
+
+
+CHANGE: PDR.
+                      LNAV                          470 (463)
+                                                                                    Ground speed                knot           70    90 100 120 140 160
+                                                           800           1100
+                Circling (OCH ML)         700 (691)                               Rate of descent
+                                                          (791)         (1091)                                  ft/min     369 474 527 632 737 843
+                                                                                 FAF-MAPt (5.2%)
+

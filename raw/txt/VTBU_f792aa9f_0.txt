@@ -1,0 +1,92 @@
+                   INSTRUMENT                    AERODROME ELEV 59 FT                             APP :   119.7, 134.5                  RAYONG / U-TAPAO RAYONG
+                   APPROACH                       HEIGHTS RELATED TO                                      238.3, 273.3                       PATTAYA INTL (VTBU)
+                   CHART - ICAO                  THR RWY36 - ELEV 24 FT                           TWR :   118.1, 118.3
+                                                                                                          227.0
+                                                                                                                                                                      VOR RWY36
+                                                                                                  GND     121.9, 275.8
+
+                                                                                                  00
+                                          ELEV, A T, AND HGT IN FEET                                                                     DME
+                                          DIST IN NM                                                                                   REQUIRED
+                                             G ARE MAG
+                                             R 0° 38' W (2025)
+                                             NUAL CHANGE 0° 2' E
+
+12°
+50' t-4-:,L--+--+-'
+ N
+
+
+
+
+12°
+40' 1-,,..,L_,,E--,£-��L-F+HI-Cl---'7.t--�-,-----;Hl;,--a;!�-­
+ N
+
+
+
+                                                      (F
+                                                   UTP36
+                                             R-179 / 3.4D BUT
+                                                   ALT 1100
+
+12°                                                          (IF)
+30'                                                        PAWIN                                              036
+ N                                                    R-179 / 8.4D BUT                                       1.6D BUT
+                                                           ALT 2000
+                                                                                                                 (IAF)
+                                                                                                             NAVAA                               SCALE 1 : 500 000
+                                                                                                                 / 15.6D BU
+                                                                                                                  T 4000                         ''I I rI I II I II II I II I
+                                                                                                                                                I•
+                                                                                                                                                  0       5      10 KM
+                                                                                                                                                1 0 1 2 3 4 5                    NM
+
+
+
+                                                                                                                                                     101°20'E
+
+                     CAUTION: Aircraft shall avoid entering VT R11
+
+
+
+                                           (IF)                          (FAF)                  VOR/DME
+                                         PAWIN                           UTP36              (MAPt) BUT                                 MISSED APPROACH:
+                                                                                                                                       No turn before MAPt.
+                                 2000
+                                                                                                                                       Climb to COBAR at 4000 FT via
+                                (1976)                                 1100
+
+
+
+                                                                                                          -- --
+                                         "----                                                                                         ARC 15.3D BUTVOR
+                                                                      (1076)                 460                                       and hold or as directed by ATC
+                                                                                            (436)                                      (ALT at least 2500 FT before
+                    I TA 11000 I                                                                                                       follow ARC).
+
+                     E LEV 24 FT                                                      460
+                    (THR RWY36)             8.4                             3.4             1.2
+                                                                                            1.4 0.2 0         DME FM VOR/DME
+                                            8.2                             3.2             1.0
+                                                                                            1.2     0         NM FM THR
+
+
+
+
+CHANGE: MAG VAR.
+                         OCNH                     A          B          C         D          Distance (BUT)               FAF           3D               2D                     1.2D
+                                                                                                                                                                                1.4 D
+                                                                                                                          1100           960             645                     400
+                                                                                                                                                                                 460
+                                                                                             Altitude (Height)
+                        Straight-in                                                                                      (1076)         (936)           (621)                   (376)
+                                                                                                                                                                                (436)
+                                                              400
+                                                              460 (376)
+                                                                   (436)
+                        Approach
+                                                                                              Ground speed           knot         70    90      100       120          140         160
+
+                    Circling (OCH AAL)            1200 (1141)          1450 (1391)           Rate of descent        (ft/min)    369     474     527        632         737         843
+

@@ -1,0 +1,52 @@
+                        INSTRUMENT     AERODROME ELEV 1036 FT                                  CHIANG MAI / Chiang Mai Intl (VTCC)
+                        APPROACH         HEIGHTS RELATED TO
+                        CHART - ICAO   THR RWY36 - ELEV 1007 FT
+                                                                                                                       VOR RWY36
+
+
+
+
+                                           Fix / Point                           Coordinates                Pronunciation
+
+
+                                 PUPIK       R-121 / 20.0D CMA      18° 36' 00.66" N    099° 15' 58.06" E      PU - PICK
+
+                                  (IF)
+                                             R-181 / 20.1D CMA      18° 25' 47.35" N    098° 57' 43.27" E      RIG - TA
+                                 RIGTA
+
+                                 LINTI       R-181 / 10.8D CMA      18° 35' 07.52" N    098° 57' 41.94" E       LIN - TI
+
+                                 (FAF)
+                                              R-181 / 7.9D CMA      18° 38' 02.20" N    098° 57' 41.53" E          -
+                                 CC364
+
+                                 (MAPt)
+                                              R-181 / 2.6D CMA      18° 43' 21.44" N    098° 57' 40.77" E          -
+                                 CC363
+
+                                DUMUX        R-010 / 10.0D CMA      18° 55' 52.56" N    098° 59' 22.08" E      DU - MUX
+
+                                  (IAF)
+                                                     CMA            18° 45' 58.05" N    098° 57' 40.40" E          -
+                                  VOR
+
+
+
+
+                                                                 NO CIRCLING
+
+
+
+                                                                          001°
+
+
+
+
+                                                                          181°
+
+
+
+
+CHANGE: PUPIK RADIAL.
+

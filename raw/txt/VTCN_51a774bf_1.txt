@@ -1,0 +1,62 @@
+                                      INSTRUMENT AERODROME ELEV 685 FT                                 NAN/Nan Nakhon (VTCN)
+                                      APPROACH    HEIGHTS RELATED TO                                             VORRWY02
+                                      CHART-ICAO AERODROME ELEV
+
+
+
+
+                                                             Fix/ Point               Coordinates
+
+                                                     VOR
+                                                     (IAF)          NAN        184832.76N 100 46 57.36 E
+
+                                                    AD PIP        R-117 /
+                                                     (IAF)                     1839 46.40N 101 05 54.67 E
+                                                                 20.0D NAN
+
+                                                                  R-147 /
+                                                    CN102                      1834 24.99N 100 56 59.93 E
+                                                                 17.0D NAN
+
+                                                   NOLUK          R - 324 /
+                                                    (IAF)                      19 04 38.32N 100 34 20.30 E
+                                                                 20.0D NAN
+
+                                                   ESMOP          R-270 /
+                                                    (IAF)                      184807.91N 100 25 52.62 E
+                                                                 20.0D NAN
+
+                                                                  R - 241 /
+                                                    CN103                      1840 00.13N 100 31 26.91 E
+                                                                 17.0D NAN
+
+                                                   OGENO          R - 222 /
+                                                    (IAF)                      1833 27.22N 100 33 07.59 E
+                                                                 20.0D NAN
+
+                                                   DUGE L         R-197 /
+                                                    (IAF)                      182853.32N 100 40 57.94 E
+                                                                 20.4D NAN
+
+                                                    ASUBI          R - 201/
+                                                     (IF)                      1834 49.75N 100 41 36.01 E
+                                                                 14.6D NAN
+
+                                                    (FAF)          R - 201 /
+                                                                               1839 31.59N 100 43 25.94 E
+                                                                  9.6D NAN
+
+                                                    CN101          R-201 /
+                                                    (SDF)                      1845 15.19N 100 45 .
+                                                                                                 40.13 E
+                                                                  3.5D NAN
+
+                                                    (MA Pt)        R - 201 /
+                                                                               184801.94N 100 46 45.26 E
+
+
+
+
+CHANGE : VOR AND CN101 COORDINATES.
+                                                                  0.6D NAN
+

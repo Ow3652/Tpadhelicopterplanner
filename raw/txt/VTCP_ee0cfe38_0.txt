@@ -1,0 +1,139 @@
+                      INSTRUMENT              AERODROME ELEV 540 FT                                                                  APP : 120.1
+                                                                                                                                                                                                                         PHRAE / Phrae (VTCP)
+                      APPROACH                 HEIGHTS RELATED TO                                                                    TWR : 118.6, 236.6
+                      CHART - ICAO               AERODROME ELEV                                                                      ATIS : 126.45
+                                                                                                                                                                                                                                                 VOR RWY19
+
+                         2526
+                                              1470                                                                                                                                                                                         2930
+                                                                                                            2940
+                        ELEV, ALT AND HGT IN FEET                                                                                                                                        HOLDING
+18°                                                                                                                                                                                    MNM ALT 5000          3714
+30'                     DIST IN NM                                                                                                                                                         1 MIN
+ N                      BRG ARE MAG                                                                                                                                                    MAX IAS 230 KT
+
+                                                                                                                                        R-357 PAE
+                        VAR 1.1° W (2022)                                                                                                                                                                               R2
+                                                                                                                                                                 R-013
+                                                                       1529
+                                                                                             3901                                                                                                                         02
+                        ANNUAL CHANGE 0.05° W
+                                                                                                                                                                       PAE
+                                                                                                (IF)                                                                                                1647                    /W
+                                                                                                                                                                                                                              25
+                                                            1850                              RUPKI                                                                                                                                     1394
+
+                         1234                                                            R-005 / 14.0DPAE                                                                                        Turn Initiation
+                                                                                                                                                                                               within 14.0D PAE                                   4295
+                                                                                             ALT 5000
+                                                                                                                                    E
+                                 W1                                                                                          P A
+18°                                5                                     3520                                       D                                                                                                                 3447
+                                                                                                                0
+20'                                                                                                 4
+                                                                                                            .                                                                                         (IAF)
+                                                                                                1                                                                    8.1 NM
+ N                                                                                                                                                         R-012                                     DALIR
+                                       3022
+                                                                                     R
+                                                                                         C                                                           185°         PAE C
+                                                                                                                                                                       AT A,B                   R-042 / 16.0DPAE                                        4215
+                                                                                                                    M                                      R-0
+                                                                                                                           2497
+                                                                                                                                                                                                    ALT 7000
+                                                                                A
+                                                                                                                N                                             23                                                                                 5669
+                                                                                                        0                                                        PA
+                                                                                                1  (FAF)                                                           EC                                                               5348
+                                                                                                                                                                      AT
+                                                                                                  CP901                                                                  C           738
+                          1919                       (IAF)                                    R-005 / 5.9DPAE                                                                                                                                                  3496
+                                                                                                                                                                               (IAF)
+                                                                                                                                                    185°
+                                                   SADUB
+                                                                                                 ALT 2500                                                                    ALT 7000
+18°                                            R-300 / 14.0DPAE                                                                                                827
+                                                                                                                                     631                      (287)
+10'                                                ALT 7000                                                                          (91)                                     PHRAE                                                                        2198
+                                                                                                        2067
+ N                                                                                                                                                                           VOR/DME
+                                  3514
+                                                                                                                              H
+                                                                                                                           MN OLDI
+                                                                                                                                                                             111.8 MHz                                                                         1850
+                                                                                                                              M A NG                                          CH 55X                             4072
+                                                                                             2018
+                                                                                                                        MA       LT
+                                                                                                                          X IA1MIN 7000
+                                                                                                                              S2
+                                                                                                                                 30
+                                                                                                                                    KT                                       PAE                                                    2182
+                                                                              1939
+
+                                                                                                                                                                             3117
+                                                                                                                                                                                 2985                                                            1260
+18°                                                                                      1850                                                                                                                           4091
+00'                                                                                                                                                                          N
+                                                                                                                                                                                 M
+ N                           DME                                       2569                                                                                      1 0                 3409
+                                                                                                                                                     1266
+                           REQUIRED                                                                                                                                                    4806                              2985
+
+
+                                                 2106                           2228
+                                                                                                                                                                                                                                                           1362
+                                                                      Missed Approach                                                                                                                                     SIRIKIT
+                                                                      MAX IAS 200 KT                                                                                                              40                       DAM
+                                                                                                                                                                                                 W
+                                                                                                                                                                                                                     15
+17°
+                        5000                                                                                                                                                                                        W
+                                                                                                                                                                                                                                                                      797
+50'                                 6800                                                                                                                                                        2123
+
+                                                                                                                                                                                                                                SCALE 1 : 600 000
+ N
+                                                                                                                                                           W22                                                    1831
+                                                                                                                                                                                                                                0            5           10KM
+
+                                                               1466                                                                                 3658                                                                        0 1 2 3 4 5                    NM
+                          MSA 25 NM
+                           PAE VOR                                    2884
+
+
+                                          099° 50' E                            100° 00' E                                                      100° 10' E                                     100° 20' E                                  100° 30' E
+
+                                                                                                                        (MAPt)                                                   (FAF)                                     (IF)
+                       MISSED APPROACH :                                                                                CP900
+                       No turn before MAPt.                                                                                                                                      CP901                                    RUPKI
+                       MAX IAS 200 KT until after turn.                                       VOR/DME
+                                                                                                                                                                                                                                       5000
+                       Climb straight ahead to2000 FT,                                          PAE
+                       then turn right to intercept outbound
+                                                                                                                                                                                              2500
+                       R-005 PAE VOR and proceed to
+                                                                                                                                                                                                              °
+                       RUPKI at minimum 5000 FT and                                                                                                                     )                                  185
+                                                                                                                                                                   (3.2°
+                       hold or as directed by ATC.                                           185°                                                             5.6%
+                                                                                                                                                                     185°                                                                        TA 11000
+                                                                                                                                                      OCA                                              2000
+                                                                                                                                                                                                                                            ELEV 537 FT
+                                                                                                                                                                                                                                           (THR RWY19)
+                                                        DME FM VOR/DME                                          0           0.3                     2.1                              5.9                                       14.0
+
+                                                                      NM FM THR                                               0                     1.8                              5.6                                       13.7
+
+
+
+
+CHANGE : ATIS FREQ.
+                            OCA/H                       A                B                      C                           Distance (PAE)                                    2.1D               3D                 4D                  5D                     FAF
+
+                          Straight-in                                                                                      Altitude (Height)
+                                                                   1200 (660)
+                          Approach
+                                                                                                                             Ground Speed                                     knot             70          90           100         120           140             160
+                                                                                                                           Rate of Descent
+                      Circling (OCH AAL)                           1700 (1160)                                                  5.6%                                         ft/min            397         510          567         681           794             907
+

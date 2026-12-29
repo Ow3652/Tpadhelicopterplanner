@@ -1,0 +1,78 @@
+                                                                                                                                                                                         APP : 123.4, 240.0 MHz
+                                  VFR EXIT                                                      AERODROME
+                                                                                                AERODROME ELEV
+                                                                                                            ELEV 670
+                                                                                                                 681 FT
+                                                                                                                     FT                                                                  TWR : 122.25, 236.6 MHz                                                    KHON KAEN /
+                                  PROCEDURE                                                      HEIGHTS
+                                                                                                  HEIGHTS RELATED
+                                                                                                          RELATED TO
+                                                                                                                   TO
+                                                                                                                                                                                         GND: 121.9 MHz                                                         Khon Kaen (VTUK)
+                                  CHART                                                            AERODROME ELEV
+                                                                                                   AERODROME   ELEV                                                                                                                                                       RWY21
+                                                                                                                                                                                         ATIS: 126.85 kHz
+                                                                                                                                                                                                                                                                        (NORTH)
+
+
+
+                                                                                                                                                                                                            LEGEND                                ELEV,
+                                                                                                                                                                                                                                                   ELEV,ALT
+                                                                                                                                                                                                                                                          ALTAND
+                                                                                                                                                                                                                                                              AND HGT
+                                                                                                                                                                                                                                                                    HGT IN  IN FEET
+                                                                                                                                                                                                                                                                                 FEET
+                                                                                                                                                                                                                                                   1ST ININNM
+                                                                                                                                                                                                                                                   DIST     NM
+                                                                                                                                                                                          ····®···· Visual flight path                             BRGARE
+                                                                                                                                                                                                                                                   RG   AREMAGMAG--.....
+                                                                                                                                                                                                                                                            ° W (2025)
+                                                                                                                                                                                                     compulsory with radio                           R 0°
+                                                                                                                                                                                                                                                   VAR0.8059'W (2016) �
+                                                                                                                                                                                                     communication requirement                     ANNUAL CHANGENGE 0°   0.011'° W
+                                                                                                                                                                                                                                                                                 E
+
+                                                              VTD63
+                                                                                                                                                                                            .A.      Compulsory VFR reporting point
+
+                                                               Area 2                                                                                                                       �        On request VFR reporting point
+                                                             ALT10000                                                                                                                     - - - Aerodrome traffic circuit
+                                                                GND
+                                                                                                                                                                                          --lt-tt- Railroad
+                                                                                                                                                                                          -- Road
+
+
+                                                                                                                                                                T POINT
+                                                                                                                                                                                                                                                                   A POINT
+                                                                                                                                                                                                                                                               R-063 I 30.0D KKN
+
+
+
+
+                                                                               �
+
+                                                                                ·® • • • • • • • • •
+                                                                               14.a
+                                                                                         NM
+
+
+
+                                                                                              E POINT
+                                                                                          R-300 / 14.9D KK
+
+
+
+
+CHANGE: MAG VAR, AD ELEV.
+                                                                                                                                                                                                                                                          SCALE 1 : 500 000
+                                                                                                                                                                                                                                                        0    5    10 KM
+                                                                                                                                                                                                                                                        1••11111111
+                                                                                                                                                                                                                                                        0   1 2345   NM
+
+                              °
+     �                      16                                                                                                             KKN
+     1                      20'
+     o                      N=---1.--L....1.......1......J......J..L.J._.L.LL..J---L---l....1.......1:;�:.J.....J._.L_L..JL..J---1.--L....1......JL...J.....J._.J._L_L..J---1.--L..w:=...L...:::i::s...L.L�L..J---L---L--1::::.1.......1...L.L.LJL..=.�L..J---1.--L.::1::.d::==..J._L-L..J---LL.L=
+                                                                                                °                                     °                                      °                                      °                                      °
+                                                   102 ° 20' E                             102 30' E                             102 40' E                              102 50' E                              103 00' E                              103 10' E
+

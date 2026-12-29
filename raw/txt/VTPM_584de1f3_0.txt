@@ -1,0 +1,181 @@
+AIP                                                                  AD 2-VTPM-8-1
+THAILAND                                                                 26 DEC 24
+
+
+
+
+                                           APP : 120.65
+                                           TWR : 118.35 , 236.6
+                                           ATIS : 126.65
+
+
+
+
+                CHANGE: ATIS FREQ.
+
+
+
+
+The Civil Aviation Authority of Thailand                          AIRAC AMDT 13/24
+
+#OCR
+AIP AD 2-VTPM-8-1
+THAILAND 26 DEC 24
+INSTRUMENT AERODROME ELEV 693 FT APP - 120.65 TAK / Mae Sot (VTPM)
+APPROACH HEIGHTS RELATED TO TWR : 118.35 , 236.6
+CHART - ICAO THR RWY27 - ELEV 681 FT ATIS : 126.65 VOR RWY27
+ELEV, ALT AND HGT IN FEET Van 8
+DIST IN NM (Se e =
+BRG ARE MAG 7s § Sg 41833 \ 6000 \
+VAR 0.94° W (2022) yeenk 250% 7500 X. aie
+ANNUAL CHANGE 0.04° Wp 949759. 0p MST 3 ee = Se S
+ALT 10000 = 3 a8
+2
+5
+oz ?
+17° : DME MSA 25 NM
+0 GUTIB REQUIRED MST VOR
+N R-012/16.0DMST
+ALT 4000 A ue
+MAX IAS 200 KT ak
+e MILUT
+R-046 / 18.0D MST
+| ALT 5700
+i
+5
+= 2589 v
+Ss e is oe
+° a 2, IAF
+16 BKK FIR | = “0 BINIK a
+50 YANGo 2 R-075/21.1D MST
+N N FIR ENDOB. © D 7
+oe ALT 7000.
+R-012/7.2D MST :
+MAX IAS 200 KT _A e
+/ -\ ys 3333
+: (SDF) os } S
+Missed Approach / PM302 Lo 088 wh
+MAX IAS 180 KT ~) apy R-086/7.6D MST: ~~
+t ALT 3060
+o \° PM300 Gee ; 266° “___ HOLDING
+Dy \ Veo 266 \ MNM ALT 5700
+MAE SOT _ a ‘ NN 7.3.NM UF) 1 MIN
+VOR/DME |) GF (spr) 2582 ® (FAF) MH. MAX IAS 200 KT
+16° 116.7 MHz 9) PM301 ANSEV R-086 / 16.4D MST
+40" CH114X R-086 / 5.4D MST R-086 / 9.1D MST ALT 5700
+N MST 3" ALT 3370 ALT 3600 MAX IAS 200 KT
+. geso.—SC SCALE— 1: 500.000
+0 5 10 KM
+vross WY
+V S64 Area2 0123 4 5 NM
+Q UNL
+4 GND
+7
+098° 30'N 098° 40'N 098° 50'N 099° 00'N
+CAUTION : Missed approach procedure shall be within BKK FIR only
+(FAF) (IF)
+. ANSEV ANPOX
+MISSED APPROACH : VOR/DME (MAPt) (SDF) (SDF)
+No turn before MAPt. MST PM300 PM301 PM302
+Speed restricted to MAX IAS 180 KT until after turn.
+At MAPt, turn right climb to intercept outbound 5700
+R-012 MST VOR at ENDOB, then proceed on 00 /
+R-012 MST VOR to GUTIB at minimum ALT 4000 ft — —_—_ 3060 a,
+and follow ARC 18 D MST to MILUT at minimum Fe pHo#) ] 66° 2
+ALT 5700 ft, then to ANPOX at minimum ALT 5700 FT ~sL “708° 777TH
+and hold or as directed by ATC. va I, 2206/7300) Yy
+ZOCA LL LZ YW ELEV 681 FT
+(THR RWY27)
+DME FM VOR/DME 0 11 2.7 3.8 5.4 7.6 9.1 16.4
+NM FM THR 0 1.6 2.7 43 6.5 8.0 15.3
+uw
+[ava
+7 er . . 1700 | 1770 | 2130 | 2270 | 2490 | 2845 | 3060 | 3205 | 3600
+E Approach
+O Circli
+2 ircling NOT AUTHORIZED
+Rate of descent .
+<= | (OCH AAL) 0 ft/min 418|538|597|717|836 | 956
+o (5.9%)
+The Civil Aviation Authority of Thailand AIRAC AMDT 13/24
+
+#OCR2
+AIP                                                                                                                                                                                      AD 2-VTPM-8-1
+THAILAND                                                                                                                                                                     26 DEC 24
+INSTRUMENT             AERODROME ELEV 693 FT            APP - 120.65                   TAK / Mae Sot (VTPM)
+APPROACH                   HEIGHTS RELATED TO               TWR : 118.35 , 236.6
+CHART - ICAO             THR RWY27 - ELEV 681 FT            ATIS : 126.65                               VOR RWY27
+__ELEV, ALT AND HGT IN FEET                      Van                                                                         8
+DIST IN NM                                       (Ses                                    é                            ©
+- _ BRG ARE MAG                       (IAF)         8 = s                                    7833                            ir
+— VAR 0.94° W (2022)                  WEeRE           250%                                                                    7500   X. aie
+_ ANNUAL CHANGE 0.04° Wp 949799 op MST    3 ee =                                                                           Se S
+ALT 10000        = g                                                                                        a8
+2
+ba
+7                                                              eo                                                                  2
+477                                                    DME                  MSA 25 NM
+00' —                                 GUTIB                                                       REQUIRED              MST VOR         _
+N _                              R-012/16.0DMST
+ALT 4000        A                      ue
+—                                      MAX IAS 200 KT              ak
+-                                                             e                           MILUT
+_                                                                                                    R-046 / 18.0D MST
+|                                               ALT 5700
+~                                               i
+~                                               &
+-                                              =             2589                            v
+-                                                       Ss                  e                                    = —
+on                                       a                                           2            IAF
+16                                  BKK FIR |                  =                              “0           BINIX                           a
+50" —                    YANG                                                                        2 R-075/21.1D MST     —_
+N _                            ON FIR                             e                                                                _
+ENDOB                                          o      ALT7000
+_                                                        R-012/7.2D MST                                                           —
+MAX IAS 200 KT                                 =   A ©
+-                                          /                                                         -\ ys 3333
+_                                          :                     (SDF)                    os      }        S
+Missed Approach      /                     PM302            Lc             ove                     Pes
+_—           MAX IAS 180 KT ~)  wary     R-086/7.6D MST-  ~
+-                                                 t            ALT-3060
+o          \° PM300     Gee                   ;              266° “___ HOLDING
+-                        D      x      Yeo                           266           MNM ALT 5700
+_                       MAE SOT) __ pay —                  a        7.3NM            ‘IF)                 1 MIN
+_                         VOR/DME                                (sbF) 2592 ©         (FA)                  Mw          MAX IAS 200 KT
+16°                           116.7 MHz                             PM301                     ANSEV          R-086 / 16.4D MST
+40' 5                 papas                  R-086 / 5.4D MST      R-086 / 9.1D MST       ALT 5700                                  =
+NL                          MST 3                                  ALT 3370                    ALT 3600            MAX IAS 200 KT
+-                                                                                                              geso.—SC SCALE— 1: 500.000
+E                                                                                                                        0         5        10 KM
+=                                                     REE    Pheirtrniat
+r                                                                                Sch                     Area2         0123 45 NM
+_                                                                                                           UNL
+-                                                                                                          GND
+Pree dere bre tt WO rt ba be ba ber bt
+098° 30'N                              098° 40'N                              098° 50'N                              099° 00'N
+CAUTION : Missed approach procedure shall be within BKK FIR only
+(FAF)               (IF)
+.                                                                                  ANSEV           ANPOX
+MISSED APPROACH :                                     VOR/DME (MAPt) (SDF) (SDF)
+No turn before MAPt.                                        MST       PM300 PM301 PM302
+Speed restricted to MAX IAS 180 KT until after turn.
+At MAPt, turn right climb to intercept outbound                                                                                  5700
+R-012 MST VOR at ENDOB, then proceed on                                                                00             /
+R-012 MST VOR to GUTIB at minimum ALT 4000 ft               —                      —_—_       3060     a,
+and follow ARC 18 D MST to MILUT at minimum                                       Fe pHo#) ] 66°           2
+ALT 5700 ft, then to ANPOX at minimum ALT 5700 FT            st                  986"    777TH
+and hold or as directed by ATC.                                               a  I, 2206/7300)            Yy
+ZOCA      LL     LZ            YW  ELEV 681 FT
+(THR RWY27)
+DME FM VOR/DME          0       11 2738 54         76       9.1                   16.4
+NM FM THR                          0 1627 43         65       8.0                   153
+uw
+[ava
+7             er                                                      .            .        1700 | 1770 | 2130 | 2270 | 2490 | 2845 | 3060 | 3205 | 3600
+E        Approach
+0)         Circli
+2             ircling                NOT AUTHORIZED
+Rate of descent              .
+<= (OCH AAL)                                                            0                   ft/min          418|538|597|717|836 | 956
+o                                                                                           (5.9%)
+The Civil Aviation Authority of Thailand                                                                                                                             AIRAC AMDT 13/24

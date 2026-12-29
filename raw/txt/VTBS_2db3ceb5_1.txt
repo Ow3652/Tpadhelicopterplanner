@@ -1,0 +1,101 @@
+                     INSTRUMENT       AERODROME ELEV 8 FT     BANGKOK / Suvarnabhumi Intl (VTBS)
+                     APPROACH          HEIGHTS RELATED TO
+                     CHART - ICAO     THR RWY01 - ELEV 4 FT                          RNP RWY01
+
+
+
+
+                      TABULAR DESCRIPTION
+
+
+
+
+                      WAYPOINT LIST
+
+
+
+
+CHANGE: RUPUX ALT.
+
+#OCR
+INSTRUMENT AERODROME ELEV 8 FT BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY01 - ELEV 4 FT RNP RWY01
+TABULAR DESCRIPTION
+RNP RWY01
+Serial Path Course Magnetic | Distance Turn Altitude | Speed VPA/ Navigation
+Waypoint Identifier Flyover
+Number Descriptor °M (° T) Variation (NM) Direction (FT) (KT) TCH Specification
+ed
+ote cura yen vor | rmmue | | son | aso || ac
+WAYPOINT LIST
+RNP RWY01
+| REPENS 13° 24'19.39"N 100° 41'09.12"E
+RUPUX 13° 29'11.25"N 100° 42' 25.67" E
+BS690 13° 34' 39.85" N 100° 43' 51.99" E
+BS691 13° 36'30.21"N 100° 44' 20.89" E
+BS692 13° 39' 24.11" N 100° 45' 06.59" E
+DE001 13° 41'30.17"N 100° 45' 39.72" E
+BS301 13° 44' 35.06" N 100° 49' 50.66" E
+BS306 13° 42' 21.17" N 100° 58' 36.57" E
+GUXAR 13° 26'13.00"N 100° 54' 19.34" E
+K
+a
+<x
+x
+2D
+a
+=)
+ing
+wi
+0)
+Zz
+<x
+x
+S)
+
+#OCR2
+INSTRUMENT      AERODROME ELEV 8 FT                                   BANGKOK / Suvarnabhumi Intl (VTBS)
+APPROACH          HEIGHTS RELATED TO
+CHART - ICAO      THR RWY01 - ELEV 4 FT                                                                      RNP RWY01
+TABULAR DESCRIPTION
+RNP RWY01
+Serial          Path                                                Course     Magnetic Distance     Turn     Altitude Speed      VPA/      Navigation
+Waypoint Identifier       Flyover
+Number     Descriptor                                           °M (° T)     Variation     (NM)     Direction     (FT)        (KT)       TCH    Specification
+010              IF                  (IAF) REPEN               -              -              +0.7           -             -          +3000        -220           -         RNP APCH
+020              TF                  (IF) RUPUX                -        015°(014.4°)       +0.7          5.0            -          +2000          -             -         RNP APCH
+030              TF                 (FAF) BS690               -        015°(014.4°)       +0.7          5.6            -          @1600          -             -         RNP APCH
+040              TF                 (SDF) BS691                -        015°(014.4°)       +0.7          1.9            -          +1000          -             -         RNP APCH
+050              TF           (MAPt @THRO1) BS692        Y       015°(014.4°)       +0.7          3.0            -           @54           -          -3.0/50      RNP APCH
+060              CF                     DE001                   Y       015°(014.4°)       +0.7          2.2            -             -             -             -         RNP APCH
+070              DF                     BS301                   -              -              +0.7           -             R             -           -210           -         RNP APCH
+080              TF                     BS306                   -        105°(104.6°)       +0.7          8.8            -           -3000           -             -         RNP APCH
+090              TF                    GUXAR                  -        195°(194.6°)       +0.7         16.6           -          +4000          -             -         RNP APCH
+100            HM                 GUXAR               Y      195°(194.6°)      +0.7      1 minute       L         +4000       -230          -        RNP APCH
+WAYPOINT LIST
+RNP RWY01
+Waypoint Identifier                          Coordinates
+REPEN                   13° 24'19.39"N 100° 41'09.12"E
+RUPUX                   13° 29'11.25"N 100° 42' 25.67" E
+BS690                    13° 34' 39.85" N 100° 43' 51.99" E
+BS691                     13° 36'30.21"N 100° 44' 20.89" E
+BS692                    13° 39' 24.11"N 100° 45' 06.59" E
+DE001                     13° 41'30.17"N 100° 45' 39.72" E
+BS301                      13° 44' 35.06" N 100° 49' 50.66" E
+BS306                    13° 42'21.17"N 100° 58' 36.57" E
+GUXAR                   13° 26'13.00"N 100° 54' 19.34" E
+KE
+a
+<
+x
+a)
+o
+a)
+ia
+wi
+oO
+Zz
+<x
+x
+(6)

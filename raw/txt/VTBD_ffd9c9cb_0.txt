@@ -1,0 +1,46 @@
+               VT D8F
+                6000
+                GND
+
+
+
+
+                                 VT D6A
+                                  5000
+                                  GND
+
+
+
+
+                        VT D6B               VT R81
+                         5000
+                                              6000
+                         GND
+                                              GND
+
+
+
+
+                                    MAX IAS 210 KT
+
+
+
+                                                                13 53 36.75 N
+                                                                100 35 46.29 E
+                                          6000
+
+
+                                            6000
+
+
+                                             6000
+                        VT D47
+                         UNL                          6000   VT R1
+                        FL 120                               3000
+                                                             GND
+
+
+
+
+CHANGE: PDR.
+

@@ -1,0 +1,120 @@
+                              INSTRUMENT                      AERODROME ELEV 62 FT                                     APP :       126.2                           PRACHU AP KHIRI KHAN /
+                                                                                                                       TWR :       122.7, 236.6
+                               APPRO ACH                          HEIGHTS RELATED TO                                   GND :       121.9                                   Hua Hin (VTPH)
+                              CHART-IC A O                         AERODROME ELEV                                      ATIS :      126.8                                      VORRWY16
+
+
+
+                                                                                     ELEV, ALT, AND HGT IN FEET
+                                                                                     DISTIN NM
+                                                                                     BRG ARE MAG
+                                     (IF)                                            VAR 0 ° 41'W (2015)
+                                    THILA                                            ANNUAL CHANGE 1'W
+                                                        0
+                              0 R-342 / 12.0
+                                                             "'
+                                                                       �
+            12
+                                    ALT32
+             50'
+              N                                                                                                                                              (IAF)
+                                                                                                                                                            WATSA
+                                                  5e                               42 / 9.9D HHN                                               �� R-046 / 15.0D HHN
+                                                                          ALT2600                                                                \0�          ALT3200
+                                                  213                                                                                                ,j'
+                                                   e                   --   (HHQ02)                                                                 \o
+                                                                  L-c,
+                                                                                R-342 / 8.4D HHN
+                                                                                      ALT2430
+                                                                                                                                                       ''\
+                                                                                                                                                        \,i.
+                                                                                          (SDF01)
+                                                                                     R-342 / 3.8D HHN
+                                                                                          ALT1300 .-·
+                                                                                                                                                              I
+                                   12 44 32.21 N
+                                                                                 10                _                                    �:v()1
+                                                                                                                                            ..,.'\.........
+                                                                             I 1248)            ·•                                                                              DME
+           12 °                    099 54 50.38 E                            _,)i_        320       _.·                           -                                           REQUIRED
+                                                                                     --
+           40'                                                                  �;.._ (2581: :__ _         _    � _..,
+                                   �M�is�se�d�A�p�p�ro�a�c�h-----:,--_:"("� _ _.                                -,---
+            N                      MAX IAS 200 KT
+
+                                                                                                                                                     z                 GULF OF THAILAND
+                                                                                                                 HUA HIN                             :r:
+
+
+
+                                                                             0
+                                                                               __---
+                                                                              � -
+                                                                                                                VOR/DME                              :r:
+                                                                                                                113.3 MHZ
+
+
+                                                                                                                      -·
+                                                                                                                                                    Q
+                                                                                                                 CH BOX
+                                                                                                                    ••••
+                                                                         f.\
+                                                                                                                HHN ••••
+                                                                                                               12 38 03.93 N
+                                                                                                               099 57 04.21 E
+
+
+           12 °
+           30'
+            N
+                                                                                                                                                                         MSA25 NM
+                                                                                                                                                                         HHNVOR
+
+
+                                                                                                                                                                   SCALE 1 : 400 000
+                                                                       (IAF)
+                                                                      GINGA                                            HOLDING                             0          5          10     KM
+                                                                                                                                                            I I,, I,, , ,, '•' ,, I
+                                                             R-174 / 15.0D HHN                                       MNM ALT 4000                                                       NM
+                                                                                                                                                           0 1 2 3 4 5
+                                                                      ALT4000                                            1 MIN
+                                                                                                                     MAX IAS 230 KT
+
+                                    099 ° 50' E                                           100 °00' E                                          100 ° 10' E
+                                                                                                                                             MISSED APPROACH
+                                  ITA 11000 I                                                                                                No turn before MAPt.
+                                                                                                                           VOR/DME
+                                                           (HHQ02)                                                           HHN             Speed restricted toMAX IAS 200 KT
+                                               (IF) (HHQ01)      (FAF)                      (SDF01) (MAPt)
+                                                                                                                                             until after turn.
+                                                                                                                                             At MAPt, turn left to intercept outbound
+                                                                                                                                             R-071 HHN VOR and climb to join ARC
+
+
+                                                                                                                 __
+                                                                                                                                             15D HHN then proceed to WATSA at
+                                                                                                                                             3200 FT and hold or as directed by ATC.
+                                                                                                                        .-/
+
+
+
+
+CHANGE: VOR/DME COORDINATE.
+                                                                                                                                                                                      ELEV62 FT
+                                            11.4                                                                                                                                     {THR RWY16)
+                                                            9.3        7.8      6.2                 3.2        2.4            0       NM FM THR 16
+                                               12.0         9.9        8.4      6.8                 3.8        3.0         0.6 0      DME FM VOR/DME
+
+                                       OCA/H                      A            B                C         Distance (HHN)           FAF          6D                5D      4D      SDF01      3.0D
+                                                                                                                Altitude            2400        2115           1740       1370     1300      1000
+                                      Straight-in                                                               (Height)           (2338)      (2053)         (1678)     (1308)   (1238)     (938)
+                                                                         1000 (938)
+                                      Approach
+                                                                                                           Ground Speed               knot        70              90    100    120     140    160
+
+
+                                       Circling                        Not Authorized                     Rate ofDescent            ft/min       432          556       618    741     865    988
+
+
+                                December 2019
+

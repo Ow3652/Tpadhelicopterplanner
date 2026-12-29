@@ -1,0 +1,58 @@
+STANDARD ARRIVAL CHART -                         LAMPANG / Lampang (VTCL)
+INSTRUMENT (STAR) - ICAO                                     RNAV RWY18
+                                                        IBIRI1B MEMAN1B
+                                                       OMDIL1B OTBAD1B
+                                                                VENAG1B
+
+
+
+
+     WAYPOINT LIST
+
+
+
+
+                                   NO CIRCLING
+
+
+                           177°
+
+
+
+
+                            357°
+
+#OCR
+STANDARD ARRIVAL CHART - LAMPANG / Lampang (VTCL)
+INSTRUMENT (STAR) - ICAO RNAV RWY18
+IBIRIMB MEMAN1B
+OMDIL1B OTBAD1B
+VENAG1B
+WAYPOINT LIST
+—
+[en [reawn wwe
+> NO CIRCLING
+. 4
+
+#OCR2
+STANDARD ARRIVAL CHART -                                                                       LAMPANG / Lampang (VTCL)
+INSTRUMENT (STAR) - ICAO                                                       RNAV RWY18
+IBIRMB > MEMAN1E
+OMDIL1B OTBAD1B
+VENAG1B
+WAYPOINT LIST
+RNP RWY18
+Waypoint Identifier                    Coordinates
+ATKIM             18° 26' 42.35" N 099° 29' 22.42" E
+CL102             18° 29' 25.64" N 099° 26'27.11" E
+IBIRI              17° 52 22.15" N 099° 23' 17.32" E
+IGNUM            18° 00' 19.42" N 099° 38' 43.93" E
+LAMEM            18° 21'14.67" N 099° 38'16.16" E
+MEMAN            18° 34' 52.03" N 099° 18'59.01" E
+OMDIL             18° 11'06.76" N 099° 55' 46.23" E
+OTBAD            18° 15'14.17" N 099° 56' 22.32" E
+UBCOX           18° 32' 56.23" N 099° 22' 40.56" E
+UNTIM             18° 27' 20.95" N 099° 37°45.73" E
+VAGLU            18° 14' 44.99" N 099° 38' 48.49" E
+VENAG             17° 54° 11.39" N 099° 41'57.78" E
+>          NO CIRCLING

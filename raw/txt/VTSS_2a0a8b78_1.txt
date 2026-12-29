@@ -1,0 +1,80 @@
+                     INSTRUMENT                 AERODROME ELEV 90 FT                                                              SONGKHLA / Hat Yai Intl (VTSS)
+                     APPROACH                    HEIGHTS RELATED TO
+                     CHART - ICAO               THR RWY08 - ELEV 65 FT                                                                                  RNP RWY08
+
+
+
+
+                    TABULAR DESCRIPTION
+
+                    RNP RWY08
+
+                     Serial       Path                                            Course       Magnetic    Distance     Turn       Altitude   Speed   VPA/       Navigation
+                                             Waypoint Identifier    Flyover
+                    Number     Descriptor                                         ° M (° T)    Variation    (NM)      Direction      (FT)      (KT)   TCH       Specification
+
+                      010             IF          ALDUG                -                -        +0.3         -           -         +8000      -230      -       RNP APCH
+
+                      020             TF        (IAF) VEGTI            -        180°(180.0°)     +0.3        12.3         -         +5500      -210      -       RNP APCH
+
+                      030             TF         (IF) PIMAN            -        143°(142.8°)     +0.3        6.0          -         +3500      -190      -       RNP APCH
+
+
+
+                      010             IF           DUDIB               -                -        +0.3         -           -         +8000      -230      -       RNP APCH
+
+                      020             TF        (IAF) IGMUG            -        270°(270.0°)     +0.3        7.8          -         +5500      -210      -       RNP APCH
+
+                      030             TF         (IF) PIMAN            -        323°(322.8°)     +0.3        6.0          -         +3500      -190      -       RNP APCH
+
+
+
+                      010             IF         (IF) PIMAN            -                -        +0.3         -           -         +3500      -190      -       RNP APCH
+
+                      020             TF           SS804               -        053°(052.8°)     +0.3        3.9          -        @2800        -        -       RNP APCH
+
+                      030             TF           SS803               -        053°(052.8°)     +0.3        2.0          -        @2200        -        -       RNP APCH
+
+                      040             TF        (FAF) SS802            -        053°(052.8°)     +0.3        2.6          -        @1400        -        -       RNP APCH
+
+                      050             TF    (MAPt@THR08) SS801         Y        083°(082.8°)     +0.3        4.1          -         @115        -     -3.0/50    RNP APCH
+
+                      060         CA                  -                -        083°(082.8°)     +0.3         -           -         +3500      -200      -       RNP APCH
+
+                      070         DF               DUDIB               -                -        +0.3         -          R          +8000      -200      -       RNP APCH
+
+                      080         HM               DUDIB               Y        270°(270.0°)     +0.3      1 minute      R          +8000      -230      -       RNP APCH
+
+
+
+
+                    WAYPOINT LIST
+
+                    RNP RWY08
+
+
+                      Waypoint Identifier                     Coordinates
+
+
+                              ALDUG              07° 07' 22.40" N   100° 08' 17.10" E
+
+                              DUDIB              06° 45' 22.75" N   100° 23' 27.25" E
+
+                              IGMUG              06° 45' 22.81" N   100° 15' 34.64" E
+
+                              PIMAN              06° 50' 10.99" N   100° 11' 55.91" E
+
+                              SS801              06° 55' 51.50" N   100° 22' 49.91" E
+
+
+
+
+CHANGE : MAG VAR.
+                              SS802              06° 55' 20.64" N   100° 18' 44.49" E
+
+                              SS803              06° 53' 45.92" N   100° 16' 39.48" E
+
+                              SS804              06° 52' 33.07" N   100° 15' 03.35" E
+
+                              VEGTI              06° 54' 59.13" N   100° 08' 17.10" E
+

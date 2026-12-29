@@ -1,0 +1,97 @@
+                   INSTRUMENT                           AERODROME ELEV 59 FT                                                   APP :            119.7, 134.5                RAYONG / U-TAPAO RAYONG
+                   APPROACH                               HEIGHTS RELATED TO                                                                    238.3, 273.3                     PATTAYA INTL (VTBU)
+                   CHART - ICAO                          THR RWY36- ELEV24 FT                                                  TWR :            118.1, 118.3
+                                                                                                                                                227.0
+                                                                                                                                                                                        RNAV (GNSS) RWY36
+                                                                                                                               GND :            121.9, 275.8
+
+13°
+00'                                                      ELEV, ALT, AND HGT IN FEET
+ N                                                       DIST IN NM
+                                                                                                                                           Baro-VNAV not authorized
+                                                         BRG ARE MAG
+
+                                                    <J
+                                                                                                                                                 below +15 ° C
+                                                         VAR 0 ° 38' W (2025)
+                                                         ANNUAL CHAN�E 0° 2' E
+
+
+
+
+                                                                              \
+                                                                          _
+
+
+
+12 °
+50' i---,<+--,;<.........,"----,,,,,....._,                                                  -----i---
+ N
+
+
+
+
+12 °
+40' l--,...L..,,,C......-,,&.--,L��=-,,4-+.-,���--c��
+ N
+                                                                                                  (004.6
+
+
+
+
+                                                                                                 (004.6°T)   005°   5.0 NM
+                                                                          (090.0° T)                                                                                             MSA25 NM ARP
+          °
+                                                                            091°
+12                                                                         8.1 NM                                                 (3
+30'                                                                                                                                 04
+ N                                                                                                                                 3 .7°                                             SCALE 1 : 500 000
+                                                                                                                                8.1 05° T)
+                                                                                                                                    N
+                                                                                                                                                                                      "I
+                                                                                                                                                                                      0       5      10 KM
+                                                                                                                                       M
+                                                                                                                                                                                        I I IIIIIIII
+                                                                                                                                                                                    I• f I I I I
+                                                                                                                                                                                    1 0 1 2 3 4 5 NM
+
+
+
+                                                         100 ° 50' E                                                                                   101 ° 10' E                     101 ° 20' E
+
+                    CAUTION: Aircraft shall avoid entering VT R11
+
+
+
+                                                                                                                                       UTPSM
+                                                                                                                                                                             MISSED APPROACH:
+                                              ZEHOC                                UTPSF                                            MAPt
+                                                                                                                                                                             No turn before MAPt.
+                                                   IF                               FAF                                           LNAVonly
+                                2000                                                                                                                                               Climb on track 005 ° to 2500 FT,
+                               (1976)                                         1100                                                                                                 then turn right direct to COBAR
+                                              '------
+                                                                             (1076)                                                                                                at 4000 FT and hold
+                    IR DH 50 FTI                                                    \                                                                          ....,,e::::- ..,,,- or as directed by ATC.
+                                                                                                                                         ....--,:;; -;:::::::::-
+                    I T A 11000 I                                                                                 ....--,:;:
+                                                                                       .A-,-;r,-;rr;�"""'"'....,._;.,:>'7---J
+                                                                                                                              ....--,:;;
+                                                                                                                               ::::-- 0   =oic..,O
+                     EL EV 24 FT
+                    (T HR RWY36)                                                                                                                        NM FM THR
+                                                  8.2                                  3.2                          1.8                     0
+
+
+
+
+CHANGE: MAG VAR.
+                         OCA/H                            A        B           C                D                    NM to NEXT WPT                        FAF             3NM             2NM            1.5 NM
+                                                                                                                                                           1100            1020             705              560
+                      LNAV / VNAV                                      480 (456)                                             Altitude (Height)
+                                                                                                                                                          (1076)           (996)           (681)            (536)
+                          LNAV                                         640 (616)                                              G round speed             knot         70     90      100      120      140      160
+
+                   Circling (OCH ML )                    1200 (1141)          1450 (1391)                                    R ate of descent         (ft/min)     369     474      527      632      737      843
+                                                                                                                             FAF-MAPt 5.2%
+

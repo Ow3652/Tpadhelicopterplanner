@@ -1,0 +1,79 @@
+                                                         INSTRUMENT                       AERODROME ELEV 184 FT                                                             SUKHOTHAI / Sukhothai (VTPO)
+                                                         APPROACH                            HEIGHTS RELATED TO                                                                                          RNP RWY18
+                                                         CHART - ICAO                      THR RWY18 - ELEV 184 FT
+
+
+
+
+                                                             TABULAR DESCRIPTION
+
+                                                              RNP RWY18
+                                                               Serial           Path                                   Course        Magnetic    Distance     Turn      Altitude   Speed    VPA/        Navigation
+                                                                                        Waypoint Identifier Flyover
+                                                               Number      Descriptor                                  ° M (° T)     Variation    (NM)      Direction    (FT)       (KT)     TCH       Specification
+
+                                                                010              IF         (IAF) OPELO        -           -           +0.9         -          -        +9000        -         -        RNP APCH
+
+                                                                020             TF          (IF) UGEKO         -      215°(214.5°)     +0.9        18.2        -        +3500        -         -        RNP APCH
+
+
+
+
+                                                                010              IF         (IAF) KIMET        -           -           +0.9         -          -        +7000        -         -        RNP APCH
+
+                                                                020             TF            PIBIK            -      036°(034.8°)     +0.9        26.8        -        +7000        -         -        RNP APCH
+
+                                                                030             TF            IGEMU            -      351°(350.5°)     +0.9        15.9        -        +5200        -         -        RNP APCH
+
+                                                                040             TF          (IF) UGEKO         -      272°(271.2°)     +0.9        8.0         -        +3500        -         -        RNP APCH
+
+
+
+
+                                                                010              IF         (IAF) AKTIK        -           -           +0.9         -          -        +5200        -         -        RNP APCH
+
+                                                                020             TF          (IF) UGEKO         -      092°(091.1°)     +0.9        8.0         -        +3500        -         -        RNP APCH
+
+
+
+
+                                                                010              IF         (IF) UGEKO         -           -           +0.9         -          -        +3500        -         -        RNP APCH
+
+                                                                020             TF         (FAF) PO201         -      182°(181.1°)     +0.9        6.0         -        @2300        -         -        RNP APCH
+
+                                                                030             TF      (MAPt@THR18) PO202    Y       182°(181.1°)     +0.9        6.5         -         @234        -     -3.0 / 50    RNP APCH
+
+                                                                040             CA               -             -      182°(181.1°)     +0.9         -          -        +1700        -         -        RNP APCH
+
+                                                                050             DF          (IF) UGEKO         -           -           +0.9         -          R        +3500        -         -        RNP APCH
+
+                                                                060             HM          (IF) UGEKO        Y            -           +0.9      1 minute      R        +3500      -230        -        RNP APCH
+
+
+
+
+CHANGE: AD ELEV. THR ELEV. MAG VAR. PO202 COORDINATES.
+                                                             WAYPOINT LIST
+
+                                                             RNP RWY18
+
+
+                                                               Waypoint Identifier                           Coordinates
+
+
+                                                                        AKTIK                 17° 27' 31.99" N           099° 40' 59.98" E
+
+                                                                        IGEMU                 17° 27' 13.10" N           099° 57' 44.02" E
+
+                                                                        KIMET                 16° 49' 27.60" N           099° 44' 29.32" E
+
+                                                                        OPELO                 17° 42' 24.27" N           100° 00' 07.57" E
+
+                                                                        PIBIK                 17° 11' 30.33" N           100° 00' 27.77" E
+
+                                                                        PO201                 17° 21' 21.34" N           099° 49' 14.64" E
+
+                                                                        PO202                 17° 14' 49.85" N           099° 49' 06.69" E
+
+                                                                        UGEKO                 17° 27' 22.72" N           099° 49' 22.01" E
+

@@ -1,0 +1,78 @@
+                       INSTRUMENT AERODROME ELEV 84 FT                                                                     PHUKET / Phuket INTL (VTSP)
+                       APPROACH     HEIGHTS RELATED TO
+                       CHART - ICAO  AERODROME ELEV                                                                                    RNP y RWY27 (AR)
+
+
+
+
+                    TABULAR DESCRIPTION
+
+                    RNP y RWY27 (AR)
+
+
+                     Serial     Path       Waypoint               Course/Track   Magnetic    Distance      Arc      Altitude   Speed    VPA/           Navigation
+                                                        Flyover                                (NM)                    (FT)     (KT)            RNP
+                    Number    Descriptor   Identifier                °M(°T)      Variation              Direction                       TCH           Specification
+
+                                            BARON
+                     001          IF                       -           -           +0.4         -           -       +3000        -        -      -    RNP AR APCH
+                                             (IAF)
+                     002         TF         HK580          -      266°(265.1°)     +0.4        5.6          -       +2500        -        -     0.3   RNP AR APCH
+                     003         TF         DIVER          -      266°(265.1°)     +0.4        4.4          -        1200        -       -2.8   0.3   RNP AR APCH
+
+
+                                            FEENA
+                     001          IF                       -           -           +0.4         -           -        -4000       -        -      -    RNP AR APCH
+                                             (IAF)
+                     002         TF         HK760          -      325°(325.0°)     +0.4        5.0          -       +2500        -        -     0.3   RNP AR APCH
+                                  RF
+                     003       RHK76        DIVER          -           -           +0.4        4.4         L         1200        -       -2.8   0.3   RNP AR APCH
+                              r= 4.2 NM
+
+
+                     001          IF       MALIN(IAF)      -           -           +0.4         -           -       +3100        -        -      -    RNP AR APCH
+                     002         TF         HK572          -      207°(206.4°)     +0.4        3.0          -       +2200       -230      -     0.3   RNP AR APCH
+                                  RF
+                     003       RHK57        DIVER          -           -           +0.4        3.4         R         1200        -       -2.8   0.3   RNP AR APCH
+                              r= 3.3 NM
+
+
+                                                                                                                    -8000
+                     001          IF        PACUS          -           -           +0.4         -           -                    -        -      -    RNP AR APCH
+                                                                                                                    +5000
+                                            FEENA
+                     002         TF                        -      325°(325.0°)     +0.4        7.6          -        -4000       -        -     2.0   RNP AR APCH
+                                             (IAF)
+                     003         TF         HK760          -      325°(325.0°)     +0.4        5.0          -       +2500        -        -     0.3   RNP AR APCH
+                                  RF
+                     004       RHK76        DIVER          -           -           +0.4        4.4         L         1200        -       -2.8   0.3   RNP AR APCH
+                              r= 4.2 NM
+
+
+                     001          IF        STONE          -           -           +0.4         -           -        -4000       -        -      -    RNP AR APCH
+                     002         TF        MALIN(IAF)      -      207°(206.4°)     +0.4        10.8         -       +3100        -        -     2.0   RNP AR APCH
+                     003         TF         HK572          -      207°(206.4°)     +0.4        3.0          -       +2200       -230      -     0.3   RNP AR APCH
+                                  RF
+                     004       RHK57        DIVER                      -           +0.4        3.4         R         1200                -2.8   0.3   RNP AR APCH
+                              r= 3.3 NM
+
+
+                                            DIVER                                  +0.4
+                     001          IF                       -           -                        -           -        1200        -        -      -    RNP AR APCH
+                                             (FAF)
+                                            RWY27
+                     002         TF                       Y       266°(265.1°)     +0.4        3.6          -         134        -       -2.8   0.3   RNP AR APCH
+                                             (MAPt)
+                     003         TF         HK591          -      266°(265.1°)     +0.4        1.2          -          -         -        -     0.3   RNP AR APCH
+                     004         TF         SAMON          -      266°(265.1°)     +0.4        3.6          -          -         -        -     1.0   RNP AR APCH
+                                  RF
+                     005       RHK59        HK597          -           -           +0.4        3.6         L           -         -        -     1.0   RNP AR APCH
+                              r= 4.0 NM
+                     006         TF         BANLY          -      215°(214.1°)     +0.4        14.3         -       +4000        -        -     1.0   RNP AR APCH
+                     007         HM         BANLY         Y        45°(45.0°)      +0.4      1 minute      R        +4000        -        -      -    RNP AR APCH
+
+
+
+
+CHANGE : MAG VAR.
+

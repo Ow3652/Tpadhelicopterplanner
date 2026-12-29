@@ -1,0 +1,165 @@
+
+#OCR
+VFR EXIT AERODROME ELEV 62 FT atin boro 736.60 PRACHUAP KHIRI KHAN /
+PROCEDURE HEIGHTS RELATED TO GND: 12190 Hua Hin (VTPH)
+CHART AERODROME ELEV ATIS : 126.8 RWY16
+— ELEV, ALT AND HGT IN FEET
+X BRG ARE MAG
+VAR 0.56° W (2016)
+vr ay ANNUAL CHANGE 0.01° E
+rea
+UNL 1818 aS 4
+1003 ® GND e Lham Phak Bia
+R-020 / 27.1D HHN ae
+@ \ UNL
+13° GND
+00"
+nz
+1532 A
+VT D20 °
+ALT 11000 °
+GND :
+1460 ° 4
+@ e
+= a ® = =
+12° mee North oe (R) .
+50' ° °
+N e e
+1965 °
+@ e O/s y
+e - 5)
+2136 q e a
+1299 ba y .
+® e e
+HUA HIN : .
+1952 vot Maz Huai Sai Tai Temple ) °
+@ . \ e wo
+42° CH 80X (R) Ag
+' lal °
+40'T119 1936) HHN eece a®
+Ne e —e 1473 iy ° 725
+__f @ tao, s VT R8
+- Turn as soon as possible A | 2 @- SE POINT oa
+2264 Palm Pavilion Condo A R-110 /6.0D HHN A
+= ye VT R3 a .
+ALT-6000 e
+4965 GND e
+e
+2287 +/s
+e 1512 1027 @®) ‘| 2
+12° e ry = ie)
+' e lee)
+1371 |  +«(R)-+ Visual flight path -
+® compulsory with radio O-----+- Abeam 2 NM
+communication requirement Ban Khao Tao Town °
+A Compulsory VFR reporting point :
+A On request VFR reporting point ® .
+——- Aerodrome traffic circuit South .
+e — =
+42° Railroad (R) N x
+' TE, °
+A iss Road . =
+® Abandoned Aerodrome :
+EK {2746 fi Temple :
+<
+Fa O Town 1991 - SCALE 1 : 450000
+= 4 Buildings a °
+in = 0 5 10 KM
+. Ro
+r Parachute Jumping Area LA 012345 NM
+o) 42° = 1913 Sat Ta Kut .
+< 10' e R-170 / 25.8D HHN Za
+ON ru !
+099° 40'E 099° 50'E 100° 0O'E 100° 10°E
+
+#OCR2
+VFR EXIT               AERODROME ELEV 62 FT       atin  boro 736.60        PRACHUAP KHIRI KHAN /
+PROCEDURE            HEIGHTS RELATED TO         GND ;  121.90.    ‘                      Hua Hin (VTPH)
+CHART               AERODROME ELEV        ATIS : 126.8                           RWY16
+E  ¥     |                    |                    |      °             | b       vA
++       °                                                                                                               ELEV, ALT AND HGT IN FEET
+E   |  NOTE: Parachute Jumping Area Notified by NOTAM   |                                                           DIST IN NM
+BRG ARE MAG     4
+7                                                                                                                                   VAR 0.56° W (2016)
+re                              VT D16                                                                                       ANNUAL CHANGE 0.01° E
+Area 2                                                                       J
+;                      UNL    1818
+cS  °                GND e                                               Lham Phak Bia
+pe                                                                                    R-020/27.DHHN 9 XT 019
+13° ~
+00' —     SAS. S22 Aa |          ene   |
+Vl “AAA lt AE) eli ie GGG —“——“““};
+N               1532                                                                         7
+h                                                                 A                       ;
+&                                                                  e                       WA,
+E                                                                 °                        7A
+VT D20                                       °                        Y
+-                   ALT 11000                                      °                        Y
+i                      GND                                       :                         y)
+f                     1460                                        e               4        A
+1516          ®        ®                        Oo    e               e          7
+“1378      e                                               Ss                   °           /
+eo                     1063              North                               oe    (R)                 °                 A
+@                                                         e             7
+50' —                                                                              e               ==                  y)                         —
+e
+Ny                              1965            °                    4
+E                                           e                  e               =           7
+e         e     G>)            ZA
+E                                                                            io)
+2136                g        e      ?             7
+z                                          e@                 e        e     x             7
+1299                                          e       e                     AA
+Z               e@                                           e       e                      y,
+F                          HUA HIN                                   :      .                           Wy,
+j                                                                 °                         A
+1952                     VOR/DME       Huai Sai Tai Temple ) °                                  y)
+- “6                      113.3 MHZ                               \      ,         =                           7
+28              CH 80X                (YP @) As             y
+_                                                                      fal                °                          ZA)                         —|
+Ay a9          1936, HHN seee                          a®                          y
+e           = ©                 1473    iy    °     725                  7
+a                                                 @         ®  a        °                 7
+2428                               ——f—       —khye-*@ . Ne                              VT R8     4
+a    e                                   Turn as soon as possible ~    |                                    4           ALT 7000
+E                                          Palm Pavilion Condo ee            ©.)   ere       A               =   Al
+24              —                 C)        A R-110/60DHHN 4,
+ry                        VT R3                              e                                ——=
+2                                            ALT 600                e
+4965                                 GND                     °
+-          @
+RaSgaz                                                   (R) 2/5         /
+e                    1512                          1027              2/=            7
+42° -                                     @                                       e@                e         so)                 7
+i                                                                                                )                                          =
+“                           LEGEND                                     -                     1
+i                                                                    e
+_ 1371 4(R)- Visual flight path                         a               4
+z       ®                compulsory with radio                               O-----+- Abeam 2 NM          )
+communication requirement         Ban Khao Tao Town                            y)
+a                                                                   e
+Es                 A     Compulsory VFR reporting point                                e                              A
+7
+-                  A     On request VFR reporting point                                e                             7
+L                                                         ®        ;                      A
+——- Aerodrome traffic circuit                           South          2                                 |
+:                                                                    e   _
+hao Gn
+42° =                           Railroad                                                                NIN                  7
+20' =2136                                                                   z\3             Z|
+N -e            Road                                . =            |              =
+=                  ®     Abandoned Aerodrome                                           :                             Z
+.    S              al                                                     £                     -
+bE    2746]               Temple                                            :                     |
+<¢
+T
+——             O Town                              1991            :                   SCALE 1 : 450000
+=> oF              H Buildings                             a             °                0      5      10. KM
+Ww   a                                                     e)            Pobeobot tot bo otob toe
+r       2342   Parachute Jumping Area                              LA               0  1  2  3  4  5     NM
+- @
+Q 12°                                                          1913           Sat Ta Kut                  .
+< 10°                    1631                                           @         R-170 / 25.8D HHN
+r=    Ss                                                                                                             =
+oO   N    !   !   !   1    |   !  @,   !   !    |      Xovt    !   |   1   1    !   !   |   !   !    !   !   |   1    1   !   !   |   ly  LL  1   !   |   !   !   1    1   |   1   1   1
+099° 40'E                        099° 50'E                        100° 0O'E                         100° 10°E

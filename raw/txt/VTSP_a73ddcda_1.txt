@@ -1,0 +1,64 @@
+                              INSTRUMENT AERODROME ELEV 84 FT                                                          PHUKET / Phuket INTL (VTSP)
+                              APPROACH      HEIGHTS RELATED TO
+                              CHART - ICAO THR RWY09 - ELEV 22 FT                                                                     RNP y RWY09 (AR)
+
+
+
+                    TABULAR DESCRIPTION
+                    RNP y RWY09 (AR)
+
+
+                     Serial     Path        Waypoint               Course/Track   Magnetic    Distance      Arc      Altitude   Speed    VPA/           Navigation
+                                                         Flyover                                (NM)                    (FT)     (KT)            RNP
+                    Number    Descriptor    Identifier                °M(°T)      Variation              Direction                       TCH           Specification
+
+                     001          IF       KALIM(IAF)       -           -           +0.4         -           -        +4000       -        -      -    RNP AR APCH
+                     002         TF          HK 450         -       86°(85.1°)      +0.4        3.8          -        +4000       -        -     0.3   RNP AR APCH
+                     003         TF         SAMON           -       86°(85.1°)      +0.4        10.1         -        1000        -       -2.8   0.3   RNP AR APCH
+
+
+                     001          IF        MODON           -           -           +0.4         -           -       -10000       -        -      -    RNP AR APCH
+                     002         TF        TUNAA(IAF)       -      233°(232.2°)     +0.4        27.2         -        +3100       -        -     2.0   RNP AR APCH
+                     003          TF         HK 870         -      233°(232.1°)     +0.4        3.5          -        +3000     -200       -     0.3   RNP AR APCH
+                                  RF
+                                RHK87       SAMON           -           -           +0.4        6.7         L         1000        -       -2.8   0.3   RNP AR APCH
+                     004       r=2.6 NM
+
+
+                     001          IF       SAABA(IAF)       -           -           +0.4         -           -        +3000       -        -      -    RNP AR APCH
+                     002          TF         HK 680         -      312°(311.5°)     +0.4        3.5          -        +3000     -220       -     0.3   RNP AR APCH
+                                  RF
+                                RHK68       SAMON           -           -           +0.4        6.7         R         1000        -       -2.8   0.3   RNP AR APCH
+                     003       r=2.9 NM
+
+
+                     001          IF         SP 801         -           -           +0.4         -           -        -8000       -        -      -    RNP AR APCH
+                     002         TF        SAABA(IAF)       -      312°(311.5°)     +0.4        16.4         -        +3000       -        -     2.0   RNP AR APCH
+                     003          TF         HK 680         -      312°(311.5°)     +0.4        3.5          -        +3000     -220       -     0.3   RNP AR APCH
+                                  RF
+                                RHK68       SAMON           -           -           +0.4        6.7         R         1000        -       -2.8   0.3   RNP AR APCH
+                     004       r=2.9 NM
+
+
+                     001          IF         TUNAA          -           -           +0.4         -           -        +3100       -        -      -    RNP AR APCH
+                     002          TF         HK 870         -      233°(232.1°)     +0.4        3.5          -        +3000     -200       -     0.3   RNP AR APCH
+                                  RF
+                                RHK87       SAMON           -           -           +0.4        6.7         L         1000        -       -2.8   0.3   RNP AR APCH
+                     003       r=2.6 NM
+
+
+                     001          IF       SAMON(FAF)       -           -           +0.4         -           -        1000        -        -      -    RNP AR APCH
+                     002         TF        RWY09(MAPt)     Y        86°(85.1°)      +0.4        3.1          -         72         -       -2.8   0.3   RNP AR APCH
+                     003         TF          HK491          -       86°(85.1°)      +0.4        2.3          -          -         -        -     0.4   RNP AR APCH
+                     004          TF         HK495          -       86°(85.1°)      +0.4        2.9          -          -         -        -     1.0   RNP AR APCH
+                                  RF
+                                RHK49        HK497          -           -           +0.4        5.1         R           -         -        -     1.0   RNP AR APCH
+                     005       r=4.0 NM
+                     006         TF          GENOA          -      158°(157.8°)     +0.4        12.9         -        +4000       -        -     1.0   RNP AR APCH
+                     007         HM          GENOA         Y       315°(315.0°)     +0.4      1 minute      L         +4000       -        -      -    RNP AR APCH
+
+
+
+
+CHANGE : MAG VAR.
+

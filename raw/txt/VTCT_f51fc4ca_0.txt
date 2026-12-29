@@ -1,0 +1,163 @@
+               VAR 1° 3' W (2025)
+               ANNUAL CHANGE 0° 1' E
+
+
+
+
+                                            (209.0°T)
+                                             210°
+                                            3.0 NM
+
+
+
+
+                                  VT D41A    3034
+                                   FL 460
+                                    GND
+
+
+
+
+CHANGE: PDR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 1280 FT APP. : 120.05 , 257.8 CHIANG RAI /
+APPROACH HEIGHTS RELATED TO TWR : 118.4, 236.6 Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART -ICAO = THRRWY21-ELEV1275FT | ATIS : 127.85 RNP RWY21
+ELEV, ALT AND HGT IN FEET Sopoy, A
+DIST IN NM 4778 ne <>
+BRG ARE MAG e V
+- VAR 1° 3' W (2025) (IAF)
+20° ANNUAL CHANGE 0° 1'E PONUK
+10° (IF) ° SSH alt 10000
+N , LAREV = (299.1°7) PS o
+oh» ypen44 209.17) ALT 4500 300 Vos YW
+SP se (SDF) _ fo PF ° “fe
+© oe < 6.1 NM - / . : y.
+ae y S CT215 ~ / <0 ~ HOLDING %
+ZS ALT 2280 (209.0°T) MNM ALT 6000
+wn ae > JNM ) 1 MIN
+9 NI MAX IAS 230 KT
+41280) (FAF) "oe
+20° 4380 » _~ CT216 TEPED
+00' (209.0°T)~¥ ALT 3200/7 ALT 6000
+N Z210° 5 = |
+SN © 4453
+GSS
+Baro-VNAV not authorized below 0°C (MAPt) WS x
+/ cT214 ©
+Erie / a
+/ ~< ADNES
+ALT 10000 _ i
+- aaa —
+19° . VT D41A ane S
+50' FL 460 Ye 2
+N © 4524 GND \ 4 A /
+6900
+72.
+' as o Boe, ff 5800
+A) Saree D ¥
+(IAF) Sod %
+Oyo’ od =
+Ow MSA 25 NM
+NUMDO “p? be. ARP
+ALT 10000 sor
+19° 361g STR 52120
+40'
+N a (IAF) SCALE 1: 750000
+DUBEN 0 5 10 KM
+(IAF) ALT 10000 eee
+BENVI —_—_——_ 012345 NM ~
+4586 a ALT 10000 a
+099° 40'E 099° 50° E 100° OO'E 100° 10°E 100° 20'E
+(MAPt)
+. LNAV only (SDF) (FAF) (IF)
+MISSED APPROACH : C1214 CT215 CT216 LAREV
+No turn before MAPt. 3200
+Climb on track 210° to 3200 FT, (1925) 4500
+then turn left direct to TEPED 2280 3225
+at minimum 6000 FT and (1005) nw _4
+hold or as directed by ATC.
+SS 70° _2 0) anv ~— RDH 50 FT
+sry = We 2600 TA 11000
+AO, OCA ELEV 1275 FT
+Ee
+14 1.6 2.9 6.1 (THR RWY21)
+NM FM THR 0 1.4 3.0 5.9 12.0
+OCA/H A B Cc D NM to NEXT WPT |1.4NM) 2NM | 3NM | 4NM | 5NM FAF
+7 LNAV / VNAV 1600 (325) Altitude 1770 | 1955 | 2275 | 2590 | 2905 | 3200
+G (Height) (475) | (680) | (1000) | (1315) | (1630) | (1925)
+i LNAV 1770 (475) Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+9 :
+<x oo. Rate of Descent .
+5 Circling (OCH AAL)| 1900 (620) 3070 (1790) FAF-MAPt 5.2% ft/min | 369 | 474 | 527 | 632 | 737 | 843
+
+#OCR2
+INSTRUMENT AERODROME ELEV1280FT | app - 120.05, 257.8                                  CHIANG RAI /
+APPROACH         HEIGHTS RELATED TO        TWR : 118.4, 236.6        Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART -ICAO THRRWY21-ELEV1275FT | ATIS : 127.85                                             RNP RWY21
+—_ ELEV, ALT AND HGT IN FEET
+— DIST INNM                             ian                                           ye
+BRG ARE MAG                                                                                                      e
+— VAR 1° 3' W (2025)                                                                             (IAF) \
+20°         ANNUAL CHANGE 0° 1' E                                                                                       PONUK <2
+10'                                                                (")           °            SSH att 10000) %
+N                                              LAREV = (299.1°T)      oS               ws
+y,                     300°       UPS           g     %
+xs     544                 4      (209.1°71) ALT 4500                    ¢               Y     -
+w<                        4      210°      — __7.0NM    SF ~                @
+fe)          e                    Zz                            ;                                      Ki)
+RY        mn                (SDF)          6.1 NM _                   /        129.                                           %
+a        &             CT215    y              NN         /                       _— HOLDING          %
+ZS             ALT 2280 7% — (209.0"T)                               _—— MNM ALT 6000
+he**   a           (FAF)                    Sop.                   MAX IAS 230 KT
+20°                          43809         Zi, ~~ / C1216_// TepeD
+00"                                                                     (2090) NF > ALT 3200/7 ALT 6000
+N                | RNP APCH |               aaa    x           i
+—_—_.                                   Seis                                @ 4453
+GHSs
+| Baro-VNAV not authorized below 0°C |            (MAPt) WS S
+= in              / cT214      ©
+Erie                         /                                                               5267,
+/                         ADNES                            : 7
+y,                7 ALT 10000
+%                    é                 ry               |          —
+19°                               .            VT D41A             aaa                &
+50"                                                  FL 460             2    e                                                                                        2
+N         © 4524                  GND                        7 |                                           /
+6900
+Re
+me?         oN,              ff 5800
+Y                       ora »                 ©
+AY         Y                                 4                   S
+(IAF)         Oe R     y,                     %
+NS                             o~
+ALT 10000            -           ,             33r
+19                                             y      3161g STN                                             5212@
+N                                  © 1648                y                                        (IAF)                 SCALE 1 : 750 000
+Y                               DUBEN              ——
+Z      (IAF)                         ALT 10000                rye!               |
+7, BENVI <>       a     012345 NM ay
+ALT 10000
+450           @ 4315      j      ;                                                     “gap
+ieee il                         a                                                                 !                  Da
+099° 40' E                 099° 50' E                  100° 00' E                  100° 10'E                  100° 20' E
+(MAPt)
+.                     LNAV only                 (SDF)             (FAF)                         (IF)
+MISSED APPROACH :                      CT214                 CT215           CT216                   LAREV
+No turn before MAPt.                                                                         3200
+Climb on track 210° to 3200 FT,                                                            (1925)           |     4500
+then turn left direct to TEPED                                                   2280              /                             3225
+at minimum 6000 FT and                                                  (1005)         J       nw _—
+hold or as directed by ATC.                                                              LZ                        |
+Slo"              52h e )          “nw ~—              |       RDH 50 FT
+Ts.            a)
+“Spa ae Ze             ‘Se        |       TA 11000
+14        1.6           29                6.1          , (THR RWY21)
+NM FM THR        0         1.4           3.0                5.9                         12.0
+OCA/H    |  A    B    Cc    D    NM to NEXT WPT  14.NM  2NM | 3 NM | 4NM | 5NM | FAF
+“     LNAV / VNAV   |        1600 (325)              Altitude       1770   1955   2275   2590   2905 | 3200 |
+Bf       (Height) | (475) | (680) | (1000) | (1315) | (1630) | (1925)
+i          LNAV       |           1770 (475)             Ground Speed | knot | 70 | 90 | 100 | 120 | 140 | 160
+Q                                                      |
+= Circling (OCH AAL)   1900 (620)  |  3070 (1790) Rake of Descent | ftimin  |  369  |  474 | 527  |  632  |  737  |  843

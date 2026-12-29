@@ -1,0 +1,126 @@
+                                                                                                                                        APP : 123.4 , 240.0
+                               INSTRUMENT                      AERODROME ELEV 681 FT                                                    TWR : 122.25 , 236.6
+                                                                                                                                                                                                              KHON KAEN /
+                               APPROACH                         HEIGHTS RELATED TO                                                      GND : 121.9                                                       Khon Kaen (VTUK)
+                               CHART - ICAO                    THR RWY21 - ELEV 671 FT                                                  ATIS : 126.85
+                                                                                                                                                                                                                      VOR RWY21
+                         16°
+                         50'                                                              (IAF)                                           HOLDING
+                                            ELEV, ALT AND HGT IN FEET                                                                   MNM ALT 3400
+                          N                                                             NIVAD                                               1 MIN
+                                            DIST IN NM                             R-360 / 20.0D KKN                                    MAX IAS 230 KT                                           (IF)
+                                            BRG ARE MAG                                                                                                                                       UPVEM
+                                            VAR 0° 59' W (2025)
+                                                                                       ALT 5000                                                            °
+                                                                                                                                  17.0D KKN
+                                                                                                                  KN                                   R-0                               R-031 / 13.0D KKN
+                                            ANNUAL CHANGE 0° 1' E                                          0D K                                           23
+                                                                                                 15 .
+                                                                                                                                                   03 1      KK                              ALT 3400
+                                                                                             C                                                                  N      21
+                                                                                                                                                                           °
+                                                                        UBON
+                                         VT D63
+                                                                       RATTANA          AR          Turn initiation                                                       1           KK
+                                                                                                                                                                                        N
+                         16°              Area 2                                                  within 13.0D KKN
+                                        ALT 10000                        DAM                                                                                                        39
+                         40'              GND                               1850
+                                                                                      (IAF)
+                                                                                                                                                                               R- 0
+
+                                                                                                                         W5/Y22   AT C, D
+                          N                                                                                                                                                                                   (IAF)
+                                                (IAF)                               ALT 5000                                                                                             17.0D KKN
+                                                                                   KHON KAEN                                                      ,B                                                        ISLAR
+                                              ONUVI                                                                                                       2
+                                                                                                                                                       7.0 11°
+                                                                                                                                                              M
+                                                                                                                                                                                                       R-061 / 20.0D KKN
+                                                                                                                            R-010
+                                                                                    VOR/DME                                                  CA
+                                         R-283 / 20.0D KKN                                                                                     TA          N       VT R68
+                                                                                                                                  C
+                                                                                    114.9 MHz                                                                      FL 150                                  ALT 5000
+                                             ALT 5000
+                                                                                                                                     21 R
+                                                                                     CH96X                                                                          GND
+                                                                                                                                                                                                               DME
+                                                                                   KKN
+                                                                                                                  818                  1° -02                                                                REQUIRED
+                         16°                        17.0D KKN         W16
+                                                                                                                 (147)                        0         3         (FAF)
+                                                                                                                                                     /Y2
+                         30'                                                                                                                      W6             AKBEM                                           VT D65
+                                                                                                                                                                                                                 FL 150
+                          N                                                                                                                                  R-031 / 6.0D KKN                                     GND
+                                                                                                                774
+                                                                                                               (103)                                             ALT 2500
+                                                                                                                                                            W5                                           (IAF)
+                                                                                                                                                               /Y2
+                                             VT D75                                                                                                                2                                   KABVI
+                                            ALT 6000
+                                              GND                                                                                                                                                 R-111 / 20.0D KKN
+                                                        2264                                                                                                                                          ALT 5000
+                                                                                   10                                                                                                     N
+                         16°                     1617
+                                                                                    N
+                                                                                        M
+                                                                                                                                                                                        KK    17.0D KKN
+                         20'                                                                                                                                                         D
+                                                                                                                                                                                   .0
+                          N                                                                                                                                                    15
+                                                                                                                                                                               C
+                                                                                                 W6                                                                        R
+                                                                                                    /Y2                                                                A
+                                                                                                       3
+
+                                                3400
+
+                                                                                             17.0D KKN                                                                                     VT D76
+                         16°                                                                                                                                                              ALT 6000
+                         10'             MSA 25 NM                                                                                                                                          GND
+                          N     2050     KKN VOR                                               (IAF)
+                                                                                             VAMTA
+                                                                                        R-203 / 20.0D KKN                                                                                             SCALE 1 : 600 000
+                                       VT D30                                               ALT 5000                                                                                              0          5        10    KM
+                                        West
+                                       Area 1
+                                        UNL                                                                                                                                                       0 1 2 3 4 5               NM
+                                        GND
+                         16°
+                         00'
+                          N 102° 20' E                  102° 30' E                 102° 40' E                                     102° 50' E                                       103° 00' E                       103° 10' E
+
+                                                                                                   (MAPt)                                             (FAF)                                       (IF)
+                                                                                                   UK921                                             AKBEM                                       UPVEM
+                                MISSED APPROACH :
+                                No turn before MAPt.
+                                Climb straight ahead to 1500 FT,                    VOR/DME                                                                                                                      3400
+                                then turn left to intercept outbound                  KKN                                                                          2500
+                                R-031 KKN VOR and proceed to                                                           1100
+                                UPVEM at minimum 3400 FT and                                                                                      )                                211°
+                                                                                        211°                                                 (3.0°
+                                hold or as directed by ATC.                                                                       5.2%
+                                                                                                                                            211°                                                                     TA 11000
+                                                                                                                                                                               1300
+                                                                                                                            1100                                                                                   ELEV 671 FT
+                                                                                                                                                                                                                  (THR RWY21)
+                                                                         NM FM VOR/DME 0                0.4      1.6                                        6.0                                       13.0
+
+
+
+
+CHANGE: REVISED CHART.
+                                                                              NM FM THR                    0     1.2                                        5.6                                       12.6
+
+                                       OCA/H                   A     B         C            D              Distance (KKN)                              1.6 D            2D                3D           4D           5D           FAF
+                                                                                                                                                       1100            1225              1540       1855            2175         2500
+                                   Straight-in                                                             Altitude (Height)
+                                                                     1100 (429)                                                                        (429)           (554)             (869)     (1184)          (1504)       (1829)
+                                   Approach
+                                                                                                           Ground Speed                                 knot            70              90       100         120          140    160
+                                                                                                           Rate of Descent
+                               Circling (OCH AAL)                    1600 (919)                                                                        ft/min          369            474        527         632          737    843
+                                                                                                                5.2%
+

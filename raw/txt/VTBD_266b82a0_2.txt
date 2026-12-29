@@ -1,0 +1,52 @@
+                             13° 55' 43.75" N   100° 36' 49.65" E
+
+
+
+
+CHANGE:LOC/DME COORDINATE.
+
+#OCR
+INSTRUMENT AERODROME ELEV 9 FT BANGKOK / Don Mueang Intl (VTBD)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAQ THR RWYOS3L - ELEV 7 FT ILS or LOC z RWY03L
+FIX/POINT COORDINATES
+(IF) 8.5D IBKD 13° 48'16.25'N 100° 32'38.75"E
+LURPO
+(FAP/FAF) 5.5D IBKD 13° 50'54.83"N | 100° 34'07.60"E
+BD310
+MAPt (LOC only) ° ' " ° ' "
+aed 2.2D IBKD 13° 53'49.24"N | 100° 35' 45.38" E
+LOC/DME IBKD 13° 55'43.75"N 100° 3649.65" E
+ui
+z
+id
+[e)
+8
+3
+8
+iW
+z
+5
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 9 FT                                       BANGKOK / Don Mueang Intl (VTBD)
+APPROACH        HEIGHTS RELATED TO
+CHART -ICAQ THR RWYO3L - ELEV 7 FT                                                              ILS or LOC z RWY03L
+FIX/POINT                                  COORDINATES
+(IF)              8.5D IBKD          13° 48'16.25'N 100° 32'38.75"E
+LURPO
+(FAP/FAF)          5.5D IBKD          13° 50'54.83"N | 100° 34'07.60"E
+BD310
+MAPt (LOC only)                                       °     '         "               °     '         "
+aed            2.2D IBKD           13° 53'49.24"N | 100° 35' 45.38" E
+LOC/DME            IBKD            13° 55'43.75"N 100° 3649.65" E
+ui
+z
+id
+[e)
+8
+3
+8
+iW
+z
+5

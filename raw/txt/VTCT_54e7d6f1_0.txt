@@ -1,0 +1,169 @@
+                  ELEV, ALT AND HGT IN FEET
+                  DIST IN NM
+                  BRG ARE MAG
+                  VAR 1° 3' W (2025)
+                  ANNUAL CHANGE 0° 1' E
+
+
+
+
+                                               CT213         R-054
+                                          R-028 / 6.9D CTR
+                                             ALT 3200
+                                            (SDF)
+                                           CT212
+               VT D41A
+                FL 460
+                                       R-028 / 4.2D CTR
+                 GND                      ALT 2340
+
+
+
+                                                 °
+                                              030
+
+
+
+
+                                               R-173
+
+
+
+
+CHANGE: PDR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 1280FT | app - 120.05 , 2578 CHIANG RAI /
+APPROACH HEIGHTS RELATED TO TWR : 118.4, 236.6 Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART - ICAO AERODROME ELEV ATIS : 127.85 VOR RWY21
+ELEV, ALT AND HGT IN FEET cae
+‘ DIST IN NM BANGKOK
+BRG ARE MAG ' FIR
+VAR 1° 3' W (2025) (IF)
+/7~ ANNUAL CHANGE 0° 1'E MOVRO
+20° y75544 R-028 / 13.0D CTR
+10° yy & ALT 5100 (IAF)
+N RAS (FAF) /X ABTOG
+“ea
+rs CT213 / /\. R-054/17.0D CTR
+2 R-028 / 6.9D CTR os ALT 7000
+ALT 3200 \ wae
+4128 e”) (SDF) [\ ENGAL
+Vipaia *80 6 CT212 r S reZ\- R-070 / 13.0D CTR
+20° STAD R-028/4.2DCTRAV 2. ol ALT 7000
+00' GND “ALT 2340 Q A (239) [ put 7909
+N Vv © IN Nv
+A ws (Mew
+; r§ a3! ATS 260 4453 @
+ge (IAF)
+' Z / ALT 7000 «
+Sz / nego 7) CHIANG RAI &
+HOLDING 4 a VOR/DME ny
+19° aN 116.5 MHz e) @ 3858
+50' 5508
+N t MAX IAS 230 KT / CH en g
+; | CTR =":
+\e
+3034 Z. A
+SECURED " ~~ Sy t %,* 2
+A LN 4, 2%, /
+4 49%, 6900 7 500
+- (AF) % % J
+40° TURVI (AF) A Qo RS
+N R-218/17.0D CTR SASLO (IAF)
+ALT 7000 R-173/17.0D CTR MAGVI MSA 25 NM
+ALT 7000 R-144/17.0D CTR CTR VOR
+SCALE 1: 550000 — ALT 7000
+0 5 10 KM
+ToT 3161
+01,2 3 4 5 NM
+VA |
+099° 30' E 099° 40' E 099° 50'E 100° 00' E 100° 10'E 100° 20'E
+(MAPt) (SDF) (FAF) (IF)
+MISSED APPROACH: CT211 CT212. -CT213 MOVRO
+No turn before MAPt. 5100
+Climb straight ahead to 4000 FT, VOR/DME RON
+then turn left to intercept outbound CTR 2340 3200 (3820)
+R-144 CTR VOR and proceed to 1770 2340 | (1920) ss
+MAGVI at minimum 7000 FT (490) 1060 2028
+and hold or as directed by ATC. of (3.0°)
+/ ~~ 208° ae ee "TA 11000 |
+i ne th, 2700 | TA 11000 |
+1770 ELEV 1275 FT
+—— 5 (THR RWY21)
+DME FMVOR/DME 0 1.0 2.4 4.2 6.9 13.0
+NM FM THR 0 14 3.2 5.9 12.0
+OCA/H A B Cc D | Distance(CTR) 24D | 3D | 4D | 5D | 6D | FAF
+1770 | 1960 | 2280 | 2595 | 2910 | 3200
+a Straight-in Altitude (Height) | (499) | (680) | (1000) | (1315) | (1630) | (1920)
+cx Approach 1770 (490)
+a
+ui Ground Speed knot 70 90 | 100 | 120 | 140 | 160
+Zz
+£ |circling (OCH AL) 1900 (620) | 3070 (1790) Rate recent | ftimin | 369 | 474 | 527 | 632 | 737 | 843
+
+#OCR2
+INSTRUMENT AERODROME ELEV 1280FT | app - 120.05, 2578                                  CHIANG RAI/
+APPROACH          HEIGHTS RELATED TO        TWR : 118.4, 236.6         Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART - ICAO          AERODROME ELEV          ATIS : 127.85                                               VOR RWY21
+y                                            VIENTIANE
+!                                               FIR
+               ELEV, ALT AND HGT IN FEET?
+DIST IN NM                4                                      BANGKOK
+BRG ARE MAG                 y                     ie                             FIR
+&         VAR 1° 3' W (2025)           Z                 (IF)
+we Yn, ANNUAL CHANGE 0°1'E 7               MOVRO
+20°              544                                y          R-028 / 13.0D CTR
+10° ie      &                        “           ALT 5100                            (IAF)
+N IS                                 y     (FAF)                                              ABTOG
+R-028 / 6.9D CTR         ‘Ss S                                  ALT 7000
+ALT 3200 \       =
+4128 e”, (SDF)                                                             ENGAL
+vr pata 43896                4,CT212          EES                          —   al Hl : aoe
+20°               STAD                         R-028/4.2DCTRAV 2. ol                                 7000
+00              “GND”                           ‘ALT 2340 @/A—~ (238)           a
+N                                               7            ~       gO       YN NaN xt
+430"         anne?  95                                4453 @
+ge                       (IAF)
+'                                    Z        /                 ALT 7000                «
+Sz                                  / nego 7) CHIANG RAI            é
+HOLDING            >           VOR/DME            =
+19°                            MNM ALT 7000                                     416.5 MH              ©                                  © 3858
+50!      5508              1 MIN         y /                   ;     2       oo
+N        t       MAX IAS 230 KT     4                CH en    Y
+.                                  Z\                     CTR ="
+4s
+REQUIRED                i             4 %
+Z                                         Yo,                     /
+~% >,             6900
+°                             (IAF)            Y                                             % & yA  5800
+i                                      TURVI               y            (IAF)                                        Q D                     RY
+N                        R-218/17.0D CTR    y       SASLO                    (IAF)
+ALT 7000           “R-173117.0D CTR             MAGVI                             MSA 25 NM
+4 ALT 7000           R-144/17.0D CTR                      CTR VOR
+SCALE 1: 550 000      YY,            —_—_                 ALT 7000                    OO
+0     5    10 KM   Z
+Lbittttitits
+Y           ee
+099° 30'E            099° 40'E                  099° 50'E                  100° 00' E                  100° 10'E                 100° 20' E
+(MAPt)        (SDF) — (FAF)                       (IF)
+MISSED APPROACH:                         CT211      CT212. -CT213                 MOVRO
+No turn before MAPt.                                                                                                      5100
+Climb straight ahead to 4000 FT,            VOR/DME                                                                  RON
+then turn left to intercept outbound             CTR                       2340        3200                         (3820)
+R-144 CTR VOR and proceed to                           1770            2340 | (1920) ss
+MAGVI at minimum 7000 FT                               (490)            1060                 2028
+and hold or as directed by ATC.                                      2% 3.0)            p<
+~~ 208°               eee                                                      TA 11000
+T-+——}*              3340                  2700
+1770                                                   ELEV 1275 FT
+(THR RWY21)
+DME FMVOR/DME 0 1.0     24       4.2            6.9                                13.0
+NM FM THR        0      14       3.2           5.9                               12.0
+OCA/JH          A       B       Cc       D Distance (CTR) | 24D | 3D | 4D | 5D | 6D | FAF
+|        1770 | 1960 | 2280 | 2595 | 2910 | 3200
+F         Straight-in                 1770 (490)              Altitude (Height) | (499) | (680) | (1000) | (1315) | (1630) | (1920)
+a         Approacn                        ey            ee ee eee eee |
+ui                                                               Ground Speed     knot     70     90 | 100 | 120 | 140 | 160
+om
+£ Circling (OCH AL) 1900 (620) | 3070 (1790)    Rate recent | ftimin | 369 | 474 | 527 | 632 | 737 | 843

@@ -1,0 +1,57 @@
+                          INSTRUMENT          AERODROME ELEV 451 FT                                  ROI ET / Roi Et (VTUV)
+                          APPROACH             HEIGHTS RELATED TO
+                          CHART - ICAO           AERODROME ELEV                                                 VOR RWY36
+
+
+
+
+                                                   FIX/POINT                        COORDINATES
+
+
+                                          (IAF)
+                                                           ROT           16° 07' 00.61" N   103° 46' 19.51" E
+                                          VOR
+
+                                          (IAF)
+                                                     R-292 / 15.0D ROT   16° 12' 17.45" N   103° 31' 43.71" E
+                                         NOPIG
+
+                                          (IAF)
+                                                     R-234 / 15.0D ROT   15° 57' 57.11" N   103° 33' 52.77" E
+                                         MOSNU
+
+
+                                         UV312       R-216 / 13.0D ROT   15° 56' 19.95" N   103° 38' 33.51" E
+
+
+                                          (IAF)
+                                                     R-211 / 15.0D ROT   15° 53' 54.78" N   103° 38' 37.93" E
+                                         BIMON
+
+                                          (IAF)
+                                                     R-066 / 15.0D ROT   16° 13' 22.29" N   104° 00' 27.10" E
+                                         ATKER
+
+
+                                         UV313       R-122 / 13.0D ROT   16° 00' 15.24" N   103° 57' 52.55" E
+
+
+                                          (IAF)
+                                                     R-130 / 15.0D ROT   15° 57' 27.97" N   103° 58' 22.45" E
+                                         TEDOT
+
+                                          (IF)
+                                                     R-182 / 11.0D ROT   15° 55' 57.94" N   103° 46' 07.50" E
+                                         VEKNO
+
+                                         (FAF)
+                                                      R-182 / 4.7D ROT   16° 02' 19.31" N   103° 46' 14.37" E
+                                         UV316
+
+                                         (MAPt)       R-182 / 0.6D ROT   16° 06' 26.30" N   103° 46' 18.83" E
+
+
+
+
+CHANGE : VOR COORDINATE
+

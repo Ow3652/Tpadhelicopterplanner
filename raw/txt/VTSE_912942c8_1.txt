@@ -1,0 +1,33 @@
+                              INS TRUMEN T      AERODROME ELEV 18 FT                             CH UMPH ON / Chumphon (VTSE)
+                              APPROACH           HEIGHTS RELATED TO
+                              CHART-ICA O         AERODROME ELEV                                                     VORRWY24
+
+
+
+
+                                                      FIX/POINT                        COORDINATES
+
+                                              (IAF)
+                                                        R-043 / 20.50 CPN   10 ° 57' 52.72" N   099 ° 35' 54.90" E
+                                             OBKAN
+
+                                              (IAF)
+                                                        R-220 / 18.0D CPN   10 ° 28' 46.08" N   099 ° 10' 14.75" E
+                                             MAGMI
+
+                                              (IF)      R-059 / 14.00 CPN   10 ° 50' 03.39" N   099 ° 34' 02.29" E
+
+
+                                             (FAF)       R-059 / 6.20 CPN   10 ° 45' 56.54" N   099 ° 27' 17.59" E
+
+
+                                             (MAPt)      R-059 / 0.4D CPN   10 ° 42' 52.03" N   099 ° 22' 15.38" E
+
+
+                                              VOR             CPN           10° 42' 40.25" N    099° 21' 56.06" E
+
+
+
+
+CHANGE: VOR/DME COORDINATE.
+

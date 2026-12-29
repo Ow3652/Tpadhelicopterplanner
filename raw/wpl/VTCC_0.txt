@@ -1,0 +1,101 @@
+                                          STANDARD DEPARTURE CHART -     CHIANG MAI / Chiang Mai Intl (VTCC)
+                                          INSTRUMENT (SID) - ICAO
+                                                                                              RNAV RWY18
+
+                                                                       ADLUS2S IGUDA2S LAMUN2S VISES2S
+
+
+
+
+CHANGE: CC618 AND IGUDA WAYPOINT ADDED.
+
+#OCR
+STANDARD DEPARTURE CHART - CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (SID) - ICAO
+RNAV RWY18
+ADLUS2S IGUDA2S LAMUN2S VISES2S
+WAYPOINT LIST
+RNAV RWY18
+WAYPOINT PRONUNCIATION
+Waypoint Identifier] Pronunciation —_| Waypoint Identifier
+a
+im
+Q
+Q
+<x
+=
+Zz
+Oo
+ao
+%
+=
+<x
+Q
+D
+1)
+Q
+Z
+<x
+©
+©
+Oo
+Oo
+uw
+oO
+Zz
+<x
+xr
+Oo
+
+#OCR2
+STANDARD DEPARTURE CHART -                                                                   CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (SID) - ICAO
+RNAV RWY18
+ADLUS2S IGUDA2S LAMUN2S VISES2S
+WAYPOINT LIST
+RNAV RWY18
+Waypoint Identifier                           Coordinates                           Waypoint Identifier                           Coordinates
+DER RWY18                  18° 45' 10.94" N 098° 57' 46.26" E                     CC614                     18° 55' 40.20" N 099° 05' 10.88" E
+ADLUS                   19° 06' 10.49" N 099° 13' 19.89" E                    CC615                    19° 00' 31.28" N 099° 08' 56.55" E
+CC602                     18° 33' 08.14" N 098° 57' 44.47" E                     CC616                     18° 59' 29.43" N 098° 55' 25.46" E
+CC611                      18° 33' 07.00" N 099° 05' 06.54" E                      CC617                      18° 56' 32.81" N 098° 54' 40.34" E
+CC612                      18° 38'08.18"N 099° 05' 07.51" E                      LAMUN                      19° 05' 13.14" N 098° 40' 44.26" E
+CC613                      18° 45' 09.81" N 099° 05' 08.85" E                      VISES                       18° 58' 11.41" N 098° 34' 38.14" E
+CC618                     18° 55' 39.84" N 099° 16' 47.11" E                     IGUDA                     18° 50' 47.29" N 099° 23' 32.14" E
+WAYPOINT PRONUNCIATION
+Waypoint Identifier          Pronunciation            Waypoint Identifier         Pronunciation
+DER RWY 18                       -                             CC614                          -
+ADLUS                     ADD - LUS                       CC615                          -
+CC602                           -                             CC616                          -
+CCé11                           -                             CC617                          -
+CC612                           -                             LAMUN                     LA - MUN
+CC613                           -                             VISES                      VI- SES
+CC618                           -                             IGUDA                      |-GU-DA
+a
+im
+Q
+Q
+<x
+=
+Zz
+Oo
+ao
+%
+=
+<x
+Q
+D
+1)
+Q
+Z
+<x
+©
+©
+Oo
+Oo
+uw
+oO
+Zz
+<x
+xr
+S)

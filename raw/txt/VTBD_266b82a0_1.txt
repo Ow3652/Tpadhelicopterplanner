@@ -1,0 +1,120 @@
+                               +0.7
+
+                               +0.7
+
+                               +0.7            -
+
+                               +0.7   +1900    -
+
+
+
+                               +0.7   +1900    -
+
+
+
+                               +0.7
+
+                               +0.7
+
+                               +0.7
+
+                               +0.7   -3000
+
+                               +0.7   -3000
+
+                               +0.7   -4000
+
+                               +0.7           -230
+
+                               +0.7
+
+
+
+
+CHANGE: TABULAR DESCRIPTION.
+
+#OCR
+INSTRUMENT AERODROME ELEV 9 FT BANGKOK / Don Mueang Intl (VTBD)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAQ) = =THR RWYO3L - ELEV 7 FT ILS or LOC z RWY03L
+TABULAR DESCRIPTION
+ILS or LOC z RWYO3L
+Serial Path Course Magnetic|Distance) Tur | Altitude | Speed | VPA/ | Navigation
+Waypoint Identifier Flyover
+Number | Descriptor °M(°T) Variation} (NM) |Direction| (FT) (KT) TCH | Specification
+TRANSITION TO ILS or LOC
+WAYPOINT LIST
+isenocsmmmoe
+Peon | wwosiern worseerere|
+ed
+ed
+ee
+ie)
+fs
+nd
+S) [ose iseoteaew aemee[
+lu
+:
+<x
+i
+5
+ey
+F
+ui
+(0)
+Zz
+<x
+=
+()
+
+#OCR2
+INSTRUMENT      AERODROME ELEV 9 FT                                             BANGKOK / Don Mueang Intl (VTBD)
+APPROACH       HEIGHTS RELATED TO
+CHART -ICAOQ = =THR RWYO3L - ELEV 7 FT                                                               ILS or LOC z RWYO03L
+TABULAR DESCRIPTION
+ILS or LOC z RWYO3L
+Serial        Path                                                         Course      Magnetic Distance Tum Altitude Speed VPA/ Navigation
+Waypoint Identifier            Flyover
+Number Descriptor                                                      °M(°T)      Variation (NM) Direction (FT)       (KT)      TCH Specification
+010           IF                 (IAF) DOTLI                 -               -            +0.7         -           -       +4000 -220        -         RNAV1
+020               TF                             KAGET                                         091°(090.3°) +0.7           7.0              -                -             -220             -              RNAV1
+030               TF                             BONDU                                         050°(049.1°) —_ +0.7           7.3              -           +2300            -                -              RNAV1
+040             TF                       (IF) LURPO                       -          332°(331.4°) — +0.7         5.2            -          +1900          -              -            RNAV1
+010            IF                    (IF) LURPO                   -         029°(028.7°) +0.7          -            -        +1900         -            -           RNAV1
+TRANSITION TO ILS or LOC
+020           TF               (FAP/FAF) BD310               -         029°(028.7°) +0.7        3.0                   @1100        -            -             ILS
+030           TF       (MAPt) LOC only @ RWY03L       Y        029°(028.7°) —_ +0.7        3.3          -         @62         -       -3.0/55         ILS
+040               TF                             BD311                              Y           029°(028.7°) —_ +0.7           2.0              -                -             -200             -              RNAV1
+050          DF                   BD312                    -               -            +0.7         -          L       -3000      -200        -         RNAV1
+060          TF                    BD324                    -       270°(269.3°) —_+0.7       66         -       -3000        -           -         RNAV1
+070          TF                    BD325                    -       209°(208.7°)  +0.7       9.6         -       -4000        -           -         RNAV1
+080          TF                    GOLIV                    -        181°(180.3°) — +0.7       6.9         -       @4000 = -230        -         RNAV1
+090          HM                   GOLIV                   Y       181°(180.3°) +0.7 1 minute      R      @4000 = -230        -         RNAV1
+WAYPOINT LIST
+ILS or LOC z RWYO03L
+Waypoint Identifier                               Coordinates                                  Pronunciation
+DOTLI                  13° 38'58.09"N 100° 22' 19.70" E                 DOT-LI
+KAGET                   13° 38'55.60"N 100° 29'31.05" E                  KA - GET
+BONDU                  13° 43'43.15"N 100° 35' 10.82" E                 BON -DU
+LURPO                 13° 48'16.25"N 100° 32'38.75" E                LER-PO
+BD310                  13° 50'54.83"N 100° 34'07.60" E                     -
+RWO03L                 13° 53'49.24"N 100° 35' 45.38" E                    -
+BD311                  13° 55'34.87"N 100° 36'44.62" E                     -
+z                           BD312                 14° 01'36.32"N 100° 33'52.11"E                    -
+ie)
+7                               BD324                   14° 01'31.22"N 100° 27'07.81" E                       -
+nd
+9                               BD325                   13° 53'05.45"N 100° 22'24.62"E                       -
+im
+                               GOLIV                   13° 46'09.80"N 100° 22'22.21"E                  KO - LIP
+<
+i
+=)
+ey
+FB
+ui
+(0)
+Zz
+<
+I
+()

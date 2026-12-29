@@ -1,0 +1,53 @@
+                                INSTRUMENT     AERODROME ELEV 1280 FT                                                        CHIANG RAI /
+                                APPROACH         HEIGHTS RELATED TO                                     Mae Fah Luang-Chiang Rai Intl (VTCT)
+                                CHART - ICAO      AERODROME ELEV
+                                                                                                                                VOR RWY21
+
+
+
+
+                                                          Fix / Point                           Coordinates
+
+                                                  (IAF)
+                                                                 R-218 / 17.0D CTR   19° 43' 12.11" N      099° 42' 14.42" E
+                                                 TURVI
+
+                                                 (IAF)
+                                                                 R-173 / 17.0D CTR   19° 40' 00.97" N      099° 55' 39.51" E
+                                                SASLO
+
+                                                  (IAF)
+                                                                 R-144 / 17.0D CTR   19° 43' 15.51" N      100° 03' 50.62" E
+                                                 MAGVI
+
+                                                 (IAF)
+                                                                 R-054 / 17.0D CTR   20° 07' 18.42" N      100° 07' 18.36" E
+                                                ABTOG
+
+                                                ENGAL            R-070 / 13.0D CTR   20° 01' 33.76" N      100° 05' 53.48" E
+
+                                                 (IF)
+                                                                 R-028 / 13.0D CTR   20° 08' 31.36" N      099° 59' 17.89" E
+                                                MOVRO
+
+                                                 (FAF)
+                                                                  R-028 / 6.9D CTR   20° 03' 05.44" N      099° 56' 20.34" E
+                                                 CT213
+
+                                                 (SDF)
+                                                                  R-028 / 4.2D CTR   20° 00' 40.84" N      099° 55' 01.64" E
+                                                 CT212
+
+                                                 (MAPt)
+                                                                  R-028 / 1.0D CTR   19° 57' 49.45" N      099° 53' 28.42" E
+                                                 CT211
+
+                                                 (IAF)
+                                                                        CTR          19° 56' 55.89" N      099° 52' 59.30" E
+                                                 VOR
+
+
+
+
+CHANGE: SASLO, ABTOG, RADIAL.
+

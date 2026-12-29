@@ -1,0 +1,49 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT RANONG / Ranong (VTSR)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAO = THR RWY02 - ELEV 40 FT ILS or LOC y RWY02
+(IAF) _ 0 4a " ° aR "
+UPMIK R-140/17.0D RAN | 09° 33'39.84"N | 098° 46' 07.94" E
+SR027 R-180/15.0D RAN | 09°31'39.00"N | 098° 35'02.10"E
+SR028 R-165/15.0D RAN | 09° 32'09.78"N | 098° 38'57.87"E
+(IAF) _ ° a4" " oa4n 8
+ADLIX R-190/22.1D RAN | 09° 24'47.12"N | 098° 31' 21.66" E
+(IAF) _ ° an " ° 41 8
+SUDEX R-251/17.0D RAN | 09° 40'52.31"N | 098° 18'51.61"E
+(IF) ° ' W ° ' "
+OLBUN 12.6 D IRAN 09° 34'43.10"N | 098° 29'50.57"E
+(FAP/FAF) ° 29! " 3 a0) ;
+3R029 7.2 D IRAN 09° 39'41.14"N | 098° 32'02.49"E
+(MAPt) oat " o ay ;
+$RO2} 2.4D IRAN 09° 44'08.19"N | 098° 34'00.76"E
+SRO002 R-009 / 5.0 D RAN 09° 51'41.64"N | 098° 35'44.41"E
+IRAN 9° 47'18.28"N | 098° 35°25.01" E
+GP/DME IRAN 09° 46' 20.38"N | 098° 34'55.13"E
+(IAF) ° ' " ° ' "
+VOR RAN 09° 46' 40.71"N_ | 098° 35' 01.36" E
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT                                              RANONG / Ranong (VTSR)
+APPROACH         HEIGHTS RELATED TO
+CHART - ICAO     THR RWY02 - ELEV 40 FT                                                           ILS or LOC y RWY02
+Fix / Point                                         Coordinates
+(IAF)           _                       0 4a      "          ° yg      "
+UPMIK       R-140 / 17.0 D RAN    09° 33' 39.84" N   098° 46' 07.94" E
+SR027          R-180 / 15.0 D RAN     09° 31' 39.00" N     098° 35' 02.10" E
+SR028          R-165 / 15.0 D RAN     09° 32' 09.78" N     098° 38' 57.87" E
+(IAF)           _                       ° a4"      "          oa4n      8
+ADLIX      R-190 / 22.1 D RAN   09° 24' 47.12" N   098° 31' 21.66" E
+(IAF)           _                       ° an      "          ° 41      8
+SUDEX       R-251 / 17.0 D RAN    09° 40' 52.31" N   098° 18'51.61" E
+(IF)                                   °   '      W          °   '      "
+OLBUN        12.6 D IRAN      09° 34' 43.10" N   098° 29' 50.57" E
+(FAP/FAF)                                ° 29)      "          ° A951      0
+SRO22         7.2 D IRAN      09° 39' 41.14" N   098° 32' 02.49" E
+(MAPt)                                  o yy      "          ay      "
+SRO?         2.4 D IRAN      09° 44' 08.19" N   098° 34' 00.76" E
+SRO02          R-009 / 5.0 D RAN      09° 51' 41.64" N     098° 35' 44.41" E
+LOC                   IRAN             09° 47' 18.28" N     098° 35' 25.01" E
+GP/DME                IRAN             09° 46' 20.38" N     098° 34' 55.13" E
+(IAF)                                   °   '      "          °   '      "
+VOR                RAN            09° 46' 40.71" N    098° 35' 01.36" E

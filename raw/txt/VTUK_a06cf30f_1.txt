@@ -1,0 +1,51 @@
+                                                          INSTRUMENT      AERODROME ELEV 681 FT                                                     KHON KAEN /
+                                                          APPROACH         HEIGHTS RELATED TO                                                   Khon Kaen (VTUK)
+                                                          CHART - ICAO    THR RWY03 - ELEV 606 FT
+                                                                                                                                                     VOR RWY03
+
+
+
+
+                                                                                  Fix / Point                        Coordinates
+
+                                                                          (IAF)
+                                                                                     R-061 / 20.0D KKN   16° 38' 15.95" N   103° 05' 18.75" E
+                                                                         ISLAR
+
+                                                                          (IAF)
+                                                                                     R-111 / 20.0D KKN   16° 21' 16.12" N   103° 06' 46.71" E
+                                                                         KABVI
+
+                                                                          (IAF)
+                                                                                     R-360 / 20.0D KKN   16° 48' 19.55" N   102° 46' 59.27" E
+                                                                         NIVAD
+
+                                                                          (IAF)
+                                                                                     R-283 / 20.0D KKN   16° 32' 28.21" N   102° 26' 55.02" E
+                                                                         ONUVI
+
+                                                                          (IAF)
+                                                                                     R-203 / 20.0D KKN   16° 09' 38.08" N   102° 39' 27.17" E
+                                                                         VAMTA
+
+                                                                          (IF)
+                                                                                     R-214 / 13.0D KKN   16° 17' 18.69" N   102° 39' 52.88" E
+                                                                         KASRA
+
+                                                                         (FAF)
+                                                                                     R-214 / 5.9D KKN    16° 23' 17.96" N   102° 43' 52.79" E
+                                                                         UK803
+
+                                                                         (MAPt)
+                                                                                     R-214 / 1.0D KKN    16° 27' 20.18" N   102° 46' 39.36" E
+                                                                         UK903
+
+                                                                          (IAF)
+                                                                                            KKN          16° 28' 14.73" N   102° 47' 16.07" E
+                                                                          VOR
+
+
+
+
+CHANGE: THR RWY03 ELEV. UK903 COORDINATES. UK803 ADDED.
+

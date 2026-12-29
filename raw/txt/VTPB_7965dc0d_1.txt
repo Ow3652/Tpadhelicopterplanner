@@ -1,0 +1,37 @@
+                                         Fix / Point                      Coordinates
+
+
+                           TUVBO (IAF)       R-201 / 23.1D PCB   16 18 48.55 N   101 03 32.62 E
+
+
+                             PB001           R-201 / 20.7D PCB   16 21 03.32 N   101 04 23.70 E
+
+
+                           NISIP (IAF)       R-277 / 15.0D PCB   16 42 12.28 N   100 56 16.08 E
+
+
+                             PB003           R-212 / 13.0D PCB   16 29 22.01 N   101 04 50.36 E
+
+
+                           SABOR (IAF)       R-094 / 15.0D PCB   16 39 47.88 N   101 27 24.46 E
+
+
+                             PB004           R-153 / 13.0D PCB   16 29 01.59 N   101 18 08.36 E
+
+
+                           PADPU (IF)        R-182 / 13.0D PCB   16 27 30.73 N   101 11 26.58 E
+
+
+                           PB136 (FAF)        R-182 / 6.0D PCB   16 34 34.24 N   101 11 38.23 E
+
+
+                              MAPt            R-182 / 0.6D PCB   16 39 59.46 N   101 11 47.18 E
+
+
+                            VOR (IAF)                  PCB       16 40 33.61 N   101 11 47.89 E
+
+
+
+
+CHANGE: VOR COORDINATES.
+

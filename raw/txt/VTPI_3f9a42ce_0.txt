@@ -1,0 +1,145 @@
+MILITARY USE ONLY
+
+#OCR
+INSTRUMENT AERODROME ELEV 103 FT APP 2124.0 3250 NAKHON SAWAN/Takhli (VTPI)
+APPROACH HEIGHTS RELATED TO TWR - 13325 2415 RNAV (GNSS) RWY36
+CHART-ICAO THR RWY36 - ELEV 65 FT GND | 121.75, 2578
+ELEV, ALT, AND HGT IN FEET
+DIST IN NM
+BRG ARE MAG : 3200
+VAR 0.67°W (2017) ;
+Annual change 0.00°E A»:
+© 2 wa
+; ‘ a7 © 24007
+15° RNP APCH] e,., ' YY ~, S
+30 1624 MSA 25 NM
+N Baro-VNAV not y \ ARP
+authorized below +10°C | \
+: ]
+| /
+| /
+| / 1598
+15° | y e
+20' | [1634]e
+N 728 @
+| 1230
+e 1198
+230 3
+883 165/MEE PI360 gee °
+9823 (MAPt) °--..4%
+@ 869 “~~ Way... 1008
+. = QZ PI361 -
+‘5 663 8X © (FAF)
+N ALT 2000
+~ DALBA
+DABES ar (\F)
+(IAF) 588
+ALT 4000 ° < ALT 3200
+——~ ~——s-(091.3°T) (271.3°T) PUGUL
+O— 092" 272°—> (IAF)
+- 89NM WS & 7.0 NM
+- DAs ALT4000
+15° 7 GENS &
+. oe
+00 . ZELS 2B, POTAX
+N o z2 37 4% (IAF)
+= = % ALT 4000 SCALE 1 : 500,000
+& ( 012345678910 km
+on a Se
+. 012 34 5 NM
+100° 00' E 100° 10'E 100° 20'E 100° 30'E
+RDH 50 FT
+PI360 TA 11 000
+DALBA PI361 MAPt Missed Approach :
+IF 3200 FAF LNAV only No turn before MAPt .
+(3135) 2000 Climb on track 002° to 2000 FT,
+002° (1935) then turn right direct to IF at 3200 FT
+52 and hold or as directed by ATC.
+2%
+°(3.Q0
+o ° > a
+002 0% =
+~ ELEV 65 FT
+Ci 6.0 ——_____+___—-_ 4.8 —_—_++ 1.21 (THR RWY36)
+Ww rr cs Ss | NM FM THR
+> 12.0 6.0 12 0
+Bf oom [A] © | C1 | weller | Far [ sow | svar | on | avn [rome]
+S$ 390 (325) Altitude 2000 | 1695 | 1380 | 1065 745 480
+uy LNAV/VNAV (Height) | (1935) | (1630) | (1315) | (1000) | (680) | (415)
+ee
+c
+Q Circling Rate of descent ,
+October 2019 MILITARY USE ONLY
+
+#OCR2
+INSTRUMENT AERODROME ELEV 103 FT         APP 124.0. 325.0      NAKHON SAWAN/Takhli (VTPI)
+APPROACH     HEIGHTS RELATED TO            TWR : 133.25 oat 5                RNAV (GNSS) RWY36
+CHART-ICAO_ THR RWY36 - ELEV 65 FT           GND 1431.75 2578
+ELEV, ALT, AND HGT IN FEET
+DIST IN NM
+BRG ARE MAG                                                     3200
+VAR 0.67°W (2017)
+Annual change 0.00°E                                                          A»:
+©                                                 2      vy
+.                                                                  Ce                                 © 240077
+Li                  |RNP APCH|            ~                            2
+30'                                    860                     1624                    N\
+24                                               MSA 25 NM
+N                           Baro-VNAV not                       y                        \                          ARP
+authorized below +10°C                            \
+|                          |
+|                       /
+|                      /
+|                     /                              1598
+15°                                                                    |                   y                                   e
+20'                                                                |                                                    [1634]e
+N                                         728 @   l             1230
+@
+e                                       1198
+230 3-
+883 65) PIZ60 gg         °
+9823                           (MAPt) 9 --..%
+Ory                  1004
+7    © 869         Way   ;
+;                                                = QZ PI361                                         :
+5                                   663                     Sf © (FAF)
+N                                                                        ALT 2000
+DABES                         Pas           DAT BA
+(IAF)                       583         ALT 3200
+°    o
+ALT 4000          , a S                  oo
+—_ s091.3°T)                         (271.3°T)       PUGUL
+— 092° _>           272°—> (IAF)
+-       89NM WS   &           7.0 NM
+-             O65                  ALT’4000
+15                         "                Y 528!      @
+°                          a                       ZEan        e
+00                         .                         Z=2S3 2B POTAX
+N                         -                            z %        Ny,           (IAF)
+=                                     =              % ALT 4000              SCALE 1 : 500,000
+(              012345678910 km
+                         7            a re
+.                        012 34 5 NM
+100° 00' E                    100° 10'E                    100° 20'E                    100° 30'E
+RDH 50 FT
+|                |                                                   aiseo                                   |TA 11 000|
+DALBA                            PI361                              MAPt               Missed Approach :
+IF 3200                      FAF                           LNAV only            No turn before MAPt .
+Or)                2000                                                             Climb on track 002° to 2000 FT,
+002°       (1935)                                                      then turn right direct to IF at 3200 FT
+i eee                                              and hold or as directed by ATC.
+“<% (3.90
+002°.  y)                    °    a
+02s
+Ne ae
+1900                                    ocA OT                                                    ELEV 65 FT
+S             '                   6.0                     :               48                1124                                                        (THR RWY36)
+Ww          I                                   i                           i       i       NM FM THR
+S       12.0                             6.0                       12 0
+=            OCA/H         A   |   B   |   C   |   Dovey wer  |   FAF   |   5 NM  |  4.NM  |  3 NM  |   2NM  |  1.2 NM
+=                                    390 (325)              Altitude       2000 | 1695 | 1380 | 1065      745       480
+f        LNAV/VNAV                                       (Height) | (1935) | (1630) | (1315) | (1000) | (680) | (415)
+g           LNAV                   480 (415)             Ground Speed knot 70 90 100 120 140 160
+g          Circli                                            Rate of                 ;
+é        (OCH AAL)               1380 (1277)            FAP-MAPL (6 2%)   (ftimin) 369 474 527 632 737 843
+October 2019                           MILITARY USE ONLY

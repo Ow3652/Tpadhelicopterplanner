@@ -1,0 +1,54 @@
+                       INSTRUMENT     AERODROME ELEV 451 FT                                             ROI ET / Roi Et (VTUV)
+                       APPROACH        HEIGHTS RELATED TO
+                       CHART - ICAO   THR RWY36 - ELEV 451 FT
+                                                                                                                  RNP RWY36
+
+
+
+
+                                      WAYPOINT LIST
+                                      RNP RWY36
+
+
+                                           Waypoint Identifier               Coordinates
+
+
+                                                AGIRO            15° 51' 06.48" N   103° 51' 10.85" E
+
+                                                ANKID            15° 40' 48.67" N   103° 30' 57.40" E
+
+                                                ATNOD            15° 56' 08.67" N   103° 31' 24.04" E
+
+                                                BEPSI            15° 55' 58.22" N   103° 45' 56.13" E
+
+                                                BODUR            15° 48' 52.90" N   103° 21' 27.21" E
+
+                                                DOTUS            16° 31' 03.01" N   103° 27' 31.56" E
+
+                                                ENTEK            15° 47' 54.67" N   104° 10' 24.31" E
+
+                                                KATBU            15° 55' 48.14" N   104° 00' 28.29" E
+
+                                                RURAR            16° 19' 43.04" N   104° 14' 35.65" E
+
+                                                SEDNO            16° 17' 33.31" N   103° 17' 07.18" E
+
+                                                TEROX            15° 50' 53.58" N   103° 40' 54.75" E
+
+                                                UV301            16° 12' 09.50" N   103° 32' 05.74" E
+
+                                                UV302            16° 03' 10.05" N   103° 31' 42.32" E
+
+                                                UV303            16° 13' 45.01" N   104° 01' 17.65" E
+
+                                                UV304            16° 02' 49.48" N   104° 00' 47.58" E
+
+                                                UV305            16° 02' 19.35" N   103° 46' 13.13" E
+
+                                                UV306            16° 06' 26.14" N   103° 46' 24.15" E
+
+
+
+
+CHANGE: CHART TITLE.
+

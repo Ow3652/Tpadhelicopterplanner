@@ -1,0 +1,71 @@
+INSTRUMENT     AERODROME ELEV 815 FT                         LAMPANG / Lampang (VTCL)
+APPROACH        HEIGHTS RELATED TO
+CHART - ICAO      AERODROME ELEV                                          VOR RWY36
+
+
+
+
+                                               NO CIRCLING
+
+
+                                       177°
+
+
+
+
+                                        357°
+
+#OCR
+INSTRUMENT AERODROME ELEV 815 FT LAMPANG / Lampang (VTCL)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO AERODROME ELEV VOR RWY36
+FIX / POINT COORDINATES
+(AF) R-104 /14.0D LPN 18° 13° 31.99" N 099° 44' 29.79"E
+BIXEB ;
+R-154 /25.0D LPN 17° 54' 11.39" N 099° 41'57.78"E
+(AF) R-154/18.2D LPN 18° 00' 19.42" N 099° 38' 43.93" E
+IGNUM ,
+CL308 R-162 /13.7D LPN 18° 03' 36.47" N 099° 34' 45.94"
+IGNAX R-173 /25.0D LPN 17° 51' 43.51" N 099° 33' 39.45"E
+R-183 /18.4D LPN 17° 58' 08.36" N 099° 29' 25.55"E
+(AF) R-192/15.2D LPN 18° 01' 35.74"N 099° 27' 08.57"E
+BOVBA
+CL307 R-186 / 12.6D LPN 18° 03' 59.86" N 099° 29' 03.64" E
+(IF) R-176 / 10.0D LPN 18° 06' 36.25" N 099° 31' 08.58" E
+SASMA ;
+(FAF) o 44) " ° ary 1"
+CL 363 R-176 / 4.7D LPN 18° 11' 53.35" N 099° 30' 36.77"E
+(SDF) R-176 /2.9D LPN 18° 13' 41.28" N 099° 30' 25.93"
+CL362 7 ; ; ;
+CL 361 R-176 /0.8D LPN 18° 15' 47.20"N 099° 30' 13.29"E
+VOR/DME 18° 16' 35.86" N 099° 30' 08.42" E
+7 NO CIRCLING
+J
+
+#OCR2
+INSTRUMENT       AERODROME ELEV 815 FT                                                           LAMPANG / Lampang (VTCL)
+APPROACH            HEIGHTS RELATED TO
+CHART - ICAO          AERODROME ELEV                                                                                 VOR RWY36
+FIX / POINT                                   COORDINATES
+(AF)            R-104 / 14.0D LPN       18° 13' 31.99" N      099° 44' 29.79"E
+BIXEB                      ,                           .                         ,
+VENAG          R-154 /25.0D LPN       17° 54' 11.39"N       099° 41' 57.78" E
+(AP)             R-154 /18.2D LPN        18° 00' 19.42" N       099° 38' 43.93" E
+IGNUM                      ,                           .                         ,
+CL308           R-162 / 13.7D LPN       18° 03' 36.47" N       099° 34' 45.94" E
+IGNAX           R-173 /25.0D LPN       17° 51' 43.51" N       099° 33' 39.45" E
+MADBU          R-183 / 18.4D LPN       17° 58' 08.36" N       099° 29' 25.55"E
+(AF)            R-192 / 15.2D LPN       18° 01' 35.74" N       099° 27' 08.57" E
+BOVBA
+CL307           R-186 /12.6D LPN       18° 03' 59.86" N       099° 29' 03.64" E
+(IF)             R-176 /10.0D LPN        18° 06' 36.25" N       099° 31' 08.58" E
+SASMA                     :                           .                         :
+(FAF)                                         o aan ea ann             sam an 77
+CL363       |    R-176 /4.7D LPN        18° 11' 53.35" N      099° 30' 36.77" E
+(SDF)       |    R-176 /2.9D LPN       18° 13' 41.28" N      099° 30' 25.93" E
+CL362       |      :        ;                           ;                         ;
+(MAPt) |                                  oan ay one             oan 42 5q"
+CL361           R-176 /0.8D LPN        18° 15' 47.20"N      099° 30' 13.29" E
+VOR/DME                 LPN               18° 16' 35.86" N       099° 30' 08.42" E
+7            NO CIRCLING
+J

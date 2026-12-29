@@ -1,0 +1,35 @@
+            INSTRUMENT AERODROME ELEV 590 FT                                    BURI RAM / Buri ram (VTUO)
+            APPROACH      HEIGHTS RELATED TO
+            CHART - ICAO THR RWY04 - ELEV 590 FT                                                  VOR RWY04
+
+
+
+
+                                    FIX/POINT                     COORDINATES
+
+                            (IAF)
+                                            BRM            15° 14' 22.40" N   103° 15' 31.64" E
+                            VOR
+
+                            (IAF)
+                                      R-232 / 18.5 D BRM   15° 02' 40.15" N   103° 00' 40.02" E
+                           RAMEI
+
+                            (IAF)
+                                      R-121 / 15.0 D BRM   15° 06' 41.69" N   103° 28' 52.23" E
+                           OTBET
+
+                            (IF)
+                                      R-215 / 11.0 D BRM   15° 05' 17.27" N   103° 09' 03.46" E
+                           UNTAB
+
+                           (FAF)      R-215 / 5.2 D BRM    15° 10' 02.55" N   103° 12' 26.48" E
+
+
+                           (MAPt)     R-215 / 1.2 D BRM    15° 13' 20.79" N   103° 14' 47.67" E
+
+
+
+
+CHANGE : VOR COORDINATE.
+

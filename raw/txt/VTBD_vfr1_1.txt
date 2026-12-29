@@ -1,0 +1,72 @@
+               VFR ENTRY AND EXIT AERODROME ELEV 9 FT                                                                                                  BANGKOK/Don Mueang Intl (VTBD)
+               PROCEDURE           HEIGHTS RELATED TO                                                                                                                  RWY 03L/03R
+               FOR LIGHT AIRCRAFT   AERODROME ELEV
+               CHART
+
+
+
+
+                                                                                107°
+                         LAT LUM KAEO
+                                  ALT 1000
+                                                                               287
+                                                                              4.8 N °
+                                                                                   M
+                                                                                                                                                                                   1
+                                VT D6A
+                                 5000                                         °                                 PATHUMTHANI
+                                 GND                                      064                                               ALT 1000
+                                                                                °
+                                                                           244 M    N
+                                         10 NM                                6.5
+                                         WEST                                                              R     178°   2.6 NM
+                                             1500                                          080°
+                                             1000                                          2.3 NM
+                                                                                                               5 NM WEST
+                                                            R                                 R                   ALT 1000
+                          7°                             093°
+                                 0
+                                                                                                                                   5°
+                         02                                                              BANG
+                              2.5 7°                                                                                        3.1
+                                                                                                                                 14 NM
+                            2                            3.6 NM
+                                 NM
+                                         R                                              KHU WAT                         R
+                                                                  009°
+                                                                     3.7 N
+                                                                                         ALT 1000
+                                                                          M   R                   VT R81
+                                                                                                                                     3 NM WEST                           LAM LUK KA
+                                                                                                   6000
+                       VT D6B
+                                                                                                   GND                                   ALT 1000                            ALT 1000
+                        5000
+                        GND                          R                                                                                                                   0°
+                                                                                                                                                    VTBD               05 0°
+                                                292
+                                                     °                                                                                                                   23 NM
+                                              4.5                                                                MUEANG                                                     5
+                                                    NM                                    R                                                                               4. R
+
+                             BANG                                 KOH                                             THONG
+                                                                                        270°                                                 BKK
+                                                                  KRET                                            ALT 1000
+                           BUA THONG                                                    3.2 NM
+                                    1500                          ALT 1000
+                                    1000                                                                                                                   3 NM EAST
+                                                                                                                                                            ALT 1000
+
+                                                                                                               VT R1
+                                                                                                               3000
+                                                                                                               GND
+
+
+
+                        NOT TO SCALE
+
+
+
+
+CHANGE: PDR.
+

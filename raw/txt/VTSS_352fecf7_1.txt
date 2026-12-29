@@ -1,0 +1,30 @@
+                            INSTRUMENT       AERODROME ELEV 90 FT                             SONGKHLA / Hat Yai Intl (VTSS)
+                            APPROACH          HEIGHTS RELATED TO
+                            CHART - ICAO       AERODROME ELEV                                                         VOR a
+
+
+
+
+                                               Fix / Point                               Coordinates
+
+                                     (IAF)
+                                                       R-003 / 16.0D HTY   07° 12' 06.40" N           100° 23' 59.08" E
+                                    OLDEV
+
+                                      (IF)
+                                                       R-003 / 11.0D HTY   07° 07' 05.26" N           100° 23' 45.76" E
+                                    ATMOT
+
+                                    (FAF)
+                                                        R-003 / 4.6D HTY   07° 00' 39.80" N           100° 23' 28.71" E
+                                    SS209
+
+                                    (MAPt)
+                                                              HTY          06° 56' 02.78" N           100° 23' 16.60" E
+                                     VOR
+
+
+
+
+CHANGE : VOR COORDINATES.
+

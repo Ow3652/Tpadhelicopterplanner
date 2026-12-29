@@ -1,0 +1,104 @@
+                                              INSTRUMENT               AERODROME ELEV 59 FT                                      APP :      119.7, 134.5                      RAYONG / U-TAPAO RAYONG
+                                              APPROACH                     HEIGHTS RELATED TO                                               238.3, 273.3                           PATTAYA INTL(VTBU)
+                                              CHART - ICAO                  AERODROME ELEV                                       TWR :      118.1, 118.3
+                                                                                                                                            227.0
+                                                                                                                                                                                                               VOR RWY18
+                                                                                                                             GND            121.9, 275.8
+
+                                                                                (IAF)
+                                                                               PIWAT
+                                                                                         ..... ,c.0
+                                                                                               ·. o
+                                                                                                                                 200
+                                                                                                                                         (IF)
+                                                                                                                                      VITYA
+                                                                          R-343 / 16.0D BUT·.. �
+                                                                   t-/J       A LT4000           ·.. �
+                                                                                                                                 R-008 / 11.8D BUT
+                                                                                                                                     ALT2500
+                                                                   V                                  \40 BUT
+
+
+
+
+                                                                                                                                   ,�
+                                                                                                                                    I
+                          °
+                                                                                                                                   I
+12
+50' 1--''+--,,,£--r---+-'/                                                                                                        ,J
+ N
+                                                                                                                                   (FAF)
+                                                                                                                                   UTP1                                    MSA25 NM BUT
+                                                                                                                                 08 / 6.8
+                                                                                                                                  ALT 17
+                                                                                                                        1.9 NM
+                                                                                                                     188°
+
+
+                                                                                                                                                                                        (IAF)
+                                                                                                                                                                                       IFONE
+                                                                                                                                                                                  R-090 / 18.0D BUT
+12 °                                                                                                                                                                                  ALT4000
+40' 1-,,-'-,,r---r---r----,,........,r-+-f-7'-:::7=-:--'.,--,--?'�",                                                                                  --,- -                                   270 °
+ N
+
+
+
+
+                                                            Area2
+                                                            FL 150
+12 °                                                         GND
+                                                                                                                                                                              ELEV, ALT, AND HGT IN FEET
+30'
+ N
+                                                                                                                                                                              DIST IN NM
+                                                                                                                                                                              BRG ARE MAG
+                                                                                                                                                                              VAR 0° 38' W (2025)
+                                                                                                                                                                              ANNUAL CHANGE 0° 2' E
+                                                                     DME
+                                                                   REQUIRED                                                                                                                 SCALE 1: 500 000
+
+                                                                                                                                                                                           , ','I I rI I 1I I 1I I, I I, I
+                                                                                                                                                                                             0      5      10 KM
+                                                                                                                                                                                           1 0 1 2 3 4 5                     NM
+
+                                                                                                                                                                                           101° 20' E
+
+                                                CAUTION: Aircraft shall avoid entering VT R11
+
+
+
+                                               MISSED APPROACH:
+                                                                                                           VOR/DME                                 (SDF) (FAF)                                      (IF)
+                                               No turn before MAPt.
+                                                                                              SAMIT          BUT (MAPt)                            UTSDF UTP18                                     VITYA
+                                               Speed restricted to
+                                               MAX IAS 200 KT until after turn.                                                                                                                                 2500
+                                              Climb to intercept outbound R -182 BUT                                                              1100                    1700                                 (2441)
+
+
+
+
+CHANGE: MAG VAR. (IAF) PIWAT RADIAL FM VOR.
+                                              VOR to SAMIT . After SAMIT and ALT                                                                 (1041)                  (1641)                          /
+                                              passing 1500 FT, turn left to intercept                                                     960         \
+                                              outbound R-090 BUT VOR, then
+                                              proceed toIFONE and hold
+                                                                                                                                         (901)
+                                                                                                                                                 '\                                                            I T A 11000 I
+                                              or as directed by AT C                                                                                                                                       E LEV 59 FT
+                                                                     DME FM VOR/DME            3.6               O                1.8             4.5 4.9          6.8                               11.8 (T HR RWY18)
+                                                                                                                                       �---��-�-------�
+                                                                                               NM FM THR                           0              2.7 3.1          5.0                               10.0
+
+                                                      OCNH                     A          B           C      D                   Distance (BUT )             4.5D                  5D               6D                   FAF
+                                                                                                                                                              960                  1120           1435                  1700
+                                                                                                                                 Altitude (Height)
+                                                     Straight-in                                                                                             (901)                (1061)         (1376)                (1641)
+                                                                                          960 (901)
+                                                     Approach
+                                                                                                                                   Ground speed             knot         70        90      100       120          140        160
+
+                                                Circling (OCH AAL)            1200 (1141)            1450 (1391)                  R ate of descent        (ft/min) 369            474      527        632         737        843
+

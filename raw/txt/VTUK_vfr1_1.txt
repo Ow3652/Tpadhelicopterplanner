@@ -1,0 +1,88 @@
+                   AERODROME ELEV 681 FT
+                    HEIGHTS RELATED TO
+                      AERODROME ELEV
+
+
+
+
+                                           16° 28' 15.29" N 102° 47' 16.79" E
+
+
+
+
+CHANGE: AD ELEV.
+
+#OCR
+VFR ENTRY AERODROME ELEV 681 FT KHON KAEN /
+PROCEDURE HEIGHTS RELATED TO Khon Kaen (VTUK)
+CHART AERODROME ELEV RWY03/21
+(SOUTH)
+ARR-RWY 03/21 (From East)
+Inbound via J POINT then heading 319° to K POINT, heading 280° to L POINT, heading 280° to
+M POINT, and heading 280° to over aerodrome. Join aerodrome traffic circuit when directed by ATC.
+ARR-RWY03/21 (From South)
+Inbound via N POINT then heading 024° to O POINT, heading 054° to P POINT, heading 011° to
+D POINT, heading 312° to M POINT, and heading 280° to over aerodrome. Join aerodrome traffic
+circuit when directed by ATC.
+|
+Reporting points Landmark Ge eKN VOR
+rom Latitude Longitude
+"J" or JULIETT Point Ma Ha Sa Ra Kham R-118 / 30.0D 16° 14' 33.17" N {103° 15' 03.57" E
+University
+"M" or MIKE Point Beung Thung Sang R-112/4.1D 16° 26' 47.42" N |102° 51' 15.09" E
+Park
+"O" or OSCAR Point Ban Phai R-190/25.0D | 16° 03' 27.30" N | 102° 42' 57.50" E
+(Road Intersection)
+KHON KAEN KHON KAEN 16° 28' 15.29" N |102° 47' 16.79" E
+VOR/DME (KKN) VOR/DME Station
+>
+4
+Ww
+Q
+~¢
+Ww
+O
+Zz
+t
+x=
+o)
+
+#OCR2
+VFR ENTRY       AERODROME ELEV 681 FT                                                 KHON KAEN /
+PROCEDURE        HEIGHTS RELATED TO                                              Khon Kaen (VTUK)
+CHART                  AERODROME ELEV                                                             RWY03/21
+(SOUTH)
+ARR-RWY03/21 (From East)
+Inbound via J POINT then heading 319° to K POINT, heading 280° to L POINT, heading 280° to
+M POINT, and heading 280° to over aerodrome. Join aerodrome traffic circuit when directed by ATC.
+ARR-RWY03/21 (From South)
+Inbound via N POINT then heading 024° to O POINT, heading 054° to P POINT, heading 011° to
+D POINT, heading 312° to M POINT, and heading 280° to over aerodrome. Join aerodrome traffic
+circuit when directed by ATC.
+:                            Coordinates
+Reporting points           Landmark        Ge eKN VOR
+rom                     Latitude          Longitude
+"D" or DELTA Point          Wang Yang Weir          R-124/11.0D     16° 22'07.00"N 102° 56' 50.60" E
+"J" or JULIETT Point         Ma Ha Sa Ra Kham       R-118 / 30.0D     16° 14' 33.17" N 103° 15' 03.57" E
+University
+"K" or KILO Point             Chiang Yeun              R-102 / 18.3D     16° 24' 35.30" N 103° 05' 53.00" E
+"L" or LIMA Point             Bridge                     R-106 / 7.8D       16° 26' 13.03" N 102° 55' 04.32" E
+"M" or MIKE Point           Beung Thung Sang       R-112/4.1D       16° 26'47.42"N 102° 51'15.09"E
+Park
+"N" or NOVEMBER Point Mueang Pol               R-196/40.7D 15° 48'44.90"N 102° 36' 26.90" E
+"O" or OSCAR Point         Ban Phai                   R-190/25.0D 16° 03'27.30"N 102° 42'57.50"E
+(Road Intersection)
+"P" or PAPA Point           Khon Sak Creek          R-156 / 17.7D     16° 12'04.70"N 102° 54' 53.80" E
+KHON KAEN                KHON KAEN                    -            16° 28' 15.29" N 102° 47' 16.79" E
+VOR/DME (KKN)             VOR/DME Station
+>
+4
+Ww
+Q
+~¢
+ui
+O
+Zz
+t
+x=
+e)

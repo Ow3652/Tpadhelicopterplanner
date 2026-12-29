@@ -1,0 +1,102 @@
+CHANGE : (IAF) OPAAR RADIAL. VOR/DME ADDED.
+
+
+
+
+                                              VOR/DME
+
+
+
+                                                               251
+
+                                              NKP
+
+
+
+
+                                              17 23 17.87 N
+
+
+
+
+                                              104 38 18.05 E
+
+#OCR
+INSTRUMENT AERODROME ELEV 587 FT NAKHON PHANOM / Nakhon Phanom
+APPROACH HEIGHTS RELATED TO (vTUW)
+CHART - ICAO AERODROME ELEV VOR RWY15
+FIX/POINT COORDINATES
+(IAF)
+OpAAR —-R-251/12,0D NKP | 17 19 12.67 N 104 26 29.87 E
+(IF) ;
+yacop _°326/10.0D NKP) 17 3132.46 N 104 3219.51E
+(FAF) R-326/4.6DNKP | 17 2702.82N 104 35 33.86 E
+(MAPt) | R-326/0.3DNKP | 172332.77N 104 38 07.22 E
+VOR/DME 17 23 17.87 N 104 38 18.05 E
+a
+uw
+a
+a
+<x
+uw
+=
+Q
+ag
+fo)
+>
+|
+<
+ja}
+<x
+ag
+jag
+<
+fo)
+im
+<
+W
+oO
+Zz
+<x
+x=
+Oo
+
+#OCR2
+INSTRUMENT AERODROME ELEV 587 FT                                NAKHON PHANOM / Nakhon Phanom
+APPROACH          HEIGHTS RELATED TO                                                                            (VTUW)
+CHART - ICAO        AERODROME ELEV                                                                VOR RWY15
+FIX/POINT                           COORDINATES
+(IAF)
+OpAAR —-R-251/12,0D NKP | 17 19 12.67 N       104 26 29.87 E
+(IF)         ;
+yacop _°326/10.0D NKP) 17 3132.46 N       104 3219.51E
+(FAF)       R-326/4.6DNKP | 17 2702.82N        104 35 33.86 E
+(MAPt) | R-326/0.3DNKP | 172332.77N       104 38 07.22 E
+| VOR/DME |      NKP      |  17 23 17.87 N   |  104 38 18.05 E  |
+a
+uw
+a
+a
+<x
+uw
+=
+Q
+ag
+fo)
+>
+|
+<
+ja}
+<x
+ag
+jag
+<
+fo)
+im
+<
+W
+oO
+Zz
+<x
+x=
+Oo

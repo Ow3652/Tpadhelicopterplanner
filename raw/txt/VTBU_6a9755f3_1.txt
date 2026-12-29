@@ -1,0 +1,59 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 59 FT RAYONG / U-TAPAO RAYONG
+APPROACH HEIGHTS RELATED TO PATTAYA INTL (VTBU)
+CHART - ICAO THR RWY18 - ELEV 59 FT
+RNP RWY18
+TABULAR DESCRIPTION
+RNP RWY18
+Serial Path . , Course Magnetic] Distance] Turn | Altitude | Speed | VPA/ Navigation
+Number [Descriptor] Waypoint identiner |Flyover} yy (*) | \yariation| (NM) | Direction] (FT) | (KT) | TCH. | Specification
+BUt61 APY) resrteae) | +06 | 50 | - | eto | = |-s010| rvParch
+WAYPOINT LIST
+RNP RWY18
+VEPDA 12° 39' 50.78" N 100° 43' 39.73" E VEP-DA
+(IAF) PIWAT 12° 55' 16.58" N_ 100° 54' 56.50" E PHI-WAT
+(IAF) RUNOS 12° 58'57.17"N 101° 01' 47.64" E RU-NOS
+(IAF) UKEPA 12° 54' 11.87" N 101° 07' 58.29" E EU-KE-PA
+(IF) KIDIT 12° 51'59.80"N 101° 01' 13.26" E KI-DIT
+(FAF) BU182 12° 46' 43.76" N 101° 00' 47.25" E fe
+(MAPt) BU181 12° 41' 43.40" N 101° 00' 22.54" E fe
+BUSNO 12° 34' 10.84" N 100° 59' 45.24" E BUS-NO
+EKOBA 12° 46' 19.70" N 101° 17' 16.82" E E-KO-BA
+
+#OCR2
+INSTRUMENT      AERODROME ELEV 59 FT                                         RAYONG / U-TAPAO RAYONG
+APPROACH         HEIGHTS RELATED TO                                                 PATTAYA INTL (VTBU)
+GHART - ICAO      THR RWY18 - ELEV 59 FT
+RNP RWY18
+TABULAR DESCRIPTION
+RNP RWY18
+Serial  Path     .   ,       Course  Magnetic Distance Turn Altitude Speed VPA/  Navigation
+Number Descriptor Waypoint identifier Flyover = iy (7) Variation (NM) Direction (FT)   (KT) TCH _ Specification
+010    IF      VEPDA      -      -      +0.6    -     -   -10000 = -230    -   RNP APCH
+020    TF     PIWAT (IAF)     -   036°(035.6°)   +0.6   18.9    -    +4000 = -230    -   RNP APCH
+030    TF      KIDIT (IF)     -   119°(118.0°)   +0.6   7.0    -    +2500 = -210    -   RNP APCH
+010 |  IF  |  PIWAT (IAF)  | - |   -   | 40.6 |  -  |  -  | +4000 | -230 | - | RNP APcH
+020  |  TF  |   KIDIT (IF)   |  -  | 119°(118.0°) | +0.6 |  7.0  |  -  | +2500 | -210 |  -  | RNP APCH
+010  |  IF  |  RUNOS (IAF)  |  -  |    -    | +0.6 |  -  |  -  | +4000 | -230 |  -  | RNP APCH
+020  |  TF  |   KIDIT (IF)   |  .  | 185°(184.6°) | 40.6 |  7.0  |  -  | +2500 | -210 |  -  | RNP APCH
+010 |  IF  |  UKEPA (IAF)  | . |   -   | +06 |  -  |  .  | +4000 | -230 | - | RNP APCH
+020  |  TF  |   KIDIT (IF)   |  -  | 252°(251.6°) | +0.6 |  7.0  |  -  | +2500 | -210 |  -  | RNP APCH
+010            IF               KIDIT (IF)              -                -               +0.6           -             -          +2500          -            -         RNP APCH
+020           TF             BU182 (FAF)            -         185°(184.6°)       +0.6         5.3            -         @1700         -            -         RNP APCH
+030    TF    BU181 (MAPt)    Y   185°(184.6°)  +0.6   5.0    -   @109   -   -3.0/50 RNP APCH
+040    CF      BUSNO      Y   185°(184.6°)   +0.6   75    -    +1500 = -200    -   RNP APCH
+050    DF      EKOBA      -      -      +0.6    -     -    +4000 —- -200    -   RNP APCH
+060    HM      EKOBA      Y   250°(249.5°)   +0.6 1Minute   R   +4000 ~—--230    -   RNP APCH
+WAYPOINT LIST
+RNP RWY18
+Waypoint Identifier                     Coordinates                    Pronunciation
+VEPDA     12° 39'50.78"N 100° 43' 39.73" E    VEP-DA
+(IAF) PIWAT    12° 55' 16.58" N 100° 54' 56.50" E   PHI-WAT
+(IAF) RUNOS    12° 58'57.17"N 101° 01' 47.64" E    RU-NOS
+(IAF) UKEPA    12° 54’ 11.87"N 101° 07' 58.29" E   EU-KE-PA
+(IF) KIDIT     12° 51'59.80"N 101° 01'13.26"E    KI-DIT
+(FAF) BU182    12° 46'43.76"N 101° 00' 47.25"E     -
+(MAPt) BU181    12° 41'43.40"N 101° 00' 22.54" E     -
+BUSNO     12° 34' 10.84"N 100° 59' 45.24" E    BUS-NO
+EKOBA     12° 46'19.70"N 101° 17' 16.82" E    E-KO-BA

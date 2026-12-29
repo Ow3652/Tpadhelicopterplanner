@@ -1,0 +1,76 @@
+VFR ENTRY AND EXIT AERODROME ELEV 5 FT                                       BANGKOK/Suvarnabhumi Intl (VTBS)
+PROCEDURE           HEIGHTS RELATED TO                                             RWY 19/20L/20R 01/02L/02R
+FOR HELICOPTER       AERODROME ELEV
+CHART
+
+
+
+
+ DEPARTURE
+
+ WESTBOUND
+  -  SUAN LUANG [ALT1000] - MINBURI [ALT1000] - THEN PROCEED ON VFR ENTRY AND EXIT PROCEDURE FOR
+     HELICOPTER CHART BANGKOK/Don Mueang Intl (VTBD) RWY 21L/21R or RWY 03L/03R
+  -  SUAN LUANG [ALT1000] - KHLONG CHAN [ALT1500] - THEN PROCEED ON VFR ENTRY AND EXIT PROCEDURE
+     FOR HELICOPTER CHART BANGKOK/Don Mueang Intl (VTBD) RWY 21L/21R or RWY 03L/03R
+  -  SUAN LUANG [ALT1000] - BHUMIBOL BRIDGE [ALT1500] - THEN PROCEED ON VFR ENTRY AND EXIT
+     PROCEDURE FOR HELICOPTER CHART BANGKOK/Don Mueang Intl (VTBD) RWY 21L/21R or RWY 03L/03R
+  -  SUAN LUANG [ALT1000] - PAKNAM [ALT1000] - EKACHAI [ALT1500] - THEN PROCEED ON VFR ENTRY AND EXIT
+     PROCEDURE FOR HELICOPTER CHART BANGKOK/Don Mueang Intl (VTBD) RWY 21L/21R or RWY 03L/03R
+  -  SUAN LUANG [ALT1000] - PAKNAM [ALT1000] - BANGPU [ALT1000] - THEN PROCEED ON VFR ENTRY AND EXIT
+     PROCEDURE FOR HELICOPTER CHART BANGKOK/Don Mueang Intl (VTBD) RWY 21L/21R or RWY 03L/03R
+
+ EASTBOUND
+  -  BANG SAO THONG [ALT1000] - BANG NAM PRIAO [ALT1500] - THEN PROCEED ON VFR ENTRY AND EXIT
+     PROCEDURE FOR HELICOPTER CHART BANGKOK/Don Mueang Intl (VTBD) RWY 21L/21R or RWY 03L/03R
+  -  BANG SAO THONG [ALT1000] - BANG PAKONG [ALT1500] - THEN PROCEED ON VFR ENTRY AND EXIT
+     PROCEDURE FOR HELICOPTER CHART BANGKOK/Don Mueang Intl (VTBD) RWY 21L/21R or RWY 03L/03R
+
+ ARRIVAL
+
+ WESTBOUND
+  -  MINBURI [ALT1000] or KHLONG CHAN [ALT1500] or BHUMIBOL BRIDGE [ALT1500] or PAKNAM [ALT1000] -
+     SUAN LUANG [ALT1000]
+
+ EASTBOUND
+  -  BANG NAM PRIAO [ALT1500] or BANG PAKONG [ALT1500] - BANG SAO THONG [ALT1000]
+
+                                                                                           Coordinates
+     Reporting points                                        Radial / DME
+                                     Landmark
+                                                            from BKK VOR                               Longitude
+                                                                                   Latitude
+                          Industrial Ring Rd. Interchange
+  BHUMIBOL BRIDGE         between Bhumibol 1-2 Bridge        R-194 / 14.0D      13° 40' 03.00'' N   100° 32' 09.00'' E
+                          near Lat Pho Canal
+
+  SUAN LUANG              Rama 9th Park                      R-158 / 11.7D      13° 41' 19.00'' N   100° 39' 48.00'' E
+
+
+  KHLONG CHAN             Rajamangala National Stadium       R-170 / 8.4D       13° 45' 17.00'' N   100° 37' 14.00'' E
+
+
+                          Bangkok Eastern Outer Ring
+  MINBURI                                                    R-133 / 6.4D       13° 49' 11.00'' N   100° 40' 35.00'' E
+                          Rd. Crossing Ram Inthra Rd.
+
+                          Hin Kong Interchange,
+  HIN KONG                                                   R-030 / 35.2D      14° 24' 30.00'' N   100° 52' 40.00'' E
+                          Phahonyothin Rd.
+
+                          Preedee-Thamrong Bridge
+  AYUTTHAYA                                                  R-359 / 27.5D      14° 21' 08.00'' N   100° 34' 53.00'' E
+                          Crossing Pasak River
+
+                          Singha Beverage Co.,Ltd.
+  LAT BUA LUANG                                              R-312 / 24.5D      14° 10' 08.00'' N   100° 16' 48.00'' E
+                          Ladbualuang
+
+                          Scan Inter Solar Power Plant,
+  BANG LEN                                                   R-293 / 20.3D      14° 01' 42.00'' N   100° 16' 24.00'' E
+                          Bang Phasi, Bang len
+
+                          Motorway Bang
+  DON FAEK                Yai-Kanchanaburi Bridge            R-263 / 21.7D      13° 51' 04.00'' N   100° 13' 28.00'' E
+                          Crossing Tha Chin River 4
+

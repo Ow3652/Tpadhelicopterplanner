@@ -1,0 +1,167 @@
+                   ELEV, ALT AND HGT IN FEET
+                   DIST IN NM
+                   BRG ARE MAG
+                   VAR 0° 38' W (2025)
+                   ANNUAL CHANGE 0° 2' E
+
+
+
+
+CHANGE: MAG VAR.
+
+#OCR
+APP: 119.7 , 134.5
+INSTRUMENT = AERODROME ELEV 59 FT 238.3, 273.3 RAYONG / U-TAPAO RAYONG
+APPROACH HEIGHTS RELATED TO OND re pal PATTAYA INTL (VTBU)
+CHART - ICAO THR RWY18 - ELEV 59 FT ; wo :
+ATIS : 127.2 RNP RWY18
+bo ELEV, ALT AND HGT IN FEET >
+DIST IN NM . _ “y /$
+13° BRG ARE MAG 7 bok Pay,
+00" VAR 0° 38' W (2025) , i=) x Baro-VNAV not authurized 2500 3400
+N ANNUAL CHANGE 0° 2' E’, & F228 below +15°C 4
+5 8S 430 & ot
+: zr & sot 2000 %,
+VT D23 = Sy? cary
+ALT 6000 FT . = = RUNOS
+NE ALT 4000 MSA 25 NM
+(IAF). MAX IAS 230 KT ARP
+«! PIWAT J
+ALT 4000 Glos
+MAX IAS 230 KT. - SL
+oN © (IAF)
+v’ (1 UKEPA
+50! 7H Br x MAX IAS 230 KT
+A SO . ei ALT 2500 a . 400
+4 VT p28", 32 3 MAXIAS 210 KT RNY raat ot 7
+¢ <— FL150 . yee?
+GND: a p ;
+: (FAF) GAS SEPARATION PLANT ee eee
+VT D22 ee LC . BU182 $191 2000 FT
+FL 150 Ss : _ ALT 1700 ra y, EKOBA
+GND y VTP? & ip S --< 7 ALT 4000
+gNL B23 “ \
+12° GND . / \ /
+40' v [ | ul
+N V4 : (MAPt) \ | 7
+Uy RY) Bu181 ‘\ | 7
+aN. Z) | Ve
+y Y vTR79\" AC?) I | 7
+VEPDA _ ALT 6000 FT Eas | 7)
+ALT 10000 GND ZOH _—Sf-
+MAX IAS 230 KT Va l = =
+YNA7 Vr 7
+4 | _Busno 7 4 VT p21
+12° vr p21 F150» YA, Dire, 7 Areas SCALE 1: 500000
+30' Area2 GND : WA L150
+FL150 . GND
+N GND \ / 0 5 10 KM
+war \w-” arene
+oN ~__MISSED APPROACH 0123 4 5 NM
+\ . MAX IAS 200 KT
+AM 7> (|
+100° 50'N 101° 00'N 101° 10'N 101° 20'N
+. Ai ; : (FAF) (IF)
+LNAV only 2500
+MISSED APPROACH : BU181 on
+No turn before MAPt. /
+Speed restricted to 1700
+MAX IAS 200 KT until after turn. Jae oo
+climb on track 185° to BUSNO at or above 550 gh)
+1500 FT, After BUSNO turn left direct to ~<~_¥~ (491) oe |
+EKOBA at ALT 4000FT or above and hold TSS 5 \ go" Yj
+or as directed by ATC. Sa Y
+Yj Vhs Ws ELEV 59 FT
+14+ 3.6 —_+ 5.3 ——___4 (THR RWY 18)
+NM FM THR 0 14 5.0 10.3
+cc
+<x 41 1 . . 550 680 995 1310 1700
+> LNAV/VNAV 0 (351) Altitude (Height) (491) (621) (936) | (1251) | (1641)
+<x
+=
+O
+2 Circling Rate of descent
+<x 1200 (1141 1450 (1391 i
+z (OCH AAL) (1141) (1391) (5.2%) ft/min | 369 | 474 | 527 | 632 | 737 | 843
+
+#OCR2
+APP: 119.7, 134.5
+INSTRUMENT = AERODROME ELEV 59 FT               238.3, 273.3          RAYONG / U-TAPAO RAYONG
+APPROACH        HEIGHTS RELATED TO        OND re pal               PATTAYA INTL (VTBU)
+CHART - ICAO      THR RWY18 - ELEV 59 FT                 :      “os      .
+ATIS : 127.2                                          RNP RWY18
+=               ELEV, ALT AND HGT IN FEET     oP
+LL        zZ     DIST IN NM                              L                                                                                 2     iS
+13°            7 BRG ARE MAG           .                              bok                                                                             RF
+00° — ~~ va~ro38'w(2025)                 gs <&                Baro-VNAV not authurized      2500      3400)
+NL        7 ANNUAL CHANGE 0° 2'E                  & F228                               below +15°C                 aN
+-      ZA                         =              S54 = 2   ®                                             .           2.
+:                    x         < 1014                                                  2000 ‘,
+-      7 vr p23               =               = 3 y? cary
+z         7 ALT6000 FT                      .                      Ss =          RUNOS
+7       GND                (UAE)   7                                   ALT 4000                                                 MSA 25 NM
+i         7                            a                            /    MAX IAS 230 KT                                                      ARP
+4                            ALT 4000 ~                            Cis
+=         Z                         MAX IAS 230 KT. -                           geo
+Ez       7                                                         <                               (IAF)
+:       (ny                                         UKEPA
+12° 7      |                             NS 17g32 7         ol ALT 4000
+50! —       vA)                                                     omy,                                 pre           MAX IAS 230 KT                                                       _
+N           7                                       .                                79
+E       7                                        .                         (IF)                                                  y
+FITASSSSIAE         -       KIDIT                                  ol      et
+ZLizz          &2 ALT2500 1184                                     «400°
+E                                                    VT p28",          32 3 MAXIAS 210 KT                                          RNY raat  ot           7
+}      <+— FL150 .                                                     yee?
+=                                    a                  GND                     FEAF                      BAN MAP TA PHUT                 we          Ww        [2355]
+=                        RC                                         :                   (     )       e         GAS SEPARATION PLANT                         Bi
+VT D22       oe        Zz                              .                 BU182       1191              2000 FT
+-      FL150 8 OS 7                          .      _ | ALT 1700                     GND                  7 EKOBA
+=         GND            yA             VTP7                     & ip S                             -—¥                       7. ALT 4000
+UNL                   Soe                       7          \                              ~~
+42° ~                       7         GND              ve                /          \           /
+40' —                    7         v                                 [           |       ul                       —_—
+N _                             Zz                               :       (MAPt)               \              |       7
+Z                        ji:                               SY) Bu181                \          | 7
+LLS LS    Y,                          l         7
+7/7   LOTS LAAN,    '            |    he
+i                                                      VT R79
+BERD!                                      ALT 6000 we) Ee i 5                               |        7)
+— ALT 710000                                          GND % ge                                —+
+MAX IAS 230 KT                                                      /        = *                                      4              aa
+E                   Yeig WIL LTL GOEL LTTZ
+-                                  AWA 7    I   .              7
+z                                   , Ay     | BuUsNo         /
+VT D26                VA           ALT 1500           7             VT p21
+42° 7                 VT D21               FL150_»  y  LIV   @,,0 IAS D00KT| 7             iateas            7 SCALE 1: 500000
+30: —            Area2            GND         J           :        WA           L150                                =
+L150                                  7 \       .       7                  GND            7
+N _                  GND                                Ay              F                                           “, 0         5        10 KM
+NL 7%                                        plitdrdtite
+L            TY |  ~<-          Z7Irrrtt
+i        ae A  MISSED APPROACH   7012345 NM
+oil    |    fot tot    |    |e ee |    |    ] MAD |    |e ee |    |    ot tot    |    |e |   4   |    |e ee |    |    oto
+100° 50'N                 101° 00'N                 101° 10'N                 101° 20'N
+: Ai                  7         ;                                                              (FAF)              (IF)
+LNAV only                                             2500
+MISSED APPROACH :                                  BU181                      Gaet)
+No turn before MAPt.                                                                                                    /
+Speed restricted to                                                                                                1700
+MAX IAS 200 KT until after turn.                                                                                (1041) 198°
+climb on track 185° to BUSNO at or above                                                  550         eh)    Z
+1500 FT, After BUSNO turn left direct to                      ~<~_¥~                    (491)  oe    l
+EKOBA at ALT 4000FT or above and hold                              ~TS5         \ ZA       Uf
+or as directed by ATC.                                                                 Sa                        Y
+Uj          Wh                 LL)       ELEV 59 FT
+(THR RWY18)
+b14—+—— 3.6 ——_+—__ 5.3 —_
+NM FM THR             )        14             5.0                   103
+a
+<x                                 41      1                 .        .         550      680      995      1310     1700
+>      LNAV/VNAV                  0 (351)               Altitude (Height)     (491)     (621)     (936)    (1251) | (1641)
+Re
+=
+O
+2          Circlin                                                Rate of descent
+t        (OCH AAL)       1200 (1141) | 1450 (1391)          (5.2%)           ft/min | 369 | 474 | 527 | 632 | 737 | 843
+a                                                                                .

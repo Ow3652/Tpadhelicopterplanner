@@ -1,0 +1,84 @@
+                              INSTRUMENT       AERODROME ELEV 90 FT                             SONGKHLA / Hat Yai Intl (VTSS)
+                              APPROACH          HEIGHTS RELATED TO
+                              CHART - ICAO     THR RWY26 - ELEV 58 FT                                             VOR RWY26
+
+
+
+
+                                                 Fix / Point                               Coordinates
+
+                                       (IAF)
+                                                         R-307 / 16.0D HTY   07° 05' 44.68" N           100° 10' 26.50" E
+                                      ESBIG
+
+                                       (IAF)
+                                                         R-331 / 16.0D HTY   07° 10' 01.79" N           100° 15' 20.13" E
+                                      UGOMI
+
+                                      (IAF)
+                                                         R-345 / 16.0D HTY   07° 11' 33.24" N           100° 19' 02.01" E
+                                     UBDOG
+
+                                       (IAF)
+                                                         R-003 / 16.0D HTY   07° 12' 06.40" N           100° 23' 59.08" E
+                                      OLDEV
+
+                                      (IAF)
+                                                         R-015 / 16.0D HTY   07° 11' 33.58" N           100° 27' 29.68" E
+                                     MOSPO
+
+                                     MANAN               R-040 / 14.0D HTY   07° 06' 52.90" N           100° 32' 15.17" E
+
+                                       (IAF)
+                                                         R-179 / 16.0D HTY   06° 39' 58.28" N           100° 23' 32.72" E
+                                      RUXUB
+
+                                       (IAF)
+                                                         R-124 / 16.0D HTY   06° 47' 01.10" N           100° 36' 35.09" E
+                                      ENTAM
+
+                                       (IAF)
+                                                         R-112 / 16.0D HTY   06° 50' 05.31" N           100° 38' 12.95" E
+                                      MERIV
+
+                                       (IAF)
+                                                         R-101 / 18.5D HTY   06° 52' 33.56" N           100° 41' 31.05" E
+                                      PIMUV
+
+                                       (IF)
+                                                         R-086 / 12.0D HTY   06° 56' 55.46" N           100° 35' 18.78" E
+                                      UPVEK
+
+                                      SS208               R-086 / 8.8D HTY   06° 56' 41.42" N           100° 32' 05.99" E
+
+                                      (FAF)
+                                                          R-086 / 5.6D HTY   06° 56' 27.33" N           100° 28' 52.72" E
+                                      SS207
+
+                                      (MAPt)
+                                                          R-086 / 1.2D HTY   06° 56' 07.99" N           100° 24' 28.12" E
+                                      SS206
+
+                                       (IAF)
+                                                               HTY           06°
+                                                                             06° 56'
+                                                                                 56' 02.78"
+                                                                                     02.75" N          100°
+                                                                                                       100° 23'
+                                                                                                       100° 23' 16.60"
+                                                                                                                16.47"
+                                                                                                                16.60" E
+
+
+
+
+   CHANGE:
+        VORVOR
+               COORDINATES.
+                                       VOR
+
+
+
+
+CHANGE:     COORDINATES.
+

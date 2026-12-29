@@ -1,0 +1,151 @@
+                      INSTRUMENT                AERODROME ELEV 540 FT                                                                 APP : 120.1
+                                                                                                                                                                                                                                                       PHRAE / Phrae (VTCP)
+                      APPROACH                   HEIGHTS RELATEDTO                                                                    TWR : 118.6, 236.6
+                      CHART - ICAO              THR RWY01 - ELEV 540 FT                                                               ATIS : 126.45
+                                                                                                                                                                                                                                                                            RNP RWY01
+
+                                                                                                                                                                                                                                                                      4295
+                                                                                                                                                                                                                                                       SUNGO
+                         ELEV, ALT AND HGT IN FEET                                                                                                                                                                                                    ALT 10000
+                                                                                                                                                                                                                          (185.6° T)
+18°                      DIST IN NM
+                                                                                                                                                                                                                                             7.0 NM
+                                                                           3520
+                                                                                                                                              Missed Approach                                                                      187°
+                                                                                                                                                                                                                                                               3447
+20'                      BRG ARE MAG
+                         VAR 1.1° W (2022)                                                                                                    MAX IAS 200 KT                        R2
+ N                                                                         OTBAD                                                                                                      02
+                         ANNUAL CHANGE 0.05° W                                                                                                                                          /W                                                                                    4215
+                                                                          ALT 8000                                                                                                        25                                                      CP116
+                                                                                                                                                                                                                                                           5669
+                                                                                                                  M
+                                                                                                                                                                                                                                                 ALT 10000
+                                                                                                            N                                                                          1                                                                      5348
+                                                                                                                                                                                        0
+                                                                                                                                                                            738
+
+
+                                                                               (174.5° T)
+                                                                                                       0
+                         1919
+
+                                                                6.6 NM
+                                                                     176°
+                                                                                                    1                                                                                       N
+                                                                                                                                                                                             M                                                                                       3496
+
+
+                                                                                                                                                                                                             (185.6° T)            13.0 NM
+                                                                                                                      W1
+18°                                                                                                                     5              631                                                                            187°                                                           2198
+10'                                                                                                                                    (91)
+                                                                                                                  2067
+ N                                                     CP114                                                                                       (MAPt)
+                                 3514
+                                                      ALT 8000                                                                                     CP111                                                                                                                             1850
+                                                                                                                                                    731                                                                                  4072
+
+
+                                                                                       (174.5° T)
+                                                                                                                  2018                            (191)
+
+                                                                     10.0 NM
+                                                                           176°                                              (005.5° T)            (SDF)
+                                                                                                                                                                                                                                                               2182
+                                                                                                                               007°                CP112                                                                           CP115
+                                                                         1939
+                                                                                                                              3.8 NM
+                                                                                                                   (FAF)                          ALT 1800                                                                        ALT 7000
+                                                                                                                   CP113                          (005.5° T) 3117
+                                                                                                                                                                                                                                                                              1260
+18°                                                                                                    1850                                                                                                                                           4091
+                                                                                                                  ALT 2500                           007°                       2985
+
+                                                                                                                                                                                                (185.6° T)
+00'
+                                                                                                                                                                                                                     10.2 NM
+                                                                                                                                                   2.2 NM
+                                                                                                                                                                                                         187°
+                                                                         2569
+ N                                                         (IAF)                                                            (0                1266                           3409
+                                                                                                       (1                     35
+                                                         ANUMO                                           25                  0 .5°                                               4806                                                                  2985
+                                                                                                        1 .5°
+                                                                                                        2       T)       8.5 37° T)    (IF)
+                                                         ALT 6000                                   7.0 7°                   NM
+                                               2106
+                                                                                                       NM                            SENOW                                                                                                                                    1362
+                                                                                            2228                                     ALT 5000
+                                1365                                                                                             MAX IAS 200 KT
+                                                                                                                                       (3                                           )
+                                                                                                       30                                05
+                                                                                                                                        3 .5°                                 6.5
+                                                                                                                                                                                 °T                                         AIZAK
+                                                          HOLDING                                        7°                                                                (24 8°
+                                                                                                                                     9.0 07° T)                               24 M
+17°                                                     MNM ALT 5000                                                                    NM                                         N            2123                                                                                        797
+                                                            1 MIN                                                                                                              9.3
+50'
+ N
+                                                        MAX IAS 200 KT                                                                                        (IAF)                                                                                                    SIRIKIT
+                                        1240                                                                                                                 PIPID                                                                                                      DAM
+
+                                                             1466
+                                                                                                                                                            ALT 6000                                                                                   1831
+
+
+
+                                                                                                                                                                                                                                                       W40
+                                                                    2884
+
+
+                                                                                                                                                  11.1 NM   (355.0° T)
+                                                                                                                                                        356°
+                                                                                                                     1781                                                                                                                                                             15
+                                                                                                                                                                                                                                                                                     W
+
+17°
+40'                     5000
+ N                                     6800                                                     2208
+                                                                                                                                                                                                                                                                     2323
+                                                                                                                                IDKOR                                                                                     1693                                2848
+
+                                                            RNP APCH
+                                                                                                                               ALT 7000                                                                                                SCALE 1 : 600 000
+                                                                                                                                                                                                                                 0                     5      10KM
+                          MSA 25 NM                                                                                                              Y34            W22
+                            ARP                                                                                                                                                                                                  0 1 2 3 4 5                      NM            1880
+
+
+                                         099° 50' E                                         100° 00' E                                     100° 10' E                                       100° 20' E                                                               100° 30' E
+                                             (IF)                                                       (FAF) (SDF)                                 (MAPt)
+                                           SENOW                                                        CP113 CP112                                 CP111                                               MISSED APPROACH :
+                                       5000                                                                                                                                                             No turn before MAPt.
+                                                                                               2500                                                                                                     Speed restricted to
+                                                                                                                                                                                                        MAX IAS 200 KT until after turn.
+                                                               037°                                               1800                                                                                  Climb on track 007° to 2500 FT,
+                                                                                                                                                                                                        then turn left direct to SENOW at
+                        RDH 50 FT                                                                                    007         5.2
+                                                                                                                                    %                                                                   minimum 5000 FT and hold or
+                                                                                                                        °        007 (3.0°)                                 °
+                         TA 11000                                                                                                    °                                   007                            as directed by ATC.
+                                                                    2000
+                       ELEV 540 FT                                                                                    1700
+                                                                                                                                          OCA
+                       (THR RWY01)                                                                                     2.2
+                                                                    8.5                                                              2.5          1.3
+                                                14.5                                                          6.0              3.8         1.3              0                              NM FM THR
+
+
+
+
+CHANGE : ATIS FREQ.
+                           OCA/H                        A                      B                              C              NM to NEXT WPT                               FAF              5 NM                               4 NM                         3 NM       2 NM           1.3NM
+
+                                                                                                                             Altitude (Height)
+                            LNAV                               1000 (460)
+                                                                                                                               Ground Speed                               knot              70                              90                        100     120            140        160
+                                                                                                                             Rate of Descent
+                      Circling (OCH AAL)                      1700 (1160)                                                         5.2%                                    ft/min            369                       474                             527     632            737        843
+

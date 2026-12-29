@@ -1,0 +1,176 @@
+                                                            R-054
+
+
+
+
+                               173°
+
+
+                      353°
+
+                    1693
+                    (413)
+
+
+
+
+                                      173°
+
+
+
+
+                       (IF)                  R-173
+                   OMGEN
+               R-212 / 16.6D CTR
+                   ALT 6000
+
+
+
+                       (IAF)
+                      INTUP                          173°
+                 R-173 / 21.0D CTR
+                     ALT 8000
+                                             353°
+
+
+
+
+CHANGE: PDR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 1280FT | app ; 120.05, 2578 CHIANG RAI /
+APPROACH HEIGHTS RELATED TO TWR : 118.4, 236.6 Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART - ICAO AERODROME ELEV ATIS : 127.85 VOR RWY03
+{5544
+20° ox
+10' YS ELEV, ALT AND HGT IN FEET (IAF)
+N AY nom DIST IN NM IBANA
+y/ “ee BRG ARE MAG R-054 / 21.0D CTR
+y, VAR 1° 3' W (2025) ALT 8000
+7. ANNUAL CHANGE 0° 1'E
+A yo
+8 41289 / \
+4380 [0
+20° 6900 | ° 223 / \ ©
+00 A 5800 % 2% / \ °
+N g Bee, (IAF) 3
+¥ @ BZe ALT 8000 a
+Sy eo 8 O
+rent RAS CHIANG RAI @
+CTR VOR VOR/DME
+1693 A
+; (413) te 116.5 MHz
+Gara (FAF) & (149) CH 112X
+19° R-212/7.8D CTR =\, o—e e
+50' 5508 ALT 3600 ar i
+N * VT D41A Zu
+’ FL 460
+HOLDING —__—s-: GND & é
+PT awl 6000 & SI 3034 DME
+MAXIAS 230KT Vy % DOVIT REQUIRED
+i” a R-173/17.0D CTR ,
+J WZ
+19° R-212/ 16.6D CTR _/ ALT 8000 4%”
+40' (IAF) ° ALT 6000 % 7%,
+N PATGU a ; 45%,
+R-218 / 26.0D CTR\27 > % &
+ALT 8000 wes 2, >
+x° Ave) 222A
+INTUP x 2 8 NOKUS
+R-173/21.0D CTR @ Bee R-144 / 21.00 CTR
+ALT 8000 S181 oy Bg ALT 8000
+A aa s SCALE 1: 550 000
+49° hs ty) 5 10 KM
+30' ae oo
+N 012 3°4 5 NM
+VA)
+099° 30' E 099° 40' E 099° 50' E 100° 00' E 100° 10'E 100° 20' E
+(IF) (FAF) (MAPt)
+OMGEN CT032 CT031 Neon ro mage "
+6000 ° turn e ore t.
+——— Climb straight ahead to 3200 FT,
+(4720) 3600 VOR/DME then turn right to intercept outbound
+bh (2320) 1840 CTR R-144 CTR VOR and proceed to
+0320 (560) NOKUS at minimum 8000 FT
+Nap 52% (3.9 and hold or as directed by ATC.
+03907? B2_e—-
+TA 11000 ay 7
+3300 1840
+ELEV 1280 FT
+(THR RWY03)
+16.6 7.8 2.2 0.60 DMEFM VOR/DME
+16.0 7.2 1.6 0 NMFMTHR
+OCA/JH A B Cc D Distance (CTR) | FAF | 7D | 6D | 5D | 4D | 3D |22D
+a Altitude (Height) 3600 | 3350 | 3035 | 2720 | 2405 | 2090 | 1840
+a Straight-in 1840 (560) 9™) | (2320) | (2070) | (1755) | (1440) | (1125)| (810) | (560)
+a roac
+ti PP Ground Speed knot 70 90 100 | 120 | 140 | 160
+Zz
+¥ [Circling (OCH AAL)| 1900 (620) | 3070 (1790) Rate Cent ftmin | 369 | 474 | 527 | 632 | 737 | 843
+
+#OCR2
+INSTRUMENT AERODROME ELEV 1280FT | app ; 120.05, 2578                                   CHIANG RAI /
+APPROACH         HEIGHTS RELATED TO        TWR : 118.4, 236.6         Mae Fah Luang-Chiang Rai Intl (VTCT)
+CHART - ICAO         AERODROME ELEV           ATIS : 127.85                                               VOR RWY03
+S     544
+2° SO ee
+10 —¢          Ge ELEV, ALT AND HGT IN FEET                                                                            (IAF)
+N ae       nom      DIST IN NM                                                                                  IBANA
+-        “ee         BRG ARE MAG                                                                                  R-054 / 21.0D CTR
+y,                VAR 1° 3' W (2025)                                                                                     ALT 8000
+ANNUAL CHANGE 0° 1'E
+,                           A                  yo
+S                          41286                      /            \
+7          4380                                                                            ns
+20°          6900   !               (                   2233       /                     ®
+00              A 5800                              % 2% /                 \                      °
+N     s              BEE        (AF)        2
+Ug                                      @ BZo                     ALT 8000                     a
+|                                            AS s                         .                     ©
+| ence                            AAs                  CHIANG RAI                   Oo
+        CTR VOR                                10694                                 VOR/DME                        *
+re                         (413)         a                 116.5 MHz
+Gara                Ar)             aay   (149)                   CH 112X
+49°                                   R-212/7.8D CTR              =\                     =                                           e
+50'              5508                       ALT 3600                    ar                                                                   i
+N              *        VT D41A                      Zu
+’             FL 460
+HOLDING —-—- GND           &         é
+PT awl 6000                      & SI         3034                                                                  DME
+MAX IAS 230 KT    W                 coy                                    DOVIT                                  REQUIRED
+i”                     a                  R-173/17.0D CTR                ,
+J                               WZ
+°                             R-212/16.6D CTR        / ALT 8000           %, Wo
+oy                                         :             ALT 6000                                                 % 74%
+N             PATGU                a               ;                                                      45%,
+R-218 / 26.0D CTR  a   4            7                                                            a om   S
+ALT 8000      wes                                                                                 2, >
+Ken             :          AIF)                  235            (IAF)
+INTUP                  x 2 8          NOKUS
+R-173/21.0D CTR @          Bee         R-144 / 21.00 CTR
+ALT 8000         S161 no BAe             ALT 8000
+A             aa s                            SCALE 1: 550 000
+40                   © 4648                                                                   1 bit 1 ut i M
+N                                                                                                              012 3°4 5 NM
+099° 30' E                  099° 40' E                   099° 50' E                   100° 00' E                   100° 10'E             100° 20' E
+(IF)                     (FAF)                 (MAPt)                                       .
+OMGEN                 CT032                CT031               Ne Rn .
+6000                                                                                       ° turn   e ore       t.
+———                                                                                  Climb straight ahead to 3200 FT,
+4720                        3600                               VOR/DME        then turn right to intercept outbound
+bh          (2320)                1840           CTR                 R-144 CTR VOR and proceed to
+0320                         (560)                              NOKUS at minimum 8000 FT
+5.2%                                         and hold or as directed by ATC.
+TA 11000                               —~4 ae
+3300                    1840
+ELEV 1280 FT
+(THR RWY03)
+16.6                            7.8                    2.2 0.60 DMEFM VOR/DME
+16.0                          7.2                   1.6 0 NMFMTHR
+OCA/H           A   |    B       Cc   |    D      Distance (CTR) | FAF | 7D  |  6D  |  5D | 4D | 3D }22D
+          ;                                         |  Altitude (Height)   3600 | 3350 | 3035 | 2720 | 2405 | 2090 | 1840
+a         Straight-in                 1840 (560)                          9™) | (2320) | (2070) | (1755) (1440) | (1125)| (810) | (560)
+a         Approacn                        :    ‘
+ui                                                              Ground Speed     knot     70     90  |  100 | 120  |  140 | 160
+Zz                                                                                                                            +
+¥ Circling (OCH AAL)| 1900 (620) | 3070 (1790)    Rate Cent    ftimin | 369 | 474  |  527 | 632  |  737 | 843

@@ -1,0 +1,142 @@
+           VAR 0° 27' W (2025)
+                             0° 2' E
+
+
+
+
+MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 20 FT APP : 123.35 , 240.0 SURAT THANI/ Surat Thani (VTSB)
+APPROACH HEIGHTS RELATED TO ON. love ove 39
+CHART - ICAO THR RWY22 - ELEV 18 FT ATIS | 125.98 soe stall
+oo ’ ELEV, ALT, ANDHGTIN FEET °
+e ©) DISTINNM :
+= 2100 S/ BRG ARE MAG =
+: o &/ VAR 0° 27' W (2025) .
+oo: Pe . ANNUAL CHANGE 0°2'E
+N e : §
+Baro-VNAV not authorized > GUPES = ~
+Ze below +15°C - (AF) MNM ALT 3000 -
+¥ * ALT5000 ae :
+- . MAXIAS 230 KT — MAX IAS 230 KT .
+2352 . BEVLA : :
+° ; (IAF) . =
+. ALT 5000 : :
+D> MAX IAS 230 KT 6al- GULNA
+09° | 2356 \2YS . = Z25 2 EY 3000
+20 A, . Zoro, \~ 3 MAX IAS 230 KT Ay.
+N . . Zig ys wv 9 \
+. . Yy, s RN
+a wy , oe i) BAVOR ee
+2785 . s9 . . é (IAF). *
+° an : = 7ONM ALT 5000
+y . ee , © MAX IAS 230 KT
+. . : NG vx 2 San s .
+ry - 7 SEAPY aa ELNON
+os: . » PP s 4: (IAF)
+3077 - §$B201 ° vas ALT 2200 7 . ALT 5000
+10° ° } ; a / ;
+N RNP APCH meray . 7 “MAX IAS 230 KT
+= /
+2 174 7 :
+x. 7X (156) 7 :
+ges Yoo eo oe iV :
+Missed Approach 7 ° . 7°, > Ss (7)
+. : . 7 : . ie) S
+MAX IAS 200KT \_ 7%. ry, . : ~FS \
+_ g 7 a : Ora iS 270
+09° : 7. mo . SO
+00" 4 : <> GOVDA JW: $s ES
+N SCALE 1: 500 000 > a a Ven: L 82900 &
+0 5 10 KM [ix SLs y .!
+10123465 NM : B\ \Aa\ > *. | MSA 25 NM ARP
+® 2093 : : . - : a 3576
+098° 50' E 099° 00' E 099° 10'E 099° 20'E 099° 30'E
+MISSED APPROACH: ve SB202 GULNA
+No turn before MAPt . LNAV only FAF IF — 3000
+Speed restricted to 2200 (2982)
+MAX IAS 200 KT until after turn. (2182) ia
+Climb on track 225° to 1200 FT, 0°) a 225° RDH 50 FT
+then turn left direct to GOVDA. Continue ave oo) ee
+to ELNON then GULNA at 3000 FT we ye TA 11000
+and hold or as directed by ATC. > an eee
+y 225° FI OCA 800 ELEV 18 FT
+1.1 5.6 5.3
+NM FM THR 0 11 6.7 12.0 (THR RWY22)
+OCA/H A B Cc D NM to NEXT WPT |1.1 NM} 2NM | 3NM | 4NM | 5NM | 6NM | FAF
+<
+s 350 (332 420 | 700 | 1015 | 1330 | 1650 | 1965 | 2200
+Q LNAV / VNAV (332) Altitude (Height) | (4g) | (682) | (997) | (1312) | (1632) | (1947) | (2182)
+=
+" LNAV 420 (402) Ground speed knot 70 90 100 | 120 | 140 | 160
+Z Rate of d t
+z or ate of aescen .
+x Circling (OCH AAL) 860 (840) FAF-MAPt 5.2% ft/min | 369 474 527 632 737 843
+
+#OCR2
+INSTRUMENT         AERODROME ELEV 20 FT             APP  :   123.35 , 240.0       SURAT THANI/ Surat Thani (VTSB)
+APPROACH            HEIGHTS RELATED TO             ON. love ove                                          im
+CHART - ICAO       THR RWY22 - ELEV 18 FT           ATIS | 125.95                                   RNP RWY2:
+=             oo                                                                 ’ ELEV, ALT, AND HGTIN FEET ~
+2                 a                                                                        @) DISTINNM                      :
+i        2100                                                                                  S/ BRG ARE MAG                   :
+=        e                                                                                     &/ VAR 0° 27' W (2025)            .
+oo: Br &                                                                                           :        ANNUAL CHANGE 0°2'E .
+N _        e                                                                  =                                 §
+z         .              Baro-VNAV not authorized                  > GUPES        = ~
+=               Y                          below +15°C                                - (IAF)          MNM ALT 3000 -
+=                  +                                                                      “ALT 5000             aan        .
+i                      -                                                                         - MAXIAS 230 KT — MAX IAS 230 KT .
+2352                                   BEVLA         .                                  ;
+—         °           ;                                   (IAF)          .                                  =
+4                             .                                      ALT 5000        :                                          .
+Z                              op                             MAX IAS 230 KT             7 \-                 GULNA
+09° 7 2356                     Xe»                                      ;       .   Z25 2            EY 3000                            .
+20° <e                     A,                              .      Zoro, \~ 3 MAX IAS 230 KT             Ay
+N _                         .                           .     20°50?      wv                           9 \
+.                                 .        Yy,                        ;                   C AWNSE
+i                       a         wy          ,                 ne      BAVOR    ee
+&       2785                         :          s9                  .                                  : ;    (IAF). *
+=           °                                  an    :             =                7ONM ALT 5000
+=                                                    y                                .              PB           %         © MAX IAS 230 KT
+.                 .         fs      ae
+5           a                                -            7      SEAPY  aa           > ELNON
+09° =» 3077                                               .            GP                        tN . (IAF)
+- §$B201 °       A     ALT 2200          yo        ALT 5000
+10°. —— °                                    y      .        .-                    :                          a
+N |                   |  RNP APCH  |           (MAPt) .    at                7      “MAX IAS 230 KT
+=                                                              4174                 Yo
+_                                              Yoo eo oe            ‘V7                :
+_                 Missed Approach       Z-      :    Loe     7°,               >        Ss Sq      Oo
+_               MAX IAS 200 KT fe      .    7   me          :       ~ al 2         |
+/o         8      7           ,            :           19 2 19       = 270
+09° ~                                      [-           =         7.             mo      .                       SES
+00 —3                             |         :     <> GOVDA         Sn:           aS       SO) —
+N _     SCALE 1: 500 000         >       _@    .          Ves,  :         Lf 829% ©
+—         0      5      10 KM      ¥         S     a                 U
+7    ph EEE TELE     8g       -——.       s   4           a
+_      1012345 NM                       :             >      \\                 Se      MSA 25 NM ARP
+&                            .                      :               .      <                .        a           3576
+23] Let tt ttt tt tt tt i ee
+098° 50'E                     099° 00' E                      099° 10'E                     099° 20'E                     099° 30'E
+MISSED APPROACH:                                       ve                       $B202             GULNA
+No turn before MAPt .                                LNAV only                    FAF                 IF — 3000
+Speed restricted to                                                                             2200                (2982)
+MAX IAS 200 KT until after turn.                                                            (2182)           ia
+Climb on track 225° to 1200 FT,                                                  0°)     a        225°           RDH 50 FT
+then turn left direct to GOVDA. Continue                                ave oo) ee
+to ELNON then GULNA at 3000 FT        we              a                                         TA 11000
+and hold or as directed by ATC.                      ys
+y                             225° TOCA                       800                      ELEV 18 FT
+1.1           5.6                 5.3
+NM FM THR              0      11                  6.7                 12.0        (THR RWY22)
+          OCA/H            A       B       Cc       D     NM to NEXT WPT /|1.1NM| 2NM | 3NM |} 4NM|5NM)}6NM |! FAF
+<
+s                                     350 (332         420 | 700 | 1015 | 1330 | 1650 | 1965 | 2200
+Q      LNAV / VNAV                     (332)               Altitude (Height) | (4g) | (682) | (997) | (1312) | (1632) | (1947) | (2182)
+=
+"            LNAV                       420 (402)                  Ground speed      knot      70       90      100 | 120 | 140 | 160
+Z                                                           Rate of d      t
+z      or                                                                   ate of aescen           .
++    Circling (OCH AAL)               860 (840)                FAF-MAPt 5.2%    ft/min | 369     474     527     632     737     843

@@ -1,0 +1,50 @@
+INSTRUMENT       AERODROME ELEV 815 FT                       LAMPANG / Lampang (VTCL)
+APPROACH          HEIGHTS RELATED TO
+CHART - ICAO     THR RWY 36 ELEV 814 FT                                   RNP RWY36
+
+
+
+
+       WAYPOINT LIST
+
+
+
+
+                                                   NO CIRCLING
+
+
+                                          177°
+
+
+
+
+                                            357°
+
+#OCR
+INSTRUMENT AERODROME ELEV 815 FT LAMPANG / Lampang (VTCL)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY 36 ELEV 814 FT RNP RWY36
+WAYPOINT LIST
+Ps
+|
+D NO CIRCLING
+
+#OCR2
+INSTRUMENT       AERODROME ELEV 815 FT                                                         LAMPANG / Lampang (VTCL)
+APPROACH            HEIGHTS RELATED TO
+CHART - ICAO       THR RWY 36 ELEV 814 FT                                                                              RNP RWY36
+WAYPOINT LIST
+RNP RWY36
+Waypoint Identifier                         Coordinates
+CL140                  18° 14° 17.48" N 099° 40' 57.20" E
+CL301                    18° 03' 35.02" N 099° 34' 44.52" E
+CL305                    18° 0401.12" N 099° 29'02.17" E
+CL366                    18° 11' 53.92" N 099° 30' 36.71" E                        .
+CL367                  18° 13' 42.92" N 099° 30' 27.74" E
+CL368                   18° 15' 47.65" N 099° 30' 17.35" E
+GULOS                   18° 22' 05.55" N 099° 40' 18.53" E
+BOVBA                   18° 01' 35.74" N 099° 27' 08.57" E
+MEBGO                  18° 21' 17.83" N 099° 29' 49.67" E
+IGNUM                   18° 00' 19.42" N 099° 38' 43.93" E
+SATBO                   18° 06' 35.78" N 099° 31' 03.10" E
+VD          NO CIRCLING

@@ -1,0 +1,87 @@
+
+#OCR
+VFR EXIT AERODROME ELEV 62 FT PRACHUAP KHIRI KHAN /
+PROCEDURE HEIGHTS RELATED TO Hua Hin (VTPH)
+CHART AERODROME ELEV RWY16
+DEP-RWY 16 (North)
+To avoid VT R3, after departure turn left heading 070° as soon as possible until 2.5 DME for clear of traffic in
+circuit then turn left heading 340° to establish outbound R-010 HHN VOR.
+In case of parachute jumping area active : To avoid VT R3, after departure turn left heading 070°as soon as
+possible until 2.5 DME for clear of traffic in circuit then turn left heading 360° to establish outbound R-030 HHN
+VOR.
+DEP-RWY 16 (South)
+To avoid VT R3, after departure turn left heading 070° as soon as possible until 2.5 DME for clear of traffic in
+circuit then turn right heading 125° to SE POINT then turn right heading 191° to 2 NM abeam Ban Khao Tao
+and continue abeam shore line to Sat Ta Kut.
+|
+Reporting points Landmark eee IN VOR
+rom Latitude Longitude
+"SE" or SOUTH EAST pon! R-110/6.0D 12° 36' 03.51" N {100° 02' 51.36" E
+Lham Pak Bia Lham Pak Bia R-020 / 27.1D 13° 03' 46.72" N |100° 06' 19.72" E
+Sat Ta Kut Sat Ta Kut Island R-170 / 25.8D 12° 12' 36.89" N |100° 01' 47.51" E
+HUA HIN HUA HIN ° 401 " opt "
+VOR/DME (HHN) VOR/DME Station po 12" 38° 04.040 N | 099" 97° 04.23" E
+Parachute Jumping Area R-011 /3.3D 12° 41' 19.52" N |}099° 57' 40.00" E
+Abandoned Aerodrome (North) R-328 / 16.9D 12° 52' 18.96" N |}099° 47' 40.15" E
+Huai Sai Tai Temple R-351 /2.1D 12° 40' 10.21" N |}099° 56' 42.21" E
+Palm Pavilion Condo R-169 / 1.0D 12° 37' 04.75" N |099° 57' 16.34" E
+Abandoned Aerodrome (South) R-179/ 14.6D 12° 23' 25.95" N | 099° 57' 35.30" E
+NOTE: Parachute Jumping Area Notified by NOTAM
+K
+m
+<x
+a
+O
+=
+im
+Fa
+Wi
+O
+Zz
+<x
+as
+O
+
+#OCR2
+VFR EXIT                AERODROME ELEV 62 FT                           PRACHUAP KHIRI KHAN /
+PROCEDURE              HEIGHTS RELATED TO                                            Hua Hin (VTPH)
+CHART                     AERODROME ELEV                                                   RWY16
+DEP-RWY 16 (North)
+To avoid VT R3, after departure turn left heading 070° as soon as possible until 2.5 DME for clear of traffic in
+circuit then turn left heading 340° to establish outbound R-010 HHN VOR.
+In case of parachute jumping area active : To avoid VT R3, after departure turn left heading 070°as soon as
+possible until 2.5 DME for clear of traffic in circuit then turn left heading 360° to establish outbound R-030 HHN
+VOR.
+DEP-RWY 16 (South)
+To avoid VT R3, after departure turn left heading 070° as soon as possible until 2.5 DME for clear of traffic in
+circuit then turn right heading 125° to SE POINT then turn right heading 191° to 2 NM abeam Ban Khao Tao
+and continue abeam shore line to Sat Ta Kut.
+:                            Coordinates
+Reporting points           Landmark        eee IN VOR
+rom                     Latitude          Longitude
+"SE" or SOUTH EAST Point             -                 R-110/6.0D      12° 36'03.51"N 100° 02' 51.36" E
+Lham Pak Bia                Lham Pak Bia             R-020 / 27.1D     13° 03' 46.72" N 100° 06' 19.72" E
+Sat Ta Kut                   Sat Ta Kut Island         R-170 / 25.8D     12° 12' 36.89" N 100° 01'47.51"E
+HUA HIN                      HUA HIN                          .                ° 401       "         opt       "
+VOR/DME (HHN)            VOR/DME Station                             12" 38° 04.04" N 099" 97° 04.23" E
+Landmark            Radial / DME            Coordinates
+Parachute Jumping Area              R-011 /3.3D      12° 41' 19.52" N 099° 57' 40.00" E
+Abandoned Aerodrome (North)       R-328 / 16.9D     12° 52' 18.96" N 099° 47'40.15"E
+Huai Sai Tai Temple                  R-351 /2.1D      12° 40'10.21"N 099° 56'42.21"E
+Palm Pavilion Condo                 R-169 / 1.0D      12° 37'04.75"N 099° 57' 16.34" E
+Abandoned Aerodrome (South)      R-179/ 14.6D     12° 23' 25.95" N 099° 57' 35.30" E
+NOTE: Parachute Jumping Area Notified by NOTAM
+K
+m
+<x
+a
+O
+=
+im
+Fa
+Wi
+O
+Zz
+<x
+as
+)

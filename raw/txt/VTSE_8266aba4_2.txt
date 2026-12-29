@@ -1,0 +1,31 @@
+                                      INSTRUMENT       AERODROME ELEV 18 FT                          CHUMPHON / Chumphon (VTSE)
+                                      APPROACH          HEIGHTS RELATED TO
+                                      CHART-ICAO       THR RWY24 - ELEV 18 FT                                    ILS or LOC z RWY24
+
+
+
+
+                                                             FIX/POINT                     COORDINATES
+
+                                                      (IF)
+                                                                  14.9D ICPN    10 ° 49' 46.39" N   099 ° 34' 10.81" E
+                                                    IGAKO
+
+                                                   (FAP/FAF)
+                                                                   7.10 ICPN    10 ° 45' 51.86" N   099 ° 27' 18.51" E
+                                                     SE242
+
+                                                 (MAPt)
+                                                                   1.3D ICPN    10 ° 42' 57.41" N   099 ° 22' 12.14" E
+                                               THR RWY24
+
+                                                   LOC/DME           ICPN       10° 42' 18.33" N    099 ° 21' 03.61" E
+
+
+                                                      GP             ICPN       10° 42' 49.28" N    099° 22' 05.86" E
+
+
+
+
+CHANGE: LOC/DME AND GP COORDINATES.
+

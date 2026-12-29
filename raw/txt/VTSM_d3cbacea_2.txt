@@ -1,0 +1,106 @@
+                        INSTRUMENT     AERODROME ELEV 64 FT            SURAT THANI / Samui (VTSM)
+                        APPROACH        HEIGHTS RELATED TO                            RNP RWY17
+                        CHART - ICAO   THR RWY17 - ELEV 43 FT                           CAT A, B
+
+
+
+
+                                            WAYPOINT LIST
+                                             RNP RWY17
+
+
+
+
+                                                         NO CIRCLING
+
+
+
+
+CHANGE : CHART TITLE.
+
+#OCR
+INSTRUMENT AERODROME ELEV 64 FT SURAT THANI / Samui (VTSM)
+APPROACH HEIGHTS RELATED TO RNP RWY17
+CHART - ICAO THR RWY17 - ELEV 43 FT CAT A, B
+WAYPOINT LIST
+RNP RWY17
+DORNA 09° 24' 58.70" N 099° 46'14.10"E
+ENRAG 10° 02' 23.31" N 100° 09' 31.07" E
+LAXOS 09° 41' 30.78" N 099° 52' 40.85" E
+MESEM 09° 07' 19.05" N 099° 48' 15.85" E
+NURLO 09° 44' 05.89" N 100° 17'57.36"E
+PASKI 09° 41' 30.69" N 100° 00' 21.81" E
+PUKOM 09° 44' 05.87" N 100° 06' 22.07" E
+RUMVA 09° 17' 16.93" N 100° 15'59.72"E
+SM170 09° 33' 19.40" N 100° 03' 42.26" E
+SM171 09° 37' 25.40" N 100° 03' 18.29" E
+SM172 09° 39' 53.52" N 100° 04' 26.25" E
+SM173 09° 39' 03.52" N 100° 02' 07.71" E
+SM174 09° 34' 03.10" N 100° 17'57.17"E
+SM175 09° 30' 04.04" N 099° 51° 12.06" E
+SM176 09° 20' 06.14" N 099° 49' 54.83" E
+SM900 09° 28 47.41" N 100° 05' 53.06" E
+UPNEP 09° 42' 13.10" N 100° 29' 36.40" E
+NO CIRCLING
+&
+%
+a
+%
+.
+E
+F
+b
+ing
+a
+xr
+1S)
+Wi
+1}
+Zz
+Xd
+xr
+1S)
+
+#OCR2
+INSTRUMENT           AERODROME ELEV 64 FT                                                    SURAT THANI / Samui (VTSM)
+APPROACH               HEIGHTS RELATED TO                                                                            RNP RWY17
+CHART - ICAO           THR RWY17 - ELEV 43 FT                                                                                 CAT A, B
+WAYPOINT LIST
+RNP RWY17
+    Waypoint Identifier                   Coordinates
+|             DORNA            |     09° 24' 58.70" N          099° 46' 14.10" E
+ENRAG             |     10° 02' 23.31" N           100° 09' 31.07" E
+LAXOS             !     09° 41' 30.78" N          099° 52' 40.85" E
+MESEM           !    09° 07' 19.05" N         099° 48' 15.85" E
+NURLO             |     09° 44' 05.89" N          100° 17'57.36" E
+PASKI             |     09° 41' 30.69" N           100° 00'21.81"E
+PUKOM             |     09° 44' 05.87" N           100° 06' 22.07" E
+RUMVA           |    09° 17' 16.93" N          100° 15'59.72"E
+SM170                  09° 33' 19.40" N          100° 03' 42.26" E
+SM171             |     09° 37' 25.40" N          100° 03' 18.29" E
+SM172              |     09° 39' 53.52" N           100° 04' 26.25" E
+SM173                   09° 39' 03.52" N           100° 02'07.71"E
+SM174             |     09° 34' 03.10" N          100° 17'57.17"E
+SM175             |     09° 30' 04.04" N          099° 51' 12.06" E
+SM176              |     09° 20' 06.14" N           099° 49' 54.83" E
+SM177              |     09° 43' 27.23" N           100° 21'57.26"E
+SMg900               |      09° 28 47.41"N            100° 05' 53.06" E
+|            UPNEP            |     09° 42' 13.10" N          100° 29' 36.40" E
+NO CIRCLING
+R
+Q
+a
+Q
+E
+=
+kK
+ing
+<
+x
+(Ss)
+tu
+oO
+4
+ed
+x
+(Ss)

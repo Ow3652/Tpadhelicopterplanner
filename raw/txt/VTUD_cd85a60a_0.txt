@@ -1,0 +1,117 @@
+                          INSTRUMENT                 AERODROME ELEV 579 FT                                                                                                         UDON THANI / Udon Thani (VTUD)
+                                                                                                                                 APP : 126.2, 265.9
+                          APPROACH                    HEIGHTS RELATED TO                                                         TWR : 122.5, 355.4
+                          CHART - ICAO               THR RWY12 - ELEV 579 FT                                                     GND : 121.9, 275.8                                                                        RNP RWY12
+                                                                                                                                 ATIS : 127.6
+
+
+
+
+                                VT D63        ELEV, ALT, AND HGT IN FEET
+                                                                                                                                                                                                                    180°
+                                 Area 1       DIST IN NM                                                                               Baro-VNAV not authorized
+                                  UNL         BRG ARE MAG                                                                                    below +10°C
+                                 GND          VAR 0.87° W (2016)                                                                                                                                       3000                2000
+                                              ANNUAL CHANGE 0.01° W                                                                                                                                090°                         270°
+17°
+40'                                                                                               (IAF)                                                                                                        3500
+ N                                                                                              RUGBU
+                                                                                                ALT 5000
+                                                                                           MAX IAS 230 KT                                                                                              MSA 25 NM
+                                                                                                                                  715
+                                                                                                                                                                                                         ARP
+                                                        (IAF)
+                                                       LEBOG
+                                                                                                    20 0°T)
+                                                      ALT 5000
+                                                                                                            NM                                 (2 9
+                                                                                                  7.0 8°
+                                                                                                 7.
+                                                   MAX IAS 230 KT                               (20                                                7.
+                                                                                                                    (IF)                    298 0°T)
+                                                                          (11                                      TELUG                 10.   °
+                                                                                                                                               8N
+                                                                                                                                                                 ENGEB
+                                                                                 6. 9
+                                                                                     °T)                                                         M
+                                                                         11                                       ALT 3500
+17°                                                                 5.0       8°                            MAX IAS 230 KT
+30'                                     HOLDING                             NM
+ N                                    MNM ALT 3500                                                      (11
+                                                                                                              7. 0
+                                                                                                                  °T)
+                                          1 MIN                                                        11
+                                                                       833
+                                                                                                      6.9   8°
+                                      MAX IAS 230 KT                                                        NM
+                                                                       29
+                                                                            8°                                                     (11
+                                                                                                                                         7. 0
+                                                                                                                                             °T)
+                                                                       6. 9                                                       11
+                                                                           °T)                                                   5.9   8°                          973
+                                                                             7.0 8°
+                                                                                   NM                             (FAF)                NM
+                                                                    (02   02                                                                                      (394)
+                                                                                                                  UD124
+                                                                                                                 ALT 2500
+                                                        850               (IAF)                                                             827           (MAPt)
+17°                                                                      RIRMI                                                             (248)          UD123
+20'                                                                     ALT 5000
+ N                                                                 MAX IAS 230 KT
+                                                       1854
+                                                                                                                                                                                                                                  778
+                                                                                                                                                                                             M
+                                                                                                                                                                                         10
+                                                                                                                                                                                            N
+
+
+
+
+                                                                                                                                                                                                       RNP APCH
+
+                                          VT D63                                                                 1768
+17°                                       Area 1
+10'                                        UNL                                                                                   2218                                                           SCALE              1 :      500 000
+                                          GND
+ N                                                                                                                                                                                            0            5                 10 KM
+
+
+                                                                                                                                          1821                                                0    1   2       3     4      5     NM
+
+
+                                                                                                                          2014
+
+                             102° 20' E                     102° 30' E                                          102° 40' E                                       102° 50' E                            103° 00' E
+
+                                                                                                                                   (MAPt)
+                                                    (IF)                                   (FAF)                                  LNAV only                                      MISSED APPROACH :
+                                                   TELUG                                   UD124                                   UD123                                         No turn before MAPt.
+                                             3500                                 2500                                                                                           Climb on track 118° to 1500 FT,
+                                            (2921)                               (1921)
+                                                                                                                                                                                 then turn left direct to ENGEB.
+                                                                118°                                  5.2%
+                              RDH 50 FT                                                                     (3.0                                                                 continue to RUGBU then proceed
+                                                                                                       118      °)
+                                                                                                          °                                                                      to TELUG at minimum 3500 FT
+                               TA 11000                                                                                                                    °
+                                                                  1400                                                                                  118                      and hold or as directed by ATC.
+                             ELEV 579 FT                                                                                OCA
+                             (THR RWY12)                           6.9                                        4.0                1.9
+                                                     12.8                                      5.9                        1.9               0                  NM FM THR
+
+
+
+
+CHANGE : REVISED CHART.
+                                 OCA/H                  A           B                      C                D           NM to NEXT WPT                         FAF        5 NM       4 NM         3 NM              2 NM           1.9 NM
+
+                              LNAV/VNAV                             990 (411)                                                                              2500            2210      1895         1575              1260               1230
+                                                                                                                         Altitude (Height)                (1921)          (1631)    (1316)        (996)             (681)              (651)
+                                 LNAV                              1230 (651)
+                                                                                                                         Ground Speed                      knot           70       90       100        120                 140          160
+                           Circling* (OCH AAL)                     1300 (721)
+                                                                                                                         Rate of Descent
+                                                                                                                                                          ft/min      369          474      527        632                 737          843
+                            *FOR CIRCLING RESTRICTIONS SEE VERSO                                                         FAF-MAPt 5.2%
+

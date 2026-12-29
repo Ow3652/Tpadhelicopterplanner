@@ -1,0 +1,53 @@
+                                  INSTRUMENT      AERODROME ELEV 90 FT                            SONGKHLA / Hat Yai Intl (VTSS)
+                                  APPROACH         HEIGHTS RELATED TO
+                                  CHART - ICAO    THR RWY26 - ELEV 58 FT                                    ILS or LOC z RWY26
+
+
+
+
+                                                    Fix / Point                              Coordinates
+
+                                           (IF)
+                                                                  11.0D IHTY   06° 57' 25.07" N           100° 35' 15.76" E
+                                          RISRO
+
+                                          SS203                   7.8D IHTY    06° 57' 01.07" N           100° 32' 04.19" E
+
+                                        (FAP/FAF)
+                                                                  4.6D IHTY    06° 56' 36.96" N           100° 28' 51.91" E
+                                          SS202
+
+                                      (MAPt@THR26)
+                                                                  0.2D IHTY    06° 56' 03.89" N           100° 24' 28.52" E
+                                         SS201
+
+                                           LOC                      IHTY       06°
+                                                                               06° 55'
+                                                                               06°     49.01" N
+                                                                                   55' 49.07"
+                                                                                       49.01" N          100°
+                                                                                                         100° 22'
+                                                                                                         100° 22' 30.05"
+                                                                                                                  30.14" E
+                                                                                                                  30.05" E
+
+
+                                         GP/DME                     IHTY       06°     58.75"
+                                                                               06° 55' 58.83" N
+                                                                                       58.75" N          100°
+                                                                                                          100° 24'
+                                                                                                         100°  24' 19.31"
+                                                                                                                   19.31" E
+                                                                                                                   19.24"
+
+
+
+
+CHANGE: GP/DME
+
+
+
+CHANGE: GP/DME LOC
+               LOC COORDINATES.
+                   COORDINATES.
+

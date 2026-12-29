@@ -1,0 +1,121 @@
+                                                                                   APP             : 119.1,274.5
+                                                                                                   : 119.4, 274.5
+                                                                                                   : 120.3, 274.5
+               INSTRUMENT AERODROME ELEV 9 FT                                                                                BANGKOK / Don Mueang Intl (VTBD)
+                                                                                                   : 133.4, 274.5
+               APPROACH     HEIGHTS RELATED TO
+                                                                                                   : 122.35, 274.5
+               CHART- ICAO THR R WY21L - ELEV 7 FT                                                 : 124.35, 274.5                                          ILS or LOC y RWY21L
+                                                                                                   : 125.2, 274.5
+                                                                                   DAR             : 133.0, 274.5
+                                                                                   TWR             : 118.1, 236.6
+                                                                                   ATIS            : 126.4, 344.6
+
+
+
+
+                      VT D8F
+                       6000              ELEV,ALTAND HGT IN
+                       GND               FEET DIS T IN N M
+                                         BRG ARE MAG
+                                         VAR 0 43' W (2025)
+                                              °
+
+                                         AN NUAL CHAN GE 0 2' E
+                                                                                                                              (i;)
+                                                            °
+
+
+
+                                                                                                                                       rf:J                         MS    NM
+14 °                                                VOR, DME                                                                                                          ���
+10'
+ N
+                                                    REQUIR ED                                                               &���r,_,      �
+                                                                                                                                                            {IAF)
+                                                                                                                                               TAWAN
+                                                                                                                                          R-029 / 17.0D BKK
+                                                   VT D6A                                                                          ��                 ALT 3000
+                                                    5000
+                                                                                                                                    �
+
+                                                                                                                            2-
+                                                    GND                                                                                    {IF) -
+                                                                                                                               J'
+                                                                                                                                          BD111
+                                                                                                                        ��             10.4D IDMG
+
+
+
+
+                                                                                                                                               l
+                                                                                                                        r\i,,,'?    R-029 / 12.4D BKK
+                                                                                                                                        ALT2600
+14        °
+                                                                                                                                     MAX IAS 190 KT
+00'
+ N
+                                                                       VT R81
+                                                                                                                      �AP/FAF)                          Non. Radar Procedure:
+                                                                                                                            LUGSO                        Aircraft will be cleared to
+                                                                        6000
+                                                                                                                           5.1D IDMG                    BKK VOR then proceed on
+                                VT D6B                                  GND                                                                             R-029 to I AF (TAWAN)
+                                                                                                                          ALT1600
+                                 5000                                                                                                                   to carry out the ILS approach
+                                                                                                                       LOC
+
+
+                                                                                                                   ,.___. ..
+                                 GND
+                                                                                                                       .3 MHz                         c5
+                                                                                                                          ••                          z
+                                                                                                                                                      ;::
+
+
+
+                                                                                                                                    VT R1
+13 °                                                                                                                                3000
+50'                                                                   VT R83                                                        GND
+ N                                                                     6000
+                                                                       GND
+                                                                                                                                        SCALE            1 : 500 000
+                                                                   VT R82
+                                                                    6000                         VT R80                                    1 0        5        10 KM
+                                                                    GND                           6000                                     11 I I I I I I I I I I
+                                                                                                  GND                                    I' 1 I I I I I I
+                                                                          VT R2                                                           1     0       1    2 3 4 5 6NM
+                                                                          6000
+                                                                          GND
+
+                                 100 ° 20' E                             100 ° 30' E                               100 ° 40' E                                      100 ° 50' E
+                                                                      (MAPt)                              (FAP/FAF)                            (IF)
+                 MISSED APPROACH                               GP/DME LO C only                            LUGSO                          8D111
+                 No turn before MAPt                                                                                                                  2600
+                 (for LOC only).                                                                                    1600                             (2593)
+                 C limb on RWY heading until                                                                       (1593)
+                 2.0D BKK, then turn right to                                                                                                                   IRDH53 FTI
+                 intercept outbound R-250 BKK V O R,
+                  then proceed to HOLY A at3000 FT       �..................                                                                                    I TA11000 I
+                  and hold or as directed by ATC.                                                                                                                ELEV 7 FT
+                                                                                                                                                               (THR RWY21L)
+                                    DME FMGP/DME                           0 0.2           1.5               5.1                              10.4
+                                    NMFMTHR                                   0            1.3               4.9                              10.2
+
+                       OCA/H                   A     B         C               D     1-          Distance (IDMG)       1.5D          2D            3D          4D        5D       FAF
+                                                                                     ::J
+                                                                                     0
+                Straight - in                                                                                           470   625   940 1260 1575 1600
+                                 CAT I              220 (213)                        (/)          Altitude (Height)
+                 Approach                                                            (!)                               (463) (618) (933) (1253) (1568) (1593)
+
+
+
+CHANGE: PDR.
+                      LOC only                      470 (463)                               Ground speed                     knot             70       90 100 120 140 160
+                                                       800 1100                            Rate of descent
+                 Circling (OCH ML)          700800
+                                                (591)
+                                                   (791)                                                                    ft/min        369 474 527 632 737 843
+                                                      (791) (1091                              (5.2%)
+

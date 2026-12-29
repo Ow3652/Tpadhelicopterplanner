@@ -1,0 +1,40 @@
+                                                                     R-054
+               VAR 1° 3' W (2025)
+               ANNUAL CHANGE 0° 1' E
+
+
+
+
+                                               173°
+
+
+
+                                       353°
+
+
+
+
+                    VT D41A                           173°
+                     FL 460
+                      GND
+
+
+                                        (IF)
+                                     REDIP
+                                   17.8D ICTR                R-173
+                                R-210 / 16.6D CTR
+                                    ALT 6000
+
+
+
+
+                                                                     173°
+
+                                       R-173
+                                                             353°
+
+
+
+
+CHANGE: PDR.
+

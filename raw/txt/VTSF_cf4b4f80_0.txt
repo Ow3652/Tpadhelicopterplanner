@@ -1,0 +1,168 @@
+CHANGE : APP FREQUENCIESx$''('GND FREQUENCIES.
+        VOR/DME
+CHANGE: ADDED   COORDINATES.
+               ATIS FREQUENCIES.
+
+
+
+
+                                                   08 32 29.96 N
+
+
+                                                   099 56 48.66 E
+
+#OCR
+INSTRUMENT AERODROME ELEV. 13 ft el ae — NAKHON SI THAMMARAT /
+APPROACH HEIGHTS RELATED TO GND : 1219 ines Nakhon Si Thammarat (VTSF)
+CHART - ICAO AERODROME ELEV. ATIS ; 123.4 VOR z RWY 19
+=S— ¥
+08° BRG ARE MAG ZA (IAF)
+50' ELEV, ALT AND HGT IN FEET (IF) A. TAWIT
+N | VaRo-27"w (2010) R-005/11.7D NKS ./ / R-026/20.0D NKS
+Annual Change 1' W S ALT 3000 roe © ALT 5000
+2)
+PUYOL . S KY
+R-307/21.3D NKS ‘> @ DME
+Aatt 9000 we Required
+a5 a 49” NSTN2
+eonta » 6A R-337/13.7D NKS 8 » «%G Lop Sees is avs
+G) gZ 5 co S 7 2 Cc 0) 5 10 KM
+y ALT5000 2) «1s [5 Kg 2
+08° xy = ws lg “0423 45 6 NM
+40’ : a < (FAF) e. &.
+7 TOA
+N 2313 “Wary R 005/5.3D NKS cy vr 60 @
+__! ALWEZ — GND
+= R-307/15.7D NKS <4 a
+a ALT 7000 <8 9 091°
+; = MNM ALT
+= 4000
+2 a (AF) 1 MIN
+< PICHY )
+196 i ALT 4000 271
+08° & v (183) 346. —— |
+ne +6020] > vi (333) ; NAKHON SI
+N = > | rN THAMMARAT (IAF)
+Dvr 61 2 91982 | VOR/DME CENLO
+‘ = I R-091/15.7D NKS
+ALT 7000 ft & NKS 117.4 MHz ALT 4000
+& Gnp 0 CH 121 X =—
+= . 08 32 29.96N |
+aes / i 099 56 48.66E |<
+G
+° yee) < 4
+c= 2 G
+Se Zo NR
+08° > 59t “ \ tL NOT TO SCALE E
+20' oe, & (eon ~ 7 091 2s
+N | fx. | MEzzi “S77 | ww ALT @) <
+Ng R-198/18.3D NKS / Max IAS 230 Kt / é 1.MIN
+7500 4, 1°09 | 2. ALT 4500 / <j | ar a ——>
+i A >| WA
+“&S Sis \ CHARY (IAF)
+gE ¥& ; ie) CENLO GIFBY 3
+a 3 = R-165/18.1D NKS | R-091/15.7D NKS R-091/30.1D NKS 2
+MSA 25 NM \ ALT 4500 ALT 4000 on 3
+FROM NKS VOR/DME =| e
+99° 50'E 100° 00'E 100° 10'E
+MISSED APPROACH :
+Climb straight ahead to 2000 ft VOR/DME (MAPt) (FAF) (IF)
+then turn left to intercept 1600 3000
+R-091 NKS 450 2987
+and continue climb _ (437) (1587) age 987)
+to CENLO at 4000 ft < NKS 5.20 _<—
+and hold or as directed by ATC. eee 35° :
+185°__ A Ve | {T1100
+3 ~-+ TZ) 600 |
+Ww 450) ELEV 13 ft
+< | (THR RWY 19)
+z NM FM THR 19 0 1.2 49 14.3
+a
+5 DME FM VOR/DME 0 04 16 53 117
+fe)
+Oo OCA/H A B Cc D Distance (NKS) |MAPt] 2D | 3D | 4D | 5D | FAF
+= 450 | 570 | 886 | 1200 | 1515 | 1600
+S Straight - in 450 (437) Altitude (Height) | (437) | 657) | (872) |(1187)\(1502)|(1587)
+Q approach ee Sge | knot | 100 | 120 | 140 | 160 | 180 | 200
+© Circling (OCH AL) 740 (727) Rate of descent |(ft/min)| 530 | 630 | 740 | 845 | 950 | 1055
+Zz
+xt
+x=
+©
+
+#OCR2
+INSTRUMENT AERODROME ELEV. 13 ft    a ae —        NAKHON SI THAMMARAT /
+APPROACH     HEIGHTS RELATED TO       GND : 1219 ines       Nakhon Si Thammarat (VTSF)
+CHART - ICAO AERODROME ELEV.            jee                                     VOR z RWY 19
+08° Bee MAG 2 O                                       (IAF)
+50' '     ELEV, ALT AND HGT IN FEET                   (IF)                          A.    TAWIT
+N VaR ov 27"w (2010)                    R-005/11.7D NKS                ./ | R-026/20.0D NKS
+~* annual Change 1'W S                       ALT 3000                 roe ©        ALT 5000
+2)
+PUYOL          .                                       * RY
+R-307/21.3D NKS 5 ¢                                                                                   DME
+a5 a            49 NSTN2
+S353        ~ SSYR-337/13.7D NKS 3         »       SALE os ea
+My             zg                      o\ 0      S        77.2       @      0       5      10. KM
+LS!        y      ALT5000 2 03 8  A”      e. fipeiniiiir
+°      ny   oss ie     e,0 1 2 3 4 5 6 NM
+ao!              _         << ary 8        g                     %,
+7                        LS
+ey ee BON       @
+__! ALWEZ                  —                     aa
+R-307/15.7D NKS <4.                    3
+r-                                                                                                      0.
+ALT 7000        <8            8                                        091°
+;                                     =                                                     MNM ALT
+4000
+rs                          {| (IAF)               1 MIN
+5                                                        <            PICHY                            0
+fs                            a8) “        i    ALT 4000                  271°-
+o       =      C                                 346
+30           6020] >                        Ti \. 20333) > NAKHON SI               |
+N            - iz       >                        |    rN        THAMMARAT             (IAF)
+Dvr pe1               2 81982          H                   VOR/DME              cENLO
+=                         =              I                                 R-091/15.7D NKS
+ALT 7000 ft                                               to                     NKS 117.4 MHz               ALT 4000
+& GND                                     00                  CH 121 X                  =
+J           =                                            a                    08 3229.96N |.
+-_=—                                               i                     099 56 48.66 E      Ky,
+)      SY                              xy
+Cos             2 >                                       x4
+U                                         Se            20.               —
+08°                        TS 9r                           s \                   fd \ NOTTOSCALE                         ;      |
+20'       oe, &             (eon               ~         7              091                     2
+N    "250 % |            MEZZI                  “s--       |       MNM ALT       Q)       z  |
+NO               R-198/18.3D NKS / Maxias 230 Kt//           é               “MN
+7500 4, 1°09 | 2. ALT 4500 /                      = |       271) $$ 27 1°  |
+Ay 1 ) eat soo          3]       7
+/S               Yh \           CHARY              (WAF)
+é ae         ;           ie)                                          CENLO             GIFBY      3
+a              3      =              R-165/18.1D NKS           R-091/15.7D NKS        R-091/30.1D NKS 2
+MSA 25 NM                    »                  ALT 4500                  ArT ane                 ne:
+FROM NKS VOR/DME          =e                                                                   2     |
+99° 50'E               100° 00'E              100° 10'E
+MISSED APPROACH :
+Climb straight ahead to 2000 ft          VOR/DME      (MAPt)          (FAF)                   (IF)
+then turn left to intercept                                                                   4600                      3000
+R-091 NKS                                               450                                 2987
+and continue climb               -                   (437)           (1587) age 987)
+to CENLO at 4000 ft               <       NKS                      6.2% _<—
+and hold or as directed by ATC.      eee                         35°     _                :
+;                                             185°_            A        ZA     VY,     | | TA 11000
+oO                                                   ‘_—        ZL                         |
+Ww                                                        450  Ws  YA Y) ELE 13 ft
+<                           _               , (THR RWY 19)
+Z              NM FM THR 19           0      1.2         49             14.3
+a
+oe                     DME FM VOR/DME            0 04          1'6                53                      11.7
+fe)
+°         OCA/H          A       B       Cc       D      Distance (NKS) |MAPt] 2D | 3D | 4D | 5D | FAF
+=       450 | 570 | 886 | 1200 | 1515 | 1600
+S       Straight - in                  450 (437)               Altitude (Height) | (437) | (557) | (872) |(1187)|(1502) (1587)
+2       approach                                        ee Sge | knot | 100 | 120 | 140 | 160 | 180 | 200
+© Circling (OCH AAL)              740 (727)              Rate of descent |(ft/min)| 530 | 630 | 740 | 845 | 950 | 1055
+Zz
+xt
+x=
+©

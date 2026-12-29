@@ -1,0 +1,38 @@
+                                                                                                                                                 PRACHUAP KHIRIKHAN/ Hua Hin (VTPH)
+
+                                                                                                                                                                                 RNP RWY16
+
+
+
+
+                        Serial    Path                                WGS-84 Coordinates                        Course       Magnetic Distance     Turn      Altitude Speed VPA/   Navigation
+                                            Waypoint Identifier                                    Flyover
+                        Number Descriptor                           Latitude        Longtitude                 ° M (° T)     Variation   (NM)    Direction    (FT)   (KT)   TCH Specification
+
+                         001       IF         PAPAT (IAF)         12 13 06.29 N   099 59 54.70 E      -      013°(012.49°)     0.7°      29.7        -        6000     -     -     RNP APCH
+
+                         002       TF            GUNYA            12 42 11.04 N   100 06 28.22 E      -      340°(339.63°)     0.7°      14.0       L         4000     -     -     RNP APCH
+
+                         003       IF         NUSON (IAF)         12 55 38.26 N   100 15 11.32 E      -      270°(268.88°)     0.7°      13.4        -        4000     -     -     RNP APCH
+
+                         004       TF            JUTHA            12 55 22.14 N   100 01 28.75 E      -      250°(249.61°)     0.7°      10.0       L         3200     -     -     RNP APCH
+
+                         005       TF          KHANA (IF)         12 51 51.97 N   099 51 52.83 E      -      160°(159.60°)     0.7°      5.0        L         3200    200          RNP APCH
+
+                         006       TF         HHQNF(FAF)          12 47 09.49 N   099 53 40.00 E      -      160°(159.58°)     0.7°      3.1         -        3000     -     -     RNP APCH
+
+                         007       TF            SDFW1            12 44 14.31 N   099 54 46.43 E      -      160°(159.58°)     0.7°      2.9         -        2000     -     -     RNP APCH
+
+                                                   MAPt
+                         008        -       (3.0 NM FM THR 16)
+                                                                  12 41 30.51 N   099 55 48.52 E     Y             -           0.7°       -         L         1080    200    -     RNP APCH
+
+                         009       DF            JUTHA            12 55 22.14 N   100 01 28.75 E      -            -           0.7°       -          -        3200     -     -     RNP APCH
+
+                         010       HM            JUTHA            12 55 22.14 N   100 01 28.75 E     Y       250°(249.61°)     0.7°       -         R         3200     -     -     RNP APCH
+
+
+
+
+CHANGE : CHART TITLE.
+

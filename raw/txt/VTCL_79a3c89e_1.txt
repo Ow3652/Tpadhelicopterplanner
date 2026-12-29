@@ -1,0 +1,20 @@
+                                                                                                          INSTRUMENT       AERODROME ELEV 815 FT           LAMPANG / Lampang (VTCL)
+                                                                                                          APPROACH          HEIGHTS RELATED TO
+                                                                                                          CHART - ICAO     THR RWY 36 ELEV 814 FT                      LOC z RWY36
+
+
+
+                                                                                                               TABULAR DESCRIPTION
+
+
+
+
+CHANGE: MAG VAR. COURSE IGNUM TO CL301, CL301 TO SATBO, SATBO TO CL366, CL366 TO CL367, CL367 TO CL368,
+                                                                                                               WAYPOINT LIST
+
+
+
+
+        CL368 TO MEBGO, MEBGO TO GULOS, GULOS TO CL140.
+                                                                                                                                                    176°
+

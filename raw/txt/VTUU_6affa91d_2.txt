@@ -1,0 +1,28 @@
+                      INSTRUMENT      AERODROME ELEV 411 FT                                        UBON RATCHATHANI /
+                      APPROACH          HEIGHT RELATED TO                                        Ubon Ratchathani (VTUU)
+                      CHART - ICAO    THR RWY23 - ELEV 397 FT                                        ILS or LOC z RWY23
+
+
+
+
+                                                 )L[3RLQW                     &RRUGLQDWHV
+
+                                       (IF)
+                                                         10.3D IUBL   15° 21' 54.45'' N   105° 01' 03.74'' E
+                                      SUNIN
+                                     (FAP/FAF)
+                                                         5.1D IUBL    15° 18' 38.04'' N   104° 56' 49.18'' E
+                                      UBNON
+                                      (MAPt)
+                                                         0.2D IUBL    15° 15' 34.99'' N   104° 52' 52.24'' E
+                                      UU230
+
+                                       LOC                 IUBL       15° 14' 24.09'' N   104° 51' 20.50'' E
+
+                                     GP/DME                IUBL       15° 15' 26.05'' N   104° 52' 47.24'' E
+
+
+
+
+CHANGE : NEW CHART.
+

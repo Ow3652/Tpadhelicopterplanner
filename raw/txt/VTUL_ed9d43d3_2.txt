@@ -1,0 +1,50 @@
+                          INSTRUMENT     AERODROME ELEV 860 FT                                          LOEI / Loei (VTUL)
+                          APPROACH         HEIGHT RELATED TO
+                          CHART - ICAO      AERODROME ELEV                                                    RNP RWY19
+
+
+
+
+                                         WAYPOINT LIST
+
+                                         RNP RWY19
+
+
+                                           Waypoint Identifier               Coordinates
+
+
+                                                 ATNIG           17° 18' 00.22" N   101° 48' 19.99" E
+
+                                                BOVGO            17° 07' 39.61" N   101° 49' 35.15" E
+
+                                                DUBOL            17° 10' 03.52" N   101° 31' 53.94" E
+
+                                                MAKEP            17° 37' 22.06" N   101° 46' 48.19" E
+
+                                                NOGAD            17° 38' 33.69" N   102° 00' 20.87" E
+
+                                                 RIBDO           17° 20' 13.68" N   101° 29' 17.58" E
+
+                                                SUPVO            17° 25' 47.60" N   101° 35' 30.10" E
+
+                                                 SWENI           17° 25' 55.41" N   101° 59' 02.73" E
+
+                                                 TERUP           17° 35' 19.70" N   101° 53' 48.99" E
+
+                                                TOMUG            17° 39' 24.17" N   101° 39' 47.24" E
+
+                                                 UL004           17° 26' 53.63" N   101° 43' 29.77" E
+
+                                                 UL005           17° 29' 12.00" N   101° 44' 13.44" E
+
+                                                 UL006           17° 31' 01.54" N   101° 44' 48.02" E
+
+                                                 UL007           17° 33' 25.68" N   101° 45' 33.53" E
+
+                                                UPMEN            17° 24' 47.68" N   101° 27' 50.87" E
+
+
+
+
+CHANGE : REVISED CHART.
+

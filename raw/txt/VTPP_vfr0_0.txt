@@ -1,0 +1,131 @@
+                               VFR ENTRY                 AERODROME ELEV 148 FT                                                                                                           APP : 120.7, 284.0                                      PHITSANULOK /
+                               PROCEDURE                    HEIGHT RELATED TO                                                                                                            TWR : 118.9, 236.6                                    Phitsanulok (VTPP)
+                               CHART                         AERODROME ELEV                                                                                                              GND : 121.9                                                    RWY14/32
+                                                                                                                                                                                         ATIS : 127.4
+
+
+                                                                                                                                                                                                                                               4098
+
+                                                                                                                                                                                                                                        2838
+                         17°                                                       NI POINT
+                         20'                                                   R-355 / 30.0D PSL
+                                                                                                                2441
+                          N                                                                                                                                                                                  ELEV, ALT AND HGT IN FEET
+                                          BT POINT
+                                                                                                                                                                                                             DIST IN NM
+                                                                                                                                                                                                   2073                                                                   3766
+                                      R-327 / 30.4D PSL                                                                                                                                                      BRG ARE MAG
+                                                                                                                    1758                                                                                     VAR 1.00° W (2022)
+                                                                                                                                                                                                             ANNUAL CHANGE 0.04° W
+                                                                                                                    16.7
+                                                                                                                                                                                 168°
+                         17°                                                               12
+                         10'                                                          21
+                                                                                                4°
+                                                                                                                R
+                          N
+                                                                                         .5
+                                                                                              NM                                                                            NM
+                                                                                                                                                                                                                                                          1909
+                                                                                     R                                                                                                                                                                           1759
+
+                                                              15.8 NM
+                                                                                                                                                                                                           1476
+                                                 R     190°
+                                                                                                                                                                                    WB POINT
+                                                                                                                                                                                 R-005 / 13.6D PSL
+                         17°
+                         00'                                                                                                                                                                                                                                1991
+                          N                          KK POINT                                                                                                                                      14
+                                                                                                                                                                                            12                        1939
+                                                  R-297 / 21.6D PSL                                                                                                                           .3    8°
+                                                                                                                                                                                         R     NM
+
+                                                                                                                                                                                                                      1909                                               2461
+                                                                                                                                                                                                             WT POINT
+                                                                R                                                                                                                                         R-067 / 8.6D PSL
+                         16°                                                                                                                                                                                                                           1329
+                                                        1°
+                         50'                     14                                                                                                                                                                          31
+                                                                                                                                                                                        R                                      0°
+                                                      14 NM
+                                                                                                                                                                                                                      11                       VT TRA 46
+                          N
+                                                  .2
+                                                                                       081°                                                                                                                             .1                         6500
+                                                                                                                                                                                                                             NM
+                                                                                                                                                                                         256°
+                                                                                                                                                                                                                                                   GND
+                                                                                                                                                                                                                                                                           2730
+                                                                                              R                                                                                                                        R
+                                                                                                                                                                                                                                               1804
+                                                     BR POINT
+                                                                                                                                                                                                                       1736                                 1952
+                                                  R-264 / 10.2D PSL
+                                                                                                                                                                                    PHITSANULOK                                                BP POINT
+                                                                                                                                                                                        VOR/DME                                            R-103 / 17.0D PSL1919
+                         16°                                                                                                                                                            114.1 MHz
+                         40'                                                                                                                                                             CH 88X                                     1535
+                                                                                                                                                                                                                                               R
+                          N                                                                                                                                                                                                                           9.1   340
+                                                                               342
+                                                                                       R
+                                                                        15.5
+                                                                                                                                                                                        PSL                                                            NM
+                                                                                                                                                                                                                                                              °
+                                                                                                                                                                                                                                                                         2303
+                                                                                °
+                                                                          NM
+                                                                                                                                                                                                                                                                          2057
+
+                                                                                                                                                                                                                                               NP POINT
+                                                                                                            SN POINT                                                                                                                       R-121 / 23.2D PSL
+                         16°           VT D461                                                          R-198 / 16.5D PSL
+                         30'            6500                                                                                                                                                                                                                      1102
+                                        GND
+                          N
+                                                                                                                                                                                                                                                                          VTD34
+                                                                                                                                                                                                                                                                          Area 1
+                                                                                                                                                                                                                                                                          FL 280
+                                                                                                                                                                                                                                                                           GND
+
+
+
+                                                                                                                                                                                                                                                                          1309
+                                                                                                            R                                                                                                                       LEGEND
+                                                                                              14.9   342°
+
+
+
+
+CHANGE : REVISED CHART
+                                                                                                                                                                                                                  R          Visual flight path
+                         16°                                                                   NM                                                                                                                            compulsory with radio
+                         20'                                                                                                                                                                                                 communication requirement
+                          N
+                                                                                                                                                                                                                             Compulsory VFR reporting point
+                                                                                                                                                                                                                             Aerodrome traffic circuit
+                                  SCALE 1 : 550 000                                                                                                                                                                                        492
+                                                                                                                                                                                                                             Railroad
+                                  0       5        10 KM
+                                                                                                         WK POINT
+                                                                                                                    R-354 / 8.3D CP
+
+
+
+
+                                                                                                                                                                                                                             Road
+                                  0 1 2 3 4 5           NM
+                                                                                                      R-180 / 29.8D PSL               PEBLI / 8.3D PSL
+                                                                                                                                      R-123
+                                                                                                                                                         PEBLI / 8.3D PSL
+                                                                                                                                                         R-123
+
+
+
+
+                                                                                                                                                                                                                                                                           696
+
+
+                                                  100° 00' E                         100° 10' E                                                                              100° 20' E                        100° 30' E                              100° 40' E
+

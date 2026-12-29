@@ -1,0 +1,48 @@
+                                      INSTRUMENT     AERODROME ELEV 1036 FT                                CHIANG MAI / Chiang Mai Intl (VTCC)
+                                      APPROACH         HEIGHTS RELATED TO
+                                      CHART - ICAO   THR RWY36 - ELEV 1007 FT
+                                                                                                                          ILS or LOC z RWY36
+
+
+
+
+                                                         Fix / Point                         Coordinates                Pronunciation
+
+                                                (IF)
+                                                               19.5D ICMA       18° 25' 47.35" N    098° 57' 43.27" E      RIG - TAH
+                                               RIGTA
+
+                                               LASOX           10.2D ICMA       18° 35' 05.97" N    098° 57' 44.70" E      LA - SOX
+
+                                             (FAP/FAF)
+                                                                7.3D ICMA       18° 38' 03.29" N    098° 57' 45.16" E          -
+                                               CC362
+
+                                               (MAPt)
+                                                                2.0D ICMA       18° 43' 22.53" N    098° 57' 45.98" E          -
+                                               CC361
+
+                                                LOC               ICMA          18° 47' 07.39" N    098° 57' 46.57" E          -
+
+
+                                              GP/DME              ICMA          18° 45' 21.61" N    098° 57' 42.19" E          -
+
+
+
+
+                                                                            NO CIRCLING
+
+
+
+                                                                                      001°
+
+
+
+
+                                                                                      181°
+
+
+
+
+CHANGE: LOC AND GP/DME COORDINATES.
+

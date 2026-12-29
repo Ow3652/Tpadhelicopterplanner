@@ -1,0 +1,50 @@
+STANDARD DEPARTURE CHART -                                                           ROI ET / Roi Et (VTUV)
+INSTRUMENT (SID) - ICAO                                                                       RNAV RWY36
+
+                                                                                 ANKID1B BODUR1B DOTUS1B
+                                                                                 ENTEK1B RURAR1B SEDNO1B
+
+
+
+
+                WAYPOINT LIST
+                RNAV RWY36
+
+
+                    Waypoint Identifier              Coordinates
+
+
+                      DER RWY36           16° 07' 34.53" N   103° 46' 27.20" E
+
+                         ANKID            15° 40' 48.67" N   103° 30' 57.40" E
+
+                         ATNOD            15° 56' 08.67" N   103° 31' 24.04" E
+
+                         BODUR            15° 48' 52.90" N   103° 21' 27.21" E
+
+                         DOTUS            16° 31' 03.01" N   103° 27' 31.56" E
+
+                         ENTEK            15° 47' 54.67" N   104° 10' 24.31" E
+
+                         KATBU            15° 55' 48.14" N   104° 00' 28.29" E
+
+                         MESIB            16° 13' 35.69" N   103° 46' 43.33" E
+
+                         RURAR            16° 19' 43.04" N   104° 14' 35.65" E
+
+                         SEDNO            16° 17' 33.31" N   103° 17' 07.18" E
+
+                         UV307            16° 13' 53.68" N   103° 39' 27.19" E
+
+                         UV308            16° 01' 37.11" N   103° 38' 54.77" E
+
+                         UV309            16° 27' 16.30" N   103° 36' 02.07" E
+
+                         UV310            16° 13' 17.44" N   103° 53' 59.44" E
+
+                         UV311            16° 01' 22.10" N   103° 53' 27.08" E
+
+                         UV314            16° 15' 44.87" N   103° 28' 10.71" E
+
+                         UV315            16° 16' 41.36" N   104° 04' 52.21" E
+

@@ -1,0 +1,34 @@
+INSTRUMENT      AERODROME ELEV 411 FT                                         UBON RATCHATHANI /
+APPROACH          HEIGHT RELATED TO                                         Ubon Ratchathani (VTUU)
+CHART - ICAO       AERODROME ELEV                                                       VOR RWY05
+
+
+
+
+                        )L[3RLQW                         &RRUGLQDWHV
+
+                (IAF)
+                             R-311 / 15.0D UBL   15° 24' 18.31'' N   104° 39' 59.24'' E
+               PEGBI
+                (IAF)
+                             R-298 / 15.0D UBL   15° 21' 31.40'' N   104° 38' 06.75'' E
+               BINEK
+                (IAF)
+                             R-266 / 15.0D UBL   15° 13' 26.61'' N   104° 36' 29.71'' E
+               POVIV
+                (IAF)
+                             R-256 / 16.5D UBL   15° 10' 20.54'' N   104° 35' 30.02'' E
+               KABUB
+                 (IF)
+                             R-239 / 11.0D UBL   15° 08' 50.06'' N   104° 42' 19.40'' E
+               NINOM
+                (FAF)
+                             R-239 / 5.3D UBL    15° 11' 52.98'' N   104° 47' 19.00'' E
+               MUBDA
+               (MAPt)
+                             R-239 / 0.4D UBL    15° 14' 30.02'' N   104° 51' 36.49'' E
+               UU051
+                (IAF)
+                                      UBL        15° 14' 42.68'' N   104° 51' 57.24'' E
+                VOR
+

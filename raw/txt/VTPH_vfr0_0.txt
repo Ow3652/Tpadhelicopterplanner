@@ -1,0 +1,164 @@
+
+#OCR
+VFR ENTRY AERODROME ELEV 62 FT atin oro 736.60 PRACHUAP KHIRI KHAN /
+PROCEDURE HEIGHTS RELATED TO GND: 12190 Hua Hin (VTPH)
+CHART AERODROME ELEV ATIS : 126.8 RWY 16/34
+ELEV, ALT AND HGT IN FEET
+\ AN BRG ARE MAG 4
+VAR 0.56° W (2016)
+VT D16 Khao Wang ANNUAL CHANGE 0.01° E
+Area 2 R-358 / 28.3D HHN Af
+UNL
+1962 cup 1818
+1683 ™ VT D19
+Cy ‘ NUNE
+13° TA GND
+00"
+y
+N VA 1532
+VT D20
+ALT 11000
+ND N POINT
+R-353 / 14.7D HHN
+1460 A
+i378 ae 3) p)
+42° 1063 North :
+50' °
+N e
+1965 ° =
+° () KTS y
+2136 ‘ S
+1299 4 :
+e@ e
+= HUA HIN »
+K POINT A VOR/DME |
+1952 R-326 / 5.5D HHN “™, 113.3MHZ |
+- NX) CH80X f
+; %, fp entra: eooo |
+40' aig 1936 2 *\ \ Huai Sai Tai Temple HHN eece |
+N-e ® 4473 *y \ — © |
+————————— J
+2428 ¢ ~< BS ————— NATE
+e ‘) ° ili ALT 7000
+OZ = Palm Pavilion Condo ae
+2264 ®) VA
+e 1129 A’ VT R3
+¢ =X POINT ac 6000
+a R-235/6.0D HHN ° NB
+2287 ‘
+e 1512 e 1027 SCALE 1 : 450000
+12° e e\o r
+30' 4890 1801 ® 5 ls 0 5 10 KM
+N y z\%
+1371 ~ = 012345 NM
+r) 1014 . A
+et
+1716 ;
+r) : +«(R)-- Visual flight path
+ae e compulsory with radio
+P POINT . communication requirement
+R-196/15.0D HHN & 9) A a
+1804 : South Compulsory VFR reporting point
+1368 : ° A On request VFR reporting point
+12° @ @ ° 4 P gP
+20' 2136 1827. ‘1549 L __ ae
+NE o © P s Aerodrome traffic circuit
+esp (as 2 Railroad
+e a io)
+. e - Road
+be 2746] 2392 °
+< e e ® Abandoned Aerodrome
+z 1991
+> ° ® fi Temple
+Ww e
+z A H _sBuildings
+Ww .
+O 42° Sam Roi Yot Parachute Jumping Area
+2 0 R-190 / 25.5D HHN ‘@° ¥
+oN = Za
+099° 40'E 099° 50°'E 100° OO'E 100° 10°E
+
+#OCR2
+VFR ENTRY            AERODROME ELEV 62 FT       atin  oro 736.60        PRACHUAP KHIRI KHAN /
+PROCEDURE            HEIGHTS RELATED TO         GND: 12190                      Hua Hin (VTPH)
+CHART                  AERODROME ELEV         ATIS : 126.8                             RWY 16/34
+E      °                                                                                                           ELEV, ALT AND HGT IN FEET
+E   |  NOTE: Parachute Jumping Area Notified by NOTAM   |                                                             DIST IN NM
+ZN                                            BRG ARE MAG     4
+q                                                                                                                      VAR 0.56° W (2016)
+=                              VT D16                                  Khao Wang                                      ANNUAL CHANGE 0.01° E
+f                         Area 2                        R-358 / 28.3D HHN                                         y/
+UNL
+- 1962                     cup 1818
+- 1683                                                                                                   ™                             VT D19
+iae4 e                                                                                                                                                      UNL
+GND
+00° Vaated VAQLIESLESS LL SLELEEEELL LEP ELLL EL PLSSSSLSS                          =
+N                     1532                                                                                                     4
+E                                                                                                                            7
+7
+z                                                                                                                            7
+5                                                                                                                            A
+VT D20                                                                                        Y
+ra                          ALT 11000
+GND                       N POINT                                      7
+r                                                        R-353 / 14.7D HHN                                     Z
+iH                             1460                                                                                           7
+1516              ®           ®                       A                                                   7
+-1378        r)                                                        p)                                                     y
+eo                     1063              North                       °                                                     /
+@                                            °                                                     7
+50' —                                                               e                                                  Y                         —
+N -                                                                      e
+1965           oS                                           7
+E                                                           ry            Lol                                           ZA
+;                                                         Ag       .         S                                            7
+E                                                                    e                                                       7
+|                    eae                                          .                                                       7
+k                                                           e                                          HUA HIN
+j                                                     K POINT A                                               VOR/DME
+E 4952                               R-326 / 5.5D HHN “,                                        113.3 MHZ
+2                                                               NX)                                 CH 80X
+12° A                                                          %      - fF          ———_—                        ecco                    =
+40' 119              1936                                           2       °\ \ Huai Sai Tai Temple | HHN eece
+N Ee               2                                     1473                                     =e
+A.
+- 9498                                      6 e     BS                             7          VT R8     /
+or |                                                        S        .:                     i                                          ALT 7000
+|                                                             OZ =            Palm Pavilion Condo             |             a   Ai
+ad                                                       ®                                                      5       LLLLSS
+—- -@                             1129                  A’                          VT R3                             Z      fe24#
+Z                                      © =X POINT “7                      ‘att 6000                            /
+5            soo                  R-235/6.0D HHN                            GND                              |
+azane                                                    °                                                                J
+e                     1512                °          1027                               SCALE 1 : 450000
+12°7                                     e                       e\=          e
+N  =                  @                                               Zz    oO}                                            v    v   v    v    v   v
+E      1371                                                    ~ =                                                 012345      NM
+@                                     1014            .                                                             A
+-                                                e             ;                                                        LEGEND
+i                        1716                                  ;
+e                                    ;                                     +«(R)-- Visual flight path
+_                                          ae                e                                                compulsory with radio
+-                                                 P POINT .                                              communication requirement
+L                            R-196 /15.0D HHN &          ®                A                       a
+i                                         1804                     :             South                             Compulsory VFR reporting point
+1368                                            ‘                                                                         i      i
+12° =                 e                       =                     1                                        A     On request VFR reporting point
+20' —2136                       1827 1549                   L                                     __                   ae               =
+Ne                            ©                               P         s                                     Aerodrome traffic circuit
+|                           1880                              (R)  A    2                                     Railroad
+e                                 a io)
+.      t                                                                .         -                                     Road
+ 2746]         2392                                           :
+<x                        ®                                             e                                        ®     Abandoned Aerodrome
+=      5                                                              z          1991
+=      ‘                                                               e            e                           fa Temple
+Ww                                                                      e
+-      "9349                                                       A                                       i |      Buildings
+PN                                             Sam Roi Yot
+O 42°                                                           am     Parachute Jumping Area
+zo              £               R-190 / 25.5D HHN '@~                   ¥
+=      —                                                                                                                                                       —
+oO   N    !   !   !   1    |   !  @,   !   !    |      Xovt    !   |   1   1    !   !   |   !   !    !   !   |   1    1   !   !   |   ly  Len   |   !   !   1    1   |   1   1   1
+099° 40'E                        099° 50'E                        100° 0O'E                         100° 10°E

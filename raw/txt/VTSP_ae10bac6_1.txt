@@ -1,0 +1,90 @@
+                           + 0.4
+
+                           + 0.4
+
+                           + 0.4
+
+                           + 0.4
+
+                    @134   + 0.4
+
+                           + 0.4
+
+                           + 0.4
+
+                           + 0.4
+
+
+
+
+CHANGE : MAG VAR.
+
+#OCR
+RNP z RWY27
+Fix Identifier WGS-84 Coordinates Path Course Turn Speed | Magnetic] Navigation
+(Waypoint name) | Latitude || Longitude | descriptor °M(°T) direction limit | Variation | Performance
+ANFIL 08 13 44.55 N 098 35 42.07 E | or | - | 202° (201.80°) | - | 4000 RNP1
+MANYU 08 02 22.57 N 098 36 30.49 E | or | - | 333° (332.22°) | - | 4000 RNP1
+BARON 08 08 08.94 N 098 33 27.39 E | ow | - | 265° (264.61°) 3000 RNP1
+HKTEF 08 07 21.70 N 098 25 02.67 E | ow- | - | 265° (264.61°) | | 1900 | - | +04 | RNPO.3
+BANLY 07 52 42.03 N 098 04 07.67 E | wm [| 045° (044.40°) | ork | 4000 | - | +04 | RNP1
+° 265°
+| o8s* . 4
+NO CIRCLING
+
+&
+
+>
+
+10)
+
+<x
+
+=
+
+Ww
+
+0)
+
+Zz
+
+<x
+
+=r
+
+oO
+
+#OCR2
+RNP z RWY27
+Fix Identifier              WGS-84 Coordinates          |   Path              Course      Turn           Speed Magnetic Navigation
+[|]_- A                                             Flyover                                  Altitude
+(Waypoint name)            Latitude                Longitude         descriptor                 °M(°T)     direction               limit Variation Performance
+
+ANFIL                08 13 44.55 N           098 35 42.07 E           IF           -      202° (201.80°)       -         4000      220      +0.4          RNP1
+
+MANYU                08 02 22.57 N           098 36 30.49 E            IF           -      333° (332.22°)       -         4000      220      +0.4          RNP1
+
+|           BARON          |     08 08 08.94 N           098 33 27.39 E     |      TF     |     -      265° (264.61°)     R,L    |   3000   |   200   |   +0.4          RNP1
+
+|           HKTEF           |     08 07 21.70 N           098 25 02.67 E     |      TF     |     -      265° (264.61°)       -      |   1900   |    -    |   +0.4         RNPO.3
+|       Mapt (THR27)      |     08 06 52.23 N          098 19 49.46 E     |       -      |     Y      265° (264.61°)       -      |  @134  |    -    |   + 0.4         RNPO.3
+
+-                           -                          -                   CA           -      265° (264.61°)       L        +2500      -        + 0.4          RNP1
+
+|           BANLY           |     07 52 42.03 N           098 04 07.67 E     |      DF     |     -              -               -      |   4000   |    -    |   + 0.4          RNP1
+
+BANLY                07 52 42.03 N           098 04 07.67 E           HM           -      045° (044.40°)       R         4000       -        +0.4          RNP1
+
+|          °              265°
+NO CIRCLING
+
+&
+>
+@
+=
+Ww
+0)
+Zz
+<
+=r
+oO

@@ -1,0 +1,58 @@
+                   RNP RWY36
+
+
+                    Serial           Path                                       Course       Magnetic    Distance     Turn      Altitude   Speed   VPA/       Navigation
+                                             Waypoint Identifier    Flyover
+                    Number      Descriptor                                      ° M (° T)    Variation    (NM)      Direction    (FT)       (KT)    TCH      Specification
+
+                     010              IF        HAMOO (IAF)            -            -          +0.6         -           -       @3000       -230      -       RNP APCH
+
+                     020             TF         ZEHOC (IF)             -      091°(090.0°)     +0.6        8.1          -       @2000       -210      -       RNP APCH
+
+
+
+                     010              IF        MONJA (IAF)            -            -          +0.6         -           -       @3000       -230      -       RNP APCH
+
+                     020             TF         ZEHOC (IF)             -      305°(304.7°)     +0.6        8.1          -       @2000       -210      -       RNP APCH
+
+
+
+                     010              IF        ZEHOC (IF)             -            -          +0.6         -           -       @2000       -210      -       RNP APCH
+
+                     020             TF         UTPSF (FAF)            -      005°(004.6°)     +0.6        5.0          -       @1100        -        -       RNP APCH
+
+                     030             TF        UTPSM (MAPt)           Y       005°(004.6°)     +0.6        3.2          -        @74         -     -3.0/50    RNP APCH
+
+                     050             CA               -                -      005°(004.6°)     +0.6         -           -       +2500        -        -       RNP APCH
+
+                     060             DF           COBAR                -            -          +0.6         -          R        +4000        -        -       RNP APCH
+
+                     080             HM           COBAR               Y       178°(177.0°)     +0.6      1 minute      L        +4000      - 230      -       RNP APCH
+
+
+
+
+                   RNP RWY36
+
+
+
+                     Waypoint Identifier                     Coordinates
+
+
+                           HAMOO                 12° 31' 37.71" N   100° 51' 16.77" E
+
+                             MONJA               12° 27' 00.89" N   101° 06' 20.46" E
+
+                             ZEHOC               12° 31' 37.84" N   100° 59' 32.61" E
+
+                             UTPSF               12° 36' 38.20" N   100° 59' 57.39" E
+
+                      UTPSM (THR36)              12° 39' 50.42" N   101° 00' 13.26" E
+
+                             COBAR               12° 48' 53.69" N   101° 12' 49.13" E
+
+
+
+
+CHANGE: MAG VAR.
+

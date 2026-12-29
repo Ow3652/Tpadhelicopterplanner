@@ -1,0 +1,108 @@
+VTUI AD 2-22                                                                            AIP
+20 JUL 17                                                                         THAILAND
+
+
+
+
+                                     17 11 16.74 N      104 06 35.29 E
+
+
+                                     17 12 50.84 N      104 08 12.39 E
+
+
+
+
+ CHANGE: VOR AND MAPt COORDINATES.
+
+
+
+
+AIP AMDT 25/17                                       The Civil Aviation Authority of Thailand
+
+#OCR
+VTUI AD 2-22 AIP
+20 JUL 17 THAILAND
+INSTRUMENT AERODROME ELEV 529 FT SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO AERODROME ELEV VOR RWY05
+FIX/POINT COORDINATES
+(IAF) ;
+NAKEE | R-279/ 17.0 SKN) 17 15 05.96 N 103 50 35.93 E
+(IAF) ;
+cossa —-R-241/ 20.20 SKN| 17 02 51.48 N 103 49 50.92 E
+(IF) ;
+PUNNA  R-226/14.0D SKN} 17 02.49.77 N 103 57 53.28 E
+(FAF) R-226/8.6DSKN | 1706 42.91N 104 01 52.97 E
+(MAPt) | R-226/2.2D SKN 17 1116.74N 104 06 35.29 E
+(IAF)
+VOR SKN 17 12 50.84 N 104 08 12.39 E
+ov
+{ra}
+E
+<x
+Zz
+5
+[ag
+(e)
+je)
+oO
+x
+<x
+=
+Qa
+Zz
+<x
+a
+oO
+S
+ti
+oO
+Zz
+<x
+=
+(6)
+AIP AMDT 25/17 The Civil Aviation Authority of Thailand
+
+#OCR2
+VTU! AD 2-22                                                                                                                           AIP
+20 JUL 17                                                                                                                     THAILAND
+INSTRUMENT AERODROME ELEV 529 FT                              SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH         HEIGHTS RELATED TO
+CHART - ICAO        AERODROME ELEV                                                                      VOR RWY05
+FIX/POINT                               COORDINATES
+(IAF)         7
+NAKEE     R-279 / 17.0D SKN     17 15 05.96 N        103 50 35.93 E
+(IAF)         7
+FOSSA     R-241 / 20.2D SKN      17 02 51.48 N        103 49 50.92 E
+(IF)          7
+PUNNA     R-226 / 14.0D SKN      17 02 49.77 N        103 57 53.28 E
+(FAF)        R-226 / 8.6D SKN       17 06 42.91 N        104 01 52.97 E
+(MAPt)       R-226 / 2.2D SKN       1711 16.74N        104 06 35.29 E
+(IAF)
+VOR               SKN              17 12 50.84 N        104 08 12.39 E
+7)
+Ww
+E
+<
+Zz
+ra)
+oc
+(e)
+{e)
+oO
+a
+zt
+=
+a
+Zz
+z
+oc
+e)
+S
+ui
+oO
+Zz
+z
+zr
+(S)
+AIP AMDT 25/17                                                                          The Civil Aviation Authority of Thailand

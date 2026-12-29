@@ -1,0 +1,73 @@
+INSTRUMENT                  AERODROME ELEV 579 FT                                                                     UDON THANI / Udon Thani (VTUD)
+APPROACH                     HEIGHTS RELATED TO
+CHART - ICAO                THR RWY12 - ELEV 579 FT                                                                                                    RNP RWY12
+
+
+
+
+  TABULAR DESCRIPTION
+
+  RNP RWY12
+
+   Serial       Path                                            Course       Magnetic    Distance     Turn          Altitude      Speed      VPA/       Navigation
+                           Waypoint Identifier    Flyover
+  Number     Descriptor                                         ° M (° T)    Variation    (NM)      Direction         (FT)            (KT)   TCH       Specification
+
+    010             IF         (IAF) RIRMI           -                 -      +0.91         -           -            -5000            -230      -       RNP APCH
+
+    020             TF         (IF) TELUG            -        028°(026.9°)    +0.91        7.0          -            +3500            -230      -       RNP APCH
+
+
+
+    010             IF        (IAF) LEBOG            -                 -      +0.91         -           -            -5000            -230      -       RNP APCH
+
+    020             TF         (IF) TELUG            -        118°(116.9°)    +0.91        5.0          -            +3500            -230      -       RNP APCH
+
+
+
+    010             IF        (IAF) RUGBU            -                 -      +0.91         -           -            -5000            -230      -       RNP APCH
+
+    020             TF         (IF) TELUG            -        208°(207.0°)    +0.91        7.0          -            +3500            -230      -       RNP APCH
+
+
+
+    010             IF         (IF) TELUG            -                 -      +0.91         -           -            +3500            -230      -       RNP APCH
+
+    020             TF        (FAF) UD124            -        118°(117.0°)    +0.91        6.9          -           @2500              -        -       RNP APCH
+
+    030             TF    (MAPt@THR12) UD123         Y        118°(117.0°)    +0.91        5.9          -            @629              -     -3.0/50    RNP APCH
+
+    040             CA              -                -        118°(117.0°)    +0.91         -           -            +1500             -        -       RNP APCH
+
+    050             DF          ENGEB                -                 -      +0.91         -          L               -               -        -       RNP APCH
+
+    060             TF          RUGBU                -        298°(297.0°)    +0.91        10.8         -            -5000            -230      -       RNP APCH
+
+    070             TF           TELUG               -        208°(207.0°)    +0.91        7.0          -            +3500            -230      -       RNP APCH
+
+    080         HM               TELUG               Y        118°(116.9°)    +0.91      1 minute      R             +3500            -230      -       RNP APCH
+
+
+
+
+  WAYPOINT LIST
+
+  RNP RWY12
+                                                                                                    NO CIRCLING
+
+    Waypoint Identifier                      Coordinates
+
+
+            ENGEB              17° 30' 44.10" N    102° 47' 59.49" E
+
+            LEBOG              17° 31' 40.01" N    102° 29' 56.44" E
+                                                                                                             298
+            RIRMI              17° 23' 07.60" N    102° 31' 17.15" E                                            °
+            RUGBU              17° 35' 39.33" N    102° 37' 55.60" E                                                           118
+                                                                                                                                  °
+            TELUG              17° 29' 23.50" N    102° 34' 36.26" E
+
+            UD123              17° 23' 33.72" N    102° 46' 31.65" E
+
+            UD124              17° 26' 15.13" N    102° 41' 01.80" E
+

@@ -1,0 +1,163 @@
+                                                                                                                                                  APP :119.4 , 274.5
+                                                                                                                                                       133.4 , 274.5
+                                                                                                                                                       125.2 , 274.5
+                                                                                                                                                       124.35 , 274.5
+                     VFR ENTRY AND EXIT AERODROME ELEV 5 FT                                                                                            122.35 , 274.5     BANGKOK/Suvarnabhumi Intl (VTBS)
+                                                                                                                                                       119.1 , 274.5
+                     PROCEDURE           HEIGHTS RELATED TO                                                                                            120.3 , 274.5            RWY 19/20L/20R 01/02L/02R
+                     FOR HELICOPTER       AERODROME ELEV                                                                                               125.8
+                                                                                                                                                ARR 1: 121.1
+                     CHART                                                                                                                      ARR 2: 126.3
+                                                                                                                                                TWR : 118.2
+                                                                                                                                                       119.0
+                                                                                                                                                ATIS : DEP 127.65 , 278.6
+                                                                                                                                                       ARR 133.6
+
+
+
+
+                                                                                                                                                                                                 HIN KONG
+                        ELEV, ALT AND HGT IN FEET                                                                                                                    080°                               1500                                  1395
+                        DIST IN NM                                                                                                                                   260°
+                                                                                                                                                                         M
+                        BRG ARE MAG                                                                                                AYUTTHAYA                       18.2 N
+                        VAR 0° 42'W (2025)                                                                                                                             R
+                                                                                                                                         1500
+               14°      ANNUAL CHANGE 0° 2'E
+                                                                                                                                                                                                                                                                     2487
+               20'
+                N                                                                                       8°
+                                                                                                      05 °
+                                       VT D8F                                                             8
+                                        6000                                                           23 NM
+                                        GND                                                              .7
+                                                                                                       20                                                                                                                        °
+                                                                                                              R                                                                                                          33 NM155 °
+                                                                                                                                                                                                                             8   5
+                                                                                                                                                                                                                        R22.
+
+
+               14°         LAT BUA LUANG
+               10'                      1500                                                           VT D6A
+                                                                                                        5000
+                N                                                                                       GND
+
+
+
+
+                                                      8.4 NM
+                                           003°
+                                           183°                R
+                                                                                                                                                                                                                                              BANG
+                                                                                                                                                                              BANGKOK                                                        LUK SUA
+                                  BANG LEN                                                                                                                                    VOR/DME                                                                     1500
+               14°                      1500                                                                                                                                  117.7 MHz
+                        VT D8C                                                                                                         VT R81
+               00'       9000                                                                                                           6000                                   CH124X
+                         GND                                                                                                            GND
+                N
+                                                                                                                                                                                                                                           12.3 NM
+                                        015°                                                                                                                                  BKK                                                                    001°
+                                                NM                                                                                                                                                                                     R
+                                       195°                                                                                                                                                                                                          181°
+                                            11.0     R                                                                                                  VTBD
+                                                                            VT D6B
+                                                                             5000                                              VT R1
+                                                                             GND                                               3000      BKK
+                                                                                                                               GND                                                                                                           BANG
+               13°     DON FAEK                                                                                                                                                                                                            NAM PRIAO
+               50'              1500                                                                                           1                                     MINBURI                                                                                  2500
+                                                                                                                  VT R83
+                N                                                                                                  6000
+                                                                                                                   GND
+                                                                                                                                                                        1000                                                                                  2000
+                                                                                                                               KHLONG CHAN R
+                                                                                                                                        1500                                                            04
+                                                                                                                   VT R82
+                                                                                                                                                               R                                          1°
+                                                                                                                    6000                                              SUAN                                18 21
+                                                                                                                                                                                                         2  .9 °
+                                                                                                                    GND                                                                                       NM
+                                                                                                                         VT R2            VT R1           R          LUANG                                          R
+                                                                    R                                                    6000
+                                                15   2°                                                                                   3000                         1000
+                                                   15 °                                                                  GND              GND
+               13°                               .1
+                                                      2
+                                                    33 NM                                                     BHUMIBOL
+                                                                                                                                                                                                                                                     21.9NM
+                                                                                                                                                R                                                                                  R   007°
+               40'                                                                                             BRIDGE                                                             VTBS                                                 187°
+                                                                                                                                                    R    R
+                N          VT D8B                                                                                      1500
+                           12000                                                                                                                                                                    BANG SAO
+                            GND                                                                                   R                                                                                  THONG
+                                                               EKACHAI
+                                                                   1500                                       097°                                             8°                                          1000
+                                                                                                              277°                 PAKNAM                6.0 14 8°
+                                                                                                                                                               32 NM                                13     R
+                                                                             VT D47                      15.0 NM                        1000            R                                        3     8 °
+                                                                              UNL                                                                                  BANGPU                     12 18
+                                                                                                                                                                                                .2 °
+               13°                                                           FL 120                                                                                                               N M
+                                                                                                                                                                       1000
+               30'                                                                                                                                                                           R                                    BANG PAKONG
+                N                                                                                                                                                                          094°                                                1500
+                            1                                                                                     MINBURI                                                                  274°
+                                                                                                                                                                                          20.5 NM
+                                                                                  5      2    °                       1000
+                                                                                 03  5. 15
+                                                                                         NM °
+                                                                                       2
+                                                                                                  R
+
+                                         KHLONG CHAN
+               13°                                                                                            004°
+                                                                                                                      8.3 NM
+                                                       1500                                             R     184°
+               20'
+                                                                                                                                                                    °         R
+                N                                                                        R                                                                      157
+                                                                                                                                                               23.                                             R    02
+                                                                                                                                                                6     °
+                                                                                       9°
+                                                                                                                                                                 337NM                                             20 °
+                                                                                                                                                                                                                       9 NM
+                                                               079°                  14 °                                                                                                                            9°                              2628
+                                                                                 4.7     9                                                                                                                              .0
+                                                               259°                   32 NM                    SUAN                                                                                                     23
+                                                               7.4 NM
+                                                VT D19                                                        LUANG
+                                                 UNL               R                                                                   VTBS
+                                                 GND                                                              1000
+                           BHUMIBOL                                          R
+               13°                                         009°                        R           03
+                                                                   9.4 NM
+               10'          BRIDGE                         189°                                 2 4°    M                                                                                                                     LEGEND
+                                                                                             6.5 14°
+                                  1500                                                           N
+                N                                                                                                                                                                                                             Visual flight path
+                                                                                 PAKNAM                                                                        KOH SICHANG                                         R          compulsory with
+                                                                                         1000                                                                           1500                                                  radio communication
+                                                                                                                                                                                                                              requirement
+
+
+
+
+CHANGE: PDR.
+                                                                                                                                                                                                                              Compulsory VFR
+                                                                                                                                                                                                                                            2628
+                                                               SCALE 1 : 750 000                                                                                                                                              reporting point
+               13°                                             0             5           10 KM                                                      VT D23                                                                    Collocated VOR and DME
+               00'                                                                                                                                   6000
+                                                                                                                                                     GND
+                                                                                                                                                                                                                              radio navigation aid
+                N      VT D20
+                                                               0 1 2 3 4 5                        NM
+                       11000
+                        GND
+
+
+
+                           100° 10' E                                100° 20' E                                        100° 30' E                        100° 40' E                      100° 50' E                      101° 00' E                             101° 10' E
+

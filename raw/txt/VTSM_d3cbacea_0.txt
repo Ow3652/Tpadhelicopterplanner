@@ -1,0 +1,112 @@
+                            INSTRUMENT                 AERODROME ELEV 64 FT                               APP : 129.6                         SURAT THANI / Sa mui (VTSM)
+                            APPROACH                    HEIGHTS RELATED TO                                TWR : 118.9                                        RNP RWY17
+                                                                                                          GND : 121.9
+                            CHART-ICAO                 THR RWY17 - ELEV 43 FT                             ATIS : 128.6                                          CAT A, B
+
+
+
+
+    09 °
+    50'
+     N                                0° 26' W (2025)
+                                                     0° 2' E                                                                                                                   MSA25 NM
+                                                                                                                                                                                 ARP
+
+
+
+
+                                                                                                                                                                            --f-
+                                                                                                                                                                    UKOM
+                                                                                                                                                              (IAFtl F) �                      I
+                                                                                                                                                              ALT3 3 00                        i
+    09            °
+                                                                                                                                                            MAXIAS210 KT
+                                                                                                                                          ALT2000                                              I
+                                                                                                                                  I MAXIAS210 KT               111a
+                                                                                                                                                                    •        I;,.::;, ;,
+                                                                                                                                                                            r!!ll <t
+                                                                                                                                                                            <:t ·•:
+
+
+                                                                                                                                                                               SM172
+                                                                                                                                                                    _;::-     ALT2200
+
+    09 ° -
+                                                                                 Missed Ap pro ach
+                                                                                 MAX IAS210 KT
+                                                                                                                                          SM173
+                                                                                                                                      ALT2000
+                                                                                                                                                                    ;&�
+    20' -                                                                                                                                               /
+                                                                                                                                                                � (y�
+                                                        SM176
+     N -                                                                                                  RUMVA                                                         SM171
+                                                                                                           (IAF)
+                                                                                                                                            (144.5° T)
+                                                                                                                                              145   °
+                                                                                                                                                                        ( FAF)
+                                                                                                          ALT 8000                           2.0NM
+                                                                                                                                                                     ALT 1400
+                                                                                                                                                                    -::;:
+                                                                                                                                                              .,,.�__,
+                                                                             SC ALE 1 : 600 000
+                                                                                                                                                              :_..-.I�
+                                                                                                                                                              zo,q  0
+                                                                             0       5       10 KM                                                                                     G)
+    09 °
+                                                                             I' 111 11111111111 NM                                                  SM17: .::! 697
+                                                                                                                                                    ( MAPt) i •
+                                                                             0 1 2 3 4 5
+    10'
+     N                                                                                                                                                   376 /:._
+                                                                                                                                                        .(333)_: ____ _J
+                                                                        I     I                  I          I                       I I             I             I     II
+                                              099 ° 50' E             100 ° 00' E                100 ° 10' E                100 ° 20' E                         100 ° 30' E
+
+                                                     SM171                           SM170
+                                                                                                                           SM900
+                                                      FAF                             MAPt
+                                                                                                                                           MISSED APPROACH
+                                                                                                                                           No turn before MAPt.
+                                                                                                                                           Speed restricted to MAX IAS
+                                              1400
+                                                                                                                                           210 KT until after turn.
+                                                                                                                                            At MAP!, turn left climb on tr ack 155 °
+                                                                                                                                           to SM900, then turn left direct to
+                               I TA 11000 I                                                                                                PUKO M at minimum 3300 FT and
+                                                                                                                                           hold or as directed by ATC.
+                                ELEV43 FT
+                               (THR RWY17)                                                                 5.0
+
+                                                        4.1         2.9                  0                                    5.0         NM FM THR
+
+
+�rnQ1-------""T"------,,-------r--------""T""----...-------,------,-----�
+
+
+    CHANGE: MAG VAR.TITLE
+� i5 t                                       NMto NEXT WP T
+       ...___o_c_NH_ __-t-___A_____..____B                  FAF 4 NM 3 NM 2.9 NM
+                                         ___________-+-----+-----1------+----�
+tl c,: rn
+                                                                                                                          1400              1355                 1040                      1000
+                                   LNAV                         1000 (957)                      Alttude
+                                                                                                   i    (Hei ght)
+                                                                                                                         (1357)            (13 12 )              (997)                     (957)
+�� l--------t--------------+----------+---�-.........--�-'---r---.....-L----,---�
+'§:��
+
+w�� ...c i _�_1_i n_g*_ (_o_c_H _AAL_ _) ____1_4_ o_o _(13_ _ 3 _6_ ) ____-+----
+                                                  ._
+                                                                               Gro und Speed
+                                                                                 ------+---  kn ot   70
+                                                                                                   +--      90
+                                                                                                        --1--    100
+                                                                                                               -+--      --+-140
+                                                                                                                     -+--120      160
+                                                                                                                              ---+- -�
+                                                                                               Rate of Descent
+                             * FO R C IRC LING RESTRIC TIO NS SEE VERSO.                                             ft/min    3 69        474          527         63 2        73 7          843
+tl�0._____________________.________.......___._____.__......1.___.___.__.......__�
+                                                                                               FAF - MAP! 5.2%
+

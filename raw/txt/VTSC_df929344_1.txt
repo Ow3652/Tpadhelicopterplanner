@@ -1,0 +1,144 @@
+                                          INSTRUMENT         AERODROME ELEV 23 FT                   NARATHIWAT / Narathiwat (VTSC)
+                                          APPROACH            HEIGHTS RELATED TO
+                                          CHART - ICAO         AERODROME ELEV
+                                                                                                                       RNP RWY20
+
+
+
+
+                                            TABULAR DESCRIPTION
+
+
+
+
+                                                                                    190° (190.0°)
+
+
+
+
+                                            WAYPOINT LIST
+
+
+
+
+CHANGE : PROCEDURE FROM WP BIKSA ADDED.
+
+#OCR
+INSTRUMENT AERODROME ELEV 23 FT NARATHIWAT / Narathiwat (VTSC)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO AERODROME ELEV
+RNP RWY20
+TABULAR DESCRIPTION
+Serial Path + te Poe Magnetic Distance Turn 7 Navigation
+coe foe [wma PP coe ff) wm ff ran |
+ee [ef ween [oe [me [few [P| mer |
+ZT
+a
+a OZ
+sO
+Tee [mf wiewsco [Pare [co [0 ff an [PP a |
+ee Pe [wrimme Tver]
+A OZ
+See [mies Pre [soe [0 [fn [PP J
+eee [wines me ae ne
+Tee [ear [foreman [vo [90 [fam [rn |
+ee | [ommenensce [y [aera [vos [se [| ow [ [| mon |
+sO 7
+a OO
+ew [| sesso Pore [soa [iene [2 [an [a [| a |
+WAYPOINT LIST
+RNP RWY20
+ARESA 06 °48' 48.09" N 101° 44' 36.94" E
+BIKSA 06 °41' 42.51" N 101° 21' 41.65" E
+ERVES 06 °12' 07.88" N 101° 28' 53.20" E
+NUBKA 06 °54' 33.58" N 101° 34' 25.82" E
+$C203 06 °37'02.45"N 101° 47' 08.32" E
+$C204 06 °31' 41.55" N 101° 44' 49.22" E
+a SUSGO 06 °45' 20.25" N 101° 50' 44.22" E
+{al
+Q OMBEX 06 °40' 03.37" N 101° 39' 39.97" E
+PS
+x
+a
+a
+s
+=
+fe)
+a
+im
+WwW
+a
+2
+a
+WwW
+6)
+[o)
+a
+a
+wW
+(0)
+Zz
+<
+xr
+()
+
+#OCR2
+INSTRUMENT        AERODROME ELEV 23 FT                                                      NARATHIWAT / Narathiwat (VTSC)
+APPROACH            HEIGHTS RELATED TO
+CHART - ICAO           AERODROME ELEV
+RNP RWY20
+TABULAR DESCRIPTION
+RNP RWY20
+Serial          Path                   +        te                                 Poe      Magnetic      Distance        Turn         7                                           Navigation
+Number      Descriptor        Waypoint Identifier          Flyover    |  Course °M (°T)     Variation        (NM)        Direction    Altitude (FT) Speed (KT)    VPA/ TCH    Specification
+010             IF                  (IAF) BIKSA                  -        |          -               +0.2             -                -             -8000             -                -           RNP APCH
+020            TF                   ARESA                    -       |   073° (072.8°)        +0.2           23.9             -            +5000            -               -          RNP APCH
+030            TF                 (IF) SUSGO                 -          120° (119.5°)        +0.2           7.0             -            +3000            -               -          RNP APCH
+010             IF                 (IAF) ERVES                  -        |          -               +0.2             -                -            +10000            -                -           RNP APCH
+020            TF                   OMBEX                    -       |   021° (021.1°)        +0.2           29.8             -            +8000            -               -          RNP APCH
+030            TF                   ARESA                    -       |   030° (029.5°)        +0.2           10.0             -            +5000            -               -          RNP APCH
+040            TF                 (IF) SUSGO                 -       |   120° (119.5°)        +0.2           7.0             -            +3000            -               -          RNP APCH
+010             IF                 (IAF) NUBKA                  -        |          -               +0.2             -                -             -8000             -                -           RNP APCH
+020            TF                   ARESA                    -       |   120° (119.5°)        +0.2           11.6             -            +5000            -               -          RNP APCH
+030            TF                 (IF) SUSGO                 -       |   120° (119.5°)        +0.2           7.0             -            +3000            -               -          RNP APCH
+010             IF                  (IF) SUSGO                   -                  -               +0.2             -                -            +3000            -                -           RNP APCH
+020            TF                (FAF) SC203                 -       |   204° (203.4°)        +0.2           9.0             -           @1900           -               -          RNP APCH
+030            TF         (MAPt @ THR20) SC204          Y       |  204° (203.4°)        +0.2           5.8             -            @480            -              -          RNP APCH
+040            CA                        -                         -        |   190° (190.0°)        +0.2             -               L            +2100          -230             -           RNP APCH
+050             DF                    SUSGO                     -        |          -               +0.2             -               R            +3000          -230             -           RNP APCH
+060           HM                 SUSGO                 Y      |  204° (203.4°)       +0.2        1 minute         L          +3000         -230            -         RNP APCH
+WAYPOINT LIST
+RNP RWY20
+ARESA                  06 °48' 48.09" N 101° 44' 36.94" E
+BIKSA                   06 °41' 42.51" N 101° 21' 41.65" E
+ERVES                   06 °12' 07.88" N 101° 28' 53.20" E
+NUBKA                  06 °54' 33.58" N 101° 34' 25.82" E
+$C203                   06 °37'02.45"N 101° 47' 08.32" E
+$C204                   06 °31' 41.55" N 101° 44' 49.22" E
+a                     SUSGO                  06 °45' 20.25" N 101° 50' 44.22" E
+{al
+Q                     OMBEX                  06 °40' 03.37" N 101° 39' 39.97" E
+PS
+x
+a
+a
+s
+=
+fe)
+a
+im
+WwW
+a
+2
+a
+WwW
+6)
+[o)
+a
+a
+wW
+(0)
+Zz
+<
+xr
+()

@@ -1,0 +1,33 @@
+                     INSTRUMENT     AERODROME ELEV 133 FT                             LOP BURI / KHOK KATHIAM (VTBL)
+                     APPROACH        HEIGHTS RELATED TO
+                     CHART - ICAO   THR RWY05 - ELEV
+                                                   106 FT                                            ILS or LOC RWY05
+
+                                                                                                            CAT A, B
+                                                             Military Use only
+
+
+
+
+                                              Fix / Point                      Coordinates
+
+
+                                      FAF       BRG-224 / 6.0D ILOB 14° 48' 06.71" N 100° 35' 06.24" E
+
+
+                                      MAPt            2.4D ILOB      14° 50' 38.37" N 100° 37' 49.29" E
+
+
+                                      LOC              ILOB          14° 52' 46.56" N 100° 40' 07.78" E
+
+
+                                     GP/DME            ILOB          14° 52' 13.64" N 100° 39' 37.70" E
+
+
+                                      NDB                   LB       14° 52' 36.28" N 100° 39' 26.45" E
+
+
+
+
+CHANGE: NEW CHART.
+

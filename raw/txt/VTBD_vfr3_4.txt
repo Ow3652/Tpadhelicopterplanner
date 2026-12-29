@@ -1,0 +1,85 @@
+VFR ENTRY AND EXIT AERODROME ELEV 9 FT                                   BANGKOK/Don Mueang Intl (VTBD)
+PROCEDURE           HEIGHTS RELATED TO                                                   RWY 21L/21R
+FOR HELICOPTER       AERODROME ELEV
+CHART
+
+
+
+
+                                                                                     Coordinates
+     Reporting points                                    Radial / DME
+                                   Landmark
+                                                        from BKK VOR                             Longitude
+                                                                             Latitude
+
+  KHLONG CHAN           Rajamangala National Stadium     R-170 / 8.4D     13° 45' 17.00'' N   100° 37' 14.00'' E
+
+
+                        Bangkok Eastern Outer Ring
+  MINBURI                                                R-133 / 6.4D     13° 49' 11.00'' N   100° 40' 35.00'' E
+                        Rd. Crossing Ram Inthra Rd.
+
+                        2nd Infantry Battalion, 11th
+  11TH INFANTRY                                          R-179 / 2.2D     13° 51' 24.00'' N   100° 35' 50.00'' E
+                        Infantry Regiment, Bangkhen
+
+                        Royal Thai Police Aviation
+  TPAD                                                   R-131 / 3.1D     13° 51' 35.00'' N   100° 38' 15.00'' E
+                        Division, Tarang
+
+                        Sukhaphiban 5, Chalong Rat
+  3 NM EAST                                              R-095 / 3.1D     13° 53' 09.00'' N   100° 38' 58.00'' E
+                        Expressway Toll Plaza
+
+                        Bangkok Eastern Outer Ring
+  LAM LUK KA                                             R-075 / 7.5D     13° 56' 02.00'' N   100° 42' 31.00'' E
+                        Rd. Crossing Lamlukka Rd.
+
+                        Outdoor Stadium Between Wat
+  BUENG BA              Bueng Ba Prapasawat and          R-042 / 19.3D    14° 07' 51.00'' N   100° 49' 05.00'' E
+                        Nongsua Wittayakorn School
+
+                        PTT Innovation Institute
+  SANAP THUEP                                            R-028 / 27.0D    14° 17' 18.00'' N   100° 48' 35.00'' E
+                        Sanaptueb, Wang Noi
+
+                        Bang Pa-in Interchange,
+  PRATUNAM PHRA IN      Bangkok Western Outer Ring       R-005 / 16.8D    14° 12' 05.00'' N   100° 38' 33.00'' E
+                        Rd. Crossing Phaholyothin Rd.
+
+                        Hin Kong Interchange,
+  HIN KONG                                               R-030 / 35.2D    14° 24' 30.00'' N   100° 52' 40.00'' E
+                        Phahonyothin Rd.
+
+                        Preedee-Thamrong Bridge
+  AYUTTHAYA                                              R-359 / 27.5D    14° 21' 08.00'' N   100° 34' 53.00'' E
+                        Crossing Pasak River
+
+                        Singha Beverage Co.,Ltd.
+  LAT BUA LUANG                                          R-312 / 24.5D    14° 10' 08.00'' N   100° 16' 48.00'' E
+                        Ladbualuang
+
+                        Scan Inter Solar Power Plant,
+  BANG LEN                                               R-293 / 20.3D    14° 01' 42.00'' N   100° 16' 24.00'' E
+                        Bang Phasi, Bang len
+
+                        Motorway Bang
+  DON FAEK              Yai-Kanchanaburi Bridge          R-263 / 21.7D    13° 51' 04.00'' N   100° 13' 28.00'' E
+                        Crossing Tha Chin River 4
+
+  EKACHAI               Ekachai Golf and Country Club    R-223 / 21.7D    13° 37' 37.00'' N   100° 20' 38.00'' E
+
+
+  PAKNAM                Samuthprakarn Learning Park
+                                                         R-179 / 17.6D    13° 35' 53.82'' N   100° 35' 56.21'' E
+                        and Tower
+
+
+  BANGPU                Sukta Bridge                     R-170 / 23.1D    13° 30' 44.00'' N   100° 39' 44.00'' E
+
+                        Devahastin Bridge,
+  BANG PAKONG           Bangna-Chonburi Expressway       R-136 / 33.9D    13° 29' 13.20'' N   101° 00' 07.80'' E
+                        Crossing Bang Pakong River
+
+  BANG NAM PRIAO        Bang Nam Priao Intersection      R-095 / 26.6D    13° 51' 05.00'' N   101° 02' 58.00'' E
+

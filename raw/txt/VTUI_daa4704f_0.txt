@@ -1,0 +1,142 @@
+                                                          APP : 123.35 , 284.0
+                                                          TWR : 119.65 , 236.6
+                                                          ATIS : 128.25
+
+
+
+                              ELEV, ALT AND HGT IN FEET
+                              DIST IN NM
+                              BRG ARE MAG
+                              VAR 1° 9' W (2025)
+                              ANNUAL CHANGE 0° 1' E
+
+
+
+
+CHANGE: FREQUENCY. MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 529FT | APP: 123.35 , 284.0 | SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH HEIGHTS RELATED TO | twr : 119.65 , 236.6
+CHART - ICAO AERODROME ELEV ATIS - 128.25 VOR RWY05
+|
+r ELEV, ALT AND HGT IN FEET are
+DIST IN NM 729. 2000
+fa BRG ARE MAG ~~
+VAR 1° 9' W (2025) ~~
+17° ANNUAL CHANGE 0° 1'E 3200 “%%
+og
+N (IAF) (IAF)
+i NAKEE ALT 4000 MSA 25 NM
+L R-279/17.0D SKN SaOnNeroy SKN
+L ALT 4000 5 J 114.2 CHB9X ]
+[wis] VT R66 SKN -
+L\ ALT 6000 ft Sl 7
+\ GND be ‘SI ae |
+430) :
+by YGr719 bed J
+eS ZF
+17° 1; . ss *
+10' 4 c wi?
+N \ ee Re °
+3 1 ot 3
+n Tur initiation ¥ y _ (FAF)
+eaiaieiaiaimiaal,” phe “R-226/8.6D SKN
+(IAF) GRP ALT 2600 :
+is FOSSA yy oS Py
+" 055... x $ 17 06 42.91N
+—_ R-241/20.2D SKN fain. 104 01 52.97E
+s T\  ALT6000 : Ke ‘
+~ A—091 SS ‘5 /\ycigis SCALE 4: 500 000
+01161 7.7NM oA 10 5 10 KM
+17°18 ee, GA 8
+00" 7 be (IF) Sg ee i on
+N PUNNA s ve FS 101412 3 4 5 6NM VT p64
+ R-226/14.0D SKN sy wv ee
+aera aii A Ww GND
+mea g
+ae, |
+a, 5s 033 \» 4b
+103° 40° E 103° 50'E 104° 00' E tooo WE 104° 20' E
+PUNNA
+IF FAF mapt _ AF (8471) MISSED APPROACH :
+No turn before MAPt.
+3200 [| ri Climb on R-226 to SKN VOR, then climb
+( fy . (2071) straight ahead to 1500 FT, and turn right
+ae 62 1240 ~Y to intercept outbound R-226 SKN VOR,
+4) : Uy , 04g (3.0%) (711) _— _ then proceed to PUNNA at 3200 FT
+TA11000 | 2600 aia. --~- and hold or as directed by ATC.
+; , f 4240
+2 ( ) 44.9 86 43 22 0 DME FM VOR/DME
+3 11.8 6.4 2.1 0 NM FM THR
+Q OCAJH A | BC | D | Distance toSKN | FAF 8D 7D 6D 5D (43D
+WwW :
+> 2600 | 2410 2095 1780 1465 | 1240
+o ;
+iM Straight - in a Altitude (Height) ort1801 (1986) 1251 (936) | (711)
+t Approach ] I
+ui Ground speed knot | 70 100 120 | 140 160
+2 . Rate of descent ;
+= | Circling (OCH AAL) 4500 (971) | e%) | (fumin) | 369 | 474 | 527 6321737 843
+
+#OCR2
+INSTRUMENT AERODROME ELEV 529FT APP : 123.35, 284.0 SAKON NAKHON / Sakon Nakhon (VTUI)
+APPROACH       HEIGHTS RELATED TO     TWR : 119.65 , 236.6
+CHART - ICAO       AERODROME ELEV       ATIS : 128.25                                          VOR RWY05
+L                                                              |                                                              T
+r       ELEV, ALT AND HGT IN FEET                      TS                                   f
+DIST IN NM                            <o- 2000
+r        BRG ARE MAG                                  ——                                    ~~
+-        VAR 1° 9' W (2025)                                                                                        ‘Ne
+17°          ANNUAL CHANGE 0° 1' E                                                                          3200 %
+A                          (IAF)                                              (IAF)                                         ~]
+fF                                      NAKEE                                                             ALT 4000                        MSA 25 NM
+i                         R-279/17.0D SKN                                        Seen                     SKN
+ALT 4000                              5                   J    114.2 CHB9X    ]
+ee |                                                               VT R66               SKN               -
+|                                   A                        ALT 6000 ft ——nel 7
+-                       \               GND        959  ea \
+at                         (467)               KE
+17                                         :            .                 wh
+10° -                                                        %              &                  aul 9                                                                           —|
+N                                                      \ ee        Re         °
+f                                   mum Goo »
+\                      Turn initiation      y               3 (FAF)
+eaiaieiaiaimiaal,”              pb            “R-226/8.6D SKN
+(IAF)                              GRP OS             ALT 2600                          .
+is           FOSSA                         yy oS                                      Py
+‘Le          055...                                                      x        $             17 06 42.91N
+—_          R-241/20.2D SKN                                  fa.     104 01 52.97E                                                     |
+ST, ALT 6000            a           f             ;                                                         |
+~                  A— 091 SS    ‘5 /\ycigis                 SCALE         4: 500 000
+01161            7.7NM oA                           10      5      10 KM
+17°18                                                   ee,        DBA                        8
+00     7         >       (Fy ee                      ad            —|
+N                                   PUNNA          s  v    FS                        101412 3 4 5 6NM    VT p64
+L               x R-226/14.0D SKN      say v                                        , Area? |
+F                aera     aii                          > GND
+—                                                                 mea
+C               41955         17%                   |
+L                e            < w);                                                033                                           |
+l      US         un   P poo        |
+:         Ay           ZO 1 (TAC.             5           <<                1
+103° 40'E                     103° 50’ E                         104° 00'E              goon | Ot PE                       104° 20'E
+PUNNA
+IF               FAF                 mapt _ AF (8471) MISSED APPROACH :
+No turn before MAPt.
+3200    [| ri       Climb on R-226 to SKN VOR, then climb
+(2671)            ‘naw              (2071)                                :           straight ahead to 1500 FT, and turn right
+ae 62           1240                 ~Y    to intercept outbound R-226 SKN VOR,
+iY      “Us py,      04g (3.0%) (711)                 _— _ then proceed to PUNNA at 3200 FT
+      TAt1000 |       26000, a         i—_-——""          and hold or as directed by ATC.
+oe oe LLL NRL 7/2 A \
+2  (         ) 44.9              86           43     22      0 DME FM VOR/DME
+3                          11.8                          6.4                     2.1           0                 NM FM THR
+Q      OCA/H      A | BC | D | Distance toSKN | FAF  8D 7D 6D  5D 4.30
+WwW                                                                                                                      :
+2          2600 | 2410 | 2095 | 1780 | 1465 | 1240
+g       Straight - in            a          Altitude (Height) 974) (1881)(1566)(1251) (936) | (711)
+t          Approach                                                                                                       I
+ui                                                                  Ground speed        knot | 70        100 120 | 140 160
+Zz                                                                                                                         ——_,—_—.
+= Circling (OCH AAL)           4500 (971)        |     Rate oom     | (fumin) | 369 | 474 | 527 632  737 843

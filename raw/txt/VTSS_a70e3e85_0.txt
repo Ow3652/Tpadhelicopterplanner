@@ -1,0 +1,125 @@
+                         INSTRUMENT                     AERODROME ELEV 90 FT                                            APP : 126.7, 301.5                                        SONGKHLA / Hat Yai Intl (VTSS)
+                         APPROACH                        HEIGHTS RELATED TO                                             TWR : 118.1, 275.8
+                                                                                                                        GND : 121.9, 257.8
+                         CHART - ICAO                   THR RWY26 - ELEV 58 FT                                                                                                                                                  RNP RWY26
+                                                                                                                        ATIS : 128.8
+
+
+
+
+                                                                                                                                                                                              ELEV, ALT AND HGT IN FEET
+                                                                                                                                                                                              DIST IN NM
+                                                                                                                                                                                              BRG ARE MAG
+                                                    RNP APCH                                                                                                                                  VAR 0° 18' W (2025)
+                                                                                                                                                                                              ANNUAL CHANGE 0° 2' E
+                                                                                                            SONGKHLA LAKE
+07°                                        Baro-VNAV not authorized                                                                                                                                       GULF OF THAILAND
+10'                                              below +10°C
+ N
+                                                                                                                                            (IAF)
+                                                                                                                                                                                                                      VT D56
+                                                                                                                                           KASLA                                                                       FL460
+                                                                                                                                          ALT 5000                                                                      GND
+                                                                                      10 N M
+                                                                                                                                      MAX IAS 230 KT
+                                                                                                                                 909                                 (175.1° T)
+                                                                                                                                                                              175°
+                                                                                                                                                                         7.0 NM                                   HOLDING
+                                                                 981
+                                                                                                                                                                                                                MNM ALT 3000
+                                                                                                                                       1523
+                                                                                                  (FAF)                                (1465)
+                                                                                                                                                              083º                                                  1 MIN
+07°                      1699
+                                           2694
+                                                                                                  SS202                SS203
+                                                                                                                                                                     1001                                       MAX IAS 230 KT
+00'
+                                                                                                 ALT 1500             ALT 2400
+ N                                  2723
+                                                                                          256                                                                                                    (IF)
+                                                                                                                                                                                263º
+                                           3058                                          (198)              (262.9° T)        263°
+                                                                                                                                              263°                                              RISRO
+                                                                                                                263°                      3.2 NM                                               ALT 3000
+                                                                                                                              3.2 NM
+                                                                                                                4.4 NM                                                               (3
+                                                                                                                                                                  1873                  07 MAX IAS 230 KT
+                                                                                               (MAPt)                                                                                   °T
+                                                                                                                                                                                          .9
+                                                                                                                                                                                    3
+                                                                                                                                                                                7. 08      )
+
+
+                                                                                                                                                                 (352.9° T)
+                                                                                               SS201
+                                                                                                                                                                                    N °
+                                                                                                                                                                                  9
+
+                                                                                                                                                     7.0 NM
+                                                                                                                                                          353°
+                                                                                                                                                                                     M
+                                                                                                                                                                                                       (IAF)
+06°                              2129                                                                                                                                                                 PIMUV
+                                                  Missed
+                                                    1568 Approach
+50'                                               MAX IAS 200 KT                                  932           (082.8° T)                                                                           ALT 5000                               1184
+ N                                                                                                                                                                                             MAX IAS 230 KT
+                                                                                                                  083°                                         SS204
+                                        1870                                                                     14.8 NM                      1522            ALT 3000                                                      VT TRA 56A
+                                                        1519
+                                                                                SS205                                                                     MAX IAS 200 KT                                                         FL460
+                                                                                                                                                                                                                                  GND
+                              0°
+                                           2480                                ALT 2300
+                            15                                              MAX IAS 200 KT
+                           4400           2428
+                                        3000
+                                                                                                                                                                                                          SCALE                 1 : 500 000
+                                         31
+                              0°           0°                                                                                                                                                             0             5                10 KM
+                            05 3700                              BA
+                                                                     NG
+                                                   KU                     KO
+                                                     AL                      KF
+                                                          A L 1677               IR                                                                                                                       0    1   2        3    4    5    NM
+                                                             UM
+                                MSA 25 NM                       PU
+                                                                  RF
+                                  ARP                                  IR
+
+                                                                       100° 20' E                                       100° 30' E                                               100° 40' E                                          100° 50' E
+                           MISSED APPROACH :
+                                                                                                  (MAPt)
+                           No turn before MAPt.
+                                                                                                 LNAV only                               (FAF)                                                                 (IF)
+                           Speed restricted to                                                     SS201                                 SS202                                  SS203                         RISRO
+                           MAX IAS 200 KT until after turn.                                                                                                                                                                  3000
+                           Climb on track 263° to 1000 FT,                                                                                            1500                                  2400                            (2942)
+                                                                                                                                                     (1442)                                (2342)
+                           then turn left direct to SS205
+                                                                                                                 520                                                                               263°
+                           at minimum 2300 FT and                                                               (462)
+                                                                                               263°                                      °)                      263°                                                            RDH 50 FT
+                           continue to SS204 at minimum                                                                              (3.0
+                                                                                                                              5.2%
+                           3000 FT then proceed to RISRO                                                                         263°                                                          2100                              TA 11000
+                                                                                                                                                              1500
+                           and hold or as directed by ATC.                                                                OCA                                                                                                   ELEV 58 FT
+                                                                                                                                                                                                                                (THR RWY26)
+                                                                                                                1.3             3.1                           3.2                              3.2
+                                                                       NM FM THR                        0               1.3                   4.4                                    7.6                       10.8
+
+
+
+
+CHANGE : MAG VAR. PDR.
+                                   OCA/H                     A               B             C                D            NM to NEXT WPT                            1.3 NM                  2 NM       3 NM              4 NM               FAF
+                                                                                                                                                                        520                 740       1055              1370               1500
+                                LNAV/VNAV                                    420 (362)                                    Altitude (Height)
+                                                                                                                                                                       (462)               (682)      (997)            (1312)             (1442)
+
+                                   LNAV                                      520 (462)                                Ground Speed               knot                     70             90         100        120               140        160
+                                                                                                                      Rate of Descent
+                          Circling (OCH AAL)                 900 (810)                    1500 (1410)                      5.2%       ft/min                           369            474           527        632               737        843
+

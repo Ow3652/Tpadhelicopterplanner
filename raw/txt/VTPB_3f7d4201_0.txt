@@ -1,0 +1,115 @@
+       AIP                                                                                                                                                        VTPB AD 2-17
+       THAILAND                                                                                                                                                       4 JAN 18
+
+       INSTRUMENT                   AERODROME ELEV 450 FT                                                                  PHETCHABUN / Phetchabun (VTPB)
+                                                                                        APP :      126.7
+       APPROACH                      HEIGHTS RELATED TO                                 TWR :      122.3 , 236.6
+       CHART-ICAO                   THR RWY36 - ELEV 449 FT                                                                                              ILS or LOC RWY36
+     ° ,--,----.--------.-----....--------------,--,--,------------.----.---------.-,--..-----,
+17
+                                                        �                                                                                                                   �
+00
+ N           ELE , Al , ND HGT IN F ,
+             DIST IN NM
+             BRG ARE MAG
+                                                                                                                                                            • 3320
+             VAR 0.76 ° W (2016)
+             ANNUAL CHANGE 0.00° E
+                                                                                                                                                           1/
+
+16 °
+                                                                                                                                                .   2444
+                                                                                                                                                               1/,
+                                                                                                                                                               '/
+                                                                                                                                                               / ,,
+                                                                                                                                                                               •
+50'                                                                                                                                                                            3297
+
+ N
+
+
+
+
+                                                                                                             (IAF)
+                                                                                                          ALT 7000
+                                                                                                        PHETCHABUN                                                             •
+                                                                                                          VOR/DME                                                               2871
+16 °                                                                                                  115.4MHzCH 101·
+40'                                                                                                         PCB
+ N
+
+                        5500
+                                                                                                                                                     3104
+                                                                                                                                                           •
+                  MSA25 NM PCB                                                                                                                                    •4085
+
+16 °              VOR, DME                                                                                                         •             •4298
+30'               REQUIRED                                                                                                          3363
+ N                                                                                       (IF)
+                                                                                       LUKTO
+                                                                                                                                                                  3530
+                                                                                                                                                                      •
+                                                                                      13.7D IPCB
+                  VT D34                                                      R-181 / 13.0D PCB
+                                                                                  ALT 3900
+                                                                                                                                              3788
+                                                                                                                                                     •
+                    v�o34                                                                                                                  SCALE 1 : 500 000
+                                                                                                                                                                                    •
+                                                                                                                                                                                    3907
+                     Area2                                                                                                                  0       5      10 KM
+16 °
+                      UNL                                                                                                                 !1 I I I I I I I I I I
+                                                                                                                                         1, 1 r 1 , , ,
+20'                  GN:)                                                                                                                1 0 1 2 3 4 5                    NM
+ N
+
+           100° 50' E                    101° 00' E                           101° 10' E      (IAF)      101 20' E    °
+                                                                                                                                                         101° 30' E
+                             (IF)                 (FAF)
+
+
+                    -------------------7
+                                                                                            VOR/DME 7000
+                            LUKTO                 PB036                                         PC�(6551)                       MISSED APPROACH:
+                                                                                                                                No turn before MAPt (for LOC only).
+                                                                                                     LOC/DME                    Speed restricted to
+                                                                                        (MAPt)         IPCB                     MAX IAS 200 KT until after turn.
+                                           2200                                        LOC only                         Climb straight ahead to 1500 FT,
+                                          (1751)
+                                                                                                                  � then turn right to intercept outbound
+                     nl                            '\_:,.,·· ·Gp 3 o                                               �l R-017 PCB VOR proceed to 15DME
+
+                                                                                                    ---
+                                                                                 (:��)
+        IRoH 50                                                     -0 (S·<
+                                                                                                                ___ _., PCB.Follow arc 15DME PCB to
+                                                               ·.
+                                                                           %)
+        I TA 11000      I                                                                                   - -
+                                                                                                                        SABOR at 6000 FT and hold or as
+                                                                                                                        directed by ATC.
+        ELEV 449 FT
+       (THR RWY36) 13.7                              6.7                          2.4     1.3              0 DME FM LOC/DME
+                         12.4                        5.4                          1.1      0                NM FM THR
+                OCA/H                A        B            C           D              Distance (IPCB)
+                                                                                I-
+                                                                                                             FAF           6D           5D           4D           3D           2.4D
+          Straight - in
+                        CAT I                 660 (211)
+           Approach                                                                                          2200          1985      1670           1355         1035           850
+                                                                                (f)
+                                                                                       Altitude (Height)
+                                                                                Cl                          (1751)        (1536)    (1221)          (906)        (586)         (401)
+                  LOG only                    850 (401)
+                                                                                      Ground speed          knot          70       90        100           120        140          160
+         Circling (OCH ML)                   1200 (750)
+                                                                                      Rate of descent
+              * FOR CIRCLING RESTRICTIONS SEE VERSO                                                        (ft/min)       369      474       527           632        737          843
+                                                                                          (5.2%)
+       OCT 2017
+
+
+
+        The Civil Aviation Authority of Thailand                                                                                                                 AIP AMDT 1/18
+

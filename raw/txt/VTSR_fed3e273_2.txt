@@ -1,0 +1,27 @@
+
+#OCR
+INSTRUMENT AERODROME ELEV 61 FT RANONG / Ranong (VTSR)
+APPROACH HEIGHTS RELATED TO
+CHART -ICAO — THR RWY02- ELEV 40 FT ILS or LOC z RWY02
+(IF) ° ay 0 ° 9Q) "
+OLBUN 12.6 D IRAN 09° 34'43.10"N | 098° 29' 50.57" E
+(FAP/FAF) ° aq) F ° a9! n
+3R029 7.2 D IRAN 09° 39'41.14"N | 098° 32' 02.49" E
+(MAPt) °aat ; ° ays ;
+3RO2} 2.4 D IRAN 09° 44'08.19"N | 098° 34' 00.76" E
+RAN oo: 4718.28 N | 098° 3525.01" E
+GP/DME IRAN 09° 46' 20.38"N | 098° 34'55.13" E
+
+#OCR2
+INSTRUMENT     AERODROME ELEV 61 FT                                                               RANONG / Ranong (VTSR)
+APPROACH         HEIGHTS RELATED TO
+CHART - ICAO      THR RWY02 - ELEV 40 FT                                                                               ILS or LOC z RWY02
+Fix / Point                                         Coordinates
+(IF)                                        ° agi       "           ° 9Q)       "
+OLBUN             12.6 D IRAN         09° 34' 43.10" N     098° 29' 50.57" E
+(FAP/FAF)                                    ° 2Q)       "           ° 39)       0
+SR022              7.2 D IRAN          09° 39' 41.14" N     098° 32' 02.49" E
+(MAPt)                                      o yy       "           o ayr       0
+SRO?              2.4 D IRAN          09° 44' 08.19" N     098° 34' 00.76" E
+LOC                   IRAN             09° 47' 18.28" N     098° 35' 25.01" E
+GP/DME                  IRAN              09° 46' 20.38" N     098° 34' 55.13" E

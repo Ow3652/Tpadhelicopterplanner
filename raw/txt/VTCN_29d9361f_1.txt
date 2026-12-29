@@ -1,0 +1,45 @@
+                           INSTRUMENT AERODROME ELEV 685 FT                                 NAN/Nan Nakhon (VTCN)
+                           APPROACH    HEIGHTS RELATED TO                                             VORRWY20
+                           CHART-ICAO AERODROME ELEV
+
+
+
+
+                                                 Fix/ Point                Coordinates
+
+                                         VOR
+                                         (IAF)           NAN       18 48 32.76 N 100 46 57.36 E
+
+                                        ESMOP         R - 270 /
+                                         (IAF)                     18 48 07.91 N 100 25 52.62 E
+                                                     20.0 D NAN
+
+                                        NOLUK         R - 324 /
+                                         (IAF)                     19 04 38.32 N 100 34 20.30 E
+                                                     20.0 D NAN
+
+                                                      R - 352 /
+                                         CN301                     19 05 23.21 N 100 44 03.17 E
+                                                     17.0 D NAN
+
+                                        DOKLO         R - 022 /
+                                         (IF)                      19 04 29.04 N 100 53 22.01 E
+                                                     17.0 D NAN
+
+                                         (FAF)        R - 022 /
+                                                                   18 58 22.72 N 100 50 54.49 E
+                                                     10.5 D NAN
+
+                                         CN302         R - 022 /
+                                         (SDF)                     18 53 41.45 N 100 49 01.35 E
+                                                      5.5 D NAN
+
+                                         (MAPt)        R - 022 /
+                                                                   18 49 00.17 N 100 47 08.34 E
+                                                      0.5 D NAN
+
+
+
+
+CHANGE : VOR COORDINATE.
+

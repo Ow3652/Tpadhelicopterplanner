@@ -1,0 +1,31 @@
+                                      INSTRUMENT AERODROME ELEV 9 FT                                 BANGKOK/ Don Mueang Intl (VTBD)
+                                      APPROACH      HEIGHTS RELATED TO
+                                      CHART - ICAO THR RWY21 L - ELEV 7 FT                                         ILS or LOC z RWY21 L
+
+
+
+
+                                                              FIX/POINT                     COORDINATES
+
+                                                      (IF)
+                                                                    10.40 IDMG   14 ° 04' 35.38' N     100 ° 41' 47.72" E
+                                                     BO111
+
+                                                   (FAP/FAF)
+                                                                    5.10 IDMG    13° 59' 47.35" N      100° 39' 21.27" E
+                                                     LUGSO
+
+                                                  MAPt (LOC only)
+                                                    @RW21L          0.2D IDMG    13 ° 55' 28.41" N     100 ° 36' 55.96" E
+
+
+                                                      LOC             IDMG       13 ° 53' 51.83" N     100° 36' 01.83" E
+
+
+                                                    GP/DME            IDMG       13° 55' 21.28" N      100° 36' 47.46" E
+
+
+
+
+CHANGE: LOC AND GP/DME COORDINATES.
+

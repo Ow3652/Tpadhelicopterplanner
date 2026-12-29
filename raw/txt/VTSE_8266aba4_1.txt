@@ -1,0 +1,91 @@
+                   INSTRUMENT     AERODROME ELEV 18 FT     CHUMPHON / Chumphon (VTSE)
+                   APPROACH        HEIGHTS RELATED TO
+                   CHART - ICAO   THR RWY24 - ELEV 18 FT            ILS or LOC z RWY24
+
+
+
+
+                       TABULAR DESCRIPTION
+
+
+
+
+                       WAYPOINT LIST
+
+
+
+
+CHANGE: MAG VAR.
+
+#OCR
+INSTRUMENT AERODROME ELEV 18 FT CHUMPHON / Chumphon (VTSE)
+APPROACH HEIGHTS RELATED TO
+CHART - ICAO THR RWY24 - ELEV 18 FT ILS or LOC z RWY24
+TABULAR DESCRIPTION
+ILS or LOC z RWY24
+Serial Path Course (Magnetic Distance) Turn Altitude | Speed | VPA/ Navigation
+Waypoint Identifier Flyover
+Number [Descriptor] °M(°T) (Variation) (NM) |Direction| (FT) (KT) TCH | Specification
+Soe [oe | wor Peo me |
+~ oo [we | wanuerey | [aaaaey) vos | ro |u| sso) | |e
+TRANSITION TO ILS or LOC
+WAYPOINT LIST
+ILS or LOC z RWY24
+“eran:
+a
+>
+oO
+xt
+=
+uu
+oO
+Zz
+¢
+=
+Oo
+
+#OCR2
+INSTRUMENT         AERODROME ELEV 18 FT                                         CHUMPHON / Chumphon (VTSE)
+APPROACH              HEIGHTS RELATED TO
+CHART - ICAO        THR RWY24 - ELEV 18 FT                                                      ILS or LOC z RWY24
+TABULAR DESCRIPTION
+ILS or LOC z RWY24
+Serial       Path                                                Course     Magnetic Distance) Turn     Altitude | Speed VPA/      Navigation
+Waypoint Identifier      Flyover
+Number [Descriptor                                            °M(°T) Variation (NM) {Direction (FT)       (KT)     TCH | Specification
+010    |     IF                ANDET           |     -             -           +0.5   |     -     |     -        -7000   |     -         -    |      RNP1
+020    |     TF             (IAF) LERBU         |     -      223° (222.3°)     +0.5   |    7.0    |     L        +5000   |     -          -    |       RNP1
+030    |     TF             (IF) IGAKO         |     -      196° (195.1°)     +0.5   |    9.1    |     -       @3000  |     -         -    |      RNP1
+010    |     IF             (IAF) MAGMI     -             -           +0.5     -     -        +8000   |     -         -    |      RNP1
+020    |     TF                SE244           |     -      063° (062.4°) +0.5   |   15.9   |     L       +8000   |     -         -    |      RNP1
+030    |     TF                SE243           |     -      061° (060.1°) +0.5   |   15.0   |     L       +5000   |     -         -    |      RNP1
+040    |     TF              (IF) I|GAKO         |     -      331° (330.1°)  +0.5   |    7.0    |     -       @3000  |     -         -    |      RNP1
+010    |     IF              (IF) IGAKO         |     -             -        |   +0.5   |     -     |     -       @3000  |     -         -    |      RNP1
+TRANSITION TO ILS or LOC
+020    |     TF             (FAF) SE242         |     -      241° (240.1°)  |   +0.5   |    7.8    |     -       @1900  |     -         -    |        ILS
+030         TF            (MAPt) SE241        |    Y      241° (240.1°)  |   +0.5   |    5.8    |     -         @68    |     -      -3.0/50 |        ILS
+040         CA                   -               |     -      241° (240.1°)  |   +0.5   |     -     |     -        +1500   |     -         -    |      RNP1
+050         DF             (IF) |GAKO         |     -             -        |   +0.5   |     -     |     L       +3000   |     -         -    |      RNP1
+060      HM          (IF) I|GAKO       |   Y    241° (240.1°) |  +0.5  | 1 minute |    L     +3000  |  -230     -   |     RNP1
+WAYPOINT LIST
+ILS or LOC z RWY24
+Waypoint Identifier                Coordinates
+ANDET                 |  11° 03' 49.09" N 099° 41' 23.06" E
+LERBU                 |  10° 58' 37.01" N 099° 36' 35.66" E
+MAGMI               |  10° 28' 46.08" N 099° 10' 14.75" E
+SE244                 |  10° 36' 09.74" N 099° 24' 31.21" E
+SE243                 |  10° 43' 40.62" N 099° 37' 43.51" E
+IGAKO                |  10° 49' 46.39" N 099° 34' 10.81" E
+SE242                 |  10° 45' 51.86" N 099° 27' 18.51" E
+SE241                 |  10° 42'57.41"N 099° 22! 12.14" E
+a
+>
+oO
+xt
+=
+uu
+oO
+Zz
+¢
+=
+Oo

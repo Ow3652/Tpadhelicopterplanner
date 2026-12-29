@@ -1,0 +1,155 @@
+                                               APP : 125.55
+                                               TWR : 118.05, 236.6
+                                               ATIS : 127.05         RNP RWY22
+
+
+
+
+CHANGE : ATIS FREQUENCY.
+
+
+
+
+                           CHART : NEW CHART
+
+#OCR
+INSTRUMENT AERODROME ELEV 590 FT APP - 125.55 BURI RAM / Buri ram (VTUO)
+APPROACH HEIGHTS RELATED TO TWR : 118.05, 236.6
+CHART - ICAO THR RWY22 - ELEV 561 FT ATIS : 127.05 RNP RWY22
+Z
+ELEV, ALT, AND HGT IN FEET YG
+DIST IN NM Baro-VNAV not authorized Y, UBMEM
+BRG ARE MAG below +10° C __——_ (IAF)
+VAR 0° 44’ W (2016) We a ALT 4000
+45° ANNUAL CHANGE 1'W BEDAB GUSUN F, MAX IAS 230 KT
+' (IAF) (IF) os
+_ RNP APCH ALT 4000 ALT3000 © Qo VT p44
+REQUIRED MAX IAS 230 KT, MAX IAS 210 KT FL 200
+%,, NCTE & 305.1° T
+vase Fee \" RE = SF ) "306"
+EAST “Np IM 2S a8
+| ANNE 7.0 NM
+UNL AY AW s x 8
+GND & &s Ro Re RUREM
+see < ce MAR) yy
+45° ‘ eres Lf <<“ wT 4900 a
+20! uo0201 U0203 Vs ~ __— MAX IAS 230 KT
+N ALT 6000 (FAF) 4) RR
+— ALT 1900 YW
+uo24 Soy “A o
+(maPt) oo vs 4 Poo,
+699 647 vd - 4 “4%
+(86) y U0202
+Jy ee ee s ALT 6000
+15° fo eos / A &,
+10' i Oe i / 5 Po°r,
+x nS \ / Po »
+N So Pd G
+a \ Missed Approach es
+MAX IAS 200 KT VIREB
+ALT 7000
+RAMEI wt }
+ALT 8000
+15°
+00" SCALE 1: 500000
+N 0 5 10 KM
+pot
+01 2 3 4 5 6 NM
+th MSA 25 NM
+ARP
+103° 00'E 103° 10'E 103° 20'E 103° 30'E
+U0204 U0203 GUSUN
+MISSED APPROACH : MAPt FAF IF
+Speed restricted to LNAV only 1900 3000
+MAX IAS 200 KT until after turn. (1339) (2439)
+Climb on track 216° to 1100 FT, ° 6°
+then turn left direct to IF ~« En 52 RDH 50 FT
+at 3000 FT ~ 2160. ~~~ qe
+and hold or as directed by ATC. ~~~ V7 TA 11000
+MOCK ELEV 561 FT
+' 1.4 : 27 : 7.0 i (THR RWY22)
+NM FM THR 0 14 41 14
+iS
+im
+| OCA/H A B Cc D NM to NEXT WPT | 1.4 NM 2NM 3 NM FAF
+uw
+& . . 1050 1245 1560 1900
+Ww
+o LNAV/VNAV 850 (289) Altitude (Height) | (sq) | (684) | (999) | (1339)
+ma
+Wi LNAV 1050 (489) Ground speed} knot | 70 | 90 | 100 | 120 | 140 | 160
+oO
+Zz
+# | Circling (OCH AAL) | 1100 (510) 1300 (710) | Rate oF scent tmin | 369 | 474 | 527 | 632 | 737 | 843
+
+#OCR2
+INSTRUMENT AERODROME ELEV 590 FT     APP : 125.55         BURI RAM / Buri ram (VTUO)
+APPROACH        HEIGHTS RELATED TO        TWR : 118.05, 236.6
+CHART -ICAO THR RWY22 - ELEV 561 FT      ATIS : 127.05                                 RNP RWY22
+Uy
+N,
+ELEV, ALT, AND HGT IN FEET                                        YG
+DIST IN NM                            Baro-VNAV not authorized           Y,                         UBMEM
+BRG ARE MAG                            below +10° C                               __——_ (IAF)
+VAR 0° 44' W (2016)                                                        YG         a           ALT 4000
+415°        ANNUAL CHANGE 1'W                      BEDAB               GUSUN        F,            MAX IAS 230 KT
+'                           |                       (IAF)                (IF)        yxs
+_             RNP APCH                             ALT 4000             ALT3000 © Qo                             VT p44
+REQUIRED                          MAX IAS 230 KT, MAX IAS 210 KT                                         FL 200
+3, N\ole §       (305.1° T)
+er                               F250 \0 hE S&F ) Bo6?
+EAST                                         My         MeV SV
+| ANN          7.0 NM
+UNL                  oo                 . e   cS  s 6
+“             we ¢& Ps                 6f~?s   S                  NAF)      L
+;                                                         ~                  és               VLLLLLLLL ano — LLLLZL2
+18                                                                     vo23s &as                                          5230
+20'                                              uo201                          (FAF)             A y                      ts MAX IAS 230 KT
+N                                       ALT 6000                  ALT 1900           y                    Y
+uo24 Soy        Y                             ’e,
+(MAPt) & vs            |                         oso.
+699                        647 vd            4                         “4%
+(86)                        y                                       U0202
+A                    LD
+Jy ee           s                       ALT 6000
+tor                               Ss                   /        A                                                        re
+10                                 ISS                      (        /                                                            Deo
+N                        ‘                aed XY                                     % x
+Missed Approach                                            es
+                            MAX IAS 200 KT                                                 VIREB
+ALT 7000
+RAMEI                                          wt }
+ALT 8000
+15°
+00°                                                                                                SCALE     1 : 500 000
+N                                                                                          0        5       10    KM
+pip Pr ire ett!
+01 2 3 4 5 6 NM
+ay                                                                                        MSA 25 NM
+ARP
+103° 00'E           103° 10'E           103° 20'E           103° 30'E
+U0204                        U0203                 GUSUN
+MISSED APPROACH :                      MAPt                  FAF               IF
+Speed restricted to                                   LNAV only                               4900                       3000
+MAX IAS 200 KT until after turn.                                                                                             (2439)
+Climb on track 216° to 1100 FT,                                                                y)    (1339)  Ae
+then turn left direct to IF                       ~~,                             9°Io e                                          RDH 50 FT
+at 3000 FT                           “~~ 27    ~~                     °. eo
+°     ~~
+and hold or as directed by ATC.                   6  ~~4->>-     pa?          Y     /       /                    TA 11000
+OCR, 1200                    ELEV 561 FT
+i—1.4—         27         ;            7.0          (THR RWY22)
+.                       NM FM THR        0       14          at             114
+fs
+Ww
+3          OCA/H            A         B         C         D      NM to NEXT WPT | 1.4NM | 2NM | 3NM      FAF
+uw
+fe          ;           1050       1245       1560       1900
+Ww
+o        LNAV/VNAV                       850 (289)                     Altitude (Height)      (489)      (684)      (999) | (1339)
+a
+Af            LNAV                          1050 (489)                  Ground speed| knot | 70 | 90 | 100 | 120 | 140 | 160
+(6)
+Zz
+<= Circling (OCH AAL)       1100 (510)           1300 (710) Rate oF scent’ tmin | 369 | 474 | 527 | 632 | 737 | 843
+(S)                                                                                  .  ‘0

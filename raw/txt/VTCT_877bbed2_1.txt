@@ -1,0 +1,49 @@
+                                      INSTRUMENT     AERODROME ELEV 1280 FT                                                    CHIANG RAI /
+                                      APPROACH         HEIGHTS RELATED TO                                 Mae Fah Luang-Chiang Rai Intl (VTCT)
+                                      CHART - ICAO      AERODROME ELEV
+                                                                                                                                   VOR RWY03
+
+
+
+
+                                                                 Fix / Point                           Coordinates
+
+                                                        (IAF)
+                                                                        R-218 / 26.0D CTR   19° 35' 56.91" N   099° 36' 33.32" E
+                                                       PATGU
+
+                                                         (IAF)
+                                                                        R-054 / 21.0D CTR   20° 09' 45.26" N   100° 10' 40.57" E
+                                                        IBANA
+
+                                                        (IAF)
+                                                                        R-144 / 21.0D CTR   19° 40' 02.91" N   100° 06' 23.41" E
+                                                       NOKUS
+
+                                                         (IAF)
+                                                                        R-173 / 21.0D CTR   19° 36' 02.68" N   099° 56' 16.93" E
+                                                        INTUP
+
+                                                        DOVIT           R-173 / 17.0D CTR   19° 40' 00.97" N   099° 55' 39.51" E
+
+                                                        (IF)
+                                                                        R-212 / 16.6D CTR   19° 42' 40.73" N   099° 43' 47.92" E
+                                                       OMGEN
+
+                                                        (FAF)
+                                                                         R-212 / 7.8D CTR   19° 50' 14.94" N   099° 48' 40.53" E
+                                                        CT032
+
+                                                        (MAPt)
+                                                                         R-212 / 0.6D CTR   19° 56' 25.05" N   099° 52' 39.30" E
+                                                        CT031
+
+                                                        (IAF)
+                                                                               CTR          19° 56' 55.89" N   099° 52' 59.30" E
+                                                        VOR
+
+
+
+
+CHANGE: IBANA, INTUP, DOVIT RADIAL.
+

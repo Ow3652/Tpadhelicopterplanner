@@ -1,0 +1,134 @@
+                                                  STANDARD DEPARTURE CHART -   CHIANG MAI / Chiang Mai Intl (VTCC)
+                                                  INSTRUMENT (SID) - ICAO
+                                                                                                    RNAV RWY36
+                                                                                   ENBAT2C IGUDA2C KABMU2C
+                                                                                   MONLO2C PANTA2C PUMAM2C
+
+
+
+
+CHANGE: CC215 AND IGUDA WAYPOINT ADDED.
+
+
+
+
+        CANCEL ASAVI, CC210 AND GOGOP WAYPOINT.
+
+#OCR
+STANDARD DEPARTURE CHART - CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (SID) - ICAO
+RNAV RWY36
+ENBAT2C IGUDA2C KABMU2C
+MONLO2C PANTA2C PUMAM2C
+WAYPOINT LIST
+RNAV RWY36
+Peas | earn owareee
+C202 18° 5809.72" N 098° 57' 48.20" E Foe
+C203 18° 58' 08.58" N 099° 05! 11.36" E Foe
+eras [waren owwarere
+eee | rarorarnoweronre
+CC207 18° 40'01.42"N 099° 14’ 32.15" E Foe
+C208 18° 44! 00.31"N 099° 27' 40.56" E Fo
+C209 18° 31" 05.20"N 099° 15! 24.98" E Foe
+eee [wees wwweare
+esa [reer orate
+ENBAT 18° 09'41.04"N 099° 10 04.36" E EN - BAT
+KABMU 18° 27' 38.58" N 099° 32 47.05" E KAB - MU
+PANTA 18° 13'51.17"N 099° 19' 17.05" E PAN -TA
+IGUDA 18° 50' 47.20"N 099° 23' 32.14" E |-GU-DA
+EK
+Zz
+fe)
+&
+x
+a =
+o
+a oO
+20
+e)
+co
+Oo ja}
+Oz
+a<
+Zo
+Sa
+<x oO
+a ()
+D> —
+S
+a6
+D<
+a
+Ww
+LO
+Nz
+Og
+OO
+i
+Oo
+z
+~¢
+x
+G
+
+#OCR2
+STANDARD DEPARTURE CHART -                                           CHIANG MAI / Chiang Mai Intl (VTCC)
+INSTRUMENT (SID) - ICAO
+RNAV RWY36
+ENBAT2C IGUDA2C KABMU2C
+MONLO2C PANTA2C PUMAM2C
+WAYPOINT LIST
+RNAV RWY36
+Waypoint Identifier                          Coordinates                             Pronunciation
+DER RWY36                  18° 46' 51.80" N 098° 57' 46.52" E                         -
+CC202                     18° 58'09.72"N 098° 57' 48.20" E                         -
+CC203                   18° 58' 08.58" N 099° 05' 11.36" E                      -
+CC205                     18° 40' 03.31" N 099° 05' 07.85" E                         -
+CC206                     18° 33' 07.00"N 099° 05' 06.54" E                         -
+CC207                18° 40'01.42"N 099° 14' 32.15" E                  -
+CC208                     18° 44'00.31"N 099° 27' 40.56" E                         -
+CC209                18° 31'05.20"N 099° 15' 24.98" E                  -
+CC211                18° 16' 53.26" N 098° 55' 48.33" E                  -
+CC215                   18° 42' 12.95" N 099° 21' 45.79" E                      -
+ENBAT                  18° 09' 41.04"N 099° 10' 04.36" E                 EN - BAT
+KABMU                    18° 27' 38.58" N 099° 32' 47.05" E                   KAB - MU
+MONLO                   18° 47'02.20"N 099° 37' 43.35" E                MON - LOH
+NUDMA                    18° 30' 18.55" N 099° 05' 06.00" E                   NUD - MA
+PANTA                  18° 13'51.17"N 099° 19' 17.05" E                PAN - TA
+POVUT                     18° 44' 04.24"N 099° 05' 08.63" E                   PO - VUT
+PUMAM                     18° 08' 30.55" N 098° 50' 01.09" E                   PU - MAM
+IGUDA                     18° 50' 47.29"N 099° 23' 32.14" E                    I-GU-DA
+EK
+Zz
+e)
+jae
+%
+a =
+ja
+Ro
+a (0)
+e)
+co
+Oo Q
+ao Zz
+> <x
+<o
+Za
+x oO
+a oO
+,-—
+S
+ae
+D<
+xt
+uw
+LO
+NZ
+Oc
+OO
+i
+Oo
+Zz
+xt
+x=
+>)

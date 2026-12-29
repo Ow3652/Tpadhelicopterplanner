@@ -1,0 +1,124 @@
+                      INSTRUMENT                       AERODROME ELEV 90 FT                                                APP : 126.7, 301.5                                             SONGKHLA / Hat Yai Intl (VTSS)
+                      APPROACH                          HEIGHTS RELATED TO                                                 TWR : 118.1, 275.8
+                                                                                                                           GND : 121.9, 257.8
+                      CHART - ICAO                       AERODROME ELEV                                                                                                                                                                               VOR a
+                                                                                                                           ATIS : 128.8
+
+
+07°
+20'
+ N                                                                                                                                                                                                           ELEV, ALT AND HGT IN FEET
+                                                                                                                                            A464
+                       1381                                                                                                                                                                                  DIST IN NM
+                                          DME                                                                                                                              Y10                               BRG ARE MAG
+                                                                                                  W28
+                                                                                                                                                                                                             VAR 0° 18' W (2025)
+                                        REQUIRED                                                                                                                                                             ANNUAL CHANGE 0° 2' E
+
+
+                                                                             7
+                                                                                                                                                             (IAF)
+                                                                          W1                                                                               OLDEV                                                                     GULF OF THAILAND
+                                                                                                                                                      R-003 / 16.0D HTY
+                                                                                                                     MNM ALT 3000                         ALT 5000
+                                                                                                                                               5.0 NM
+07°
+10'                                                                                                                                    183º
+                                                                                                                        1 MIN                                      SONGKHLA LAKE                                                               VT D56
+ N                      2018                                                                               003º                                                                                                                                FL460
+                                                                                                                    MAX IAS 230 KT                         (IF)                                                                                 GND
+                                       1814
+                                                                                                                                                        ATMOT
+                                                        W
+                                                          14
+                                                                                                                                                   R-003 / 11.0D HTY
+                                                                                                                                                       ALT 3000
+                                                                                                                                      183º   6.4 NM
+                                               1417                                                                                                                                       909
+
+
+                                                                                                  981
+                                                                                                                                                   (FAF)
+                                                                   2694
+                                                                                                                                                   SS209                                                             1001
+07°                                             1699                                                                                          R-003 / 4.6D HTY                           1523
+                                                                                                                                                                                        (1433)
+00'
+                                                                                                                                     183º
+                                                                                                                                                 ALT 1600
+ N                       2097                                2723
+                                                                             3058
+                                                                                                                                                                                                10 N M
+                                                                                                                                                256
+                                                                                                                                               (166)
+
+
+                                                                                                                                                                                                                              1873
+                                                                                                   HAT YAI
+                        VT TRA 56B                                                                 VOR/DME
+                          FL460                                                                                                                                                                                                         Y38
+                           GND                                                                     115.3 MHz
+                                                                                                    CH 100X
+06°                                                     2129                                            H
+                                                                                 1568             HTY T                                     932
+50'                                                                                                     Y                                                                                                                         A33
+                                                                                                                                                                                                                                        4
+ N                                                                                                                                                             Missed Approach
+                                                                1870                                                                                           MAX IAS 200 KT
+                         15                                                         1519
+                          0°                                                                                                                                                                             1522            Y1
+                                                            2480                                          10                                                                                                                  8
+                        4400           3000                                                                    NM
+
+
+                                                                                                                                                           A46
+                                                                                                                                                                                                  SCALE                      1 : 500 000
+                                                                                                                                      A457
+                                        31
+                           0°             0°                                                                                                                   4                                   0                 5               10 KM
+                         05     3700                        2428
+                                                                          BANGKOK FIR
+                                                                                                                                                                                                                                                    VT TRA 56A
+                                                                                                                                                                                                   0         1   2       3    4    5    NM
+                                                                                                                                                                                                                                                      FL460
+                         MSA 25 NM                                                       1677
+                                                                KUALA LUMPUR                                                                                                                                                                           GND
+                          HTY VOR                                                       FIR
+
+                                                        100° 10' E                                      100° 20' E                                                     100° 30' E                                                 100° 40' E
+
+                        MISSED APPROACH :                                                                (MAPt)
+                        No turn before MAPt.                                                            VOR/DME                                                        (FAF)                                      (IF)
+                        Speed restricted to                                                               HTY                                                          SS209                                     ATMOT
+                        MAX IAS 200 KT until after turn.                                                                                                                          1600                                                3000
+                                                                                                                                                          1500                   (1510)                                              (2910)
+                        Climb straight ahead to 2000 FT,
+                                                                                                                                                         (1410)                                          °
+                        then turn left to intercept outbound                                                                                                                                    183
+                        R-003 HTY VOR and proceed                                                                                                                  3.0°)
+                                                                                              183°                                                          %(
+                                                                                                                                                         5.2           °
+                        to ATMOT at minimum 3000 FT                                                                                                            183                                                                           TA 11000
+                        and hold or as directed by ATC.
+                                                                                                                                         OCA                                              1500                                              ELEV 90 FT
+
+
+                                                                       DME FM VOR/DME                          0                                   4.3                     4.6                                       11.0
+
+
+
+                                OCA/H                       A              B                  C            D                   Distance (HTY)                                               4.3D                                              FAF
+
+
+
+
+CHANGE : Y38 ADDED.
+                                                                                                                                                                                            1500                                             1600
+                                                                                                                               Altitude (Height)
+                           Straight - in                                                                                                                                                   (1410)                                           (1510)
+                                                                       Not authorized
+                            Approach
+                                                                                                                         Ground Speed                               knot           70           90               100              120         140       160
+                                                                                                                        Rate of Descent
+                       Circling (OCH AAL)                   900 (810)                     1500 (1410)                        5.2%       ft/min                                    369       474                  527              632         737       843
+

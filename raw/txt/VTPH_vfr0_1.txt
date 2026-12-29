@@ -1,0 +1,90 @@
+
+#OCR
+VFR ENTRY AERODROME ELEV 62 FT PRACHUAP KHIRI KHAN /
+PROCEDURE HEIGHTS RELATED TO Hua Hin (VTPH)
+CHART AERODROME ELEV RWY16/34
+ARR-RWY 16/34 (From North)
+Inbound via Khao Wang. Then heading 184° to N POINT, heading 187° to K POINT, then turn left heading 146°
+proceed to over aerodrome and join aerodrome traffic circuit when directed by ATC.
+ARR-RWY 16/34 (From South)
+Inbound via Sam Roi Yot. Then heading 002° to P POINT, heading 355° to X POINT, then turn right heading 055°
+procced to over aerodrome and join aerodrome traffic circuit when directed by ATC.
+|
+Reporting points Landmark ee oUN WOR
+rom Latitude Longitude
+"N" or NOVEMBER Point | Ban Nong Pao Tan R-353/14.7D | 12° 52' 42.02" N |099° 55' 01.80" E
+(Road Intersection)
+"K" or KILO Point R-326 / 5.5D 12° 42' 34.32" N | 099° 53' 53.53" E
+"P" or PAPA Point Amphoe Pran Burl R-196/15.0D | 12° 23' 31.34" N | 099° 53' 02.90" E
+(Road Intersection)
+"X" or X-RAY Point Road Intersection R-235 / 6.0D 12° 34' 33.99" N |099° 52'01.01"E
+Khao Wang Khao Wang Palace R-358 / 28.3D 13° 06' 27.04" N |099° 55° 59.50" E
+Sam Roi Yot Sam Roi Yot R-190/25.5D | 12° 12' 45.70" N [099° 52" 50.30" E
+Railway Station
+HUA HIN HUA HIN ° a1 " o fT "
+12° 38' 04.04" N | 099° 57' 04.23" E
+Parachute Jumping Area R-011 /3.3D 12° 41' 19.52" N |099° 57' 40.00" E
+Abandoned Aerodrome (North) R-328/16.9D | 12° 52' 18.96" N |099° 47' 40.15" E
+Huai Sai Tai Temple R-351 /2.1D 12° 40' 10.21" N |} 099° 56' 42.21" E
+Palm Pavilion Condo R-169 / 1.0D 12° 37' 04.75" N |} 099° 57' 16.34" E
+Abandoned Aerodrome (South) R-179 / 14.6D 12° 23' 25.95" N |} 099° 57' 35.30" E
+NOTE: Parachute Jumping Area Notified by NOTAM
+fr
+<x
+7
+O
+=
+rm
+Zz
+Wi
+O
+Zz
+=
+L
+O
+
+#OCR2
+VFR ENTRY             AERODROME ELEV 62 FT                           PRACHUAP KHIRI KHAN /
+PROCEDURE              HEIGHTS RELATED TO                                          Hua Hin (VTPH)
+CHART                             AERODROME ELEV                                                                RWY16/34
+ARR-RWY 16/34 (From North)
+Inbound via Khao Wang. Then heading 184° to N POINT, heading 187° to K POINT, then turn left heading 146°
+proceed to over aerodrome and join aerodrome traffic circuit when directed by ATC.
+ARR-RWY 16/34 (From South)
+Inbound via Sam Roi Yot. Then heading 002° to P POINT, heading 355° to X POINT, then turn right heading 055°
+procced to over aerodrome and join aerodrome traffic circuit when directed by ATC.
+:                            Coordinates
+Reporting points           Landmark        ee oUN WOR
+rom                     Latitude          Longitude
+"N" or NOVEMBER Point 8a” Nong Pao Tan       R-353/14.7D 12° 52'42.02"N 099° 55' 01.80" E
+(Road Intersection)
+"K" or KILO Point            Hill                         R-326 / 5.5D      12° 42' 34.32" N 099° 53' 53.53" E
+"P" or PAPA Point           Amphoe Pran Burl        R-196/15.0D 12° 23'31.34"N 099° 53' 02.90" E
+(Road Intersection)
+"X" or X-RAY Point          Road Intersection         R-235 / 6.0D      12° 34' 33.99"N 099° 52'01.01"E
+Khao Wang                   Khao Wang Palace       R-358 / 28.3D     13° 06' 27.04" N 099° 55' 59.50" E
+Sam Roi Yot                Sam Roi Yot             R-190/25.5D 12° 12'45.70"N 099° 52' 50.30" E
+Railway Station
+HUA HIN                      HUA HIN                                          ° a1       "         o fT       "
+-             12° 38'04.04"N 099° 57' 04.23" E
+VOR/DME (HHN)             VOR/DME Station
+Landmark            Radial / DME            Coordinates
+Parachute Jumping Area              R-011 /3.3D      12° 41' 19.52" N 099° 57' 40.00" E
+Abandoned Aerodrome (North)       R-328 / 16.9D     12° 52' 18.96" N 099° 47'40.15"E
+Huai Sai Tai Temple                 R-351 /2.1D      12° 40'10.21"N 099° 56' 42.21" E
+Palm Pavilion Condo                 R-169 / 1.0D      12° 37'04.75"N 099° 57' 16.34" E
+Abandoned Aerodrome (South)      R-179 / 14.6D     12° 23' 25.95" N 099° 57' 35.30" E
+NOTE: Parachute Jumping Area Notified by NOTAM
+fr
+<x
+7
+O
+=
+rm
+Zz
+Wi
+O
+Zz
+=
+L
+oO

@@ -1,0 +1,133 @@
+                                                                                                                          APP : 125.55
+                         INSTRUMENT            AERODROME ELEV 738 FT                                                      TWR : 124.15, 236.6                                            YALA / Betong (VTSY)
+                         APPROACH               HEIGHTS RELATED TO                                                        GND : 122.15                                                                  VOR a
+                         CHART - ICAO             AERODROME ELEV                                                          ATIS : 128.50
+
+06°
+20'                                                                                                                 Y1
+                                                                                                                             Y19
+                                                                                                                      8
+ N                          ELEV, ALT AND HGT IN FEET                      VT TRA 56A
+                            DIST IN NM                                         FL 460
+                            BRG ARE MAG                                         GND                                                                PETAC
+                            VAR 0° 11' W (2025)                                                                                         R-020 / 32.3 D BET
+                            ANNUAL CHANGE 0° 2' E                                                                                           ALT 7000                                                 44
+                                                                                                                             10.300°                                                                W
+                                                                                                                             2    NM
+
+
+                              CAUTION :        3596
+                                                                                                                                                                                                        ERVES
+                                                                                                                                                                                              R-039 / 32.0 D BET
+                              Operate under VMC only.                                 (IAF)                                                              3517
+                                                                                                                                                                                                  ALT 9000
+06°                                                                                  TARUG                             MN      200
+10'                                                                         R-020 / 22.0 D BET                            MA       °                                      21
+                                                                                                                                                                             9       M
+                                                                                                                             LT 6                                          N °  .1
+ N                             DME                                              ALT 6000                             MA 1 MIN 000       0°
+                                                                                                                                                                            11
+                                                                             MAX IAS 170 KT                            X IA
+                             REQUIRED                                                                                       S1
+                                                                                                                              70 K
+                                                                        (IF)
+                                                                                                                        02        T
+                                                                                                                                                            NM 1
+                                                                        3638                                                                                      9° 4216
+                                                                      ESGAL                                                                         2  AX 1 LT
+                                                                                                                                                               A
+                                                               R-020 / 13.0 D BET                                                                             M
+                                                                                                                                                          IA I 60                         4255
+                                                                   ALT 4000                             200M
+                                                                                                                                                      03 S 1 N 00
+                                                                                                           °
+                                                                                                         N
+                                                                                                         9.0                            °
+                                                                                                                                                    M   9° 70
+                                                                                                                                   2445NM                   M
+                                                                                                                                                                 KT
+                                                                                                                                   5.
+                                                                                                                            3530
+06°                                                               SY003                                          °
+00'                                                         R-020 / 10.0 D BET                             242 5NM
+                                                                                                               4.                                                         4888
+                                                                ALT 3400                                                    SY004                                                           3901
+ N                                                                                                °
+                                                                                                   NM
+                                                                                                                    R-031 / 16.3 D BET     (IAF)
+                                                                 (FAF)                         200                      ALT 5000
+                                                                                                  3.0                                    TCART
+                                                                KIBUG                                                               R-039 / 21.0 D BET
+                                              4154        R-020 / 7.3 D BET                                                             ALT 6000
+                                                              ALT 3100                   2.7 0°
+                                                                                         20 NM                                       MAX IAS 170 KT 4183                                                4734
+                                                               2457                                                        3737
+                                Betong                                                                                                                          BANGKOK FIR
+
+                                                                                5.8 0°
+                               VOR/DME                                                                   (MAPt)
+                                                                               20  NM                    SY002                                            KUALA LUMPUR FIR
+                               113.1 MHz
+05°                                                                                            R-020 / 1.5 D BET                        3638
+                                CH 78X 3609          2234
+50'
+ N                           BET                                                               2222
+                                                        1595
+                                                                                                                                                                                                           170°
+                                                                                     1319                            4666      5030                                                                               5800
+                                                                            200  M
+                                                                                                                                                                                                                         0°
+                                                1389             1135
+                                                                             N
+                                                                               °                                                                                                                                     22
+                                                                               3.0
+                                                (651)                                             3579
+                                                                                                                                                                                                              7200
+                                                                        EMSEG
+                                   Missed Approach                R-200 / 1.5 D BET                                                            SCALE                1 : 500 000
+                                   MAX IAS 150 KT                     ALT 2900                                                                 0                5           10           KM
+                                                                                                                                                                                                         MSA 25 NM
+05°                                                                                                                                                                                                     BET VOR/DME
+                                                                                                                                               0     1      2    3    4     5            NM
+40'
+ N                                 101° 00' E                           101° 10' E                                          101° 20' E                                               101° 30' E
+                                                                                 VOR/DME (MAPt)                                                      (FAF)                                          (IF)
+                          MISSED APPROACH :               EMSEG                       BET               SY002                                       KIBUG                 SY003                ESGAL
+                          No turn before MAPt.
+                          Speed restricted to MAX IAS 150 KT                                                                                                     3100                     3400              4000
+                                                                                                                             2700                                                        (2662)            (3262)
+                          until after turn.                                                                                                                     (2362)
+                          Climb straight ahead to EMSEG at minimum                                                          (1962)
+                                                                                                                                         5.2%
+                                                                                                                                                   (3.0°
+                                                                                                                                                        )
+                                                                                                                                                                                           200°
+                          2900 FT, then turn right to intercept outbound                                                                       200°                  200°
+                          R-020 BET VOR, then proceed to TARUG
+                                                                                                                                                                                         3400                 TA 11000
+                          at minimum 6000 FT and hold or as directed                        200°                                                                    3100
+                          by ATC.                                                                                            2700                                                                          ELEV 738 FT
+
+                                                        DME FM VOR/DME 1.5               0.0             1.5                            6.1               7.3               10.0                    13.0
+
+
+                                OCA/H                    A              B                     C                      Distance (BET)                             6.1 D                      7.0 D                    FAF
+
+                                                                                                                          Altitude                           2700                          3000                    3100
+
+
+
+
+ CHANGE: MAG VAR. PDR.
+                             Straight - in                                                                                (Height)                          (1962)                        (2262)                  (2362)
+                                                                Not authorized
+                              approach
+                                                                                                                      Ground speed                       knot         70         90           100       120       140     160
+
+                          Circling (OCH AAL)                     2700 (1962)                                   Rate of descent (5.2%)                 ft/min         369         474          527       632       737     843
+
+                          REMARK : 1. FOR CIRCLING RESTRICTION, SEE VERSO.
+                                   2. TAKE CAUTION TO REMAIN WITHIN BANGKOK FIR WHILE CIRCLING AND MISSED APPROACH
+                                      DUE TO PROXIMITY OF KUALA LUMPUR FIR.
+                                   3. LANDING DISTANCE AVAILABLE (LDA) IS 1,800 m.
+
