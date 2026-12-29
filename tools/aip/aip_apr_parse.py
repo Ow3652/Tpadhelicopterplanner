@@ -833,11 +833,15 @@ def apply_fixes(J, F, out, path=FIXES):
                 n[0], n[1], n[2] = ty, fq, ch
         p["fixes"] = fixes; p["tr"] = tr; p["legs"] = legs; p["hold"] = HD
         p["q"] = o.get("q", "ok"); p["miss"] = []; p.pop("tfw", None)
-        for k in ("note", "sharp"):
+        for k in ("note", "sharp", "var"):  # b10: var = ความแปรผันแม่เหล็ก (จริง − แม่เหล็ก, W = ลบ) ตามชาร์ต → ตัวเลขทิศในแอป
             if o.get(k):
                 p[k] = o[k]
         if o.get("ma"):
             p["ma"] = o["ma"]
+        if o.get("nothr"):  # b10: เส้น final จบที่ MAPt (ไม่ลากต่อไปทางวิ่ง เช่น VTCH RNP a)
+            p["thr"] = None
+        if o.get("dme"):  # b10: ข้อความ radial/DME ของป้ายจุด ตามตาราง Fix / Point (ชื่อที่ OCR อ่านผิด)
+            p["dme"] = dict(p.get("dme") or {}, **o["dme"])
         if refs:
             p["refs"] = refs
         p["fix"] = 1

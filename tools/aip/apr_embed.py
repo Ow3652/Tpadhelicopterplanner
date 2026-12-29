@@ -95,6 +95,8 @@ def build(J, IDX=None):
             # v4.9.19 b9: c2 = ชาร์ต CAT II (VTBD 21R — ผู้ใช้สั่ง)
             if p.get("cat2"):
                 ex["c2"] = 1
+            if p.get("var") is not None:  # v4.9.19 b10: VAR ของชาร์ต (จริง − แม่เหล็ก) → ตัวเลขทิศขนานเส้น
+                ex["mv"] = p["var"]
             if ex:
                 row.append(ex)
             P.append(row)

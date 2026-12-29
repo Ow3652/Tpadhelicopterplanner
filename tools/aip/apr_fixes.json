@@ -10415,5 +10415,1473 @@
     "BUT"
    ]
   ]
+ },
+ "VTCT|VOR RWY 03": {
+  "fix": [
+   [
+    "CTR",
+    "IAF",
+    19.948858,
+    99.883139,
+    "8000",
+    ""
+   ],
+   [
+    "PATGU",
+    "IAF",
+    19.599142,
+    99.609256,
+    "8000",
+    ""
+   ],
+   [
+    "IBANA",
+    "IAF",
+    20.162572,
+    100.177936,
+    "8000",
+    ""
+   ],
+   [
+    "NOKUS",
+    "IAF",
+    19.667475,
+    100.106503,
+    "8000",
+    ""
+   ],
+   [
+    "INTUP",
+    "IAF",
+    19.600744,
+    99.938036,
+    "8000",
+    ""
+   ],
+   [
+    "DOVIT",
+    "",
+    19.666936,
+    99.927642,
+    "8000",
+    ""
+   ],
+   [
+    "OMGEN",
+    "IF",
+    19.711314,
+    99.729978,
+    "6000",
+    ""
+   ],
+   [
+    "CT032",
+    "FAF",
+    19.837483,
+    99.811258,
+    "3600",
+    ""
+   ],
+   [
+    "CT031",
+    "MAPt",
+    19.940292,
+    99.877583,
+    "",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "CTR",
+    "DOVIT",
+    {
+     "arc": [
+      "CTR",
+      19,
+      "R",
+      171.95,
+      null,
+      "ARC 19.0D CTR"
+     ]
+    },
+    "OMGEN"
+   ],
+   [
+    "INTUP",
+    {
+     "arc": [
+      "CTR",
+      19,
+      "R",
+      171.95,
+      null,
+      "ARC 19.0D CTR"
+     ]
+    },
+    "OMGEN"
+   ],
+   [
+    "IBANA",
+    {
+     "arc": [
+      "CTR",
+      19,
+      "R",
+      52.95,
+      null,
+      "ARC 19.0D CTR"
+     ]
+    },
+    "OMGEN"
+   ],
+   [
+    "NOKUS",
+    {
+     "arc": [
+      "CTR",
+      19,
+      "R",
+      142.95,
+      null,
+      "ARC 19.0D CTR"
+     ]
+    },
+    "OMGEN"
+   ],
+   [
+    "PATGU",
+    "OMGEN"
+   ]
+  ],
+  "legs": [
+   "OMGEN",
+   "CT032",
+   "CT031",
+   {
+    "o": [
+     30.95,
+     2.2,
+     "3200"
+    ]
+   },
+   {
+    "tn": [
+     "R",
+     1
+    ]
+   },
+   "NOKUS"
+  ],
+  "hold": [
+   [
+    "CTR",
+    171.95,
+    "R",
+    1,
+    "8000",
+    null
+   ],
+   [
+    "INTUP",
+    351.95,
+    "R",
+    1,
+    "8000",
+    null
+   ],
+   [
+    "NOKUS",
+    322.95,
+    "R",
+    1,
+    "8000",
+    null
+   ],
+   [
+    "OMGEN",
+    30.95,
+    "L",
+    1,
+    "6000",
+    null
+   ]
+  ],
+  "var": -1.05,
+  "chk": [
+   "PATGU",
+   "IBANA",
+   "NOKUS",
+   "INTUP",
+   "DOVIT",
+   "OMGEN",
+   "CT032",
+   "CT031"
+  ],
+  "ma": "No turn before MAPt. Climb straight ahead to 3200 FT then turn right to intercept outbound R-144 CTR VOR to NOKUS and hold.",
+  "note": "VOR → R-173 → DOVIT → 19D เลี้ยวขวาเข้า ARC 19.0D CTR · INTUP/IBANA/NOKUS → ARC 19.0D → OMGEN · PATGU → OMGEN"
+ },
+ "VTCT|VOR RWY 21": {
+  "fix": [
+   [
+    "CTR",
+    "IAF",
+    19.948858,
+    99.883139,
+    "7000",
+    ""
+   ],
+   [
+    "ENGAL",
+    "",
+    20.026044,
+    100.098189,
+    "7000",
+    ""
+   ],
+   [
+    "TURVI",
+    "IAF",
+    19.720031,
+    99.704006,
+    "7000",
+    ""
+   ],
+   [
+    "SASLO",
+    "IAF",
+    19.666936,
+    99.927642,
+    "7000",
+    ""
+   ],
+   [
+    "MAGVI",
+    "IAF",
+    19.720975,
+    100.064061,
+    "7000",
+    ""
+   ],
+   [
+    "ABTOG",
+    "IAF",
+    20.121783,
+    100.121767,
+    "7000",
+    ""
+   ],
+   [
+    "MOVRO",
+    "IF",
+    20.142044,
+    99.988303,
+    "5100",
+    ""
+   ],
+   [
+    "CT213",
+    "FAF",
+    20.051511,
+    99.938983,
+    "3200",
+    ""
+   ],
+   [
+    "CT212",
+    "SDF",
+    20.011344,
+    99.917122,
+    "2340",
+    ""
+   ],
+   [
+    "CT211",
+    "MAPt",
+    19.963736,
+    99.891228,
+    "",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "CTR",
+    "ENGAL",
+    {
+     "arc": [
+      "CTR",
+      13,
+      "L",
+      68.95,
+      null,
+      "ARC 13D"
+     ]
+    },
+    "MOVRO"
+   ],
+   [
+    "TURVI",
+    {
+     "arc": [
+      "CTR",
+      15,
+      "L",
+      216.95,
+      null,
+      "ARC 15.0D CTR"
+     ]
+    },
+    "MOVRO"
+   ],
+   [
+    "SASLO",
+    {
+     "arc": [
+      "CTR",
+      15,
+      "L",
+      171.95,
+      null,
+      "ARC 15.0D CTR"
+     ]
+    },
+    "MOVRO"
+   ],
+   [
+    "MAGVI",
+    {
+     "arc": [
+      "CTR",
+      15,
+      "L",
+      142.95,
+      null,
+      "ARC 15.0D CTR"
+     ]
+    },
+    "MOVRO"
+   ],
+   [
+    "ABTOG",
+    {
+     "arc": [
+      "CTR",
+      15,
+      "L",
+      52.95,
+      null,
+      "ARC 15.0D CTR"
+     ]
+    },
+    "MOVRO"
+   ]
+  ],
+  "legs": [
+   "MOVRO",
+   "CT213",
+   "CT212",
+   "CT211",
+   {
+    "o": [
+     206.95,
+     2.2,
+     "4000"
+    ]
+   },
+   {
+    "tn": [
+     "L",
+     1
+    ]
+   },
+   "MAGVI"
+  ],
+  "hold": [
+   [
+    "ENGAL",
+    248.95,
+    "R",
+    1,
+    "7000",
+    null
+   ],
+   [
+    "CTR",
+    28.95,
+    "L",
+    1,
+    "7000",
+    null
+   ],
+   [
+    "MAGVI",
+    322.95,
+    "R",
+    1,
+    "7000",
+    null
+   ]
+  ],
+  "var": -1.05,
+  "chk": [
+   "TURVI",
+   "SASLO",
+   "MAGVI",
+   "ABTOG",
+   "ENGAL",
+   "MOVRO",
+   "CT213",
+   "CT212"
+  ],
+  "ma": "No turn before MAPt. Climb straight ahead to 4000 FT then turn left to intercept outbound R-144 CTR VOR to MAGVI and hold.",
+  "note": "VOR → 070° → ENGAL → ARC 13D → MOVRO · TURVI/SASLO/MAGVI/ABTOG → ARC 15.0D CTR → MOVRO"
+ },
+ "VTCL|VOR RWY 18": {
+  "fix": [
+   [
+    "LPN",
+    "",
+    18.276628,
+    99.502339,
+    "",
+    ""
+   ],
+   [
+    "UBCOX",
+    "IAF",
+    18.548953,
+    99.377933,
+    "6000",
+    ""
+   ],
+   [
+    "CL184",
+    "",
+    18.491847,
+    99.442258,
+    "4700",
+    ""
+   ],
+   [
+    "OTLET",
+    "IF",
+    18.44385,
+    99.496214,
+    "3500",
+    ""
+   ],
+   [
+    "CL183",
+    "",
+    18.412081,
+    99.497378,
+    "2900",
+    ""
+   ],
+   [
+    "CL182",
+    "FAF",
+    18.360242,
+    99.499275,
+    "2400",
+    ""
+   ],
+   [
+    "CL181",
+    "MAPt",
+    18.278239,
+    99.502275,
+    "",
+    ""
+   ],
+   [
+    "BIXEB",
+    "IAF",
+    18.225553,
+    99.741608,
+    "7000",
+    ""
+   ],
+   [
+    "CL185",
+    "",
+    18.360231,
+    99.654089,
+    "6000",
+    ""
+   ],
+   [
+    "GUTSU",
+    "",
+    18.097394,
+    99.597022,
+    "7000",
+    ""
+   ],
+   [
+    "IGNUM",
+    "IAF",
+    18.005394,
+    99.645536,
+    "7000",
+    ""
+   ],
+   [
+    "VENAG",
+    "",
+    17.903164,
+    99.699383,
+    "7000",
+    ""
+   ],
+   [
+    "EGOMA",
+    "",
+    17.986733,
+    99.327494,
+    "4000",
+    ""
+   ],
+   [
+    "VASGA",
+    "",
+    17.942331,
+    99.486219,
+    "5500",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "UBCOX",
+    "CL184",
+    "OTLET"
+   ],
+   [
+    "BIXEB",
+    {
+     "arc": [
+      "LPN",
+      10,
+      "L",
+      103.08,
+      null,
+      "ARC 10.0D LPN"
+     ]
+    },
+    "OTLET"
+   ],
+   [
+    "GUTSU",
+    {
+     "arc": [
+      "LPN",
+      10,
+      "L",
+      153.08,
+      null,
+      "ARC 10.0D LPN"
+     ]
+    },
+    "OTLET"
+   ],
+   [
+    "VENAG",
+    "IGNUM",
+    "GUTSU"
+   ]
+  ],
+  "legs": [
+   "OTLET",
+   "CL183",
+   "CL182",
+   "CL181",
+   {
+    "tn": [
+     "R",
+     1
+    ]
+   },
+   "EGOMA",
+   {
+    "arc": [
+     "LPN",
+     20,
+     "L",
+     210.08,
+     153.08,
+     "ARC 20.0D LPN"
+    ]
+   },
+   {
+    "tn": [
+     "L",
+     1
+    ]
+   },
+   "IGNUM"
+  ],
+  "hold": [
+   [
+    "BIXEB",
+    282.08,
+    "L",
+    1,
+    "7000",
+    null
+   ],
+   [
+    "IGNUM",
+    333.08,
+    "R",
+    1,
+    "7000",
+    null
+   ]
+  ],
+  "var": -0.92,
+  "chk": [
+   "BIXEB",
+   "CL181",
+   "EGOMA",
+   "UBCOX",
+   "BIXEB",
+   "VENAG",
+   "IGNUM",
+   "GUTSU"
+  ],
+  "dme": {
+   "UBCOX": "R-338 / 17.8D LPN",
+   "CL184": "R-346 / 13.3D LPN",
+   "OTLET": "R-359 / 10.0D LPN",
+   "CL183": "R-359 / 8.1D LPN",
+   "CL182": "R-359 / 5.0D LPN",
+   "CL181": "R-359 / 0.1D LPN",
+   "BIXEB": "R-104 / 14.0D LPN",
+   "CL185": "R-061 / 10.0D LPN",
+   "GUTSU": "R-154 / 12.0D LPN",
+   "IGNUM": "R-154 / 18.2D LPN",
+   "VENAG": "R-154 / 25.0D LPN",
+   "EGOMA": "R-211 / 20.0D LPN",
+   "VASGA": "R-184 / 20.0D LPN"
+  },
+  "ma": "At MAPt, turn right climb to intercept outbound R-211 LPN VOR to EGOMA and follow ARC 20.0D LPN to VASGA, then to R-154 LPN VOR, turn left to IGNUM and hold.",
+  "note": "UBCOX → CL184 → OTLET · BIXEB / GUTSU → ARC 10.0D LPN → OTLET · VENAG → IGNUM → GUTSU"
+ },
+ "VTCL|VOR RWY 36": {
+  "fix": [
+   [
+    "BIXEB",
+    "IAF",
+    18.225553,
+    99.741608,
+    "7000",
+    ""
+   ],
+   [
+    "VENAG",
+    "",
+    17.903164,
+    99.699383,
+    "7000",
+    ""
+   ],
+   [
+    "IGNUM",
+    "IAF",
+    18.005394,
+    99.645536,
+    "6000",
+    ""
+   ],
+   [
+    "CL308",
+    "",
+    18.060131,
+    99.579428,
+    "5000",
+    ""
+   ],
+   [
+    "IGNAX",
+    "",
+    17.862086,
+    99.560958,
+    "7000",
+    ""
+   ],
+   [
+    "MADBU",
+    "",
+    17.968989,
+    99.490431,
+    "6000",
+    ""
+   ],
+   [
+    "BOVBA",
+    "IAF",
+    18.026594,
+    99.452381,
+    "5000",
+    ""
+   ],
+   [
+    "CL307",
+    "",
+    18.066628,
+    99.484344,
+    "4000",
+    ""
+   ],
+   [
+    "SASMA",
+    "IF",
+    18.110069,
+    99.51905,
+    "3300",
+    ""
+   ],
+   [
+    "CL363",
+    "FAF",
+    18.198153,
+    99.510214,
+    "2100",
+    ""
+   ],
+   [
+    "CL362",
+    "SDF",
+    18.228133,
+    99.507203,
+    "1530",
+    ""
+   ],
+   [
+    "CL361",
+    "MAPt",
+    18.263111,
+    99.503692,
+    "",
+    ""
+   ],
+   [
+    "LPN",
+    "",
+    18.276628,
+    99.502339,
+    "",
+    "o"
+   ]
+  ],
+  "tr": [
+   [
+    "BIXEB",
+    {
+     "arc": [
+      "LPN",
+      10,
+      "R",
+      103.08,
+      null,
+      "ARC 10.0D LPN"
+     ]
+    },
+    "SASMA"
+   ],
+   [
+    "VENAG",
+    "IGNUM",
+    "CL308",
+    "SASMA"
+   ],
+   [
+    "IGNAX",
+    "MADBU",
+    "BOVBA",
+    "CL307",
+    "SASMA"
+   ]
+  ],
+  "legs": [
+   "SASMA",
+   "CL363",
+   "CL362",
+   "CL361",
+   {
+    "o": [
+     354.18,
+     5,
+     "2500"
+    ]
+   },
+   {
+    "tn": [
+     "L",
+     1.3
+    ]
+   },
+   "LPN",
+   "IGNUM"
+  ],
+  "hold": [
+   [
+    "BIXEB",
+    282.08,
+    "L",
+    1,
+    "7000",
+    null
+   ],
+   [
+    "IGNUM",
+    333.08,
+    "R",
+    1,
+    "6000",
+    null
+   ]
+  ],
+  "var": -0.92,
+  "chk": [
+   "IGNUM",
+   "IGNUM",
+   "IGNAX",
+   "BOVBA",
+   "BOVBA",
+   "CL307",
+   "SASMA",
+   "CL362"
+  ],
+  "dme": {
+   "BIXEB": "R-104 / 14.0D LPN",
+   "VENAG": "R-154 / 25.0D LPN",
+   "IGNUM": "R-154 / 18.2D LPN",
+   "CL308": "R-162 / 13.7D LPN",
+   "IGNAX": "R-173 / 25.0D LPN",
+   "MADBU": "R-183 / 18.4D LPN",
+   "BOVBA": "R-192 / 15.2D LPN",
+   "CL307": "R-186 / 12.6D LPN",
+   "SASMA": "R-176 / 10.0D LPN",
+   "CL363": "R-176 / 4.7D LPN",
+   "CL362": "R-176 / 2.9D LPN",
+   "CL361": "R-176 / 0.8D LPN"
+  },
+  "ma": "No turn before MAPt. Climb straight ahead to 2500 FT then turn left and continue climb to LPN VOR then turn right to intercept R-154 LPN VOR and continue climb to IGNUM and hold.",
+  "note": "BIXEB → ARC 10.0D LPN → SASMA · VENAG → IGNUM → CL308 → SASMA · IGNAX → MADBU → BOVBA → CL307 → SASMA"
+ },
+ "VTCH|RNP a RWY 11": {
+  "fix": [
+   [
+    "BOKIB",
+    "IAF",
+    19.076,
+    98.373667,
+    "@9000",
+    ""
+   ],
+   [
+    "DOMKA",
+    "IAF",
+    19.238717,
+    98.433856,
+    "@9000",
+    ""
+   ],
+   [
+    "DANPU",
+    "IAF",
+    null,
+    null,
+    "+7600",
+    ""
+   ],
+   [
+    "EMTUG",
+    "IF",
+    19.499783,
+    98.023456,
+    "+5400",
+    ""
+   ],
+   [
+    "VESON",
+    "",
+    null,
+    null,
+    "+4500",
+    ""
+   ],
+   [
+    "GUPNA",
+    "FAF",
+    null,
+    null,
+    "@3500",
+    ""
+   ],
+   [
+    "ADMOX",
+    "MAPt",
+    null,
+    null,
+    "@1998",
+    "o"
+   ],
+   [
+    "PEGSI",
+    "",
+    18.968378,
+    97.922219,
+    "+5500",
+    "o"
+   ],
+   [
+    "ADPEN",
+    "",
+    19.102439,
+    97.993681,
+    "+6000",
+    ""
+   ],
+   [
+    "VEVID",
+    "",
+    null,
+    null,
+    "+7000",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "BOKIB",
+    "DANPU",
+    "EMTUG"
+   ],
+   [
+    "DOMKA",
+    "DANPU",
+    "EMTUG"
+   ]
+  ],
+  "legs": [
+   "EMTUG",
+   "VESON",
+   "GUPNA",
+   "ADMOX",
+   "PEGSI",
+   {
+    "tn": [
+     "R",
+     1
+    ]
+   },
+   "ADPEN",
+   "VEVID",
+   "DANPU"
+  ],
+  "hold": [
+   [
+    "DANPU",
+    269.25,
+    "R",
+    1,
+    "7600",
+    null
+   ]
+  ],
+  "var": -0.75,
+  "chk": [
+   "ADPEN",
+   "BOKIB",
+   "DOMKA",
+   "EMTUG",
+   "PEGSI"
+  ],
+  "ma": "No turn before MAPt. At MAPt, turn left and climb on track 179° to PEGSI at or above 5500 FT, then turn right direct to ADPEN at or above 6000 FT, VEVID at or above 7000 FT, DANPU at or above 7600 FT and hold or as directed by ATC.",
+  "note": "NO CIRCLING · เส้นจบที่ ADMOX (MAPt)",
+  "nothr": 1,
+  "sharp": "ma"
+ },
+ "VTCC|VOR a RWY 18": {
+  "fix": [
+   [
+    "CMA",
+    "IAF",
+    18.766125,
+    98.961222,
+    "8000",
+    "o"
+   ],
+   [
+    "UPLAS",
+    "",
+    18.9522,
+    99.187183,
+    "8000",
+    ""
+   ],
+   [
+    "POTIV",
+    "IF",
+    19.041317,
+    99.036781,
+    "5500",
+    ""
+   ],
+   [
+    "CC083",
+    "",
+    18.962,
+    99.014978,
+    "4100",
+    ""
+   ],
+   [
+    "CC082",
+    "FAF",
+    18.898869,
+    98.997636,
+    "3400",
+    ""
+   ],
+   [
+    "CC009",
+    "MAPt",
+    18.780694,
+    98.965217,
+    "",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "CMA",
+    "UPLAS",
+    {
+     "arc": [
+      "CMA",
+      19,
+      "L",
+      49.08,
+      null,
+      "ARC 19.0D CMA"
+     ]
+    },
+    "POTIV"
+   ]
+  ],
+  "legs": [
+   "POTIV",
+   "CC083",
+   "CC082",
+   "CC009",
+   {
+    "tn": [
+     "L",
+     0.8
+    ]
+   },
+   {
+    "o": [
+     169.08,
+     4.5,
+     "4000"
+    ]
+   },
+   {
+    "tn": [
+     "R",
+     1.2
+    ]
+   },
+   "CMA"
+  ],
+  "hold": [
+   [
+    "CMA",
+    49.08,
+    "R",
+    1,
+    "8000",
+    null
+   ]
+  ],
+  "var": -0.92,
+  "chk": [
+   "UPLAS",
+   "POTIV",
+   "CC083",
+   "CC082",
+   "CC009",
+   "CMA"
+  ],
+  "dme": {
+   "UPLAS": "R-050 / 17.0D CMA",
+   "POTIV": "R-016 / 17.0D CMA",
+   "CC083": "R-016 / 12.1D CMA",
+   "CC082": "R-016 / 8.2D CMA",
+   "CC009": "R-016 / 0.9D CMA"
+  },
+  "ma": "At MAPt, turn left to intercept outbound R-170 CMA VOR, climb to 4000 FT then turn right to CMA VOR at or above 8000 FT and hold.",
+  "note": "CMA → R-050 → UPLAS → 19D เลี้ยวซ้ายเข้า ARC 19.0D CMA → 196° → POTIV"
+ },
+ "VTCP|VOR RWY 01": {
+  "fix": [
+   [
+    "PAE",
+    "IAF",
+    18.134125,
+    100.166242,
+    "7000",
+    "o"
+   ],
+   [
+    "VIRIN",
+    "IAF",
+    17.750758,
+    100.201592,
+    "7000",
+    ""
+   ],
+   [
+    "ALAPA",
+    "IAF",
+    17.912925,
+    100.323886,
+    "7000",
+    ""
+   ],
+   [
+    "CP105",
+    "",
+    17.908814,
+    100.233267,
+    "6000",
+    ""
+   ],
+   [
+    "OMKOT",
+    "IF",
+    17.902742,
+    100.127989,
+    "5000",
+    ""
+   ],
+   [
+    "CP104",
+    "",
+    17.942408,
+    100.134539,
+    "4400",
+    ""
+   ],
+   [
+    "CP103",
+    "",
+    17.983728,
+    100.141358,
+    "3600",
+    ""
+   ],
+   [
+    "CP102",
+    "FAF",
+    18.031658,
+    100.149289,
+    "2700",
+    ""
+   ],
+   [
+    "CP101",
+    "SDF",
+    18.076281,
+    100.156669,
+    "1700",
+    ""
+   ],
+   [
+    "CP100",
+    "MAPt",
+    18.125342,
+    100.164786,
+    "",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "VIRIN",
+    "OMKOT"
+   ],
+   [
+    "ALAPA",
+    {
+     "arc": [
+      "PAE",
+      14,
+      "R",
+      146.0,
+      null,
+      "ARC 14.0D PAE"
+     ]
+    },
+    "OMKOT"
+   ],
+   [
+    "PAE",
+    {
+     "rad": [
+      "PAE",
+      196.0,
+      13,
+      "CAT A,B"
+     ]
+    },
+    "CP104"
+   ],
+   [
+    "PAE",
+    {
+     "rad": [
+      "PAE",
+      206.0,
+      13,
+      "CAT C"
+     ]
+    },
+    "CP104"
+   ]
+  ],
+  "legs": [
+   "OMKOT",
+   "CP104",
+   "CP103",
+   "CP102",
+   "CP101",
+   "CP100",
+   {
+    "o": [
+     9.0,
+     2,
+     "2500"
+    ]
+   },
+   {
+    "tn": [
+     "L",
+     1.2
+    ]
+   },
+   "PAE",
+   "OMKOT"
+  ],
+  "hold": [
+   [
+    "OMKOT",
+    9.0,
+    "L",
+    1,
+    "5000",
+    null
+   ],
+   [
+    "PAE",
+    206.0,
+    "R",
+    1,
+    "7000",
+    null
+   ]
+  ],
+  "var": -1.0,
+  "chk": [
+   "PAE",
+   "VIRIN",
+   "ALAPA",
+   "CP105",
+   "OMKOT",
+   "CP104",
+   "CP103",
+   "CP102"
+  ],
+  "dme": {
+   "VIRIN": "R-176 / 23.0D PAE",
+   "ALAPA": "R-147 / 16.0D PAE",
+   "CP105": "R-165 / 14.0D PAE",
+   "OMKOT": "R-190 / 14.0D PAE",
+   "CP104": "R-190 / 11.6D PAE",
+   "CP103": "R-190 / 9.1D PAE",
+   "CP102": "R-190 / 6.2D PAE",
+   "CP101": "R-190 / 3.5D PAE",
+   "CP100": "R-190 / 0.5D PAE"
+  },
+  "ma": "Climb straight ahead to 2500 FT then turn left to intercept outbound R-190 PAE VOR to OMKOT and hold.",
+  "note": "Base turn: R-197 (CAT A,B) / R-207 (CAT C) เลี้ยวซ้ายภายใน 14D → 010°"
+ },
+ "VTCP|VOR RWY 19": {
+  "fix": [
+   [
+    "PAE",
+    "IAF",
+    18.134125,
+    100.166242,
+    "7000",
+    "o"
+   ],
+   [
+    "SADUB",
+    "IAF",
+    18.247508,
+    99.951775,
+    "7000",
+    ""
+   ],
+   [
+    "DALIR",
+    "IAF",
+    18.336181,
+    100.350044,
+    "7000",
+    ""
+   ],
+   [
+    "RUPKI",
+    "IF",
+    18.367778,
+    100.183794,
+    "5000",
+    ""
+   ],
+   [
+    "CP901",
+    "FAF",
+    18.232594,
+    100.173633,
+    "2500",
+    ""
+   ],
+   [
+    "CP900",
+    "MAPt",
+    18.138811,
+    100.166594,
+    "",
+    ""
+   ]
+  ],
+  "tr": [
+   [
+    "SADUB",
+    {
+     "arc": [
+      "PAE",
+      14,
+      "R",
+      299.0,
+      null,
+      "ARC 14.0D PAE"
+     ]
+    },
+    "RUPKI"
+   ],
+   [
+    "DALIR",
+    {
+     "arc": [
+      "PAE",
+      14,
+      "L",
+      41.0,
+      null,
+      "ARC 14.0D PAE"
+     ]
+    },
+    "RUPKI"
+   ],
+   [
+    "PAE",
+    {
+     "rad": [
+      "PAE",
+      11.0,
+      13,
+      "CAT A,B"
+     ]
+    },
+    "RUPKI"
+   ],
+   [
+    "PAE",
+    {
+     "rad": [
+      "PAE",
+      22.0,
+      13,
+      "CAT C"
+     ]
+    },
+    "RUPKI"
+   ]
+  ],
+  "legs": [
+   "RUPKI",
+   "CP901",
+   "CP900",
+   {
+    "o": [
+     184.0,
+     1.5,
+     "2000"
+    ]
+   },
+   {
+    "tn": [
+     "R",
+     1.2
+    ]
+   },
+   "PAE",
+   "RUPKI"
+  ],
+  "hold": [
+   [
+    "RUPKI",
+    184.0,
+    "L",
+    1,
+    "5000",
+    null
+   ],
+   [
+    "PAE",
+    22.0,
+    "L",
+    1,
+    "7000",
+    null
+   ]
+  ],
+  "var": -1.0,
+  "chk": [
+   "PAE",
+   "DALIR",
+   "SADUB",
+   "RUPKI",
+   "CP901",
+   "CP900"
+  ],
+  "dme": {
+   "SADUB": "R-300 / 14.0D PAE",
+   "DALIR": "R-042 / 16.0D PAE",
+   "RUPKI": "R-005 / 14.0D PAE",
+   "CP901": "R-005 / 5.9D PAE",
+   "CP900": "R-005 / 0.3D PAE"
+  },
+  "ma": "Climb straight ahead to 2000 FT then turn right to intercept outbound R-005 PAE VOR to RUPKI and hold.",
+  "note": "Base turn: R-012 (CAT A,B) / R-023 (CAT C) เลี้ยวซ้ายภายใน 14D → 185°"
  }
 }
