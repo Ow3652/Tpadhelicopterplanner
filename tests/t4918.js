@@ -294,6 +294,22 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
     ['134°','179°','ARC 10.0D LPN','ARC 20.0D LPN'].every(x=>B10.cl18.cs.includes(x))&&!B10.cl18.cs.includes('211°')&&['005°','012°'].every(x=>B10.cp19.cs.includes(x))&&B10.ch.thr===null&&!B10.ch.nan&&!B10.cl18.nan&&!B10.cp19.nan,B10);
    t(`T54 b12 Approach-pending-4 ข้อ 19–58: ชาร์ตตัวอย่างมีเส้น (q ok, มี fix และขา) · VTUN KRT CH 84X`,
     B10.b12.every(x=>x&&x[0]==='ok'&&x[1]>=3&&x[2]>=3)&&(B10.krt||[]).some(v=>v[3]==='KRT'&&/84X/.test(v[2])),{b12:B10.b12,krt:B10.krt});
+   /* b13 (handoff Runway-on-map.md แบบ A+B): รูปทางวิ่งของสนามบินที่เลือก */
+   const RW=await q.evaluate(async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),o={},ov=()=>document.getElementById('ov');
+    const go=async(la,lo,z)=>{M.z=z;const c=wp(la,lo,z);M.cx=c[0];M.cy=c[1];drawMap(false);await w(200);const g=ov().querySelector('.apl g.aprw');
+     const ws=[...ov().querySelectorAll('.apl path.aprwo')].map(p=>{const m=(p.getAttribute('d').match(/-?[\d.]+/g)||[]).map(Number);return Math.hypot(m[6]-m[0],m[7]-m[1])});
+     return{g:!!g,big:ov().querySelectorAll('.apl path.aprwo:not(.sym)').length,sym:ov().querySelectorAll('.apl path.aprwo.sym').length,ex:ov().querySelectorAll('.apl path.aprwx').length,n:[...ov().querySelectorAll('.apl text.aprwn')].map(x=>x.textContent).sort().join(','),
+      ws,first:g&&ov().querySelector('.apl').firstElementChild===g,below:g&&!!(g.compareDocumentPosition(ov().querySelector('.apl path.apf'))&Node.DOCUMENT_POSITION_FOLLOWING),nan:/NaN|Infinity/.test(ov().innerHTML)}};
+    const k=APR0.VTUD.p.findIndex(x=>x[0]==='VOR RWY 30');aprSelect('VTUD',k);
+    o.z13=await go(17.386,102.788,13);o.z9=await go(17.386,102.788,9);
+    const kb=APR0.VTBD.p.findIndex(x=>/^ILS/.test(x[0]));aprSelect('VTBD',kb);o.bd=await go(13.912,100.607,13);
+    o.pairs=RWYT.rwyPairs(APR0.VTBD.r).map(p=>p[0][0]+'/'+p[1][0]).join(',');
+    o.all=Object.entries(APR0).filter(([ic,a])=>{const n=a.r.filter(r=>r[2]!=null).length;return RWYT.rwyPairs(a.r).length*2!==n}).map(([ic])=>ic);
+    o.opp=['03L','21R','36','18','09C','05'].map(RWYT.rwyOpp).join(',');
+    aprClear();drawMap(false);await w(150);o.cl=!ov().querySelector('.aprw');return o});
+   t(`T55 b13 ทางวิ่ง: VTUD ซูม 13 = ขนาดจริง (กว้าง ≥ 6 px) + แนวต่อ 2 เส้น + เลข 12/30 ใต้เส้น procedure · ซูม 9 = ขีดสัญลักษณ์ 40 px ไม่มีแนวต่อ · VTBD 2 เส้น (03L/21R, 03R/21L) · จับคู่ครบทุกสนามบิน · ปิด approach = หาย`,
+    RW.z13.g&&RW.z13.big===1&&RW.z13.ex===2&&RW.z13.n==='12,30'&&RW.z13.ws.every(x=>x>=6)&&RW.z13.first&&RW.z13.below&&RW.z9.sym===1&&RW.z9.big===0&&RW.z9.ex===0&&RW.z9.n==='12,30'&&RW.z9.ws.every(x=>Math.abs(x-10)<.5)
+    &&RW.bd.big===2&&RW.bd.ex===4&&RW.pairs==='03L/21R,03R/21L'&&!RW.all.length&&RW.opp==='21R,03L,18,36,27C,23'&&RW.cl&&!RW.z13.nan&&!RW.z9.nan,RW);
    t(`T53 b11 VTPP VOR 14 base turn เลข radial 329°/343° · VTBD VOR 03R/21L/21R มีเส้น (q ok) · VTCN VOR 02 จุดไม่มีชื่อ = (FAF) / 9.6D (ไม่ซ้ำชื่อ)`,
     ['329°','343°','142°'].every(x=>B10.pp14.cs.includes(x))&&B10.bd.every(q=>q==='ok')&&B10.cnFaf.length===1&&/^\(FAF\)\|9\.6D/.test(B10.cnFaf[0]),{pp14:B10.pp14.cs,bd:B10.bd,cn:B10.cnFaf});
    t(`T46 b7 ความถี่/CH จาก AIP AD 2.19: ${n.tot} สถานี ไม่มีความถี่ ${n.emp.length} · DME ไม่มี CH ${n.noch.length} · VTBD 21L IDMG LOC 110.3 / GP 335.0 CH 40X · 03L เพิ่ม IBKD · กล่องบรรทัดแรกตัวหนา`,

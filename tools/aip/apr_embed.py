@@ -43,7 +43,8 @@ def build(J, IDX=None):
         if not ic.startswith("VT"):
             continue
         R = [[w["id"], round(w["brg"], 1) if w.get("brg") is not None else None, r6(w["la"]) if w.get("la") else None,
-              r6(w["lo"]) if w.get("lo") else None] for w in a.get("rwy", [])]
+              r6(w["lo"]) if w.get("lo") else None, w.get("wid"), w.get("len")] for w in a.get("rwy", [])]
+        # v4.9.19 b13: [4] = กว้าง (m), [5] = ยาว (m) จาก AD 2.12 → รูปทางวิ่งบนแผนที่
         P = []
         NVF = {}  # v4.9.19 b4: ความถี่/CH ของเครื่องช่วยฯ เดียวกันจากชาร์ตอื่นของสนามบินนี้
         for p in a.get("procedures", []):
