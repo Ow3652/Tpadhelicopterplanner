@@ -299,7 +299,10 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
     const go=async(la,lo,z)=>{M.z=z;const c=wp(la,lo,z);M.cx=c[0];M.cy=c[1];drawMap(false);await w(200);const g=ov().querySelector('.apl g.aprw');
      const ws=[...ov().querySelectorAll('.apl path.aprwo')].map(p=>{const m=(p.getAttribute('d').match(/-?[\d.]+/g)||[]).map(Number);return Math.hypot(m[6]-m[0],m[7]-m[1])});
      return{g:!!g,big:ov().querySelectorAll('.apl path.aprwo:not(.sym)').length,sym:ov().querySelectorAll('.apl path.aprwo.sym').length,ex:ov().querySelectorAll('.apl path.aprwx').length,n:[...ov().querySelectorAll('.apl text.aprwn')].map(x=>x.textContent).sort().join(','),
-      ws,first:g&&ov().querySelector('.apl').firstElementChild===g,below:g&&!!(g.compareDocumentPosition(ov().querySelector('.apl path.apf'))&Node.DOCUMENT_POSITION_FOLLOWING),nan:/NaN|Infinity/.test(ov().innerHTML)}};
+      ws,/* b2: แนวต่อ 5 NM = ลูกแรก (ใต้เส้น) · รูปทางวิ่งหลังเส้น procedure ทุกเส้น แต่ก่อนสัญลักษณ์/ป้ายจุด/กล่องเครื่องช่วยฯ */
+      first:!!(g&&ov().querySelector('.apl').firstElementChild.matches('g.aprwxg')&&ov().querySelector('.apl g.aprwxg').querySelectorAll('path.aprwx').length===ov().querySelectorAll('.apl path.aprwx').length),
+      below:!!g&&[...ov().querySelectorAll('.apl > path.aptr,.apl > path.apf,.apl > path.aph0,.apl > path.apm,.apl > path.aphd,.apl > path.apref')].every(e=>g.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_PRECEDING)
+       &&[...ov().querySelectorAll('.apl .apx,.apl .apth,.apl g.apL,.apl .apnvb')].every(e=>g.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)&&ov().querySelectorAll('.apl > path.apf').length>0,nan:/NaN|Infinity/.test(ov().innerHTML)}};
     const k=APR0.VTUD.p.findIndex(x=>x[0]==='VOR RWY 30');aprSelect('VTUD',k);
     o.z13=await go(17.386,102.788,13);o.z9=await go(17.386,102.788,9);
     const kb=APR0.VTBD.p.findIndex(x=>/^ILS/.test(x[0]));aprSelect('VTBD',kb);o.bd=await go(13.912,100.607,13);
@@ -307,7 +310,7 @@ const PREP=async()=>{const w=n=>new Promise(z=>setTimeout(z,n)),g=id=>document.g
     o.all=Object.entries(APR0).filter(([ic,a])=>{const n=a.r.filter(r=>r[2]!=null).length;return RWYT.rwyPairs(a.r).length*2!==n}).map(([ic])=>ic);
     o.opp=['03L','21R','36','18','09C','05'].map(RWYT.rwyOpp).join(',');
     aprClear();drawMap(false);await w(150);o.cl=!ov().querySelector('.aprw');return o});
-   t(`T55 b13 ทางวิ่ง: VTUD ซูม 13 = ขนาดจริง (กว้าง ≥ 6 px) + แนวต่อ 2 เส้น + เลข 12/30 ใต้เส้น procedure · ซูม 9 = ขีดสัญลักษณ์ 40 px ไม่มีแนวต่อ · VTBD 2 เส้น (03L/21R, 03R/21L) · จับคู่ครบทุกสนามบิน · ปิด approach = หาย`,
+   t(`T55 b13 ทางวิ่ง: VTUD ซูม 13 = ขนาดจริง (กว้าง ≥ 6 px) + แนวต่อ 2 เส้น (ใต้เส้น procedure) + เลข 12/30 · b2 รูปทางวิ่งเหนือเส้น procedure ใต้สัญลักษณ์/ป้ายจุด · ซูม 9 = ขีดสัญลักษณ์ 40 px ไม่มีแนวต่อ · VTBD 2 เส้น (03L/21R, 03R/21L) · จับคู่ครบทุกสนามบิน · ปิด approach = หาย`,
     RW.z13.g&&RW.z13.big===1&&RW.z13.ex===2&&RW.z13.n==='12,30'&&RW.z13.ws.every(x=>x>=6)&&RW.z13.first&&RW.z13.below&&RW.z9.sym===1&&RW.z9.big===0&&RW.z9.ex===0&&RW.z9.n==='12,30'&&RW.z9.ws.every(x=>Math.abs(x-10)<.5)
     &&RW.bd.big===2&&RW.bd.ex===4&&RW.pairs==='03L/21R,03R/21L'&&!RW.all.length&&RW.opp==='21R,03L,18,36,27C,23'&&RW.cl&&!RW.z13.nan&&!RW.z9.nan,RW);
    t(`T53 b11 VTPP VOR 14 base turn เลข radial 329°/343° · VTBD VOR 03R/21L/21R มีเส้น (q ok) · VTCN VOR 02 จุดไม่มีชื่อ = (FAF) / 9.6D (ไม่ซ้ำชื่อ)`,

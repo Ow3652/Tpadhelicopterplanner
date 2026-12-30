@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.19-b13"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.19-b14"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -9564,7 +9564,8 @@ window.aprLayer=function(z,ox,oy,W,H){const c=cur();HITS="";if(!c){AFset([]);ret
  /* fix ของ procedure นี้ = หมวดซ่อน AF (แตะแล้วเปิดกล่องจุดแบบจุดทั่วไป) */
  const seenF=new Set(),AF=[];p[4].forEach(f=>{if(seenF.has(f[0]))return;seenF.add(f[0]);AF.push(f)});AFset(AF,p);
  /* v4.9.19 b13 (handoff\Runway-on-map.md แบบ A+B): ทางวิ่งทุกเส้นของสนามบินนี้ (AD 2.12) อยู่ใต้เส้น procedure · ยาวบนจอ ≥ 40 px = ขนาดจริง + แนวต่อ 5 NM / < 40 px = ขีดสัญลักษณ์ 40 px */
- let rw="";try{rw=rwyLayer(c.a.r,X,W,H)}catch(e){}
+ /* b2 (ผู้ใช้สั่ง): รูปทางวิ่งอยู่เหนือเส้น procedure แต่ใต้สัญลักษณ์/ป้ายจุด · แนวต่อ 5 NM คงอยู่ใต้เส้น */
+ let rw={x:"",b:""};try{rw=rwyLayer(c.a.r,X,W,H)}catch(e){}
  if(p[2]!=="none"){
   /* transition IAF → IF (เส้นตรง / DME ARC / ขาออกตาม radial) */
   const X9=p[9]||{},SH=X9.s==="all";
@@ -9633,7 +9634,7 @@ window.aprLayer=function(z,ox,oy,W,H){const c=cur();HITS="";if(!c){AFset([]);ret
    labs+=LG(q,Ln,{k:"f",pr:0,dx:(f[7]?13:10)*K,dy:null})
    HITS+=`<g class="hit apfh" data-poi="AF:${k}" transform="translate(${x} ${y})"><circle r="${(15*Math.max(1,K)).toFixed(1)}" fill="transparent"/><title>${e3(f[0])}</title></g>`});
   if(thr){const q=X(thr[0],thr[1]);marks+=`<circle class="apth" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(4*K).toFixed(1)}"/>`}}
- return s+rw+lines+marks+labs+"</g>"};
+ return s+rw.x+lines+rw.b+marks+labs+"</g>"};
 /* ---------- ทางวิ่ง (v4.9.19 b13) — r = [RWY, ทิศจริง, lat THR, lon THR, กว้าง m, ยาว m] · คู่ปลายตรงข้าม (03L ↔ 21R) ไม่พบ = คำนวณจากความยาว ---------- */
 function rwyOpp(id){const m=/^(\d{1,2})([LRC]?)$/.exec(String(id||""));if(!m)return null;return String((+m[1]+17)%36+1).padStart(2,"0")+({L:"R",R:"L",C:"C"}[m[2]]||"")}
 function rwyPairs(R){const out=[],used=new Set();(R||[]).forEach((r,i)=>{if(used.has(i)||r[1]==null||r[2]==null||r[3]==null)return;used.add(i);const o=rwyOpp(r[0]);
@@ -9654,7 +9655,7 @@ function rwyLayer(R,X,W,H){let o="",ex="",nm="";const rz=rzNow(),f1=v=>v.toFixed
    /* แนวต่อทางวิ่ง 5 NM ทั้งสองปลาย */[[A,B,a],[B,A,b]].forEach(([U,V,u])=>{const e=dstLL(U[2],U[3],brgT([V[2],V[3]],[U[2],U[3]]),5),q=X(e[0],e[1]);ex+=`<path class="aprwx" d="M${f1(u[0])} ${f1(u[1])}L${f1(q[0])} ${f1(q[1])}"/>`})}
   /* เลข RWY นอกปลาย: ปลาย A = THR ของ RWY A (ลงจากฝั่ง A) *//* ทางวิ่งคู่ขนาน: L เลื่อนไปซ้าย / R ไปขวาของทิศร่อนลง (ไม่ทับกัน) */const g=16,sd=id=>/L$/.test(id)?1:/R$/.test(id)?-1:0,lt=(id,vx,vy)=>{const s=sd(id)*11;return[vy*s,-vx*s]};
   {const o2=lt(A[0],ux,uy);num(A[0],[P[0]-ux*g+o2[0],P[1]-uy*g+o2[1]])}if(B[0]){const o2=lt(B[0],-ux,-uy);num(B[0],[Q[0]+ux*g+o2[0],Q[1]+uy*g+o2[1]])}});
- return o?`<g class="aprw">${ex}${o}${nm}</g>`:""}
+ return o?{x:`<g class="aprwxg">${ex}</g>`,b:`<g class="aprw">${o}${nm}</g>`}:{x:"",b:""}}
 /* ---------- fix ของ approach = จุดหมวดซ่อน DB.AF (ไม่อยู่ใน CATS, ไม่นับใน Object.keys) ---------- */
 function AFset(L,p){try{if(typeof DB==="undefined")return;if(!Object.prototype.hasOwnProperty.call(DB,"AF"))Object.defineProperty(DB,"AF",{value:[],writable:true,enumerable:false,configurable:true});
  const ic=A.ic||"",pn=p?p[0]:"";DB.AF=L.map(f=>({n:f[0],c:f[0],la:f[2],lo:f[3],r:f[1],alt:f[4],mc:f[6],dr:f[5],fo:f[7]?1:0,ic,pn}));try{if(M.pop&&M.pop.c==="AF"&&!DB.AF[M.pop.i])M.pop=null}catch(e){}
