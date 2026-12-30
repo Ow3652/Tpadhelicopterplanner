@@ -1504,5 +1504,30 @@ t('T23 v4.7.5 ป้ายชื่อผู้ใช้ (v4.8.0 b2: มุม�
  const ok=r.hold&&r.tap&&r.ctx&&r.isz&&r.tsz&&r.font&&r.font1&&r.saved&&r.mselx&&r.lob&&r.keep&&er.length===0;
  t('T105 v4.9.14 MY POS กดค้าง ~500 ms (GPS ปิด) เปิด #flyG · กดสั้นไม่เปิด · contextmenu ถูกยกเลิก · ไอคอน 150% / ตัวอักษร 175% (ป้าย pl/ml/lt ขนาด 14 × 1.75 px) · จำค่า (heliOpt ts/is) หลังโหลดใหม่ · ✕ #msel ปิดได้โดยไม่ error · VOR LOB 116.80 อยู่ในฐานข้อมูล',ok,{r,r2,er});
  await c.close()}
+// v4.9.19 b15: Search → Show ของผลออนไลน์/พิกัด = กล่อง "📍 สถานที่จากการค้นหา" (handoff\Search-show-place.md แบบ A) — ชื่อเติมให้ แก้ได้ · ปุ่ม เพิ่มเข้าเส้นทาง/แทรก/Direct/วัดระยะ/จุดของฉัน/จุดร่วม/ปิด · ดับเบิลคลิกสร้างจุดร่วมยังเป็นฟอร์มเดิม
+ {const c=await b.newContext({viewport:{width:810,height:1080},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const q=await c.newPage();const e6=[];q.on('pageerror',e=>e6.push(e.message));await q.goto('http://localhost:8773/?start=auto');await q.waitForTimeout(1500);
+  const r=await q.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));try{document.getElementById('kyno').click()}catch(e){}if(!mp.classList.contains('fly'))flyOn();await w(300);const o={},P=()=>document.getElementById('pop');
+   const show=async(qs,g)=>{wpOpen('s');await w(150);const W2=document.getElementById('flyWp');if(g)W2.geo={q:qs,busy:0,a:g,c:[13.75,100.5]};const i=W2.querySelector('[data-wq]');i.value=qs;i.dispatchEvent(new Event('input',{bubbles:true}));await w(250);const v=[...W2.querySelectorAll('.wsr [data-sa^="v:"]')];v[v.length-1].click();await w(250)};
+   const G=[{n:'Siriraj Hospital',la:13.7590,lo:100.4851,tag:'Wang Lang Road, Bangkok Noi, Bangkok'}];
+   await show('Siriraj',G);const pe=P(),nm=pe.querySelector('#snm');
+   o.box=M.pop&&M.pop.c==='S'&&!pe.hidden&&/สถานที่จากการค้นหา/.test(pe.textContent)&&nm&&nm.value==='Siriraj Hospital'&&/Bangkok Noi/.test(pe.textContent)&&/NM \d{3}°T/.test(pe.textContent);
+   const bs=[...pe.querySelectorAll('.srcb>button')];o.btns=bs.map(b=>b.textContent.trim()).join('|');o.grid=getComputedStyle(pe.querySelector('.srcb')).display==='grid'&&Math.abs(bs[0].getBoundingClientRect().top-bs[1].getBoundingClientRect().top)<2&&bs[bs.length-1].getBoundingClientRect().width>bs[0].getBoundingClientRect().width*1.6;
+   o.bh=Math.round(bs[0].getBoundingClientRect().height);o.nodt=!pe.querySelector('[data-srdt]');
+   nm.value='SIRI TEST';const n0=pts.filter(p=>p.lat).length;pe.querySelector('[data-sradd]').click();await w(200);o.add=pts.filter(p=>p.lat).length===n0+1&&pts.some(p=>p.name==='SIRI TEST')&&!M.pop;
+   await show('Siriraj',G);P().querySelector('#snm').value='SIRI MY';const m0=DB.MY.length;P().querySelector('[data-srmy]').click();await w(250);o.my=DB.MY.length===m0+1&&DB.MY.some(p=>p.n==='SIRI MY'&&/จากการค้นหา/.test(p.note||''))&&M.pop&&M.pop.c==='MY';
+   const au=window.addUser;let got=null;window.addUser=x=>{got=x};await show('Siriraj',G);P().querySelector('#snm').value='SIRI PUB';P().querySelector('[data-srpub]').click();await w(150);window.addUser=au;o.pub=!!got&&got.n==='SIRI PUB'&&Math.abs(got.la-13.759)<1e-6&&got.note==='จากการค้นหา';
+   await show('Siriraj',G);P().querySelector('[data-srrul]').click();await w(200);o.rul=M.rul.on&&M.rul.pts.length===1&&M.rul.pts[0].n==='Siriraj Hospital'&&Math.abs(M.rul.pts[0].la-13.759)<1e-6;rulOn(false);await w(100);
+   // แทรกจุดก่อนหน้า: เส้นทาง 2 จุดขึ้นไป → หน้าต่างเลือกตำแหน่ง → แทรก
+   await show('Siriraj',G);P().querySelector('#snm').value='SIRI INS';const vv=calcData.valid;o.nv=vv.length;P().querySelector('[data-srins]').click();await w(150);o.insw=!document.getElementById('ind').hidden;const at=vv.length?vv[0].idx:0;document.getElementById('ins').value=String(at);document.getElementById('inok').click();await w(200);o.ins=pts[at]&&pts[at].name==='SIRI INS';
+   // พิกัดที่พิมพ์ (src pos) ก็ได้กล่องเดียวกัน · Direct เมื่อมีตำแหน่ง
+   MLP.on=true;MLP.la=13.9;MLP.lo=100.6;await show('1330.00N 10030.00E');const pe2=P();o.pos=M.pop&&M.pop.c==='S'&&M.pop.src==='pos'&&!!pe2.querySelector('#snm');o.hasdt=!!pe2.querySelector('[data-srdt]');pe2.querySelector('#snm').value='DT TGT';pe2.querySelector('[data-srdt]').click();await w(300);o.dt=!!DT&&pts.some(p=>p.name==='DT TGT');
+   // ปิด
+   await show('Siriraj',G);P().querySelector('[data-x]').click();await w(150);o.close=!M.pop&&P().hidden;
+   // ดับเบิลคลิกสร้างจุดร่วม (c:N) ยังเป็นฟอร์มเดิม
+   M.pop={c:'N',la:13.8,lo:100.6};drawMap(false);await w(100);o.n=!!P().querySelector('#nn')&&!P().querySelector('#snm')&&/สร้างจุดร่วม/.test(P().textContent);M.pop=null;drawMap(false);
+   return o});
+  const ok=r.box&&r.grid&&r.nodt&&r.btns==='+ เพิ่มเข้าเส้นทาง|แทรกจุดก่อนหน้า|📏 วัดระยะ|⭐ บันทึกจุดของฉัน|📌 บันทึกจุดร่วม|ปิด'&&r.add&&r.my&&r.pub&&r.rul&&r.insw&&r.ins&&r.pos&&r.hasdt&&r.dt&&r.close&&r.n&&e6.length===0;
+  t('T106 v4.9.19 b15 Search → Show ผลออนไลน์/พิกัด = กล่อง "📍 สถานที่จากการค้นหา" (ชื่อเติมให้/แก้ได้, ที่อยู่, ระยะ/ทิศ) ปุ่ม 2 คอลัมน์: เพิ่มเข้าเส้นทาง · แทรกจุดก่อนหน้า · -D→ Direct (เฉพาะมีตำแหน่ง) · วัดระยะ · จุดของฉัน (เปิดกล่องจุดใหม่) · จุดร่วม (addUser) · ปิด · ฟอร์มสร้างจุดร่วมเดิมไม่เปลี่ยน (iPad)',ok,{...r,e6})
+  await c.close()}
 t('T20 ไม่มี JavaScript error',errs.length===0,errs);
 console.log(`ผล: PASS ${pass} / FAIL ${fail} (${APP})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('ERROR',e);srv.close();process.exit(1)});
