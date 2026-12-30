@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="tpad-build" content="4.9.19-b15"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
+<meta name="tpad-build" content="4.9.19-b16"><!-- ต้องตรงกับ VERSION-BUILD ใน sw.js ทุกครั้งที่ออกบิลด์ (sw ใช้เทียบไฟล์จากเน็ต) -->
 <script>window.BOOT={};/* v4.8.1 b13: จับเวลาการเปิดแอป (แสดงท้ายหน้าต่าง Menu) */</script>
 <script id="crashlog">/* v4.8.1 b17: บันทึกข้อผิดพลาดและการปิดผิดปกติ (localStorage heliErr / heliSess / heliCrash) — ดูใน Menu › 🩺 */
 (function(){var L;try{L=window.localStorage}catch(e){}
@@ -1722,7 +1722,7 @@ catch(e){const m=String(e&&e.message||"");
 AWX[ic]={t,st:"err",txt:c.signal.aborted?"หมดเวลา — ตรวจสัญญาณอินเทอร์เน็ต":/^PX /.test(m)?"ตัวกลางแจ้งว่า "+m.replace(/^PX ERROR:\s*/,""):/^HTTP/.test(m)?"เซิร์ฟเวอร์ตอบกลับผิดปกติ ("+m+")":px?"เรียกตัวกลาง Apps Script ไม่ได้ (ตรวจอินเทอร์เน็ต และว่า Deploy เวอร์ชันใหม่ของสคริปต์แล้ว)":"ยังไม่ได้ตั้งตัวกลาง METAR/TAF — เบราว์เซอร์ไม่อนุญาตให้เรียกตรง แจ้งผู้ดูแลให้ใส่ URL ใน METAR_URL ของไฟล์",at:Date.now()}}
 finally{clearTimeout(to)}
 wxPaint(ic)}
-$("pop").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.savenew){saveNew();return}
+$("pop").addEventListener("click",e=>{if(M.pop&&M.pop.c==="S"&&e.target.closest(".srcad")){M.pop.adf=!M.pop.adf;drawMap(false);return}const b=e.target.closest("button");if(!b)return;if(b.dataset.savenew){saveNew();return}
 if(M.pop&&M.pop.c==="S"&&!b.dataset.x&&srcDo(b))return;
 if(b.dataset.wx){const[t,ic]=b.dataset.wx.split(":");wxGet(t,ic);return}
 if(b.dataset.dt){directTo(b.dataset.dt);return}
@@ -1904,7 +1904,7 @@ else if(M.pop&&M.pop.c==="N"){const q=wp(M.pop.la,M.pop.lo,z),x=q[0]-ox,y=q[1]-o
 if(pe.dataset.k!==key){pe.dataset.k=key;pe.innerHTML=newHtml(M.pop.la,M.pop.lo,M.pop.mine)}
 pe.hidden=false;popPlace();
 npin=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="10" fill="none" stroke="#fff" stroke-width="6"/><circle r="10" fill="none" stroke="#ad1457" stroke-width="3"/><path d="M-17 0H-6M6 0H17M0-17V-6M0 6V17" stroke="#ad1457" stroke-width="3" stroke-linecap="round"/></g>`}
-else if(M.pop&&M.pop.c==="S"){const q=wp(M.pop.la,M.pop.lo,z),x=q[0]-ox,y=q[1]-oy,key="S"+M.pop.la+","+M.pop.lo+"|"+(M.pop.n||"")+$("fmt").value+(dtAvail()?"d":"");
+else if(M.pop&&M.pop.c==="S"){const q=wp(M.pop.la,M.pop.lo,z),x=q[0]-ox,y=q[1]-oy,key="S"+M.pop.la+","+M.pop.lo+"|"+(M.pop.n||"")+$("fmt").value+(dtAvail()?"d":"")+(MLP.on&&MLP.la!=null?"g":"")+(M.pop.adf?"f":"");
 if(pe.dataset.k!==key){const ov=pe.querySelector("#snm"),keep=ov&&pe.dataset.k&&pe.dataset.k.indexOf("S"+M.pop.la+","+M.pop.lo+"|")===0?ov.value:null;pe.dataset.k=key;pe.innerHTML=srcHtml(M.pop);if(keep!=null){const ni=pe.querySelector("#snm");if(ni)ni.value=keep}}
 pe.hidden=false;popPlace();
 npin=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="10" fill="none" stroke="#fff" stroke-width="6"/><circle r="10" fill="none" stroke="#ad1457" stroke-width="3"/><path d="M-17 0H-6M6 0H17M0-17V-6M0 6V17" stroke="#ad1457" stroke-width="3" stroke-linecap="round"/></g>`}
@@ -2863,8 +2863,10 @@ if(sp&&pubUrl()){SHP=SHP.filter(x=>x.id!==id);pubCache();userAfterChange();pubDo
 ULOC=ULOC.filter(x=>x.id!==id);if((UEMB.some(x=>x.id===id)||sp)&&!UDEL.includes(id))UDEL.push(id);userAfterChange();toast(sp?"ซ่อนจุดนี้ในเครื่องนี้แล้ว (ยังไม่ได้ตั้งค่าเขียนลงชีต)":"ลบจุดออกจากจุดร่วมแล้ว")}
 function newHtml(la,lo,mine){return`<b>${mine?"สร้างจุดของฉัน":"สร้างจุดร่วม"}</b><div class="pm">${fc(la,true,$("fmt").value)} ${fc(lo,false,$("fmt").value)}</div><label style="margin:6px 0 4px">ชื่อจุด<input id="nn" autocomplete="off"></label><label style="margin:0 0 4px">รหัส (ไม่บังคับ)<input id="nc" autocomplete="off"></label><label style="margin:0 0 6px">หมายเหตุ<input id="nt" autocomplete="off"></label><div class="bar" style="margin-top:4px"><button class="b s p" data-savenew="1">บันทึกจุด</button><button class="b s" data-x="1">ยกเลิก</button></div>`}
 /* v4.9.19 b15: กล่อง "📍 สถานที่จากการค้นหา" (Search → Show ของผลออนไลน์/พิกัด, M.pop={c:"S",la,lo,n,ad,src}) — handoff\Search-show-place.md แบบ A */
-function srcHtml(o){const f=$("fmt").value;let dt="";try{const s=(typeof dtPos==="function"&&MLP.on&&dtPos())||null,C=s?[s.la,s.lo]:(typeof ctrLL==="function"?ctrLL():null);if(C){const l=leg({la:C[0],lo:C[1]},{la:o.la,lo:o.lo});dt=` · ${l.d<10?l.d.toFixed(1):Math.round(l.d)} NM ${String(Math.round(l.brg)%360).padStart(3,"0")}°T`}}catch(e){}
-return`<b>📍 สถานที่จากการค้นหา</b><div class="pm">${fc(o.la,true,f)} ${fc(o.lo,false,f)}${dt}</div>${o.ad?`<div class="pm srcad">${esc(String(o.ad).slice(0,160))}</div>`:""}<label style="margin:6px 0 4px">ชื่อจุด (แก้ได้)<input id="snm" autocomplete="off" value="${esc(o.n||"")}"></label><div class="bar srcb"><button class="b s p" data-sradd="1">+ เพิ่มเข้าเส้นทาง</button><button class="b s" data-srins="1">แทรกจุดก่อนหน้า</button>${dtAvail()?`<button class="b s p" data-srdt="1">-D→ Direct</button>`:""}<button class="b s" data-srrul="1">📏 วัดระยะ</button><button class="b s" data-srmy="1">⭐ บันทึกจุดของฉัน</button><button class="b s" data-srpub="1">📌 บันทึกจุดร่วม</button><button class="b s srcx" data-x="1">ปิด</button></div>`}
+/* v4.9.19 b16 (handoff\Search-show-fix.md): ระยะ/ทิศวัดจากตำแหน่งของฉัน (GPS/SIM) หรือกลางแผนที่ตอนค้นหา (o.ref — ไม่ใช่กลางจอหลังเลื่อนไปที่จุด) · < 0.1 NM ไม่แสดง */
+function srcRef(o){try{if(MLP.on&&MLP.la!=null&&MLP.lo!=null)return{la:+MLP.la,lo:+MLP.lo,t:"จากตำแหน่งของฉัน"};if(o.ref&&isFinite(o.ref.la))return{la:o.ref.la,lo:o.ref.lo,t:"จากกลางแผนที่ตอนค้นหา"}}catch(e){}return null}
+function srcHtml(o){const f=$("fmt").value;let dt="";try{const C=srcRef(o);if(C){const l=leg({la:C.la,lo:C.lo},{la:o.la,lo:o.lo});if(l.d>=0.1)dt=`<div class="pm srcdt"><b class="srd">${l.d<10?l.d.toFixed(1):Math.round(l.d)} NM ${String(Math.round(l.brg)%360).padStart(3,"0")}°T</b> <span class="srcrf">${C.t}</span></div>`}}catch(e){}
+return`<b>📍 สถานที่จากการค้นหา</b><div class="pm">${fc(o.la,true,f)} ${fc(o.lo,false,f)}</div>${dt}${o.ad?`<div class="pm srcad${o.adf?" full":""}" role="button" tabindex="0" title="แตะเพื่อแสดงที่อยู่เต็ม/ย่อ">${esc(String(o.ad).slice(0,400))}</div>`:""}<label class="srcnl" style="margin:8px 0 4px">ชื่อจุด (แก้ได้)<input id="snm" autocomplete="off" value="${esc(o.n||"")}"></label><div class="bar srcb"><button class="b s p" data-sradd="1">+ เพิ่มเข้าเส้นทาง</button><button class="b s" data-srins="1">แทรกจุดก่อนหน้า</button>${dtAvail()?`<button class="b s p" data-srdt="1">-D→ Direct</button>`:""}<button class="b s" data-srrul="1">📏 วัดระยะ</button><button class="b s" data-srmy="1">⭐ บันทึกจุดของฉัน</button><button class="b s" data-srpub="1">📌 บันทึกจุดร่วม</button><button class="b s srcx" data-x="1">ปิด</button></div>`}
 function srcName(){const i=$("snm"),o=M.pop||{};return String((i&&i.value)||o.n||"").trim()||"Point"}
 function srcDo(b){const o=M.pop;if(!o||o.c!=="S")return false;const nm=srcName(),f=$("fmt").value,r={name:nm.slice(0,24),lat:fc(o.la,true,f),lon:fc(o.lo,false,f)};
 if(b.dataset.sradd){const i=pts.findIndex(q=>!q.name&&!q.lat&&!q.lon);if(i>=0)pts[i]=r;else pts.push(r);M.pop=null;M.touched=false;drawPts();toast("เพิ่ม “"+r.name+"” เข้าเส้นทางแล้ว");return true}
@@ -7082,8 +7084,8 @@ function srRows(){const fm=$f("fmt").value,q=String(WP.sq||"").trim(),C=ctrLL();
  let h="";const sc=srCoord(q),gp=sc?null:gmParse(q);WP.sr=[];
  if(sc){h+=`<div class="wph" style="border-left-color:#43a047">พิกัด / จุดอ้างอิง <span>${sc.o.length}</span></div>`;
   if(!sc.o.length)h+=`<div class="fom srno">${esc(sc.er||"คำนวณจุดไม่ได้")}</div>`;
-  h+=sc.o.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n,la:x.la,lo:x.lo,src:"pos",tag:x.tag});return `<div class="mkr"><div class="wpn"><b>${esc(x.n)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)} · ${esc(x.tag)}</small>${srBtns(a)}</div>`}).join("")+(sc.o.length&&sc.er?`<div class="fom">${esc(sc.er)}</div>`:"")}
- if(gp){WP.sr.push({n:gp.n||"จุดจากพิกัด",la:gp.la,lo:gp.lo,src:"pos"});h+=`<div class="wph" style="border-left-color:#43a047">พิกัด / ลิงก์</div><div class="mkr"><div class="wpn"><b>${esc(gp.n||"จุดจากพิกัด")}</b></div><small>${fc(gp.la,true,fm)} ${fc(gp.lo,false,fm)}</small>${srBtns(0)}</div>`}
+  h+=sc.o.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n,la:x.la,lo:x.lo,src:"pos",tag:x.tag,rf:C});return `<div class="mkr"><div class="wpn"><b>${esc(x.n)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)} · ${esc(x.tag)}</small>${srBtns(a)}</div>`}).join("")+(sc.o.length&&sc.er?`<div class="fom">${esc(sc.er)}</div>`:"")}
+ if(gp){WP.sr.push({n:gp.n||"จุดจากพิกัด",la:gp.la,lo:gp.lo,src:"pos",rf:C});h+=`<div class="wph" style="border-left-color:#43a047">พิกัด / ลิงก์</div><div class="mkr"><div class="wpn"><b>${esc(gp.n||"จุดจากพิกัด")}</b></div><small>${fc(gp.la,true,fm)} ${fc(gp.lo,false,fm)}</small>${srBtns(0)}</div>`}
  const L=srLocal(q,C),lim=60;
  if(L.length){h+=`<div class="wph" style="border-left-color:#1e88e5">ในแอป <span>${L.length}</span> <em>ใกล้กลางแผนที่ก่อน</em></div>`+L.slice(0,lim).map(o=>{const a=WP.sr.length;WP.sr.push({n:o.p.n,c:o.p.c,la:o.p.la,lo:o.p.lo,k:o.k,i:o.i,src:"db"});
    return `<div class="mkr"><div class="wpn">${o.k==="MY"?"⭐ ":o.k==="CU"?"📌 ":""}<b>${esc(o.p.n)}</b>${o.p.c&&o.p.c!==o.p.n?` <span>${esc(o.p.c)}</span>`:""} <i class="srk" style="--cc:${o.cc}">${esc(o.kn)}</i></div><small>${fc(o.p.la,true,fm)} ${fc(o.p.lo,false,fm)}${srDT(C,o.p.la,o.p.lo)}</small>${srBtns(a)}</div>`}).join("")+(L.length>lim?`<div class="fom">แสดง ${lim} จาก ${L.length} รายการ — พิมพ์ให้ละเอียดขึ้น</div>`:"")}
@@ -7094,7 +7096,7 @@ function srRows(){const fm=$f("fmt").value,q=String(WP.sq||"").trim(),C=ctrLL();
  if(g&&g.busy&&!g.a.length)h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์</div><div class="fom">กำลังค้นหา “${esc(q)}” รอบกลางแผนที่…</div>`;
  else if(g){const gc=g.c||C;h+=`<div class="wph" style="border-left-color:#8e24aa">🌐 ออนไลน์ <span>${g.a.length}</span> <em>${g.busy?"กำลังค้นหาเพิ่ม…":"ใกล้กลางแผนที่ก่อน"}</em></div>`;
   if(!g.a.length)h+=`<div class="fom srno">${g.er?"ค้นหาออนไลน์ไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่":"ไม่พบ “"+esc(q)+"” จากแผนที่ออนไลน์ — ลองชื่ออื่น หรือวางลิงก์ Google Maps / พิกัด"}</div>`;
-  else h+=g.a.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n||q,la:x.la,lo:x.lo,src:"geo",tag:x.tag});return `<div class="mkr"><div class="wpn"><b>${esc(x.n||q)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)}${srDT(gc,x.la,x.lo)}${x.tag?" · "+esc(String(x.tag).slice(0,90)):""}</small>${srBtns(a)}</div>`}).join("")+`<div class="fom">ข้อมูล © OpenStreetMap contributors · ตรวจตำแหน่งก่อนใช้งานจริง</div>`}
+  else h+=g.a.map(x=>{const a=WP.sr.length;WP.sr.push({n:x.n||q,la:x.la,lo:x.lo,src:"geo",tag:x.tag,rf:gc});return `<div class="mkr"><div class="wpn"><b>${esc(x.n||q)}</b></div><small>${fc(x.la,true,fm)} ${fc(x.lo,false,fm)}${srDT(gc,x.la,x.lo)}${x.tag?" · "+esc(String(x.tag).slice(0,90)):""}</small>${srBtns(a)}</div>`}).join("")+`<div class="fom">ข้อมูล © OpenStreetMap contributors · ตรวจตำแหน่งก่อนใช้งานจริง</div>`}
  else h+=`<button type="button" class="wpm" data-wp="sgo">🌐 ค้นหา “${esc(q)}” จากแผนที่ออนไลน์</button>`;
  return h}
 /* v4.8.3 b3: ค้นหาออนไลน์รอบกลางแผนที่ ได้ผลมากที่สุดเท่าที่บริการให้ — Photon (เน้นใกล้กลางแผนที่, 50) + Nominatim กรอบ ±1.5° รอบกลางแผนที่ (40) + Nominatim ทั้งกรอบภูมิภาค (40, เว้น 1.1 วินาทีตามนโยบาย 1 ครั้ง/วินาที) · รวม ตัดซ้ำ (ชื่อเดียวกัน ≤ 300 ม. หรือ ≤ 30 ม.) เรียงใกล้→ไกล แสดงทันทีที่แต่ละแหล่งตอบ · ทุกคำขอมีเวลาจำกัด 8 วินาที (geoFetch) */
@@ -7115,7 +7117,7 @@ async function srOnline(){const q=String(WP.sq||"").trim();if(!q)return;if(match
 function srUpd(){const l=WP.querySelector(".wsr");if(l&&WP.k==="s")l.innerHTML=srRows()}
 function srAct(op,x){const nm=String(x.n||"").trim()||"Point",note=x.src==="db"?(x.c&&x.c!==x.n?x.c+" · ":"")+"จากการค้นหา":"จากการค้นหา";
  if(op==="v"){if(x.src==="db"){const c=$f("c_"+x.k);if(c)c.checked=true;M.pop={c:x.k,i:x.i};M.fitPts=[{la:x.la,lo:x.lo}];WP.hidden=true;drawMap(true);return}
-  M.z=Math.max(M.z,12);const c=wp(x.la,x.lo,M.z);M.cx=c[0];M.cy=c[1];M.touched=true;M.pop={c:"S",la:x.la,lo:x.lo,n:String(x.n||"").trim(),ad:x.tag?String(x.tag):"",src:x.src};WP.hidden=true;drawMap(false);return}
+  M.z=Math.max(M.z,12);const c=wp(x.la,x.lo,M.z);M.cx=c[0];M.cy=c[1];M.touched=true;M.pop={c:"S",la:x.la,lo:x.lo,n:String(x.n||"").trim(),ad:x.tag?String(x.tag):"",src:x.src,ref:x.rf&&isFinite(x.rf[0])?{la:+x.rf[0],lo:+x.rf[1]}:null};WP.hidden=true;drawMap(false);return}
  if(op==="r"){if(x.src==="db"){try{addPoi(x.k,x.i)}catch(e){}return}const f=$f("fmt").value,r={name:nm.slice(0,24),lat:fc(x.la,true,f),lon:fc(x.lo,false,f)},i=pts.findIndex(q=>!q.name&&!q.lat&&!q.lon);if(i>=0)pts[i]=r;else pts.push(r);M.touched=false;drawPts();toast("เพิ่ม “"+r.name+"” เข้าเส้นทางแล้ว");return}
  if(op==="m"){try{addMy({n:nm,la:x.la,lo:x.lo,note})}catch(e){toast("บันทึกจุดของฉันไม่ได้")}return}
  if(op==="u"){try{addUser({n:nm,c:"",la:x.la,lo:x.lo,note})}catch(e){toast("บันทึกจุดร่วมไม่ได้")}return}}
@@ -9794,7 +9796,10 @@ window.aprReady=async function(el){try{if(!el)return;let d=el.querySelector(".ap
 #pop .srcb>.srcx{grid-column:1/-1}
 #map.full #pop:has(.srcb){width:min(320px,calc(100% - 16px))!important}
 #map.fly #pop:has(.srcb){right:calc(var(--flyzw,0px) + 14px)!important;max-width:calc(100% - var(--flyzw,0px) - 22px)}
-#pop .srcad{font-size:12px;color:var(--mute);line-height:1.35;max-height:3.2em;overflow:hidden;text-overflow:ellipsis}
+#pop .srcad{font-size:12px;color:var(--mute);line-height:17px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;cursor:pointer;margin-bottom:2px;word-break:break-word}
+#pop .srcad.full{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+#pop .srcrf{font-size:11px;color:var(--mute)}
+#pop .srd{font-weight:600}
 </style>
 <script id="pnlfit">/* v4.8.8: กล่อง SAR PATTERN (และกล่องรายละเอียด/SAR ROUTE/SAR AREA) ในโหมดบินบน iPad ยาวเกินจอ ส่วนล่างอ่านไม่ได้ → จำกัดความสูงส่วนเนื้อหา (.pb) ให้จบเหนือแถบล่าง แล้วเลื่อนในกล่อง */
 (function(){try{const mp=document.getElementById("map");if(!mp)return;/* v4.8.8 b6: + LAYER, Saved routes, Aircraft, Summary, จุดพิกัดในเส้นทาง */const IDS=["msar","msel","lbs","lba","fp","lbr","mac","msum","mpt"];
